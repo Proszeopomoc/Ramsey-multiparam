@@ -67,3 +67,8 @@ incomplete), not theorems. Literature not yet checked.
    integrality, classical Graver–Yackel style) gives R(4,5) ≤ 30, R(4,6) ≤ 46,
    R(5,5) ≤ 57. Pure counting only; no graph catalogues. The R(5,5) ≤ 57 step
    is now kernel-checked (`Sieve57`).
+   K4 level (`analysis/k4_45.py`, `r55_from45.py`, numerical, not yet Lean): edge
+   types (common red / blue neighbours) + two exact second-moment identities
+   linking K4 counts to edge data (verified on random colourings,
+   `check_identities.py`; every constraint checked on 200 real (4,5,24) graphs,
+   `validate45.py`) give **R(4,5) ≤ 29** and, propagated, **R(5,5) ≤ 54**.

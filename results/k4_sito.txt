@@ -1,0 +1,13 @@
+E(4,5,m) K4-level: {20: (55, 107), 21: (63, 115), 22: (73, 124), 23: (84, 133), 24: (96, 142), 25: (109, 151), 26: (123, 157), 27: (138, 162), 28: (158, 160)}
+48 feasible
+49 feasible
+50 feasible
+51 feasible
+52 feasible
+53 feasible
+54 IMPOSSIBLE
+55 IMPOSSIBLE
+56 IMPOSSIBLE
+57 IMPOSSIBLE
+identity A holds on 40 /40;  identity B holds on 40 /40
+validate45: 200 random real (4,5,24) graphs, 0 constraint violations
