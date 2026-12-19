@@ -1,0 +1,18 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+
+✔ [2/5] Built RamseyCore.Walks (966ms)
+✔ [3/5] Built RamseyCore.Witnesses (1.7s)
+✔ [4/5] Built RamseyCore.Exoo42 (4.0s)
+Build completed successfully (5 jobs).
+
+'RamseyCore.walk_recurrence' depends on axioms: [propext, Quot.sound]
+'RamseyCore.paley17_walks' depends on axioms: [propext, Quot.sound]
+'RamseyCore.R33_gt_5' depends on axioms: [propext, Quot.sound]
+'RamseyCore.R34_gt_8' depends on axioms: [propext, Quot.sound]
+'RamseyCore.R35_gt_13' depends on axioms: [propext, Quot.sound]
+'RamseyCore.R44_gt_17' depends on axioms: [propext, Quot.sound]
+'RamseyCore.goodman_c5' does not depend on any axioms
+'RamseyCore.goodman_c8' does not depend on any axioms
+'RamseyCore.goodman_c13' does not depend on any axioms
+'RamseyCore.goodman_p17' does not depend on any axioms
+'RamseyCore.R55_gt_42' depends on axioms: [propext, Quot.sound]
