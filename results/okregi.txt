@@ -1,0 +1,8 @@
+mode  dim | rings (k=3 fit, 1=perfect rings)   inner density (1=uniform)   corr(radius,degree)
+          |   real     random                    real   random               real   random
+red   2D  |   0.877    0.885                     1.12    1.15                -0.54   -0.35
+red   3D  |   0.861    0.855                     0.61    0.73                -0.76   -0.43
+blue  2D  |   0.877    0.881                     1.09    1.11                -0.53   -0.29
+blue  3D  |   0.878    0.846                     0.84    0.69                -0.60   -0.43
+both  2D  |   0.887    0.870                     1.36    1.67                -0.76   -0.00
+both  3D  |   0.873    0.853                     0.32    1.81                -0.75   +0.03
