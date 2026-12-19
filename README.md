@@ -89,3 +89,14 @@ incomplete), not theorems. Literature not yet checked.
    **fails** on the full set (169 of 27 289 pairs) — not a law.
    A provable adjacency law (monochromatic triangle v,u1,u2: x1 + x2 − z ≤ deg v;
    `check_adj.py`) was added to the sieves: no gain.
+7. **Perimeters from a centre** (`obwody.py`, `obwody2.py`, degree-matched random
+   controls). Step layers: every critical graph has exactly 2 layers from any
+   centre in both colours (random degree-matched C13 often needs 3). In (4,5,24)
+   the inner red layer is a closed perimeter (Hamiltonian cycle) in 114/120 cases
+   vs 74/120 for random; every outer vertex has ≥ 2 links inward (random: ≥ 1); in
+   (5,5,42) ≥ 6 links (random: ≥ 4), perimeters are closed in 100% of both.
+   Rigid-distance spheres (red = 1, blue = b, exact two-distance embedding,
+   nested): every proper shell is in general position (dimension = points − 1)
+   in real and random graphs alike; only the whole set of the symmetric graphs is
+   compressed (C13 0.67, Paley17 0.50). Nesting depth stops exactly at the
+   forbidden clique (the funnel), so it adds no new constraint. Negative.
