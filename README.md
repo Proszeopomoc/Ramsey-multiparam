@@ -104,3 +104,13 @@ incomplete), not theorems. Literature not yet checked.
    in real and random graphs alike; only the whole set of the symmetric graphs is
    compressed (C13 0.67, Paley17 0.50). Nesting depth stops exactly at the
    forbidden clique (the funnel), so it adds no new constraint. Negative.
+8. **Rings and figures, both colours together** (`okregi*.py`, `figury.py`;
+   rigid distances red = 1, blue = b, top directions of the exact embedding).
+   (5,5,42) graphs lie on a **thin 4D shell**: thickness 0.09 vs 0.23 for random;
+   326 of all 328 are thinner than the thinnest of 328 random controls
+   (`results/okregi_4d.png`). Not present in (4,5,24) or the other families.
+   Other figures (torus, cube corners, regular polygon, polytope clusters) show
+   nothing beyond the small symmetric graphs, except one effect common to **all**
+   critical families: they are **less clumpy** than random graphs (best cluster
+   silhouette lower in every family: e.g. (3,7,22) 0.25 vs 0.32, (4,6,35) 0.22 vs
+   0.27, (5,5,42) 0.22 vs 0.25) — points spread more evenly.
