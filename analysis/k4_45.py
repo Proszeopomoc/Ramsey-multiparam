@@ -9,7 +9,7 @@ sys.path.insert(0,'.')
 from sito_rekurencyjne import E
 from scipy.optimize import milp, LinearConstraint, Bounds
 from math import comb
-def run(n, verbose=False, k4=True, objective=None):
+def run(n, verbose=False, k4=True, objective=None, objvar=None, fix_edges=None):
     D=[d for d in range(n) if E(3,5,d) and E(4,4,n-1-d)]
     var={}
     def v(key):
@@ -67,14 +67,20 @@ def run(n, verbose=False, k4=True, objective=None):
         add([(('b',)+t,E(3,4,t[2])[0]) for t in blue]+[('K4B',-6)],-np.inf,0)
         add([(('b',)+t,E(3,4,t[2])[1]) for t in blue]+[('K4B',-6)],0,np.inf)
         add([('K4B',4),('TB',-3)],-np.inf,0)
+    if fix_edges is not None:
+        add([(('p',d),d) for d in D],2*fix_edges,2*fix_edges)
     c=np.zeros(N)
-    if objective is not None:
+    if objective is not None and objvar is None:
         for d in D: c[var[('p',d)]]=objective*d
+    if objvar is not None:
+        c[var[objvar]]=objective
     res=milp(c,constraints=LinearConstraint(np.array(rows),lo,hi),
              integrality=np.ones(N),bounds=Bounds(0,np.inf))
     if verbose and res.status==0:
         for k,i in var.items():
             if res.x[i]>0.5: print(k,round(res.x[i]))
+    if objvar is not None:
+        return None if res.status!=0 else round(objective*res.fun)
     if objective is not None:
         return None if res.status!=0 else round(objective*res.fun)//2
     return res.status==0
@@ -82,6 +88,14 @@ def edges45(m):
     lo=run(m,objective=1)
     if lo is None: return None
     return (lo, run(m,objective=-1))
+def tri45(m):
+    lo=run(m,objective=1,objvar='TR')
+    if lo is None: return None
+    return (lo, run(m,objective=-1,objvar='TR'))
+def blue45(m):
+    lo=run(m,objective=1,objvar='TB')
+    if lo is None: return None
+    return (lo, run(m,objective=-1,objvar='TB'))
 if __name__=="__main__":
     for n in range(20,30):
         print(n,'feasible' if run(n) else 'IMPOSSIBLE',flush=True)

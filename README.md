@@ -72,3 +72,9 @@ incomplete), not theorems. Literature not yet checked.
    linking K4 counts to edge data (verified on random colourings,
    `check_identities.py`; every constraint checked on 200 real (4,5,24) graphs,
    `validate45.py`) give **R(4,5) ≤ 29** and, propagated, **R(5,5) ≤ 54**.
+   Third order (`k4_55.py`, `k4_55b.py`, `table45.py`): edge types and K4
+   identities at the (5,5) level itself, with joint edge/triangle tables of the
+   (4,5) neighbourhoods. **Negative result: no gain below 54.** Aggregated counts
+   (degrees, common neighbours, triangles, K4) appear saturated; the solver
+   reaches feasibility by mixing extreme vertex types, which only "who is next
+   to whom" constraints could forbid.
