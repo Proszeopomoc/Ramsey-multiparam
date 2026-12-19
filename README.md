@@ -61,3 +61,7 @@ incomplete), not theorems. Literature not yet checked.
    kernel. First rung done: R(5,5) ≤ 58 (`Sieve`). Next: refine by edge-type
    counts (how many edges have k common neighbours, k ≤ 13) and K4 counts,
    aiming to reproduce the known R(5,5) ≤ 49.
+   Numerical exploration (`analysis/sito_rekurencyjne.py`, not yet in Lean): a
+   recursive edge-count sieve (Goodman + neighbourhood edge bounds +
+   integrality, classical Graver–Yackel style) gives R(4,5) ≤ 30, R(4,6) ≤ 46,
+   R(5,5) ≤ 57. Pure counting only; no graph catalogues.
