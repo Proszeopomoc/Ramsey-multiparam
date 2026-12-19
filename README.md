@@ -38,7 +38,13 @@ the check fail. Build: `cd lean && lake build`.
 4. **Full negative spectrum** (`ujemne.py`): distance from random graphs is 10–56×
    the random-vs-random baseline for R(3,4) … R(4,6), only 5–6× for R(5,5).
 
-Items 3–4 are observations on known graphs (R(4,6) and R(5,5) sets are
+5. **Edge window is saturated** (`okno_krawedzi.py`): in all 328 known R(5,5) graphs
+   (and complements) some edge has exactly 13 = R(3,5) − 1 common neighbours, the
+   maximum allowed; all 6,072 such neighbourhoods are the unique (3,5,13)-graph,
+   the circulant C13(1,5) of cubic residues mod 13. The second half is forced by the
+   uniqueness of that graph; the observation is that every known graph saturates the window.
+
+Items 3–5 are observations on known graphs (R(4,6) and R(5,5) sets are
 incomplete), not theorems. Literature not yet checked.
 
 ## Plan
