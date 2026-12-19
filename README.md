@@ -21,6 +21,7 @@ exact claim below is checked by the Lean 4 kernel or by a reproducible script.
 | `RamseyCore/R55Lower.lean` | **¬ Ramsey 5 5 42**, i.e. R(5,5) > 42, in the same form as the exact values (Exoo's colouring). | propext, Classical.choice, Quot.sound |
 | `RamseyCore/Goodman.lean` | **Goodman's identity for every colouring of K_n** (ordered form): #non-monochromatic ordered triples = 3 · Σ_a r_a b_a. Proof by double counting "mixed angles" and permutation invariance of triple sums. Checks: C5 gives 60 = 60, P17 gives 3264 = 3264. | propext, Quot.sound |
 | `RamseyCore/Sieve.lean` | **First inequality sieve: R(5,5) ≤ 58, from scratch.** Goodman + edge window (every red/blue edge in ≤ 13 monochromatic triangles, from R(3,5)=14) + 4·r·b ≤ (n−1)² give n(n−2) ≤ ¾·n(n−1) + 13n, impossible for n = 58. General inequality `sieve_ineq` holds for every n. Weaker than the known bound 46, but the whole chain is kernel-checked without assumptions. | propext, Classical.choice, Quot.sound |
+| `RamseyCore/Sieve57.lean` | **Second rung: R(5,5) ≤ 57, from scratch.** Rigidity lemma `rigid_45_28`: a colouring of 28 vertices with no red K4 and no blue K5 has at most 181 red edges (182 would force all red degrees 13, every red neighbourhood 4-regular, hence 28·26/3 triangles — not an integer). This breaks the exact tightness of the first sieve at n = 57. | propext, Classical.choice, Quot.sound |
 | `RamseyCore/Exoo42.lean` | R(5,5) > 42: Exoo's colouring of K42 has no red K5 and no blue K5. | propext, Quot.sound |
 
 Clique checkers are Boolean functions with a soundness theorem proved once
@@ -64,4 +65,5 @@ incomplete), not theorems. Literature not yet checked.
    Numerical exploration (`analysis/sito_rekurencyjne.py`, not yet in Lean): a
    recursive edge-count sieve (Goodman + neighbourhood edge bounds +
    integrality, classical Graver–Yackel style) gives R(4,5) ≤ 30, R(4,6) ≤ 46,
-   R(5,5) ≤ 57. Pure counting only; no graph catalogues.
+   R(5,5) ≤ 57. Pure counting only; no graph catalogues. The R(5,5) ≤ 57 step
+   is now kernel-checked (`Sieve57`).
