@@ -1,10 +1,10 @@
 Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
 
-✔ [2/10] Built RamseyCore.Walks (895ms)
-✔ [3/10] Built RamseyCore.Recursion (592ms)
-✔ [4/10] Built RamseyCore.Goodman (492ms)
-✔ [5/10] Built RamseyCore.Witnesses (2.1s)
-⚠ [6/10] Built RamseyCore.Parity (793ms)
+✔ [2/11] Built RamseyCore.Walks (954ms)
+✔ [3/11] Built RamseyCore.Recursion (623ms)
+✔ [4/11] Built RamseyCore.Witnesses (1.7s)
+✔ [5/11] Built RamseyCore.Goodman (470ms)
+⚠ [6/11] Built RamseyCore.Parity (582ms)
 warning: RamseyCore/Parity.lean:22:10: This simp argument is unused:
   List.filter_cons
 
@@ -47,28 +47,27 @@ Hint: Omit it from the simp argument list.
   [apply] simp [List.filter_cons, h1, h2]
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-✔ [7/10] Built RamseyCore.Exact (894ms)
-✔ [8/10] Built RamseyCore.Exoo42 (3.8s)
-✔ [9/10] Built RamseyCore.R55Lower (3.4s)
-Build completed successfully (10 jobs).
+✔ [7/11] Built RamseyCore.Exact (750ms)
+✔ [8/11] Built RamseyCore.Exoo42 (4.2s)
+✔ [9/11] Built RamseyCore.R55Lower (4.1s)
+✔ [10/11] Built RamseyCore.Sieve (23s)
+Build completed successfully (11 jobs).
 
-'RamseyCore.walk_recurrence' depends on axioms: [propext, Quot.sound]
 'RamseyCore.paley17_walks' depends on axioms: [propext, Quot.sound]
+'RamseyCore.R33_gt_5' depends on axioms: [propext, Quot.sound]
+'RamseyCore.R34_gt_8' depends on axioms: [propext, Quot.sound]
+'RamseyCore.R35_gt_13' depends on axioms: [propext, Quot.sound]
+'RamseyCore.R44_gt_17' depends on axioms: [propext, Quot.sound]
+'RamseyCore.R55_gt_42' depends on axioms: [propext, Quot.sound]
 'RamseyCore.ramsey_step' depends on axioms: [propext, Quot.sound]
-'RamseyCore.ramsey_symm' depends on axioms: [propext]
-'RamseyCore.handshake' depends on axioms: [propext, Quot.sound]
-'RamseyCore.ramsey_step_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RamseyCore.red_degree_window' depends on axioms: [propext, Quot.sound]
-'RamseyCore.blue_degree_window' depends on axioms: [propext, Quot.sound]
-'RamseyCore.red_edge_window' depends on axioms: [propext, Quot.sound]
-'RamseyCore.R55_red_edge_window_13' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RamseyCore.R55_red_degree_window' depends on axioms: [propext, Quot.sound]
 'RamseyCore.R55_le_50_of_R45' depends on axioms: [propext, Quot.sound]
+'RamseyCore.ramsey_step_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyCore.R55_red_edge_window_13' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RamseyCore.R33_eq_6' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RamseyCore.R34_eq_9' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RamseyCore.R35_eq_14' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RamseyCore.R44_eq_18' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RamseyCore.R55_gt_42' depends on axioms: [propext, Quot.sound]
 'RamseyCore.R55_not_42' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RamseyCore.goodman' depends on axioms: [propext, Quot.sound]
-'RamseyCore.goodman_p17' does not depend on any axioms
+'RamseyCore.sieve_ineq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyCore.R55_le_58' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -20,6 +20,7 @@ exact claim below is checked by the Lean 4 kernel or by a reproducible script.
 | `RamseyCore/Exact.lean` | **R(3,3) = 6, R(3,4) = 9, R(3,5) = 14, R(4,4) = 18**, each as `Ramsey s t m ∧ ¬ Ramsey s t (m−1)`: upper bound from the recursion, lower bound from a kernel-checked circulant colouring. | propext, Classical.choice, Quot.sound |
 | `RamseyCore/R55Lower.lean` | **¬ Ramsey 5 5 42**, i.e. R(5,5) > 42, in the same form as the exact values (Exoo's colouring). | propext, Classical.choice, Quot.sound |
 | `RamseyCore/Goodman.lean` | **Goodman's identity for every colouring of K_n** (ordered form): #non-monochromatic ordered triples = 3 · Σ_a r_a b_a. Proof by double counting "mixed angles" and permutation invariance of triple sums. Checks: C5 gives 60 = 60, P17 gives 3264 = 3264. | propext, Quot.sound |
+| `RamseyCore/Sieve.lean` | **First inequality sieve: R(5,5) ≤ 58, from scratch.** Goodman + edge window (every red/blue edge in ≤ 13 monochromatic triangles, from R(3,5)=14) + 4·r·b ≤ (n−1)² give n(n−2) ≤ ¾·n(n−1) + 13n, impossible for n = 58. General inequality `sieve_ineq` holds for every n. Weaker than the known bound 46, but the whole chain is kernel-checked without assumptions. | propext, Classical.choice, Quot.sound |
 | `RamseyCore/Exoo42.lean` | R(5,5) > 42: Exoo's colouring of K42 has no red K5 and no blue K5. | propext, Quot.sound |
 
 Clique checkers are Boolean functions with a soundness theorem proved once
@@ -57,4 +58,6 @@ incomplete), not theorems. Literature not yet checked.
    ~~R(5,5) > 42 as `¬ Ramsey 5 5 42`~~ done (`R55Lower`).
 2. ~~Goodman's identity as a general theorem~~ done (`Goodman`).
 3. Linear-inequality certificates (counting identities + windows), checked by the
-   kernel; first target: reproduce the known R(5,5) ≤ 49.
+   kernel. First rung done: R(5,5) ≤ 58 (`Sieve`). Next: refine by edge-type
+   counts (how many edges have k common neighbours, k ≤ 13) and K4 counts,
+   aiming to reproduce the known R(5,5) ≤ 49.
