@@ -1,9 +1,10 @@
 Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
 
-✔ [2/8] Built RamseyCore.Walks (1.0s)
-✔ [3/8] Built RamseyCore.Recursion (650ms)
-✔ [4/8] Built RamseyCore.Witnesses (1.8s)
-⚠ [5/8] Built RamseyCore.Parity (669ms)
+✔ [2/10] Built RamseyCore.Walks (895ms)
+✔ [3/10] Built RamseyCore.Recursion (592ms)
+✔ [4/10] Built RamseyCore.Goodman (492ms)
+✔ [5/10] Built RamseyCore.Witnesses (2.1s)
+⚠ [6/10] Built RamseyCore.Parity (793ms)
 warning: RamseyCore/Parity.lean:22:10: This simp argument is unused:
   List.filter_cons
 
@@ -46,9 +47,10 @@ Hint: Omit it from the simp argument list.
   [apply] simp [List.filter_cons, h1, h2]
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-✔ [6/8] Built RamseyCore.Exact (662ms)
-✔ [7/8] Built RamseyCore.Exoo42 (3.0s)
-Build completed successfully (8 jobs).
+✔ [7/10] Built RamseyCore.Exact (894ms)
+✔ [8/10] Built RamseyCore.Exoo42 (3.8s)
+✔ [9/10] Built RamseyCore.R55Lower (3.4s)
+Build completed successfully (10 jobs).
 
 'RamseyCore.walk_recurrence' depends on axioms: [propext, Quot.sound]
 'RamseyCore.paley17_walks' depends on axioms: [propext, Quot.sound]
@@ -67,4 +69,6 @@ Build completed successfully (8 jobs).
 'RamseyCore.R35_eq_14' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RamseyCore.R44_eq_18' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RamseyCore.R55_gt_42' depends on axioms: [propext, Quot.sound]
+'RamseyCore.R55_not_42' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyCore.goodman' depends on axioms: [propext, Quot.sound]
 'RamseyCore.goodman_p17' does not depend on any axioms

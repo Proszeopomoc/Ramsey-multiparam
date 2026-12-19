@@ -18,6 +18,8 @@ exact claim below is checked by the Lean 4 kernel or by a reproducible script.
 | `RamseyCore/Recursion.lean` | **The funnel, for every colouring.** Erdős–Szekeres step R(s+1,t+1) ≤ R(s,t+1) + R(s+1,t); colour swap; R(3,3) ≤ 6, R(3,4) ≤ 10, R(3,5) ≤ 15. Windows: red/blue degree < R(s,t+1) / R(s+1,t); a red edge has fewer than R(s−1,t+1) common red neighbours. For (5,5): every red edge has ≤ 14 common red neighbours (unconditional); red degree ≤ 24 and R(5,5) ≤ 50 *conditional on* R(4,5) ≤ 25 (a computer proof by McKay–Radziszowski, not formalised here). | propext, Quot.sound |
 | `RamseyCore/Parity.lean` | Handshake lemma (sum of red degrees is even) and the parity step: if a, b are even then R(s+1,t+1) ≤ a + b − 1. Gives R(3,4) ≤ 9, R(3,5) ≤ 14, and for (5,5): **every red edge has at most 13 common red neighbours** — the value reached by all known R(5,5) graphs. | propext, Classical.choice, Quot.sound |
 | `RamseyCore/Exact.lean` | **R(3,3) = 6, R(3,4) = 9, R(3,5) = 14, R(4,4) = 18**, each as `Ramsey s t m ∧ ¬ Ramsey s t (m−1)`: upper bound from the recursion, lower bound from a kernel-checked circulant colouring. | propext, Classical.choice, Quot.sound |
+| `RamseyCore/R55Lower.lean` | **¬ Ramsey 5 5 42**, i.e. R(5,5) > 42, in the same form as the exact values (Exoo's colouring). | propext, Classical.choice, Quot.sound |
+| `RamseyCore/Goodman.lean` | **Goodman's identity for every colouring of K_n** (ordered form): #non-monochromatic ordered triples = 3 · Σ_a r_a b_a. Proof by double counting "mixed angles" and permutation invariance of triple sums. Checks: C5 gives 60 = 60, P17 gives 3264 = 3264. | propext, Quot.sound |
 | `RamseyCore/Exoo42.lean` | R(5,5) > 42: Exoo's colouring of K42 has no red K5 and no blue K5. | propext, Quot.sound |
 
 Clique checkers are Boolean functions with a soundness theorem proved once
@@ -52,7 +54,7 @@ incomplete), not theorems. Literature not yet checked.
 ## Plan
 
 1. ~~Windows, parity, exact small values~~ done (`Recursion`, `Parity`, `Exact`).
-   Next: state R(5,5) > 42 in the same `¬ Ramsey 5 5 42` form.
-2. Lean: Goodman's identity as a general theorem.
+   ~~R(5,5) > 42 as `¬ Ramsey 5 5 42`~~ done (`R55Lower`).
+2. ~~Goodman's identity as a general theorem~~ done (`Goodman`).
 3. Linear-inequality certificates (counting identities + windows), checked by the
    kernel; first target: reproduce the known R(5,5) ≤ 49.
