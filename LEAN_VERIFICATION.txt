@@ -1,9 +1,6 @@
 Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
 
-✔ [2/5] Built RamseyCore.Walks (966ms)
-✔ [3/5] Built RamseyCore.Witnesses (1.7s)
-✔ [4/5] Built RamseyCore.Exoo42 (4.0s)
-Build completed successfully (5 jobs).
+Build completed successfully (6 jobs).
 
 'RamseyCore.walk_recurrence' depends on axioms: [propext, Quot.sound]
 'RamseyCore.paley17_walks' depends on axioms: [propext, Quot.sound]
@@ -16,3 +13,14 @@ Build completed successfully (5 jobs).
 'RamseyCore.goodman_c13' does not depend on any axioms
 'RamseyCore.goodman_p17' does not depend on any axioms
 'RamseyCore.R55_gt_42' depends on axioms: [propext, Quot.sound]
+'RamseyCore.ramsey_step' depends on axioms: [propext, Quot.sound]
+'RamseyCore.ramsey_symm' depends on axioms: [propext]
+'RamseyCore.R33_le_6' depends on axioms: [propext, Quot.sound]
+'RamseyCore.R34_le_10' depends on axioms: [propext, Quot.sound]
+'RamseyCore.R35_le_15' depends on axioms: [propext, Quot.sound]
+'RamseyCore.red_degree_window' depends on axioms: [propext, Quot.sound]
+'RamseyCore.blue_degree_window' depends on axioms: [propext, Quot.sound]
+'RamseyCore.red_edge_window' depends on axioms: [propext, Quot.sound]
+'RamseyCore.R55_red_edge_window' depends on axioms: [propext, Quot.sound]
+'RamseyCore.R55_red_degree_window' depends on axioms: [propext, Quot.sound]
+'RamseyCore.R55_le_50_of_R45' depends on axioms: [propext, Quot.sound]

@@ -15,6 +15,7 @@ exact claim below is checked by the Lean 4 kernel or by a reproducible script.
 |---|---|---|
 | `RamseyCore/Walks.lean` | General: if walk vectors satisfy a 3-term recurrence at the start, they satisfy it forever. Instance: walks in the Paley graph P17 satisfy w(k+3) = 7w(k+2) + 12w(k+1) − 32w(k). | propext, Quot.sound |
 | `RamseyCore/Witnesses.lean` | Lower bounds R(3,3) > 5, R(3,4) > 8, R(3,5) > 13, R(4,4) > 17 by explicit circulant colourings; Goodman's triangle identity checked on these graphs. | propext, Quot.sound |
+| `RamseyCore/Recursion.lean` | **The funnel, for every colouring.** Erdős–Szekeres step R(s+1,t+1) ≤ R(s,t+1) + R(s+1,t); colour swap; R(3,3) ≤ 6, R(3,4) ≤ 10, R(3,5) ≤ 15. Windows: red/blue degree < R(s,t+1) / R(s+1,t); a red edge has fewer than R(s−1,t+1) common red neighbours. For (5,5): every red edge has ≤ 14 common red neighbours (unconditional); red degree ≤ 24 and R(5,5) ≤ 50 *conditional on* R(4,5) ≤ 25 (a computer proof by McKay–Radziszowski, not formalised here). | propext, Quot.sound |
 | `RamseyCore/Exoo42.lean` | R(5,5) > 42: Exoo's colouring of K42 has no red K5 and no blue K5. | propext, Quot.sound |
 
 Clique checkers are Boolean functions with a soundness theorem proved once
@@ -42,8 +43,9 @@ incomplete), not theorems. Literature not yet checked.
 
 ## Plan
 
-1. Lean: degree and edge windows from smaller Ramsey numbers
-   (e.g. in a (5,5)-graph a red edge has at most R(3,5) − 1 = 13 common red neighbours).
+1. ~~Lean: degree and edge windows~~ done (`Recursion.lean`). Next: the parity
+   argument, to get R(3,4) ≤ 9 and R(3,5) ≤ 14 (so the edge window becomes ≤ 13);
+   link the list-based statements to the Boolean checkers, giving R(3,3) = 6 in Lean.
 2. Lean: Goodman's identity as a general theorem.
 3. Linear-inequality certificates (counting identities + windows), checked by the
    kernel; first target: reproduce the known R(5,5) ≤ 49.
