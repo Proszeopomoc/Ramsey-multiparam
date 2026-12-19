@@ -1,0 +1,2 @@
+pairs checked: 27289  red edges among them: 169  degrees of centre: {19: 322, 20: 5931, 21: 13398, 22: 7638}
+smallest threshold t with 'x>=t ring is red-independent', per (graph,vertex): {10: 44, 11: 9124, 12: 4541, 13: 64, 14: 3}

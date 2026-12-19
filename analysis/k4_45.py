@@ -9,7 +9,7 @@ sys.path.insert(0,'.')
 from sito_rekurencyjne import E
 from scipy.optimize import milp, LinearConstraint, Bounds
 from math import comb
-def run(n, verbose=False, k4=True, objective=None, objvar=None, fix_edges=None):
+def run(n, verbose=False, k4=True, objective=None, objvar=None, fix_edges=None, adj=True):
     D=[d for d in range(n) if E(3,5,d) and E(4,4,n-1-d)]
     var={}
     def v(key):
@@ -67,6 +67,12 @@ def run(n, verbose=False, k4=True, objective=None, objvar=None, fix_edges=None):
         add([(('b',)+t,E(3,4,t[2])[0]) for t in blue]+[('K4B',-6)],-np.inf,0)
         add([(('b',)+t,E(3,4,t[2])[1]) for t in blue]+[('K4B',-6)],0,np.inf)
         add([('K4B',4),('TB',-3)],-np.inf,0)
+        if adj:
+            # adjacency law (red): red triangle v,u1,u2 -> x(v,u1)+x(v,u2)-z <= d_v, z=0 (no red K4)
+            #   => sum_v d_v tR(v) - 2 sum x^2 >= 0      (x2: sum_red x(d1+d2) - 4 sum x^2 >= 0)
+            add([(('r',)+t, t[2]*(t[0]+t[1])-4*t[2]**2) for t in red],0,np.inf)
+            # adjacency law (blue): y(v,u1)+y(v,u2)-z <= b_v  => sum b tB - 2 sum y^2 + 12 K4B >= 0
+            add([(('b',)+t, t[2]*((n-1-t[0])+(n-1-t[1]))-4*t[2]**2) for t in blue]+[('K4B',24)],0,np.inf)
     if fix_edges is not None:
         add([(('p',d),d) for d in D],2*fix_edges,2*fix_edges)
     c=np.zeros(N)

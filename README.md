@@ -78,3 +78,14 @@ incomplete), not theorems. Literature not yet checked.
    (degrees, common neighbours, triangles, K4) appear saturated; the solver
    reaches feasibility by mixing extreme vertex types, which only "who is next
    to whom" constraints could forbid.
+6. **Rings around a centre** (`pierscienie.py`, `pierscienie2.py`, `prawo12.py`):
+   orbit rings exist only in the small symmetric graphs (C5, C8, C13, Paley17);
+   299/300 sampled (4,5,24) and 300/300 sampled (5,5,42) graphs have trivial vertex
+   stabilisers. Metric rings (by number of common neighbours with the centre) show
+   structure: in (5,5,42) the red rings are dense in the middle (x = 9–10, density
+   ≈ 0.45) and sparse at the extremes (x = 12, 13: average density 0.00); blue
+   rings get sparser as y grows. No every-second/every-third alternation. The
+   candidate law "rings x ≥ 12 are red-independent" held in a 60-graph sample but
+   **fails** on the full set (169 of 27 289 pairs) — not a law.
+   A provable adjacency law (monochromatic triangle v,u1,u2: x1 + x2 − z ≤ deg v;
+   `check_adj.py`) was added to the sieves: no gain.

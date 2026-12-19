@@ -78,6 +78,9 @@ def run(n, verbose=False):
     add([(('b',)+t,E(3,5,t[2])[0]) for t in blue]+[('K4B',-6)],-np.inf,0)
     add([(('b',)+t,E(3,5,t[2])[1]) for t in blue]+[('K4B',-6)],0,np.inf)
     add([('K4R',1),('TR',-1)],-np.inf,0); add([('K4B',1),('TB',-1)],-np.inf,0)
+    # adjacency laws: for a monochromatic triangle v,u1,u2: x1 + x2 - z <= deg_v
+    add([(('r',)+t, t[2]*(t[0]+t[1])-4*t[2]**2) for t in red]+[('K4R',24)],0,np.inf)
+    add([(('b',)+t, t[2]*((n-1-t[0])+(n-1-t[1]))-4*t[2]**2) for t in blue]+[('K4B',24)],0,np.inf)
     res=milp(np.zeros(N),constraints=LinearConstraint(np.array(rows),lo,hi),
              integrality=np.ones(N),bounds=Bounds(0,np.inf),options={'time_limit':1200})
     if verbose and res.status==0:
@@ -85,5 +88,5 @@ def run(n, verbose=False):
             if res.x[i]>0.5 and kk[0] in ('p','q','s'): print(kk,round(res.x[i]))
     return {0:'feasible',2:'IMPOSSIBLE'}.get(res.status, 'undecided(%d)'%res.status)
 if __name__=="__main__":
-    for n in range(53,41,-1):
+    for n in [53,50,47,45,43]:
         print(n,run(n),flush=True)
