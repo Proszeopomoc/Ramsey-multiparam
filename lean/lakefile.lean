@@ -1,0 +1,8 @@
+import Lake
+open Lake DSL
+
+package RamseyCore
+
+@[default_target]
+lean_lib RamseyCore where
+  roots := #[`RamseyCore.Walks, `RamseyCore.Witnesses, `RamseyCore.Exoo42]

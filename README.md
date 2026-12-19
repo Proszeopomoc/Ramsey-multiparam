@@ -1,0 +1,49 @@
+# ramsey-multiparam
+
+Exploratory study of critical Ramsey graphs across families R(3,3) … R(5,5):
+many graph parameters at once, compared with degree-matched random graphs,
+plus Lean 4 checks of the exact statements that follow from them.
+
+Author: Michał Machura. Work done with AI models (ChatGPT, Claude); every
+exact claim below is checked by the Lean 4 kernel or by a reproducible script.
+
+**Status: research notes, not a proof of any new Ramsey bound.**
+
+## Lean 4 (core only: no Mathlib, no native_decide)
+
+| File | Statement | Axioms |
+|---|---|---|
+| `RamseyCore/Walks.lean` | General: if walk vectors satisfy a 3-term recurrence at the start, they satisfy it forever. Instance: walks in the Paley graph P17 satisfy w(k+3) = 7w(k+2) + 12w(k+1) − 32w(k). | propext, Quot.sound |
+| `RamseyCore/Witnesses.lean` | Lower bounds R(3,3) > 5, R(3,4) > 8, R(3,5) > 13, R(4,4) > 17 by explicit circulant colourings; Goodman's triangle identity checked on these graphs. | propext, Quot.sound |
+| `RamseyCore/Exoo42.lean` | R(5,5) > 42: Exoo's colouring of K42 has no red K5 and no blue K5. | propext, Quot.sound |
+
+Clique checkers are Boolean functions with a soundness theorem proved once
+(`chk3_sound`, `chk4_sound`, `chk5_sound`, `chk5p_sound`); the kernel then only
+evaluates the checker. Negative control: adding a red K5 to Exoo's graph makes
+the check fail. Build: `cd lean && lake build`.
+
+## Analyses (`analysis/`, results in `results/`)
+
+1. **Equal-spacing sphere embeddings** (`dokladnie.py`, `wszystkie.py`): exact
+   minimal dimension for two-distance embeddings. All 656 known R(5,5) graphs need
+   40 of 41 dimensions — but so do random graphs. *Negative result:* this measure
+   reflects symmetry, not the Ramsey property.
+2. **Packing in a bounded "glass"** (`szklanka*.py`, `kontrola.py`, `potwierdzenie.py`):
+   no robust difference from degree-matched random graphs (≤ 2 %). *Negative result.*
+3. **Multi-parameter comparison** (`cechy_rodziny.py`): across families, critical
+   graphs distribute triangles over edges and neighbourhood densities more evenly
+   than random graphs; symmetry and spectral signatures appear in small families
+   and weaken sharply at R(5,5).
+4. **Full negative spectrum** (`ujemne.py`): distance from random graphs is 10–56×
+   the random-vs-random baseline for R(3,4) … R(4,6), only 5–6× for R(5,5).
+
+Items 3–4 are observations on known graphs (R(4,6) and R(5,5) sets are
+incomplete), not theorems. Literature not yet checked.
+
+## Plan
+
+1. Lean: degree and edge windows from smaller Ramsey numbers
+   (e.g. in a (5,5)-graph a red edge has at most R(3,5) − 1 = 13 common red neighbours).
+2. Lean: Goodman's identity as a general theorem.
+3. Linear-inequality certificates (counting identities + windows), checked by the
+   kernel; first target: reproduce the known R(5,5) ≤ 49.
