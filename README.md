@@ -90,11 +90,15 @@ incomplete), not theorems. Literature not yet checked.
    A provable adjacency law (monochromatic triangle v,u1,u2: x1 + x2 − z ≤ deg v;
    `check_adj.py`) was added to the sieves: no gain.
 7. **Perimeters from a centre** (`obwody.py`, `obwody2.py`, degree-matched random
-   controls). Step layers: every critical graph has exactly 2 layers from any
-   centre in both colours (random degree-matched C13 often needs 3). In (4,5,24)
+   controls). Step layers: in the samples every critical graph had exactly 2
+   layers from any centre (random degree-matched C13 often needs 3). Full check
+   (`c/links.c`, `results/links_min.txt`): **not universal** — 71 of 352 366
+   (4,5,24) graphs have a blue pair with no common red neighbour (3 red layers). In (4,5,24)
    the inner red layer is a closed perimeter (Hamiltonian cycle) in 114/120 cases
-   vs 74/120 for random; every outer vertex has ≥ 2 links inward (random: ≥ 1); in
-   (5,5,42) ≥ 6 links (random: ≥ 4), perimeters are closed in 100% of both.
+   vs 74/120 for random. Minimum inward links over all graphs: (4,5,24) 0–4 (not
+   a law); (5,5,42) ≥ 6 in both colours in all 328 graphs. Used as a hypothesis
+   ("every pair has ≥ 6 common neighbours in the other colour") in the third-order
+   sieve it changes nothing: for n ≥ 43 the degrees already force such counts.
    Rigid-distance spheres (red = 1, blue = b, exact two-distance embedding,
    nested): every proper shell is in general position (dimension = points − 1)
    in real and random graphs alike; only the whole set of the symmetric graphs is

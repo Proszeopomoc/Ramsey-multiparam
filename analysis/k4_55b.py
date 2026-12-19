@@ -7,7 +7,7 @@ from scipy.optimize import milp, LinearConstraint, Bounds
 from math import comb
 TAB={int(m):{int(e):v for e,v in t.items()} for m,t in json.load(open('../results/table45.json')).items()}
 R44m1=17; R45m1=max(TAB)
-def run(n, verbose=False):
+def run(n, verbose=False, H=0):
     D=[d for d in range(n) if d in TAB and n-1-d in TAB]
     var={}
     def v(key):
@@ -24,12 +24,12 @@ def run(n, verbose=False):
             for x in range(0,14):
                 if x < max(d1,d2)-1-R44m1: continue
                 w=n-d1-d2+x
-                if w<0 or w>R45m1: continue
+                if w<H or w>R45m1: continue
                 red.append((d1,d2,x)); v(('r',d1,d2,x))
             for y in range(0,14):
                 if y < max(b1,b2)-1-R44m1: continue
                 xr=y-(n-2-d1-d2)
-                if xr<0 or xr>R45m1: continue
+                if xr<H or xr>R45m1: continue
                 blue.append((d1,d2,y)); v(('b',d1,d2,y))
     for k in ['TR','TB','K4R','K4B']: v(k)
     N=len(var); rows=[];lo=[];hi=[]
@@ -88,5 +88,7 @@ def run(n, verbose=False):
             if res.x[i]>0.5 and kk[0] in ('p','q','s'): print(kk,round(res.x[i]))
     return {0:'feasible',2:'IMPOSSIBLE'}.get(res.status, 'undecided(%d)'%res.status)
 if __name__=="__main__":
-    for n in [53,50,47,45,43]:
-        print(n,run(n),flush=True)
+    import sys
+    H=int(sys.argv[1]) if len(sys.argv)>1 else 0
+    for n in range(53,41,-1):
+        print('H=',H,n,run(n,H=H),flush=True)

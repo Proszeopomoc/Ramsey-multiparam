@@ -1,0 +1,36 @@
+== r34_8
+graphs 3 (n=8)
+min common RED nbrs over BLUE pairs (links of outer vertex to inner red layer): 0:2 1:1
+min common BLUE nbrs over RED pairs (same in the other colour): 2:3
+== r35_13
+graphs 1 (n=13)
+min common RED nbrs over BLUE pairs (links of outer vertex to inner red layer): 1:1
+min common BLUE nbrs over RED pairs (same in the other colour): 5:1
+== r44_17
+graphs 1 (n=17)
+min common RED nbrs over BLUE pairs (links of outer vertex to inner red layer): 4:1
+min common BLUE nbrs over RED pairs (same in the other colour): 4:1
+== r45_24
+graphs 352366 (n=24)
+min common RED nbrs over BLUE pairs (links of outer vertex to inner red layer): 0:71 1:4874 2:230666 3:112952 4:3803
+min common BLUE nbrs over RED pairs (same in the other colour): 2:13 3:1259 4:47117 5:259996 6:43974 7:7
+== r55_42some
+graphs 328 (n=42)
+min common RED nbrs over BLUE pairs (links of outer vertex to inner red layer): 6:262 7:66
+min common BLUE nbrs over RED pairs (same in the other colour): 6:310 7:18
+== r36_17
+graphs 7 (n=17)
+min common RED nbrs over BLUE pairs (links of outer vertex to inner red layer): 0:5 1:2
+min common BLUE nbrs over RED pairs (same in the other colour): 7:7
+== r37_22
+graphs 191 (n=22)
+min common RED nbrs over BLUE pairs (links of outer vertex to inner red layer): 0:173 1:18
+min common BLUE nbrs over RED pairs (same in the other colour): 10:191
+== r39_35
+graphs 1 (n=35)
+min common RED nbrs over BLUE pairs (links of outer vertex to inner red layer): 1:1
+min common BLUE nbrs over RED pairs (same in the other colour): 19:1
+== r46_35some
+graphs 37 (n=35)
+min common RED nbrs over BLUE pairs (links of outer vertex to inner red layer): 2:37
+min common BLUE nbrs over RED pairs (same in the other colour): 7:3 8:4 9:30
