@@ -1,0 +1,36 @@
+
+=== caps unconditional (a (4,5)-box holds at most 28) ===
+ k | structure fixed      | boxes | sum of caps | bound on n
+ 1 | one vertex u         |     2 |          56 | n <= 57
+ 2 | one red edge uv      |     4 |          75 | n <= 77
+ 3 | a red triangle uvw   |     8 |          80 | n <= 83
+ 4 | a red K4             |    16 |          82 | n <= 86
+
+=== caps with R(4,5)=25 (a (4,5)-box holds at most 24) ===
+ k | structure fixed      | boxes | sum of caps | bound on n
+ 1 | one vertex u         |     2 |          48 | n <= 49
+ 2 | one red edge uv      |     4 |          71 | n <= 73
+ 3 | a red triangle uvw   |     8 |          76 | n <= 79
+ 4 | a red K4             |    16 |          78 | n <= 82
+
+READING
+  The best decomposition is the SMALLEST one: a single vertex.
+  n <= 1 + 2C = 57 unconditional, 49 with R(4,5) = 25.
+  That is exactly the Erdos-Szekeres step, and exactly the bound our Lean
+  sieve reaches (57).  Fixing more vertices makes it WORSE, because the number
+  of boxes doubles each time while the caps shrink only slowly.
+
+  So 'going to 3D' here does not help: the geometry of the decomposition is
+  already optimal at one vertex.  The only way forward is to count BETTER
+  INSIDE the two boxes - which is precisely what the K4 identities do
+  (they lower the cap C from 28 towards its true value).
+
+  Effect of lowering C alone:
+    C = 28 -> R(5,5) <= 57
+    C = 27 -> R(5,5) <= 55
+    C = 26 -> R(5,5) <= 53
+    C = 25 -> R(5,5) <= 51
+    C = 24 -> R(5,5) <= 49
+    C = 23 -> R(5,5) <= 47
+    C = 22 -> R(5,5) <= 45
+    C = 21 -> R(5,5) <= 43
