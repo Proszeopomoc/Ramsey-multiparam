@@ -1,0 +1,42 @@
+WHAT ANGELTVEIT AND MCKAY ACTUALLY DID (arXiv:2409.15709), AND WHAT IS LEFT
+
+METHOD
+  Take two adjacent vertices a, b of a hypothetical graph in R(5,5,46).  Their
+  neighbourhoods are (4,5)-graphs; glue these "pointed graphs" along the edge ab with
+  a SAT encoding that forbids 5-cliques and 5-independent sets.  A counting identity
+  they call EXCESS, handled by linear programming, then rules the graph out once the
+  neighbourhoods are restricted to a small set E: every vertex whose neighbourhood
+  lies outside E adds at least 1 to the excess, so the excess would be at least 46
+  instead of 0.
+
+COMPUTATIONAL INPUTS
+  * the full catalogue R(4,5,24): 352 366 graphs
+  * partial catalogues R(4,5,23, e >= 119), R(4,5,22, e >= 113), R(4,5,21, e = 107)
+    - note: only the HIGH-EDGE graphs, not full censuses
+  * linear programming to cut the gluing work down
+  * a long hand-and-computer case analysis (their Proposition 5.3), with explicit
+    enumerations such as 7 147 graphs in R(5,4,17, e <= 59)
+  * SAT: 8 485 247 graphs in R(5,5,37), none extending to 38; about 12 million
+    overlaps checked, all unsatisfiable
+  * roughly 80 CPU-years in total (about 30 by the first author, 50 for the
+    independent replication)
+
+WHAT THEY DID NOT OVERLOOK
+  Nothing in the mathematics.  Their own conclusion says that future improvements
+  "will need new theoretical insights", because the same method would need an
+  excessive amount of computer time.  They state no conjecture about the true value.
+
+WHAT IS GENUINELY LEFT
+  1. Their proof is not machine-checked.  It rests on catalogues, a SAT search and a
+     long case analysis, each verified by independent reimplementation rather than by
+     a kernel.  No upper bound for R(5,5) has ever been formalised in a proof
+     assistant - which is the one place this repository has no counterpart.
+  2. Their EXCESS identity is the same kind of object as our sieve: a counting
+     identity over neighbourhoods, closed by linear programming.  Ours is weaker
+     (57 against 46) because ours uses only provable caps while theirs uses the
+     catalogue.  The gap between 156 and 129 edges at d = 24 is exactly the
+     difference between a proved cap and a catalogued one.
+  3. The step they could not take is the step we located independently: a SHORT proof
+     that the degrees of a (4,5)-colouring cannot all be near the maximum at once.
+     With such a lemma the catalogue would be unnecessary and the whole method would
+     become cheap.
