@@ -185,3 +185,12 @@ incomplete), not theorems. Literature not yet checked.
    is due to Kalbfleisch (1966), and the same colouring was used by Exoo and
    Tatarevic (arXiv:1504.02403) to improve R(6,7) and R(6,8). Our scan is an
    independent reproduction.
+
+## 57. Graf rodzi ciąg: dokładne porównanie na małych liczbach
+
+`analysis/ciagi_z_grafow.py`, `results/ciagi_z_grafow.txt`, Lean: `RamseyCore/WalkSeq.lean`.
+Dla każdego grafu krytycznego ciąg w_k = tr(A^k) spełnia rekurencję liniową rzędu = liczba różnych wartości własnych.
+Rzędy: C5 → 3, Paley17 → 3, C13(1,5) → 4, (3,4)/8 → 5–7, (3,6)/17 → 12–17, cyrkulant 41 → 21, **Exoo 42 → 42 (wielomian charakterystyczny nierozkładalny)**.
+Grafy samodopełniające (C5, Paley17, cyrkulant 41) mają identyczny ciąg czerwony i niebieski.
+Warunek „bez trójkąta” to dokładnie zero ciągu w_3 = 0; dla K4, K5 takie zero nie istnieje — stąd przepaść między s=3 a s≥4.
+Lean sprawdza wyrazy i rekurencje dla C5 i Paley17 na skończenie wielu k (nie dla wszystkich k).
