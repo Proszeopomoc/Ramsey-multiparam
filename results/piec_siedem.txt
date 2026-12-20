@@ -1,0 +1,45 @@
+Why these and not 13, 17, 19:  everything turns on whether (p-1)/2 is prime.
+  p  | (p-1)/2 | factors    | safe prime?
+   5 |       2 | 2          | True
+   7 |       3 | 3          | True
+  11 |       5 | 5          | True
+  13 |       6 | 2*3        | False
+  17 |       8 | 2^3        | False
+  19 |       9 | 3^2        | False
+  23 |      11 | 11         | True
+  29 |      14 | 2*7        | False
+  31 |      15 | 3*5        | False
+  37 |      18 | 2*3^2      | False
+  41 |      20 | 2^2*5      | False
+  43 |      21 | 3*7        | False
+  47 |      23 | 23         | True
+
+13, 17, 19 are 'characteristic' in other ways (13 and 17 carry record Ramsey graphs),
+but for THIS property only one thing counts: (p-1)/2 must be prime. For 13 it is 6 = 2*3,
+for 17 it is 8 = 2^3, for 19 it is 9 = 3^2 — all composite, so they are not skipped by
+accident, they simply have richer multiplier groups.
+
+CUNNINGHAM CHAIN: the numbers 5, 11, 23 are links of one chain p -> 2p+1
+  2 -> 5 -> 11 -> 23 -> 47 : [2, 5, 11, 23, 47]  (stops because 2*47+1 = 95 = 5*19 is not prime)
+  and 7 comes from the short chain 3 -> 7  (2*7+1 = 15 = 3*5 is not prime)
+  so our four numbers are exactly the two chains that start at 2 and at 3.
+
+FIBONACCI / LUCAS check (honest, with the misses shown):
+  Fibonacci: [1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233]  -> of 5,7,11,23 only 5 is one
+  Lucas:     [1, 2, 3, 4, 7, 11, 18, 29, 47, 76, 123, 199]  -> 7 and 11 are, 5 and 23 are not
+  So neither sequence matches the set; the chain explanation does.
+
+SAFE PRIMES up to 300 (the full family this belongs to):
+  [5, 7, 11, 23, 47, 59, 83, 107, 167, 179, 227, 263]
+  count: 12 of 61 primes below 300
+
+CHECK AGAINST OUR OWN SKOLEM WORK (honest, both hits and misses)
+  The order-6 sequence u(n) = 4Re((-4+7i)^n) + 8Re((8+i)^n) + n has norm 65 = 5*13
+  and its common modular axis was found at p = 23.
+    5  appears (norm factor)                     HIT
+    23 appears (the modular axis)                HIT
+    11 is a characteristic prime of the sequence HIT
+    7  has NO modular axis for that sequence     MISS
+  Three of four is not evidence: about 59% of primes are characteristic for that
+  sequence, so hits of this size happen by chance.  The Cunningham chain is the real
+  explanation of the SET 5, 7, 11, 23; the Skolem overlap is coincidence.
