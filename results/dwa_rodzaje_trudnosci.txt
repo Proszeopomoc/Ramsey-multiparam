@@ -1,0 +1,32 @@
+TWO DIFFERENT KINDS OF HARDNESS
+
+SKOLEM: 'is there n in N with u_n = 0?'
+  * the search space is INFINITE: n ranges over all naturals
+  * decidability is OPEN after almost a century
+  * the hardness is 'how far do I have to look before I may stop?'
+  * Baker's theorem and abc help exactly here: they bound how far
+
+R(5,5): 'is there a 2-colouring of K43 with no monochromatic K5?'
+  * the search space is FINITE: 2^C(43,2) = 2^903 = 10^272 colourings
+    up to isomorphism roughly 10^219
+  * decidability is TRIVIAL: enumerate them all and check; a finite algorithm exists
+  * the hardness is 'too many cases to enumerate', not 'where do I stop?'
+  * Baker and abc give nothing: there is no unbounded quantity to bound
+
+CONSEQUENCE
+  Solving Skolem in general would give an ALGORITHM where none is known.
+  R(5,5) already has an algorithm; it is just unusably slow.
+  So a solution to Skolem (whether via Baker, abc, or anything else) would not
+  move R(5,5) by a single vertex.  The two problems are hard in different ways.
+
+COULD ONE ENCODE R(5,5) AS A SKOLEM INSTANCE ANYWAY?
+  In principle yes - any finite computation can be encoded - but the resulting
+  recurrence would have order about 10^272, and the known Skolem
+  algorithms (orders <= 4, and order 5 under hypotheses) are already infeasible
+  far below that.  Decidability is not the obstacle; size is.
+
+WHERE THE BRIDGE DOES PAY OFF (and it is not Skolem)
+  Walk counts and eigenvalues DO help with Ramsey bounds - through spectral
+  inequalities and counting identities, which is exactly what this repo's sieve
+  uses (Goodman, the funnel, K4 identities).  That is analysis of finitely many
+  quantities, not a question about an infinite sequence.
