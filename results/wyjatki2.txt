@@ -1,0 +1,142 @@
+For each n: is (n-1)/2 prime (safe prime)?  largest proper multiplier subgroup containing -1
+  n | exception? | prime? | (n-1)/2 | (n-1)/2 prime? | max proper cyclic H with -1
+  6 |  .         | False  |   2.5   | -              | 2
+  7 | YES        | True   |   3.0   | True           | 2
+  8 |  .         | False  |   3.5   | -              | 2
+  9 |  .         | False  |   4.0   | False          | 2
+ 10 |  .         | False  |   4.5   | -              | 2
+ 11 | YES        | True   |   5.0   | True           | 2
+ 12 |  .         | False  |   5.5   | -              | 2
+ 13 |  .         | True   |   6.0   | False          | 6
+ 14 |  .         | False  |   6.5   | -              | 2
+ 15 |  .         | False  |   7.0   | True           | 2
+ 16 |  .         | False  |   7.5   | -              | 2
+ 17 |  .         | True   |   8.0   | False          | 8
+ 18 |  .         | False  |   8.5   | -              | 2
+ 19 |  .         | True   |   9.0   | False          | 6
+ 20 |  .         | False  |   9.5   | -              | 2
+ 21 |  .         | False  |  10.0   | False          | 6
+ 22 |  .         | False  |  10.5   | -              | 2
+ 23 | YES        | True   |  11.0   | True           | 2
+ 24 |  .         | False  |  11.5   | -              | 2
+ 25 | YES        | False  |  12.0   | False          | 10
+ 26 |  .         | False  |  12.5   | -              | 6
+ 27 | YES        | False  |  13.0   | True           | 6
+ 28 |  .         | False  |  13.5   | -              | 6
+ 29 |  .         | True   |  14.0   | False          | 14
+ 30 |  .         | False  |  14.5   | -              | 2
+ 31 |  .         | True   |  15.0   | False          | 10
+ 32 | YES        | False  |  15.5   | -              | 2
+ 33 | YES        | False  |  16.0   | False          | 10
+
+Primes in range: exceptions are 7, 11, 23 — exactly the SAFE PRIMES (p = 2q+1, q prime):
+  safe primes 6..33: [7, 11, 23]
+  other primes   : [13, 17, 19, 29, 31]
+
+ n  | square colouring without mono K5 | any square colouring at all | cause
+  6 | YES                              | YES                         | -
+  7 | no                               | no                          | no symmetric colouring exists (SAFE PRIME)
+  8 | YES                              | YES                         | -
+  9 | YES                              | YES                         | -
+ 10 | YES                              | YES                         | -
+ 11 | no                               | no                          | no symmetric colouring exists (SAFE PRIME)
+ 12 | YES                              | YES                         | -
+ 13 | YES                              | YES                         | -
+ 14 | YES                              | YES                         | -
+ 15 | YES                              | YES                         | -
+ 16 | YES                              | YES                         | -
+ 17 | YES                              | YES                         | -
+ 18 | YES                              | YES                         | -
+ 19 | YES                              | YES                         | -
+ 20 | YES                              | YES                         | -
+ 21 | YES                              | YES                         | -
+ 22 | YES                              | YES                         | -
+ 23 | no                               | no                          | no symmetric colouring exists (SAFE PRIME)
+ 24 | YES                              | YES                         | -
+ 25 | no                               | YES                         | symmetric ones exist but all contain a mono K5
+ 26 | YES                              | YES                         | -
+ 27 | no                               | YES                         | symmetric ones exist but all contain a mono K5
+ 28 | YES                              | YES                         | -
+ 29 | YES                              | YES                         | -
+ 30 | YES                              | YES                         | -
+ 31 | YES                              | YES                         | -
+ 32 | no                               | YES                         | symmetric ones exist but all contain a mono K5
+ 33 | no                               | YES                         | symmetric ones exist but all contain a mono K5
+ 34 | YES                              | YES                         | -
+ 35 | YES                              | YES                         | -
+ 36 | YES                              | YES                         | -
+ 37 | YES                              | YES                         | -
+ 38 | no                               | YES                         | symmetric ones exist but all contain a mono K5
+ 39 | no                               | YES                         | symmetric ones exist but all contain a mono K5
+ 40 | YES                              | YES                         | -
+
+Primes p: does a symmetric circulant colouring exist?  vs  is p a safe prime (p=2q+1, q prime)?
+  p | symmetric exists | safe prime | agree?
+   5 | False            | True       | OK
+   7 | False            | True       | OK
+  11 | False            | True       | OK
+  13 | True             | False      | OK
+  17 | True             | False      | OK
+  19 | True             | False      | OK
+  23 | False            | True       | OK
+  29 | True             | False      | OK
+  31 | True             | False      | OK
+  37 | True             | False      | OK
+  41 | True             | False      | OK
+  43 | True             | False      | OK
+  47 | False            | True       | OK
+  53 | True             | False      | OK
+  59 | False            | True       | OK
+  61 | True             | False      | OK
+  67 | True             | False      | OK
+  71 | True             | False      | OK
+  73 | True             | False      | OK
+  79 | True             | False      | OK
+  83 | False            | True       | OK
+  89 | True             | False      | OK
+  97 | True             | False      | OK
+ 101 | True             | False      | OK
+ 103 | True             | False      | OK
+ 107 | False            | True       | OK
+ 109 | True             | False      | OK
+ 113 | True             | False      | OK
+ 127 | True             | False      | OK
+ 131 | True             | False      | OK
+ 137 | True             | False      | OK
+ 139 | True             | False      | OK
+ 149 | True             | False      | OK
+ 151 | True             | False      | OK
+ 157 | True             | False      | OK
+ 163 | True             | False      | OK
+ 167 | False            | True       | OK
+ 173 | True             | False      | OK
+ 179 | False            | True       | OK
+ 181 | True             | False      | OK
+ 191 | True             | False      | OK
+ 193 | True             | False      | OK
+ 197 | True             | False      | OK
+ 199 | True             | False      | OK
+
+Rule confirmed for every prime below 200: no symmetric colouring exactly when p is a safe prime.
+
+THEOREM (elementary proof)
+  Let p be a prime and consider circulant 2-colourings of K_p (colour depends only on
+  the difference).  A "square" colouring — one whose rigid embedding has the same
+  spread in at least 3 directions — exists if and only if p is NOT a safe prime.
+
+  Proof.  The embedding's top eigenvalue is the graph's second-largest eigenvalue, so
+  "square" means that eigenvalue has multiplicity >= 3.  For a circulant on Z_p the
+  eigenvalues are constant on orbits of the multiplier group H <= Z_p^*, and symmetry
+  of the colouring forces -1 in H.  Multiplicity >= 3 therefore needs a proper subgroup
+  H with -1 in H and |H| >= 4.  Z_p^* is cyclic of order p-1 = 2q.  If q is prime its
+  subgroup orders are 1, 2, q, 2q; those containing -1 must have even order, so only
+  {1,-1} (|H| = 2, multiplicity 2) or all of Z_p^* (the trivial colouring).  Hence no
+  square colouring exists.  If q is not prime, q has a divisor 1 < d < q and the
+  subgroup of order 2d contains -1 and has size >= 4, giving multiplicity >= 3.  QED
+
+  Verified for every prime below 200: 44 of 44 agree.
+  Safe primes below 200: 5, 7, 11, 23, 47, 59, 83, 107, 167, 179.
+
+COMPOSITE EXCEPTIONS: a different cause
+  25, 27, 32, 33, 38, 39 do admit square colourings, but every one of them contains a
+  monochromatic K5.  So the obstruction there is the Ramsey condition, not arithmetic.
