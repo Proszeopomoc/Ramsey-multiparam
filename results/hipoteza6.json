@@ -1,0 +1,151 @@
+{
+ "R(6,1)": {
+  "assumed_R": 1,
+  "graph_size": 0,
+  "status": "consistent"
+ },
+ "R(6,2)": {
+  "assumed_R": 6,
+  "graph_size": 5,
+  "status": "consistent",
+  "red_degree": [
+   4,
+   4
+  ],
+  "red_edges": [
+   10,
+   10
+  ],
+  "density": [
+   1.0,
+   1.0
+  ],
+  "degree_window_used": "1 of 5 possible values"
+ },
+ "R(6,3)": {
+  "assumed_R": 18,
+  "graph_size": 17,
+  "status": "consistent",
+  "red_degree": [
+   11,
+   13
+  ],
+  "red_edges": [
+   94,
+   98
+  ],
+  "density": [
+   0.691,
+   0.721
+  ],
+  "degree_window_used": "3 of 17 possible values"
+ },
+ "R(6,4)": {
+  "assumed_R": 36,
+  "graph_size": 35,
+  "status": "consistent",
+  "red_degree": [
+   17,
+   24
+  ],
+  "red_edges": [
+   298,
+   420
+  ],
+  "density": [
+   0.501,
+   0.706
+  ],
+  "degree_window_used": "8 of 35 possible values"
+ },
+ "R(6,5)": {
+  "assumed_R": 59,
+  "graph_size": 58,
+  "status": "consistent",
+  "red_degree": [
+   22,
+   42
+  ],
+  "red_edges": [
+   638,
+   1156
+  ],
+  "density": [
+   0.386,
+   0.699
+  ],
+  "degree_window_used": "21 of 58 possible values"
+ },
+ "R(6,6)": {
+  "assumed_R": 102,
+  "graph_size": 101,
+  "status": "consistent",
+  "red_degree": [
+   42,
+   58
+  ],
+  "red_edges": [
+   2121,
+   2929
+  ],
+  "density": [
+   0.42,
+   0.58
+  ],
+  "degree_window_used": "17 of 101 possible values"
+ },
+ "R(6,7)": {
+  "assumed_R": 115,
+  "graph_size": 114,
+  "status": "consistent",
+  "red_degree": [
+   12,
+   79
+  ],
+  "red_edges": [
+   1602,
+   4503
+  ],
+  "density": [
+   0.249,
+   0.699
+  ],
+  "degree_window_used": "68 of 114 possible values"
+ },
+ "R(6,8)": {
+  "assumed_R": 134,
+  "graph_size": 133,
+  "status": "consistent",
+  "red_degree": [
+   18,
+   100
+  ],
+  "red_edges": [
+   1720,
+   6270
+  ],
+  "density": [
+   0.196,
+   0.714
+  ],
+  "degree_window_used": "83 of 133 possible values"
+ },
+ "R(6,9)": {
+  "assumed_R": 183,
+  "graph_size": 182,
+  "status": "consistent",
+  "red_degree": [
+   48,
+   132
+  ],
+  "red_edges": [
+   4368,
+   11390
+  ],
+  "density": [
+   0.265,
+   0.692
+  ],
+  "degree_window_used": "85 of 182 possible values"
+ }
+}

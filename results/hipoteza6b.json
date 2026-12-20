@@ -1,0 +1,44 @@
+{
+ "R(6,3)": {
+  "assumed": 18,
+  "sieve_allows_up_to": 18,
+  "sieve_bound": 19,
+  "known_upper": 18
+ },
+ "R(6,4)": {
+  "assumed": 36,
+  "sieve_allows_up_to": 42,
+  "sieve_bound": 43,
+  "known_upper": 40
+ },
+ "R(6,5)": {
+  "assumed": 59,
+  "sieve_allows_up_to": 78,
+  "sieve_bound": 79,
+  "known_upper": 85
+ },
+ "R(6,6)": {
+  "assumed": 102,
+  "sieve_allows_up_to": 117,
+  "sieve_bound": 118,
+  "known_upper": 160
+ },
+ "R(6,7)": {
+  "assumed": 115,
+  "sieve_allows_up_to": 180,
+  "sieve_bound": 181,
+  "known_upper": 270
+ },
+ "R(6,8)": {
+  "assumed": 134,
+  "sieve_allows_up_to": 215,
+  "sieve_bound": 216,
+  "known_upper": 423
+ },
+ "R(6,9)": {
+  "assumed": 183,
+  "sieve_allows_up_to": 266,
+  "sieve_bound": 267,
+  "known_upper": 651
+ }
+}

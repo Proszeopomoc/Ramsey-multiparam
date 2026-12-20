@@ -122,3 +122,11 @@ incomplete), not theorems. Literature not yet checked.
    the third-order sieve ("spread of common neighbours ≤ 0.18 in both colours",
    the maximum over all 328 real graphs) it narrows the average codegree at n = 53
    to 11.75–12.25 but **does not exclude** n = 51–53.
+10. **Hypothetical experiment for R(6,t)** (`hipoteza6.py`, `hipoteza6b.py`):
+   assume every unknown R(s,t) equals its best known lower bound (survey rev. 18,
+   2026) and run the pure sieve. The hypothetical table is self-consistent for
+   t = 1..9. Room left by counting above each assumed value (other values kept
+   hypothetical): R(6,4) ≤ 43, R(6,5) ≤ 79, R(6,6) ≤ 118, R(6,7) ≤ 181,
+   R(6,8) ≤ 216, R(6,9) ≤ 267 (conditional statements, not theorems).
+   Ratio assumed/ceiling: 0.84, 0.75, 0.86, 0.64, 0.62, 0.69 — the lower bounds
+   for R(6,7) and R(6,8) sit unusually far below what counting allows.
