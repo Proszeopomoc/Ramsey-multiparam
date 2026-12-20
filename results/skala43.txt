@@ -1,0 +1,12 @@
+How much of the space did the circulant sweep at n = 43 actually cover?
+  all 2-colourings of K43:        2^903 = 10^272
+  up to isomorphism (rough):      10^219
+  circulant colourings:           2^21 = 2,097,152
+  fraction covered:               10^-266
+
+What the open question actually is:
+  R(5,5) > 42 is PROVEN: Exoo's graph on 42 vertices has no monochromatic K5.
+  (verified in this repo in Lean: R55_gt_42 and R55_not_42)
+  So R(5,5) >= 43 — the value 42 is already ruled out as the answer.
+  R(5,5) = 43 would mean: NO graph on 43 vertices avoids a monochromatic K5.
+  That is what 'never got below 2 conflicts at 43' points towards.

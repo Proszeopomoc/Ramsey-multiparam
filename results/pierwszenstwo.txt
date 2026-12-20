@@ -1,0 +1,36 @@
+PRIORITY CHECK — what is new here and what is not (searched 20 Dec 2026)
+
+NOT NEW
+ 1. The conjecture R(5,5) = 43 is standard and old.  Exoo (1989) proved R(5,5) >= 43,
+    Angeltveit and McKay (2024) proved R(5,5) <= 46.
+ 2. Lean formalizations of the LOWER bound already exist, several of them, all 2026:
+      - Kejriwal, "Small Ramsey numbers in Lean" (arXiv:2612.04412, 5 Dec 2026):
+        kernel-checked R(3,3)=6, R(3,4)=9, R(3,5)=14, R(4,4)=18, R(3,6)=18, R(3,3,3)=17;
+        upper bounds R(3,7)<=24 ... R(3,10)<=45 and R(4,5)<=31;
+        lower bounds R(5,5)>=43, R(4,6)>=36, R(4,7)>=49, R(5,6)>=59 and more.
+      - github.com/ajprjx/ramsey-55 : R(5,5) >= 43 in Lean 4 + Mathlib from Exoo's graph.
+      - github.com/BigO-Hunter/ramsey-5-5-lean-certificate : R(5,5) >= 42 from the
+        circulant C41(1,2,3,5,8,12,13,16,17,19).
+      - Singh (2026), AI-generated Lean formalization of the 42-vertex witness.
+    So our R55_gt_42 / R55_not_42 is NOT first, and our exact values R(3,3), R(3,4),
+    R(3,5), R(4,4) are also already formalized by Kejriwal.
+ 3. Our 41-vertex circulant is the same family as Exoo's C41, already in Lean elsewhere.
+
+WHAT APPEARS TO BE NEW (as far as this search goes)
+ 1. An UPPER bound for R(5,5) proved in Lean from scratch.  Kejriwal's paper explicitly
+    gives NO upper bound for R(5,5); his largest s for upper bounds is 4 (R(4,5) <= 31).
+    Our RamseyCore/Sieve.lean (R(5,5) <= 58) and Sieve57.lean (R(5,5) <= 57) are
+    kernel-checked and unconditional, built from R(3,5) = 14 plus counting.
+ 2. The exhaustive circulant sweep for (5,5) at n = 42, 43, 44, 45 (all zero), with the
+    best circulant at n = 41, as a single stated table.
+ 3. The bridge from safe primes to which orders can carry residue constructions,
+    d((p-1)/2), and the observation that every record-carrying prime is non-safe.
+    (The group-theoretic core itself is published: Dobson & Morris, arXiv:1203.0707.)
+
+HONEST SUMMARY
+  We did not find an arithmetic argument for R(5,5) = 43 by anyone, nor did we produce
+  one: our circulant and safe-prime results are supporting evidence about where the
+  answer cannot come from, not an argument that the value is 43.
+  The one place where this repo may genuinely be first is the formalized UPPER bound
+  for R(5,5) in Lean.  That claim should be checked against the literature again
+  before being stated publicly.
