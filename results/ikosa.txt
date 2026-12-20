@@ -1,0 +1,31 @@
+FOCUS: the icosahedron at (5,5), and the figure that matches (4,5).
+
+ICOSAHEDRON (12 points, only 3 distance classes: edge 1.051, middle 1.701, diameter 2.0)
+  All four best colourings give exactly R(4,4) > 12 — never (5,5).
+  Red = edges: the icosahedron's own edge graph, 5-regular, largest clique 3.
+  Blue = complement, largest clique also 3.  Perfectly balanced, but it stops at 12.
+  It is NOT an induced subgraph of Paley 17, the real (4,4) record graph.
+
+STACKING ICOSAHEDRA
+  2 nested icosahedra   24 points, 10 classes -> R(5,5) > 24
+  3 nested icosahedra   36 points, 19 classes -> R(6,5) > 36 (not (5,5))
+  icosahedron + centre  13 points,  4 classes -> R(4,5) > 13
+  2 nested dodecahedra  40 points, 15 classes -> R(6,5) > 40 (not (5,5))
+  Best (5,5) from stacked shells: 24 points.  Record is 42.
+
+THE (4,5) FIGURE: octahedron + edge midpoints, 18 points, 6 distance classes
+  red = {0.707, 1.414} -> no red K4, no blue K5: R(4,5) > 18.  True R(4,5) = 25.
+  Red degrees 7 or 8 (12 vertices of degree 7, 6 of degree 8).
+  Real (4,5,24) graphs have red degrees 8..9, so the figure is NOT one of them,
+  and it is not a subgraph of any of 30 sampled (4,5,24) graphs.
+  Extensions: + centre -> 19 points but only R(5,5) > 19;
+              + face centres -> 26 points, R(5,5) > 26.
+
+WHY SOLIDS STOP
+  A solid buys efficiency: the icosahedron reaches (4,4) with 3 distance classes,
+  the dodecahedron (5,5) with 5.  But each shell added multiplies distance classes
+  (2 rotated icosahedra already have 32), and once classes outnumber what the
+  colouring can separate, the construction collapses to a weaker pair (6,5) instead
+  of (5,5).  Best (5,5) from any solid construction tried: 26 points (octahedron +
+  edge midpoints + face centres).  Grids reach 36, residues mod p reach 37,
+  the record is 42.
