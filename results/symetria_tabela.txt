@@ -1,0 +1,42 @@
+Residue-class (generalised Paley) colourings mod p, p < 512, subgroup index 2..12.
+Best p with no red K_s and no blue K_t, vs the official lower bound.
+WARNING: the run was cut off at p = 229 (10 min limit), so entries that would need
+a larger p are overstated. In particular R(8,8) > 281 is reached by Paley(281)
+(see paley.c / paley_diagonal.txt, a complete scan of index 2 up to p < 640):
+the true diagonal gaps are 0,0,5,0,95,0,191 for k = 3,4,5,6,7,8,9.
+
+ (s,t) | residue gives R > | official lower | gap
+ (3,3) |    5 |     6 | 0
+ (3,4) |    7 |     9 | 1
+ (3,5) |   13 |    14 | 0
+ (3,6) |   13 |    18 | 4
+ (3,7) |   17 |    23 | 5
+ (3,8) |   17 |    28 | 10
+ (3,9) |   17 |    36 | 18
+ (4,4) |   17 |    18 | 0
+ (4,5) |   19 |    25 | 5
+ (4,6) |   19 |    36 | 16
+ (4,7) |   31 |    49 | 17
+ (4,8) |   43 |    59 | 15
+ (4,9) |   67 |    73 | 5
+ (5,5) |   37 |    43 | 5
+ (5,6) |   37 |    59 | 21
+ (5,7) |   37 |    80 | 42
+ (5,8) |   43 |   101 | 57
+ (5,9) |   73 |   133 | 59
+ (6,6) |  101 |   102 | 0
+ (6,7) |  101 |   115 | 13
+ (6,8) |  101 |   134 | 32
+ (6,9) |  101 |   183 | 81
+ (7,7) |  109 |   205 | 95
+ (8,8) |  193 |   282 | 88
+ (9,9) |  197 |   565 | 367
+
+Gap by family (diagonal marked *):
+  s=3: t=3:0*  t=4:1  t=5:0  t=6:4  t=7:5  t=8:10  t=9:18
+  s=4: t=4:0*  t=5:5  t=6:16  t=7:17  t=8:15  t=9:5
+  s=5: t=5:5*  t=6:21  t=7:42  t=8:57  t=9:59
+  s=6: t=6:0*  t=7:13  t=8:32  t=9:81
+  s=7: t=7:95*
+  s=8: t=8:88*
+  s=9: t=9:367*
