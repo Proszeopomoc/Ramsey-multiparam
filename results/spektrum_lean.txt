@@ -1,0 +1,19 @@
+verify the identities on a real (5,5,42) graph:
+  n=42 m=425 T=1312 P2=8193 C4=18051
+  tr(A^2)=850 vs 2m=850        OK
+  tr(A^3)=7872 vs 6T=7872        OK
+  tr(A^4)=178030 vs 2m+4P2+8C4=178030  OK
+  Cauchy-Schwarz: (2m)^2=722500 <= n*tr(A^4)=7477260   holds
+    slack factor 10.35x
+
+Does Cauchy-Schwarz bite in the sieve?  Need an UPPER bound on tr(A^4).
+  tr(A^4) = sum l^4 <= lmax^2 * sum l^2 = lmax^2 * 2m, and K5-free gives
+  lmax^2 <= 1.5m, so tr(A^4) <= 3m^2.  Then CS says 4m^2 <= 3 n m^2, i.e. 4 <= 3n.
+  Always true -> no bite.  Same conclusion as before: the spectral side is weaker.
+
+WHAT IS WORTH FORMALISING ANYWAY
+  The three trace identities ARE the bridge, and all three are pure counting:
+    tr(A^2) = 2m, tr(A^3) = 6T, tr(A^4) = 2m + 4*P2 + 8*C4.
+  Proving them in Lean makes the spectral picture rigorous there, and they are
+  the natural companions of Goodman.lean.  They do not by themselves lower 57,
+  but they are the interface any future spectral argument would need.

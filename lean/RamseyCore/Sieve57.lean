@@ -257,6 +257,77 @@ theorem rigid_45_28 (red : Nat → Nat → Bool) (hs : Symm red) (V : List Nat) 
   rw [htot] at hdvd
   omega
 
+
+theorem rigid_45_gen (red : Nat → Nat → Bool) (hs : Symm red) (V : List Nat) (hV : V.Nodup)
+    (d : Nat) (hl : V.length = d) (hd2 : d % 2 = 0) (hd3 : d % 3 ≠ 0) (hr : ¬ HasRed red V 4) (hb : ¬ HasBlue red V 5) :
+    sumDeg red V V ≤ 13 * d - 2 := by
+  apply Nat.le_of_not_lt
+  intro hlt
+  -- every red degree is ≤ 13
+  have hdeg : ∀ v ∈ V, rdeg red V v ≤ 13 := fun v hv => by
+    have := red_degree_window 3 4 14 R35_le_14 red hs V hV hr hb v hv
+    unfold rdeg; omega
+  have hsum : (sumDeg red V V : Int) ≤ 13 * d := by
+    rw [sumDeg_ls]
+    have := ls_mono V (fun v => (rdeg red V v : Int)) (fun _ => 13)
+      (fun v hv => by have := hdeg v hv; omega)
+    rw [ls_const, hl] at this
+    have h2 : (sumDeg red V V : Int) ≤ (d : Int) * 13 := by rw [sumDeg_ls]; exact this
+    omega
+  obtain ⟨e, he⟩ := handshake red hs V
+  have hsumN : sumDeg red V V ≤ 13 * d := by
+    omega
+  have h364 : sumDeg red V V = 13 * d := by omega
+  -- hence every degree is exactly 13
+  have hall : ∀ v ∈ V, rdeg red V v = 13 := by
+    have hz := ls_zero_of_nonneg V (fun v => 13 - (rdeg red V v : Int))
+      (fun v hv => by have := hdeg v hv; omega)
+      (by
+        have e1 : ls V (fun v => 13 - (rdeg red V v : Int)) =
+            ls V (fun _ => 13) - ls V (fun v => (rdeg red V v : Int)) := by
+          have := ls_add V (fun _ => (13:Int)) (fun v => - (rdeg red V v : Int))
+          have e2 : ls V (fun v => - (rdeg red V v : Int)) = - ls V (fun v => (rdeg red V v : Int)) := by
+            have := ls_smul V (-1) (fun v => (rdeg red V v : Int)); simpa using this
+          rw [e2] at this; simpa [Int.sub_eq_add_neg] using this
+        rw [e1, ls_const, hl, ← sumDeg_ls, h364]
+        omega)
+    intro v hv; have := hz v hv; omega
+  -- each red neighbourhood is 4-regular in red
+  have hnb : ∀ v ∈ V, sumDeg red (Nb red V v) (Nb red V v) = 52 := by
+    intro v hv
+    have hlenN : (Nb red V v).length = 13 := hall v hv
+    have hreg : ∀ u ∈ Nb red V v, rdeg red (Nb red V v) u = 4 := by
+      intro u hu
+      obtain ⟨huV, huv, hvu⟩ := nb_mem hu
+      have hred : red u v = true := by rw [hs]; exact hvu
+      -- at most 4 common red neighbours
+      have hc := red_edge_window 2 4 5 (ramsey_two 4) red hs V hV hr hb u v huV hv huv hred
+      have hcomm : rdeg red (Nb red V v) u =
+          (V.filter (fun x => x != u && x != v && red u x && red v x)).length := by
+        unfold rdeg Nb
+        rw [List.filter_filter]
+        congr 1
+        apply List.filter_congr
+        intro x _
+        cases (x != u) <;> cases (x != v) <;> cases red u x <;> cases red v x <;> rfl
+      -- at most 8 blue neighbours inside the neighbourhood
+      have hbl := blue_degree_window 2 4 9 R34_le_9 red hs (Nb red V v) (nb_nodup red V hV v)
+        (nb_noRed red hs V v hv 3 hr) (nb_noBlue red V v 5 hb) u hu
+      have hsplit := red_blue_split red (Nb red V v) u
+      have hoth := len_others (Nb red V v) (nb_nodup red V hV v) u hu
+      unfold rdeg at hcomm ⊢
+      omega
+    rw [sumDeg_const red _ _ 4 hreg, hlenN]
+  -- count ordered red triangles in two ways
+  have htot : ls V (fun v => ls V (fun u => ls V (fun w => R3 red v u w))) = (d : Int) * 52 := by
+    rw [ls_ext _ _ (fun _ => 52) (fun v hv => by rw [tri_at, hnb v hv]; rfl), ls_const, hl]
+  have hdvd := ls3_dvd (R3 red) (R3_sym1 red hs) (R3_sym2 red hs) (R3_diag red) V
+  rw [htot] at hdvd
+  obtain ⟨k, hk⟩ := hdvd
+  have : d % 3 = 0 := by omega
+  exact hd3 this
+
+
 /-! ### R(5,5) ≤ 57 -/
 
 theorem tri_vertex (red : Nat → Nat → Bool) (hs : Symm red) (n : Nat)
