@@ -1,0 +1,35 @@
+Wzory na ciagach vs liczenie na grafie (K=10 wyrazow):
+ dopelnienie C5: True
+ dopelnienie C13: True
+
+sklejenie        n  omega  alfa  rzad  wzor==graf  daje
+C5 suma C5              10      2     4     3  True   R(3,5)>10
+C5 tensor C5            25      2    10     6  True   R(3,11)>25
+C5 kartez. C5           25      2    10     6  True   R(3,11)>25
+C5 leks. G[H] C5        25      4     4     5  True   R(5,5)>25
+C5 suma C13             18      2     6     7  True   R(3,7)>18
+C5 leks. G[H] C13       65      4     8     6  True   R(5,9)>65
+C13 suma C5             18      2     6     7  True   R(3,7)>18
+C13 leks. G[H] C5       65      4     8     6  True   R(5,9)>65
+C5 suma P17             22      3     5     6  True   R(4,6)>22
+C5 leks. G[H] P17       85      6     6     -  True   R(7,7)>85
+
+rzedy skladnikow: {'C5': 3, 'C13': 4, 'P17': 3}  omega/alfa: {'C5': (2, 2), 'C13': (2, 4), 'P17': (3, 3)}
+
+PODSUMOWANIE:
+- Kazde sklejenie grafow = dzialanie na ciagach w_k (zgodnosc sprawdzona na 10 wyrazach):
+    suma rozlaczna   -> dodawanie ciagow           rzad <= r1 + r2
+    iloczyn tensorowy-> mnozenie wyraz po wyrazie  rzad <= r1 * r2
+    iloczyn kartez.  -> splot dwumianowy           rzad <= r1 * r2
+    G[H] (H regul.)  -> splot dwumianowy z wagami m^j e^(k-j) plus n*(b_k - e^k)
+                        rzad <= r1 + r2 - 1   (C5[C5]: 5, C5[C13]: 6)
+    dopelnienie (reg)-> (n-1-d)^k - (-1-d)^k + (-1)^k * sum C(k,j) a_j
+- Tylko G[H] jest "ramseyowskie": omega i alfa sie mnoza.
+    C5[C5]  -> R(5,5) > 25   (prawda: >= 43)
+    C5[P17] -> R(7,7) > 85   (znane: >= 205)
+  Sklejanie traci ogromnie: najlepsze grafy NIE sa sklejeniami.
+- Exoo 42 ma nierozkladalny wielomian charakterystyczny (rzad 42), a suma rozlaczna
+  i sklejenia grafow regularnych zawsze daja wielomian rozkladalny. Wiec graf Exoo
+  nie jest suma ani sklejeniem grafow regularnych - jest "pierwszy".
+Lean: RamseyCore/Gluing.lean: R55_gt_25_gluing (C5[C5], pelny dowod),
+      lex_walks_formula (wzor ciagowy == graf, k < 7).

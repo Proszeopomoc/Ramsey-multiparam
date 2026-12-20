@@ -194,3 +194,10 @@ Rzędy: C5 → 3, Paley17 → 3, C13(1,5) → 4, (3,4)/8 → 5–7, (3,6)/17 →
 Grafy samodopełniające (C5, Paley17, cyrkulant 41) mają identyczny ciąg czerwony i niebieski.
 Warunek „bez trójkąta” to dokładnie zero ciągu w_3 = 0; dla K4, K5 takie zero nie istnieje — stąd przepaść między s=3 a s≥4.
 Lean sprawdza wyrazy i rekurencje dla C5 i Paley17 na skończenie wielu k (nie dla wszystkich k).
+
+## 58. Sklejanie grafów = działania na ciągach
+
+`analysis/sklejanie_ciagow.py`, `results/sklejanie_ciagow.txt`, Lean: `RamseyCore/Gluing.lean`.
+Suma rozłączna → dodawanie ciągów; iloczyn tensorowy → mnożenie wyraz po wyrazie; kartezjański → splot dwumianowy; leksykograficzny G[H] → ważony splot dwumianowy (rząd ≤ r₁+r₂−1). Wszystkie wzory zgadzają się z grafem.
+Tylko G[H] mnoży klikę i zbiór niezależny: C5[C5] daje R(5,5)>25 (pełny dowód w Lean), C5[P17] daje R(7,7)>85 — dużo poniżej rekordów.
+Graf Exoo ma nierozkładalny wielomian charakterystyczny, więc nie jest sumą ani sklejeniem grafów regularnych.
