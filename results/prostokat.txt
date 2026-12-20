@@ -1,0 +1,53 @@
+FOUR-BOX DECOMPOSITION AROUND AN EDGE
+
+Fix a RED edge uv.  For x outside, the pair (colour xu, colour xv) gives four boxes:
+  RR  red to both : contains no red K3 (a red K3 + u + v = red K5) and no blue K5
+                    -> a (3,5)-colouring  -> |RR| <= 13
+  RB  red to u, blue to v : no red K4 (+u = red K5), no blue K4 (+v = blue K5)
+                    -> a (4,4)-colouring  -> |RB| <= 17
+  BR  symmetric                                -> |BR| <= 17
+  BB  blue to both : no blue K4 (+u = blue K5), no red K5
+                    -> a (5,4)-colouring  -> |BB| <= 28 (our pure bound), 24 if R(4,5)=25
+
+  n - 2 = |RR| + |RB| + |BR| + |BB|
+  unconditional: n <= 2 + 13 + 17 + 17 + 28 = 77
+  with R(4,5)=25: n <= 2 + 13 + 17 + 17 + 24 = 73
+
+Fix a BLUE edge uv instead:
+  RR -> (4,5)-colouring -> <= 28 (24);  BB -> (5,3) -> <= 13;  RB, BR -> (4,4) -> <= 17
+  same totals: n <= 77 unconditional, 73 conditional
+
+COMPARISON
+  four-box decomposition alone : R(5,5) <= 77 (unconditional), 73 (conditional)
+  our counting sieve in Lean   : R(5,5) <= 57
+  best known by anyone         : R(5,5) <= 46
+
+So the decomposition on its own is weaker - but every one of its four caps is
+PROVABLE and already in our Lean files: R(3,5)=14 and R(4,4)=18 are theorems there,
+and the funnel lemmas are exactly the RR and BB cases.  It is the cleanest
+Lean-ready argument we have, just not the sharpest.
+
+
+COMBINING THE FOUR BOXES WITH COUNTING
+  For a red edge uv with red degrees d_u, d_v and x = |RR| common red neighbours:
+    |RB| = d_u - 1 - x,   |BR| = d_v - 1 - x,   |BB| = n - 2 - (d_u + d_v - 2 - x)
+  The caps |RB|, |BR| <= 17 give directly:   d_u <= 18 + x  and  d_v <= 18 + x.
+  Since x <= 13 this is weaker than the degree window, EXCEPT when x is small.
+  The cap |BB| <= C gives:  d_u + d_v >= n - C + x.
+
+  n  | degree window | for a red edge with x common nbrs, need d_u+d_v >= n-C+x
+  50 | 21..28      | with C=28: d_u+d_v >= 22 (+x);  max possible 2*28 = 56  -> slack
+  54 | 25..28      | with C=28: d_u+d_v >= 26 (+x);  max possible 2*28 = 56  -> slack
+  57 | 28..28      | with C=28: d_u+d_v >= 29 (+x);  max possible 2*28 = 56  -> slack
+  58 | 29..28      | with C=28: d_u+d_v >= 30 (+x);  max possible 2*28 = 56  -> slack
+
+  The binding case is x = 0, i.e. a red edge in no red triangle.  Then
+  d_u + d_v >= n - C and both <= 18 + 0 = 18, so n <= C + 36 = 64 (or 60 with C=24).
+  Still weaker than 57.
+
+VERDICT.  The four-box decomposition is provable, Lean-ready, and gives a clean
+independent proof of R(5,5) <= 77 (73 conditional), plus the sharp statement
+'a red edge lying in no red triangle forces n <= 64'.  It does not beat the
+counting sieve, but it is a second, structurally different route to a bound -
+and unlike the sieve it needs no arithmetic beyond R(3,5)=14 and R(4,4)=18,
+both of which are already theorems in this repo's Lean files.
