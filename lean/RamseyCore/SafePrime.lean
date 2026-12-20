@@ -11,6 +11,9 @@
   are exactly 1, 2, q, 2q, so a subgroup containing -1 has order 2 or 2q — there is
   no room for a multiplier group of size ≥ 4 other than everything.
 
+  (The arithmetic core of this is standard: see Dobson & Morris, arXiv:1203.0707,
+   who use the same step for automorphism groups of circulant graphs.)
+
   The combinatorial consequence is checked by the kernel for concrete primes:
   for p = 5, 7, 11, 23 (safe primes) every nontrivial symmetric S has only the
   multipliers 1 and p-1, while for p = 13, 17, 19, 29, 31 some S has more.

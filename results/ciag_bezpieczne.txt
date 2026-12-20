@@ -19,3 +19,20 @@ WHAT OFFICIAL MATHEMATICS SAYS, AND WHERE OUR FORMULATION SITS
      checked, but it is an elementary consequence of standard facts, so it may well be
      folklore among people who build these graphs.  The Lean file proves the divisor
      step and checks the combinatorial consequence for small primes only.
+
+PRIOR ART FOUND (correction to point 5 above)
+  The group-theoretic core IS published, in the theory of circulant graph automorphisms,
+  not in Ramsey theory.  Dobson and Morris, "Asymptotic Automorphism Groups of Circulant
+  Graphs and Digraphs" (arXiv:1203.0707; also Ars Math. Contemp.) use exactly our step:
+  a circulant graph must have multiplication by -1 in its automorphism group, so for an
+  order p that is a safe prime any further automorphism from Z_p^* has order q or 2q,
+  and since that order is even, -1 lies in the generated subgroup, which forces the
+  graph to be complete or empty.  They use it to show that for safe primes the usual
+  "almost all circulant graphs are normal" statement fails.
+  So: the arithmetic is standard and in print.  What we have not found in print is the
+  bridge to Ramsey constructions - the statement that the number of usable residue
+  colourings at p equals d((p-1)/2), so safe primes are exactly the orders where the
+  residue method cannot produce anything but the trivial colouring, and the matching
+  observation that every record-carrying prime is a non-safe prime.  That bridge is a
+  short step from the published fact, so it may be folklore; we claim no novelty for
+  the arithmetic itself.
