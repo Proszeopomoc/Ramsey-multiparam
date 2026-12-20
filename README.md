@@ -258,3 +258,7 @@ Typ C (żaden graf krytyczny nie jest wierzchołkowo-przechodni) na pełnych kat
 ## 69. Wyspy: ile poziomów trzeba sprawdzić?
 
 `analysis/wyspy.py`, `results/wyspy.txt`. Przy ≤ 6 ruchach katalog rozpada się na 4 wyspy: 272, 40, 12 i 4 klasy. Znane grafy leżą więc od siebie dalej niż 6 ruchów, a brak nowych grafów w promieniu 6 nie wyklucza odległej, nieznanej wyspy. §68 jest dowodem lokalnej zamkniętości, a nie kompletności.
+
+## 70. Silnik Rubika na rodzinach z pełnym katalogiem
+
+`analysis/silnik_st.c`, `analysis/wyspy_st.py`, `results/wyspy_36.txt`, `results/wyspy_37.txt`, `results/wyspy.txt`. Wyniki: (3,6) to jedna wyspa przy 1 ruchu; **(3,7), katalog pełny, przy ≤ 6 ruchach ma nadal 6 wysp**. Silnik z promieniem 6 nie widzi więc wszystkiego nawet tam, gdzie znamy całą prawdę. Samotne wyspy w (3,7) to grafy najbardziej symetryczne (|Aut| 22, 10, 5, 4). W (5,5) grafy z Δ=2 leżą na różnych wyspach, a łączy je wymiana jednego wierzchołka, więc silnik potrzebuje też ruchu „wymień wierzchołek”.

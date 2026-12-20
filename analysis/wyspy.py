@@ -23,3 +23,12 @@ for line in open(sys.argv[1]):
 comps=collections.Counter(f(x) for x in range(len(G)))
 print("polaczen miedzy roznymi klasami wg liczby ruchow:",dict(sorted(dist.items())))
 print("wyspy (skladowe) przy <=6 ruchach: liczba",len(comps),"rozmiary",sorted(comps.values(),reverse=True))
+from pynauty import autgrp
+groups=collections.defaultdict(list)
+for x in range(len(G)): groups[f(x)].append(x)
+for r,mem in sorted(groups.items(),key=lambda kv:-len(kv[1])):
+    auts=collections.Counter()
+    for x in mem:
+        A=G[x]; g=autgrp(Graph(n,adjacency_dict={v:[u for u in range(n) if A[v][u]] for v in range(n)}))
+        auts[round(g[1]*10**g[2])]+=1
+    print(f"  wyspa {len(mem):4} klas: |Aut| = {dict(sorted(auts.items()))}"+("  <- zawiera Delta=2 (linie 42/256)" if 41 in mem or 255 in mem else ""))

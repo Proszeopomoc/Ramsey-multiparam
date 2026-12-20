@@ -1,8 +1,16 @@
 polaczen miedzy roznymi klasami wg liczby ruchow: {1: 2040, 2: 136, 3: 72, 4: 640, 5: 1245, 6: 1059}
 wyspy (skladowe) przy <=6 ruchach: liczba 4 rozmiary [272, 40, 12, 4]
+  wyspa  272 klas: |Aut| = {1: 160, 2: 112}
+  wyspa   40 klas: |Aut| = {1: 40}  <- zawiera Delta=2 (linie 42/256)
+  wyspa   12 klas: |Aut| = {1: 12}  <- zawiera Delta=2 (linie 42/256)
+  wyspa    4 klas: |Aut| = {2: 4}
 
 WNIOSEK: sam katalog 656 rozpada sie na 4 "wyspy" (272, 40, 12, 4 klasy), ktorych NIE laczy zadna
 sekwencja <= 6 zmian krawedzi. Prawdziwe grafy (5,5) na 42 bywaja wiec od siebie dalej niz 6 ruchow.
 Dlatego brak nowych grafow w promieniu 6 NIE wyklucza nowej, odleglej wyspy. Sprawdzenie poziomow
 nie dowodzi kompletnosci katalogu; najpierw warto wiedziec, w ilu ruchach lacza sie znane wyspy.
 Por. Pangaric (Preprints 202611.1095): graf nakladania sie klas ma 2 skladowe (280 i 48).
+(5,5): wyspa 4 klas - same |Aut|=2; wyspy 40 i 12 - same |Aut|=1; kontynent 272 - mieszany.
+Dwa grafy z Delta=2 (linie 42 i 256) leza na ROZNYCH wyspach (40 i 12), a jednak maja wspolne rdzenie
+41-wierzcholkowe (§64): wymiana jednego wierzcholka laczy wyspy, ktorych nie lacza <=6 zmiany krawedzi.
+Wniosek konstrukcyjny: silnik powinien miec dwa rodzaje ruchow - zmiane krawedzi i wymiane wierzcholka.

@@ -1,0 +1,25 @@
+rodzina (3,7) n=22: 191 grafow
+  d<=1: wysp 9 [144, 24, 11, 6, 2, 1, 1, 1, 1]  spoza katalogu: 0
+  d<=2: wysp 9 (bez zmian)
+  d<=3: wysp 9 (bez zmian)
+  d<=4: wysp 7 [168, 11, 6, 2, 2, 1, 1]  spoza katalogu: 0  [7s]
+  d<=5: wysp 7 [168, 11, 6, 2, 2, 1, 1]  spoza katalogu: 0  [73s]
+rodzina (3,7) n=22: 191 grafow
+  d<=6: wysp 6 [179, 6, 2, 2, 1, 1]  spoza katalogu: 0  [629s]
+rodzina (3,7) n=22: 191 grafow
+  d<=5: wysp 7 [168, 11, 6, 2, 2, 1, 1]  spoza katalogu: 0  [65s]
+  wyspa  168 grafow: |Aut| = {1: 135, 2: 30, 4: 2, 8: 1}
+  wyspa   11 grafow: |Aut| = {1: 5, 2: 6}
+  wyspa    6 grafow: |Aut| = {1: 1, 2: 5}
+  wyspa    2 grafow: |Aut| = {10: 2}
+  wyspa    2 grafow: |Aut| = {4: 2}
+  wyspa    1 grafow: |Aut| = {22: 1}
+  wyspa    1 grafow: |Aut| = {5: 1}
+
+WNIOSKI (silnik Rubika na rodzinach typu C z PELNYMI katalogami):
+- (3,6), 7 grafow: jedna wyspa juz przy 1 ruchu.
+- (3,7), 191 grafow (lista pelna): przy <=6 ruchach nadal 6 wysp [179,6,2,2,1,1].
+  Prawdziwe grafy krytyczne leza wiec dalej niz 6 ruchow od wszystkich innych - silnik z promieniem 6
+  NIE widzi wszystkiego, nawet gdy katalog jest pelny. To samo ograniczenie dotyczy (5,5).
+- Wzor: samotne wyspy to grafy NAJBARDZIEJ symetryczne (|Aut| = 22, 10, 5, 4), a kontynent to glownie
+  grafy bez symetrii. Symetria = sztywnosc: symetryczny graf nie ma sasiadow w promieniu kilku ruchow.

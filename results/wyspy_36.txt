@@ -1,0 +1,2 @@
+rodzina (3,6) n=17: 7 grafow
+  d<=1: wysp 1 [7]  spoza katalogu: 0  [0s]
