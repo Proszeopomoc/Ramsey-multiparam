@@ -1,0 +1,26 @@
+Distance from a perfect simplex, b - 1 (0 = all points exactly equidistant):
+family      | graphs | real b-1 min..max      | random b-1 min..max     | separated?
+(3,5) n=13  |      1 | 0.2671..0.2671      | 0.2223..0.2223     | YES
+(4,4) n=17  |      1 | 0.2808..0.2808      | 0.1357..0.1357     | YES
+(3,6) n=17  |      7 | 0.1867..0.1924      | 0.1658..0.2138     | no
+(3,7) n=22  |    120 | 0.1576..0.1778      | 0.1341..0.1909     | no
+(4,5) n=24  |    150 | 0.1387..0.1654      | 0.1012..0.1520     | no
+(4,6) n=35  |     37 | 0.1049..0.1144      | 0.0929..0.1134     | no
+(5,5) n=42  |    328 | 0.0861..0.0932      | 0.0731..0.0997     | no
+
+Hard geometric limit: k equidistant points need k-1 dimensions.
+  in  2 dimensions at most  3 points can be exactly equidistant
+  in  3 dimensions at most  4 points can be exactly equidistant
+  in  4 dimensions at most  5 points can be exactly equidistant
+  in  5 dimensions at most  6 points can be exactly equidistant
+  in 10 dimensions at most 11 points can be exactly equidistant
+  in 41 dimensions at most 42 points can be exactly equidistant
+  a (5,5) graph on 42 points would need 41 dimensions for perfect equal spacing
+
+In a regular simplex on 42 points: every 5-subset is the SAME regular 4-simplex.
+So geometry cannot distinguish a red K5 from a blue K5 or from any other 5 points.
+All 850668 subsets of size 5 are congruent -> zero information from shape alone.
+  C(42,5) = 850668 subsets, all congruent
+
+This is why equal spacing gives no sieve: the only thing left is the colouring,
+which is exactly the combinatorial problem we started with.
