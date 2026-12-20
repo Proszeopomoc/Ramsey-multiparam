@@ -223,3 +223,12 @@ Wskazówka (hipoteza robocza) dla (6,6): graf na 102 = 2·51 z inwolucją bez pu
 ## 62. Kalibracja: SAT z lustrem
 
 `analysis/sat_lustro.py`, `results/sat_lustro_ocena.txt`. Kod poprawny (n=16 dla (4,4) znaleziony od razu). Przy 42 = 2·21 dla (5,5) solver nie znalazł grafu w 25 min, więc wersja dla 102 = 2·51 jest na razie poza zasięgiem — lustro samo nie wystarcza, potrzeba więcej struktury.
+
+## 63. Literatura do §59–§62 (sprawdzone 20 XII 2026)
+
+- **212 grafów z |Aut|=1 i 116 z jedną inwolucją bez punktów stałych** — to już opisali McKay i Radziszowski, *Subgraph counting identities and Ramsey numbers*, JCTB 69 (1997). U nich też: stopnie 19–22, hipoteza R(5,5)=43 i hipoteza, że grafów jest dokładnie 656 (Exoo się z nią nie zgadzał).
+- **Widmo = spec(B+C) ∪ spec(B−C)** to znany lemat o 2-liftach (Bilu–Linial, arXiv:math/0312022, Lemat 3.1).
+- **Wszystkie wartości własne różne ⇒ każdy automorfizm ma rząd 2** to twierdzenie Mowshowitza (1969).
+- **Pangarić, Preprints.org 202611.1095 (XI 2026):** wspólne podgrafy w katalogu 656, czyli przełączenia krawędzi i bloki K4,4. Nie zajmuje się automorfizmami ani ilorazami.
+- **Bez znalezionego odpowiednika:** (a) rozdział „pierwszy” = nierozkładalny wielomian ⇔ |Aut|=1 na całym katalogu, (b) 116 grafów z zaledwie 6 szkieletów 21-wierzchołkowych, (c) kalibracja SAT z lustrem. Punkt (a) to obserwacja na tym katalogu: nierozkładalność nie wynika ogólnie z braku symetrii.
+- Metoda, którą znaleziono wszystkie 656 grafów: symulowane wyżarzanie Exoo, budowanie wierzchołek po wierzchołku (5812 przebiegów).
