@@ -1,0 +1,28 @@
+ k | lower | upper | upper/lower | how the lower bound was found | how the upper bound was found
+ 2 |     2 |     2 |       1.0x | trivial                  | trivial
+ 3 |     6 |     6 |       1.0x | C5                       | exhaustive
+ 4 |    18 |    18 |       1.0x | Paley17                  | exhaustive 1955-79
+ 5 |    43 |    46 |       1.1x | Exoo search 1989         | massive computation 2024
+ 6 |   102 |   160 |       1.6x | Paley101 1966            | formulas only
+ 7 |   205 |   492 |       2.4x | Mathon 1987              | formulas only
+ 8 |   282 |  1532 |       5.4x | Paley281                 | formulas only
+ 9 |   565 |  4517 |       8.0x | Mathon 1987              | formulas only
+
+Cost of CHECKING a claimed record graph (number of k-subsets to rule out):
+ k=3: graph on 5 vertices, C(5,3) = 10^1.0 subsets
+ k=4: graph on 17 vertices, C(17,4) = 10^3.4 subsets
+ k=5: graph on 42 vertices, C(42,5) = 10^5.9 subsets
+ k=6: graph on 101 vertices, C(101,6) = 10^9.1 subsets
+ k=7: graph on 204 vertices, C(204,7) = 10^12.4 subsets
+ k=8: graph on 281 vertices, C(281,8) = 10^14.9 subsets
+ k=9: graph on 564 vertices, C(564,9) = 10^19.2 subsets
+
+Cost of PROVING an upper bound by exhaustive search (all colourings of K_n):
+ k=2: 2^C(2,2) = 2^1 colourings = 10^0
+ k=3: 2^C(6,2) = 2^15 colourings = 10^5
+ k=4: 2^C(18,2) = 2^153 colourings = 10^46
+ k=5: 2^C(43,2) = 2^903 colourings = 10^272
+ k=6: 2^C(102,2) = 2^5151 colourings = 10^1550
+ k=7: 2^C(205,2) = 2^20910 colourings = 10^6294
+ k=8: 2^C(282,2) = 2^39621 colourings = 10^11926
+ k=9: 2^C(565,2) = 2^159330 colourings = 10^47958
