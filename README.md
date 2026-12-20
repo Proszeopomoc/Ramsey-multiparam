@@ -246,3 +246,7 @@ Wskazówka (hipoteza robocza) dla (6,6): graf na 102 = 2·51 z inwolucją bez pu
 
 `analysis/luka_cyrkulant.c`, `results/luka_cyrkulant.txt`. Pełne przeszukanie cyrkulantów: luka 0 dla (3,3),(3,4),(3,5),(3,9),(4,4),(4,5); **luka 1 dla (3,6), (3,7), (3,8) i (5,5)**; dla (4,6) najlepszy cyrkulant ma 33, rekord 35. Dawna hipoteza H1 („γ=0 poza (5,5)”) jest fałszywa — tabela pomijała te przypadki. Brak ciasnych cyrkulantów w ogólności jest znany (Harborth–Krause 2003); tu policzone samodzielnie.
 Typ C (żaden graf krytyczny nie jest wierzchołkowo-przechodni) na pełnych katalogach: (3,6), (3,7), (5,5).
+
+## 67. Graf jak kostka Rubika: ruchy na kolorowaniu
+
+`analysis/ruchy_kostki.py`, `results/ruchy_kostki.txt`. Każdy graf K42 ma tylko 2–8 „wolnych ruchów”, czyli zmian koloru jednej krawędzi bez tworzenia K5. Wszystkie 2040 takich ruchów wraca do katalogu 656, a 988 par klas łączy jeden ruch. Duży ruch (przełączenie Seidela przy wierzchołku) nigdy nie działa: 0 z 13 776.

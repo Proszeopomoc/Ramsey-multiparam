@@ -1,0 +1,15 @@
+bezpieczne przelaczenia 1 krawedzi na graf (rozklad): {2: 4, 3: 8, 4: 12, 5: 24, 6: 136, 7: 128, 8: 16}
+dokad prowadza: {'w katalogu': 2040}
+roznych par klas polaczonych 1 ruchem: 988
+przelaczenia Seidela {v} zachowujace (5,5): 0 z 13776
+
+INTERPRETACJA ("graf jak kostka Rubika"):
+- Ruch = zmiana koloru jednej krawedzi. Kazdy z 328 grafow K42 ma tylko 2..8 "wolnych ruchow"
+  (zmian, po ktorych dalej nie ma jednobarwnej K5); razem 2040 ruchow.
+- WSZYSTKIE 2040 prowadza z powrotem do katalogu 656 (zaden nie daje nowego grafu) -
+  zgodne z obserwacja McKaya-Radziszowskiego (1997), ze przeszukiwanie lokalne nie znajduje nowych grafow.
+- 988 par klas jest polaczonych jednym ruchem: katalog to "labirynt" ruchow pojedynczych krawedzi.
+- Ruch "obroc sciane" (przelaczenie Seidela przy jednym wierzcholku: wszystkie 41 krawedzi
+  zmieniaja kolor): zachowuje (5,5) w 0 z 13 776 prob - za duzy ruch.
+- Pangaric (Preprints 202611.1095) opisuje bloki K4,4 z przemiennych przelaczen krawedzi -
+  to analog komutatorow na kostce.
