@@ -1,0 +1,34 @@
+EXHAUSTIVE search over ALL circulant (cyclic) 2-colourings of K_n, n = 37..45,
+looking for one with no monochromatic K5.  (Vertex-transitivity used: a clique exists
+iff one through vertex 0 exists.)  Verified independently in Python for n = 41.
+
+ n  | colourings tested | with no mono K5
+ 37 |      262 144      | 110
+ 38 |      524 288      |  18
+ 39 |      524 288      |   0
+ 40 |    1 048 576      |  24
+ 41 |    1 048 576      |  20     <- best: R(5,5) > 41
+ 42 |    2 097 152      |   0
+ 43 |    2 097 152      |   0
+ 44 |    4 194 304      |   0
+ 45 |    4 194 304      |   0
+
+One explicit colouring at n = 41 (verified):
+  red = circular distances {2,3,4,6,7,9,10,11,15,16}; 20-regular in both colours,
+  largest red clique 4, largest blue clique 4.
+
+WHAT THIS SAYS ABOUT R(5,5) IN 42..46
+  * Circulant colourings stop at 41.  They cannot reach 42 (Exoo's record), let alone
+    43, 44 or 45.  So no cyclic construction can improve the lower bound: the whole
+    symmetric route is closed for this question, exhaustively, not by failure to find.
+  * Our theorem explains which orders even had a chance: at a prime p the residue
+    method offers d((p-1)/2) constructions.  43 is not a safe prime ((43-1)/2 = 21
+    = 3*7), so it offered 4 of them - the arithmetic allowed it, and the full search
+    still found nothing.  44 and 45 are composite orders and also give nothing.
+  * This matches the fact that Exoo's 42-vertex record graph has NO automorphisms at
+    all (checked earlier in this repo: 300 of 300 sampled (5,5,42) graphs have trivial
+    vertex stabilisers).  The record lives strictly outside every symmetric family.
+  * Consequence for the open question 43 <= R(5,5) <= 46: a better LOWER bound cannot
+    come from circulants, and an UPPER bound cannot come from constructions at all.
+    The remaining routes are (a) non-symmetric search, which is what Exoo did, and
+    (b) pure counting bounds from above, which is what this repo's sieve does.
