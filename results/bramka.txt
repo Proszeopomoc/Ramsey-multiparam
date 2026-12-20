@@ -1,0 +1,56 @@
+
+n = 53: base model feasible = True
+   E mod  2:  2 of  2 classes survive
+   E mod  3:  3 of  3 classes survive
+   E mod  4:  4 of  4 classes survive
+   E mod  6:  6 of  6 classes survive
+   E mod  8:  8 of  8 classes survive
+   E mod 12: 12 of 12 classes survive
+   E mod 16: 16 of 16 classes survive
+   E mod 24: 24 of 24 classes survive
+   E mod 48: 41 of 48 classes survive
+   TR mod 48: 48 of 48 classes survive
+
+n = 50: base model feasible = True
+   E mod  2:  2 of  2 classes survive
+   E mod  3:  3 of  3 classes survive
+   E mod  4:  4 of  4 classes survive
+   E mod  6:  6 of  6 classes survive
+   E mod  8:  8 of  8 classes survive
+   E mod 12: 12 of 12 classes survive
+   E mod 16: 16 of 16 classes survive
+   E mod 24: 24 of 24 classes survive
+   E mod 48: 48 of 48 classes survive
+   TR mod 48: 48 of 48 classes survive
+
+n = 46: base model feasible = True
+   E mod  2:  2 of  2 classes survive
+   E mod  3:  3 of  3 classes survive
+   E mod  4:  4 of  4 classes survive
+   E mod  6:  6 of  6 classes survive
+   E mod  8:  8 of  8 classes survive
+   E mod 12: 12 of 12 classes survive
+   E mod 16: 16 of 16 classes survive
+   E mod 24: 24 of 24 classes survive
+   E mod 48: 48 of 48 classes survive
+   TR mod 48: 48 of 48 classes survive
+
+n = 43: base model feasible = True
+   E mod  2:  2 of  2 classes survive
+   E mod  3:  3 of  3 classes survive
+   E mod  4:  4 of  4 classes survive
+   E mod  6:  6 of  6 classes survive
+   E mod  8:  8 of  8 classes survive
+   E mod 12: 12 of 12 classes survive
+   E mod 16: 16 of 16 classes survive
+   E mod 24: 24 of 24 classes survive
+   E mod 48: 48 of 48 classes survive
+   TR mod 48: 48 of 48 classes survive
+
+n=53: feasible red-edge counts E in [669,709], width 41: the 7 dead classes mod 48 are just outside this interval,
+not an arithmetic obstruction. Inside the interval every residue survives.
+
+Walk congruences (Fermat for integer matrices: tr(A^p) = tr(A) = 0 mod p), 200 random graphs:
+  fails mod p:  {3: 0, 5: 0, 7: 0}
+  fails mod 2p: {3: 0, 5: 0, 7: 0}
+They hold for EVERY graph, so they cannot exclude any colouring.
