@@ -34,7 +34,7 @@ wszystkie krawędzie tej kliki. Wynik: wyspy przy r = 1..6 są policzone DOKŁAD
 | rodzina | katalog | wyspy r≤6 | + ruch wierzchołkowy | wniosek o r* |
 |---|---|---|---|---|
 | (3,6,17) | pełny, 7 | 1 (już przy r=1) | 1 | r* = 1 |
-| (3,7,22) | pełny, 191 | 6 | 6 | r* ≥ 7 |
+| (3,7,22) | pełny, 191 | 6 (także przy r=7, liczone na PC) | 6 | r* ≥ 8 |
 | (5,5,42) | 656 (pełność nieudowodniona) | 4 | 1 | r* ≥ 7 dla katalogu |
 Twierdzenie obliczeniowe: każdy graf (5,5) na 42 wierzchołkach spoza katalogu ma dist ≥ 7 od katalogu.
 

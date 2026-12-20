@@ -272,3 +272,7 @@ Dokładne Δ: (3,3)=2, (3,4)=1, (3,5)=4, (4,4)=12, (3,6)=3, (3,7)=2, (3,9)=8. Tr
 ## 72. Wyspy — formalna definicja
 
 `WYSPY_DEFINICJA.md`. Odległość krawędziowa (edycyjna) jest metryką na 𝓡(s,t,n). Wyspy przy promieniu r to klasy relacji równoważności „połączone ciągiem kroków ≤ r”, czyli składowe grafu progowego; razem tworzą kanoniczny dendrogram. Niezmiennik r* to promień, przy którym rodzina staje się jedną wyspą. Ruch wierzchołkowy odpowiada wspólnej „karcie” w sensie rekonstrukcji Ulama. Znane wartości: r*(3,6,17)=1, r*(3,7,22) ≥ 7.
+
+## 73. r*(3,7) ≥ 8 — liczone na PC
+
+`pc_run/` (silnik.exe + skrypt PowerShell), `analysis/wyspy_pc.py`, `pc_run/wyniki/`. Przy promieniu 7 rodzina (3,7) nadal ma 6 wysp, więc r*(3,7) ≥ 8. Poprawne sekwencje to często zamknięte cykle zmian krawędzi („kwadraty”, „sześciokąty”), czyli odpowiednik komutatorów. Głębokość 8 liczy się na PC.

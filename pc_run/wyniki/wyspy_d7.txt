@@ -1,0 +1,14 @@
+nowych grafow: 0
+polaczenia laczace wyspy (zrodlo, liczba ruchow): {('d<=6', 1): 74, ('d<=6', 2): 36, ('d<=6', 5): 11, ('d<=6', 3): 25, ('d<=6', 4): 24, ('d<=6', 6): 15}
+  wyspa  179: |Aut| {1: 140, 2: 36, 4: 2, 8: 1}  
+  wyspa    6: |Aut| {1: 1, 2: 5}  [8, 64, 148, 149, 152, 161]
+  wyspa    2: |Aut| {10: 2}  [1, 189]
+  wyspa    2: |Aut| {4: 2}  [186, 187]
+  wyspa    1: |Aut| {22: 1}  [188]
+  wyspa    1: |Aut| {5: 1}  [190]
+
+PC (desktop-688udec, 6 rdzeni): glebokosc 7 od 12 grafow z malych wysp w 100 s.
+Wniosek: przy promieniu 7 (3,7) nadal ma 6 wysp => r*(3,7) >= 8.
+Ciekawostka: wiele poprawnych sekwencji to zamkniete cykle zmian (np. 5-14,14-11,11-15,15-5)
+- "kwadraty" i "szesciokaty" przelaczen, analog komutatorow na kostce i blokow K4,4 u Pangarica.
+Glebokosc 8 uruchomiona na PC 20 XII 2026 ok. 21:55.
