@@ -1,0 +1,38 @@
+All 2-colourings of K43: 2^903 = 10^272
+
+families ordered by how much symmetry is imposed:
+ symmetry imposed                      | invariant colourings | status
+ vertex-transitive (= circulant, Turner)| 2^21 = 2.1e6         | SEARCHED, zero
+ automorphism of order 21 (one fixed pt)   | 2^43 = 10^13| searchable with pruning
+ automorphism of order 14 (one fixed pt)   | 2^66 = 10^20| too large for brute force
+ automorphism of order  7 (one fixed pt)   | 2^129 = 10^39| too large for brute force
+ automorphism of order  6 (one fixed pt)   | 2^154 = 10^46| too large for brute force
+ automorphism of order  3 (one fixed pt)   | 2^301 = 10^91| too large for brute force
+ automorphism of order  2 (one fixed pt)   | 2^462 = 10^139| too large for brute force
+ no symmetry at all                     | ~10^219 up to iso | where Exoo's record graph lives
+
+OTHER STRUCTURED FAMILIES USED IN PRACTICE (not symmetry classes):
+  * block-circulant colourings: K_n split into blocks, each block circulant
+    (Exoo-Tatarevic used 101x101 circulant blocks; Wesley used block-circulant
+     for book Ramsey numbers).  Size depends on the block pattern.
+  * 'circulant plus a few extra vertices' - Kuznetsov notes many best known
+    bounds come from cyclic graphs with a small number of added vertices.
+  * one-vertex extensions of the known (5,5,42) catalogue - this is exactly
+    Michal Machura's Delta = 2 computation in machura-ramsey-shadow-formula.
+
+TURNER'S THEOREM STRENGTHENS OUR n = 43 RESULT
+  Turner (1967): every vertex-transitive graph of prime order is a circulant.
+  43 is prime, so at 43 points "vertex-transitive" and "circulant" are the same thing.
+  We searched all 2^21 circulants: zero.  Therefore NO vertex-transitive (5,5)
+  colouring on 43 points exists - a stronger statement than "no Cayley colouring".
+
+THE NEXT SEARCHABLE STEP
+  The first family not yet closed at n = 43 is "colourings invariant under an
+  automorphism of order 21" (one fixed point, two 21-cycles): 2^43 = 10^13 colourings.
+  That is out of reach by plain enumeration but within reach of the same backtracking
+  with pruning that handled D22 (which cut 8.6e9 to 2.4e7 nodes).  This is the obvious
+  next target.
+
+  After that the families grow fast: order 14 gives 2^66, order 7 gives 2^129.  Beyond
+  order 14 no exhaustive search is possible with any foreseeable hardware, and the
+  answer must come from counting arguments (the sieve) rather than from search.
