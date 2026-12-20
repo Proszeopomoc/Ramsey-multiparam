@@ -1,0 +1,45 @@
+STEP 3 — WHAT IS NEEDED TO GO FROM 57 TO 43, EXACTLY
+
+The sieve budget per vertex, for a (5,5)-colouring on n points with red degree r:
+    2*E(r) + 2*E(n-1-r) + 3*r*(n-1-r)  >=  (n-1)(n-2)
+where E(d) = our proved cap on the edges of a (4,5)-colouring on d points.
+
+  E(d)                      | sieve gives | what it means
+  13d/2  (degree bound)     | 58          | level 0, in Lean
+  13d/2 - 1 where 2|d, 3∤d  | 57          | level 2, in Lean now
+  0.97 * 13d/2              | 56          | need to cut 3% off the cap
+  0.95 * 13d/2              | 55          | need to cut 5% off the cap
+  0.93 * 13d/2              | 54          | need to cut 7% off the cap
+  0.90 * 13d/2              | 52          | need to cut 10% off the cap
+  0.88 * 13d/2              | 51          | need to cut 12% off the cap
+  0.85 * 13d/2              | 50          | need to cut 15% off the cap
+  0.83 * 13d/2              | 49          | need to cut 17% off the cap
+  0.80 * 13d/2              | 47          | need to cut 20% off the cap
+
+THE TARGET, STATED EXACTLY
+  To reach 43 we need E(d) <= 0.80 * 13d/2 = 5.2 d, i.e. average red degree
+  at most 10.4 in every (4,5)-colouring.
+  Measured truth at d = 24: mean degree 10.24, max edges 129 = 5.375 d.
+  So the TRUE value is 0.827 * 13d/2, which by the table gives 49, not 43.
+  => Even a PERFECT lemma for RT(d,K4,5) does NOT reach 43 through this sieve.
+     It reaches about 49.  Matching the published 46 needs the sieve itself to
+     be sharpened too (their 'excess' identity is stronger than our per-vertex
+     budget), and going below 46 is open for everyone.
+
+FEASIBILITY OF STEP 3
+  What is needed: an exact or near-exact value of the Ramsey-Turan number
+  RT(d, K4, 5) for d around 21..28, proved without a catalogue.
+  * d = 24 is the key case; the true value 129 is known only from the catalogue
+  * the asymptotic theory (Szemeredi, Bollobas-Erdos) does not apply at fixed
+    independence 4 and small d
+  * no exact small-case values of RT(d, K4, 5) appear in the literature we
+    checked
+  Honest assessment: this is a research problem of the same difficulty class as
+  the Ramsey bound itself. It is NOT a matter of more computation - we would be
+  proving something nobody has proved. Probability of success by us: low.
+
+WHAT IS REALISTIC FOR US
+  * level 3 (the K4 identities) in Lean -> 54. Bounded work, certain result.
+  * that is 57 -> 54, which is 3 points, and it is the honest next milestone.
+  * 54 -> 49 would need the exact RT values; 49 -> 46 needs a stronger sieve;
+    46 -> 43 is open for everyone, including McKay.

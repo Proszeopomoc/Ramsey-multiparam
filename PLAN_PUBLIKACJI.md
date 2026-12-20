@@ -42,6 +42,44 @@ Podajemy zmierzoną lukę: 156 wobec 129 przy d = 24.
 - że twierdzenie o bezpiecznych liczbach jest nowe — rdzeń jest u Dobsona i Morrisa;
 - że most graf–ciąg jest nasz — to standardowa postać macierzowa problemu Skolema.
 
+## Ocena kroku 3: czy mamy szansę zejść z 57 na 43
+
+Policzone w `results/krok3_ocena.txt`. Odpowiedź jest twarda i trzeba ją znać.
+
+**Ile trzeba urwać z pułapu E(d) na krawędzie kolorowania (4,5):**
+
+| E(d) | sito daje | ile trzeba urwać |
+|---|---|---|
+| 13d/2 | 58 | poziom 0, w Lean |
+| 13d/2 − 1 (d parzyste, 3∤d) | **57** | poziom 2, w Lean |
+| 0,93 · 13d/2 | 54 | 7% |
+| 0,85 · 13d/2 | 50 | 15% |
+| 0,83 · 13d/2 | 49 | 17% |
+| 0,80 · 13d/2 | 47 | 20% |
+
+**Najważniejsze, i to zmienia obraz:** prawdziwa wartość przy d = 24 to 129, czyli
+0,827 · 13d/2. Podstawiając ją do tabeli, dostajemy **49, a nie 43**.
+
+Czyli **nawet doskonały lemat o RT(d, K₄, 5) nie zejdzie naszym sitem do 43.**
+Zejdzie do około 49. Dorównanie opublikowanemu 46 wymagałoby dodatkowo zaostrzenia
+samego sita — ich tożsamość „nadmiaru” jest mocniejsza niż nasz budżet na wierzchołek —
+a zejście poniżej 46 jest otwarte dla wszystkich, łącznie z McKayem.
+
+**Wykonalność kroku 3.** Potrzebna jest dokładna albo prawie dokładna wartość liczby
+Ramseya–Turána RT(d, K₄, 5) dla d około 21–28, udowodniona bez katalogu. Przypadek
+d = 24 jest kluczowy, a jego prawdziwa wartość 129 jest znana **tylko z katalogu**.
+Asymptotyka Szemerédiego i Bollobása–Erdősa tu nie działa, a dokładnych małych wartości
+RT(d, K₄, 5) nie znaleźliśmy w sprawdzonej literaturze.
+
+Uczciwa ocena: to **problem badawczy tej samej klasy trudności co sama granica Ramseya**.
+To nie jest kwestia większych obliczeń — dowodzilibyśmy czegoś, czego nikt nie udowodnił.
+Szansa powodzenia u nas: niska.
+
+**Co jest realne.** Poziom 3, czyli tożsamości K4 w Lean, daje **54**. Praca ograniczona,
+wynik pewny, i to jest uczciwy następny kamień milowy: 57 → 54, czyli trzy punkty.
+Dalej: 54 → 49 wymaga dokładnych wartości RT, 49 → 46 wymaga mocniejszego sita,
+a 46 → 43 jest otwarte dla wszystkich.
+
 ## Gdzie to zgłosić
 
 Najuczciwsza forma to **krótki preprint na arXiv (math.CO)** plus repozytorium jako
