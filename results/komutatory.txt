@@ -1,0 +1,21 @@
+Komutatory (sekwencje przelaczen krawedzi przez zle grafy posrednie), analysis/komutatory.c
+glebokosc 5: wezlow 2.06e9, 75 s; glebokosc 6: wezlow 1.83e10, ok. 11 min
+koncowe sekwencje (liczba ruchow: ile):
+    136 2
+     72 3
+    640 4
+   1245 5
+   1059 6
+roznych grafow koncowych wg (liczba ruchow, wynik): {(2, 'katalog'): 30, (3, 'katalog'): 4, (4, 'katalog'): 25, (5, 'katalog'): 94, (6, 'katalog'): 134}
+NOWYCH grafow (5,5) na 42: 0
+
+WYNIK (obliczeniowy): katalog 656 grafow (5,5) na 42 wierzcholkach jest ZAMKNIETY na zmiany
+co najwyzej 6 krawedzi: kazdy graf (5,5) rozniacy sie od grafu z katalogu na <= 6 krawedziach
+(w tym samym etykietowaniu) sam jest w katalogu.
+Dlaczego przeszukanie jest pelne: jesli zbior zmian F daje czysty graf, to po kazdym czesciowym
+podzbiorze F' albo graf jest czysty (wtedy jest w katalogu - indukcja po |F|, a kazdy graf katalogu
+jest punktem startu), albo ma jednobarwna K5, ktora musi zawierac krawedz z F' i musi zostac zniszczona,
+wiec F \ F' zawiera krawedz tej K5 - program sprawdza wszystkie 10 krawedzi tej K5.
+Por. Lieby-McKay (niepubl., 2014, cyt. w arXiv:1703.08768): inne grafy nie maja wspolnego
+podgrafu 37-wierzcholkowego z katalogiem (zmiany skupione na <= 5 wierzcholkach). Tu: dowolne 6 krawedzi,
+rozrzucone nawet na 12 wierzcholkow.

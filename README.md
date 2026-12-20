@@ -250,3 +250,7 @@ Typ C (żaden graf krytyczny nie jest wierzchołkowo-przechodni) na pełnych kat
 ## 67. Graf jak kostka Rubika: ruchy na kolorowaniu
 
 `analysis/ruchy_kostki.py`, `results/ruchy_kostki.txt`. Każdy graf K42 ma tylko 2–8 „wolnych ruchów”, czyli zmian koloru jednej krawędzi bez tworzenia K5. Wszystkie 2040 takich ruchów wraca do katalogu 656, a 988 par klas łączy jeden ruch. Duży ruch (przełączenie Seidela przy wierzchołku) nigdy nie działa: 0 z 13 776.
+
+## 68. Komutatory: katalog K42 jest zamknięty na zmiany ≤ 6 krawędzi
+
+`analysis/komutatory.c`, `analysis/komutatory_check.py`, `results/komutatory.txt`. Przeszukano sekwencje 1–6 zmian koloru krawędzi od każdego z 328 grafów, z dowolnie złymi grafami pośrednimi i warunkiem, że każdy ruch trafia w powstałą K5. To 1,8·10¹⁰ węzłów; przeszukanie jest pełne (uzasadnienie w pliku wyników). Każdy końcowy graf (5,5) leży w katalogu 656. Wynik uzupełnia Lieby–McKay (2014, niepubl.): oni obejmują zmiany skupione na ≤ 5 wierzchołkach, a tu dowolne 6 krawędzi, nawet na 12 wierzchołkach.
