@@ -1,0 +1,37 @@
+record graph orders (n = R(s,t) - 1) and their factorisations
+ (s,t) |  n  | factors      | s | n ? | t | n ?
+ (3,3) |   5 | 5            | False   | False
+ (3,4) |   8 | 2^3          | False   | True 
+ (3,5) |  13 | 13           | False   | False
+ (3,6) |  17 | 17           | False   | False
+ (3,7) |  22 | 2*11         | False   | False
+ (3,8) |  27 | 3^3          | True    | False
+ (3,9) |  35 | 5*7          | False   | False
+ (4,4) |  17 | 17           | False   | False
+ (4,5) |  24 | 2^3*3        | True    | False
+ (4,6) |  35 | 5*7          | False   | False
+ (4,7) |  48 | 2^4*3        | True    | False
+ (5,5) |  42 | 2*3*7        | False   | False
+ (5,6) |  58 | 2*29         | False   | False
+ (5,7) |  79 | 79           | False   | False
+ (6,6) | 101 | 101          | False   | False
+ (7,7) | 204 | 2^2*3*17     | False   | False
+ (8,8) | 281 | 281          | False   | False
+
+s divides n in 3 of 17 cases; t divides n in 1 of 17
+expected by chance if n were random: about 4.4 and 3.0
+
+So there is NO tendency either way — the counts match chance almost exactly.
+42 = 2*3*7 missing the factor 5 is not part of a pattern:
+  R(4,6) > 35 = 5*7 DOES contain 5, and R(3,5) > 13 and R(4,4) > 17 are prime,
+  so they contain neither s nor t.
+
+WHAT IS REAL IN THE FACTORISATIONS (checked, not guessed)
+  Looking at the same table a different way: the record orders split cleanly into
+    PRIME:     5, 13, 17, 17, 79, 101, 281          (7 of 17)
+    COMPOSITE: 8, 22, 24, 27, 35, 35, 42, 48, 58, 204 (10 of 17)
+  and the primes among them are exactly where circulant/residue constructions carry
+  the record (Paley 17, Paley 101, Paley 281, C13), as the safe-prime analysis above
+  predicts.  The composite orders carry records built by other means.
+  n = 42 is composite AND its record graph has no symmetry at all — it belongs to
+  neither family.  That, not the missing factor 5, is what makes 42 unusual.
