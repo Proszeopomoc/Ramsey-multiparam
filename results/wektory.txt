@@ -1,0 +1,31 @@
+1. SPECTRAL K5-FREE BOUND ALONE (Motzkin-Straus / Nikiforov)
+   A K5-free graph has lmax <= sqrt(1.5 m), and always lmax >= 2m/n.
+   Together: m <= 0.375 n^2, and the same for the complement, so m + m' <= 0.75 n^2.
+   But m + m' = n(n-1)/2 < 0.5 n^2 always.  The condition is NEVER violated:
+   the spectral bound alone excludes NO n.  It must be combined with counting.
+
+2. SPECTRAL BOUND ON TRIANGLES, combined with counting
+   For reals with sum l = 0 and sum l^2 = 2m, one has
+       sum l^3 <= (2m)^{3/2} (n-2)/sqrt(n(n-1)),  and 6T = sum l^3.
+   Compare with what our counting already gives.
+   real (5,5,42) graph: n=42, m=425, red triangles T=1312
+     spectral upper bound on T: 3981   (actual 1312) -> slack 2669
+     our counting bound (every red edge in <= 13 red triangles): T <= 1841
+     check: sum l^3 = 7872 = 6T = 7872
+
+   So at n = 42 the spectral bound allows T up to about 3981 while counting allows 1841.
+   The spectral bound is the WEAKER of the two here.
+
+3. WHERE SPECTRA DO CUT: the two-distance dimension, which we already use
+   (a (5,5,42) graph needs 40 of the 41 available dimensions - section 20).
+   That is a positive-semidefiniteness statement, i.e. exactly 'vectors and scalars',
+   and it is the one spectral fact in this repo that separates real graphs from
+   random ones at all.
+
+VERDICT
+  Vectors and scalars do give provable inequalities, and they are Lean-friendly
+  (a Gram matrix being PSD is a finite determinant condition).  But every spectral
+  inequality we tested is weaker than the counting inequalities we already have.
+  The modern method that does beat counting - semidefinite programming / flag
+  algebras - is exactly 'vectors and scalars' done at scale, and that is where a
+  stronger sieve would have to come from.

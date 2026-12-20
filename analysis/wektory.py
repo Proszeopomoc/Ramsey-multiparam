@@ -1,0 +1,43 @@
+# Vectors and scalars: the eigenvalues are the scalars.  Which spectral inequalities
+# actually cut, once combined with our counting?
+import numpy as np, networkx as nx
+from math import comb, sqrt
+out=[]
+def say(x): print(x,flush=True); out.append(x)
+say("1. SPECTRAL K5-FREE BOUND ALONE (Motzkin-Straus / Nikiforov)")
+say("   A K5-free graph has lmax <= sqrt(1.5 m), and always lmax >= 2m/n.")
+say("   Together: m <= 0.375 n^2, and the same for the complement, so m + m' <= 0.75 n^2.")
+say("   But m + m' = n(n-1)/2 < 0.5 n^2 always.  The condition is NEVER violated:")
+say("   the spectral bound alone excludes NO n.  It must be combined with counting.")
+say("")
+say("2. SPECTRAL BOUND ON TRIANGLES, combined with counting")
+say("   For reals with sum l = 0 and sum l^2 = 2m, one has")
+say("       sum l^3 <= (2m)^{3/2} (n-2)/sqrt(n(n-1)),  and 6T = sum l^3.")
+say("   Compare with what our counting already gives.")
+def spec_T(n,m): return (2*m)**1.5*(n-2)/sqrt(n*(n-1))/6
+L=open('data/r55_42some.g6').read().split()
+G=nx.from_graph6_bytes(L[0].encode()); n=42; m=G.number_of_edges()
+T=sum(nx.triangles(G).values())//3
+ev=np.linalg.eigvalsh(nx.to_numpy_array(G))
+say(f"   real (5,5,42) graph: n=42, m={m}, red triangles T={T}")
+say(f"     spectral upper bound on T: {spec_T(42,m):.0f}   (actual {T}) -> slack {spec_T(42,m)-T:.0f}")
+say(f"     our counting bound (every red edge in <= 13 red triangles): T <= {13*m//3}")
+say(f"     check: sum l^3 = {ev.dot(ev).dot(1) if False else (ev**3).sum():.0f} = 6T = {6*T}")
+say("")
+say("   So at n = 42 the spectral bound allows T up to about %.0f while counting allows %d."%(spec_T(42,m),13*m//3))
+say("   The spectral bound is the WEAKER of the two here.")
+say("")
+say("3. WHERE SPECTRA DO CUT: the two-distance dimension, which we already use")
+say("   (a (5,5,42) graph needs 40 of the 41 available dimensions - section 20).")
+say("   That is a positive-semidefiniteness statement, i.e. exactly 'vectors and scalars',")
+say("   and it is the one spectral fact in this repo that separates real graphs from")
+say("   random ones at all.")
+say("")
+say("VERDICT")
+say("  Vectors and scalars do give provable inequalities, and they are Lean-friendly")
+say("  (a Gram matrix being PSD is a finite determinant condition).  But every spectral")
+say("  inequality we tested is weaker than the counting inequalities we already have.")
+say("  The modern method that does beat counting - semidefinite programming / flag")
+say("  algebras - is exactly 'vectors and scalars' done at scale, and that is where a")
+say("  stronger sieve would have to come from.")
+open('results/wektory.txt','w').write("\n".join(out)+"\n")
