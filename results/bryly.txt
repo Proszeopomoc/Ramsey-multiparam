@@ -1,0 +1,34 @@
+Building from regular solids like blocks: corners, then edge midpoints, face centres,
+nested copies.  Each pair coloured by its distance class; all 2^k splits searched.
+
+point set                            n   classes   best colouring
+czworoscian (tetrahedron)            4      1      R(2,5) > 4
+osmioscian (octahedron)              6      2      R(3,4) > 6
+szescian (cube)                      8      3      R(3,5) > 8
+szescian + srodek                    9      4      R(3,6) > 9
+czworoscian + srodki krawedzi       10      4      R(5,3) > 10
+dwudziestoscian (icosahedron)       12      3      R(4,4) > 12
+szescian + osmioscian               14      6      R(3,6) > 14
+szescian + osmioscian + srodek      15      7      R(4,6) > 15
+szescian + mniejszy szescian        16     10      R(3,6) > 16
+osmioscian + srodki krawedzi        18      6      R(4,5) > 18
+dwunastoscian (dodecahedron)        20      5      R(5,5) > 20
+szescian + srodki krawedzi          20      8      R(5,5) > 20
+szescian + sr. krawedzi + srodek    21      9      R(5,5) > 21
+dwudziestoscian + dwunastoscian     32     19      R(5,6) > 32
+dwudziestoscian + srodki krawedzi   42     13      R(6,6) > 42
+
+KEY OBSERVATION
+  Few distance classes is what matters, not the number of points.
+  The dodecahedron reaches R(5,5) > 20 with only 5 distance classes, while the
+  3x3x3 grid needs 9 classes for R(5,5) > 27 and the 6x6 grid 19 classes for 36.
+  Classes per point: dodecahedron 0.25, icosahedron 0.25, 6x6 grid 0.53.
+  Solids are far more efficient per class, but they stop growing: there are only
+  5 regular solids, and subdividing multiplies the distance classes faster than
+  the points (icosahedron + edge midpoints: 42 points but already 13 classes,
+  and it only reaches R(6,6) > 42, not R(5,5) > 42).
+
+CONCLUSION
+  Building from solids beats grids per distance class but cannot reach the R(5,5)
+  record of 42.  Best from a solid: R(5,5) > 21; best from a grid: R(5,5) > 36;
+  best from residues mod p: R(5,5) > 37; record (Exoo, no symmetry at all): 42.
