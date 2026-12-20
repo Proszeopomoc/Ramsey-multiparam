@@ -1,0 +1,41 @@
+(3,6) n=14: cyrkulantow 6  np. czerwone odl.: 2 3
+(3,6) n=15: cyrkulantow 0
+(3,6) n=16: cyrkulantow 4  np. czerwone odl.: 1 3 8
+(3,6) n=17: cyrkulantow 0
+(3,7) n=18: cyrkulantow 9  np. czerwone odl.: 2 3
+(3,7) n=19: cyrkulantow 9  np. czerwone odl.: 3 4 5
+(3,7) n=20: cyrkulantow 9  np. czerwone odl.: 3 4 5
+(3,7) n=21: cyrkulantow 9  np. czerwone odl.: 3 4 5
+(3,7) n=22: cyrkulantow 0
+(3,8) n=22: cyrkulantow 15  np. czerwone odl.: 3 4 5
+(3,8) n=23: cyrkulantow 11  np. czerwone odl.: 2 5 6
+(3,8) n=24: cyrkulantow 10  np. czerwone odl.: 2 5 6
+(3,8) n=25: cyrkulantow 0
+(3,8) n=26: cyrkulantow 6  np. czerwone odl.: 4 5 7 13
+(3,8) n=27: cyrkulantow 0
+(4,6) n=28: cyrkulantow 21  np. czerwone odl.: 1 2 4 8 9
+(4,6) n=29: cyrkulantow 21  np. czerwone odl.: 2 4 5 8 9 10
+(4,6) n=30: cyrkulantow 12  np. czerwone odl.: 2 4 5 8 9 10
+(4,6) n=31: cyrkulantow 15  np. czerwone odl.: 3 5 9 10 11 13
+(4,6) n=32: cyrkulantow 0
+(4,6) n=33: cyrkulantow 10  np. czerwone odl.: 2 3 4 8 11 13
+(4,6) n=34: cyrkulantow 0
+(4,6) n=35: cyrkulantow 0
+
+LUKA SYMETRII (najlepszy cyrkulant vs najlepszy znany graf), pelne przeszukanie cyrkulantow:
+ (s,t) | graf krytyczny/rekord n | najlepszy cyrkulant n | luka
+ (3,3) |  5 |  5 | 0
+ (3,4) |  8 |  8 | 0
+ (3,5) | 13 | 13 | 0
+ (3,6) | 17 | 16 | 1   (17 pierwsze => wierzch.-przechodni = cyrkulant (Turner); 0 z 7 grafow VT)
+ (3,7) | 22 | 21 | 1   (pelna lista 191 grafow: 0 wierzcholkowo-przechodnich => brak Cayleya na 22)
+ (3,8) | 27 | 26 | 1   (cyrkulanty; inne grupy rzedu 27 nie sprawdzone)
+ (3,9) | 35 | 35 | 0
+ (4,4) | 17 | 17 | 0
+ (4,5) | 24 | 24 | 0
+ (4,6) | 35 (rekord, R nieznane) | 33 | >= 2 wzgledem rekordu
+ (5,5) | 42 | 41 | 1   (wszystkie grupy 42..45: brak, wczesniej w repo)
+KOREKTA: wczesniejsza hipoteza H1 ("gamma = 0 wszedzie poza (5,5)") jest FALSZYWA -
+  tabela w luka_symetrii.txt pomijala (3,6), (3,7), (3,8). (5,5) NIE jest jedynym przypadkiem z luka.
+  Literatura: brak ciasnych cyrkulantow "w ogolnosci" jest znany (Harborth-Krause 2003, cyrkulantowe
+  liczby Ramseya; Wesley arXiv:2509.03784); tu policzone samodzielnie.

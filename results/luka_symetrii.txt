@@ -33,3 +33,6 @@ THE HYPOTHESIS THIS SUGGESTS (stated so it can be attacked)
        prime (13, 17, 37, 101, 109, 281, 373 - none is a safe prime), and with
        our safe-prime theorem.  This one is formalisable in Lean in the direction
        we already proved (safe prime => only the trivial multiplier group).
+
+KOREKTA (20 XII 2026, results/luka_cyrkulant.txt): H1 jest falszywa. Luka 1 wystepuje tez dla
+(3,6), (3,7) (pelne katalogi: brak grafu wierzcholkowo-przechodniego) i (3,8) (cyrkulanty).

@@ -240,4 +240,9 @@ Wskazówka (hipoteza robocza) dla (6,6): graf na 102 = 2·51 z inwolucją bez pu
 
 ## 65. Typowanie przypadków: kryształ / mieszany / tylko asymetryczny
 
-`analysis/typy_przypadkow.py`, `results/typy_przypadkow.txt`. A (kryształ): (3,3),(3,4),(3,5),(3,9),(4,4). B (mieszany): (3,6),(3,7),(4,5),(4,6). C (bez żadnego grafu Cayleya): tylko (5,5). Typ nie rośnie monotonicznie — (3,9) wraca do A. „Pierwszy ⇔ |Aut|=1” nie jest prawem ogólnym (kontrprzykład w (3,6)).
+`analysis/typy_przypadkow.py`, `results/typy_przypadkow.txt`. A (kryształ): (3,3),(3,4),(3,5),(3,9),(4,4). B (mieszany): (3,6),(3,7),(4,5),(4,6). C (bez żadnego grafu Cayleya): tylko (5,5). **KOREKTA w §66: (3,6) i (3,7) też nie mają żadnego grafu krytycznego wierzchołkowo-przechodniego — należą do C, nie do B.** Typ nie rośnie monotonicznie — (3,9) wraca do A. „Pierwszy ⇔ |Aut|=1” nie jest prawem ogólnym (kontrprzykład w (3,6)).
+
+## 66. Luka symetrii — korekta: (5,5) nie jest wyjątkiem
+
+`analysis/luka_cyrkulant.c`, `results/luka_cyrkulant.txt`. Pełne przeszukanie cyrkulantów: luka 0 dla (3,3),(3,4),(3,5),(3,9),(4,4),(4,5); **luka 1 dla (3,6), (3,7), (3,8) i (5,5)**; dla (4,6) najlepszy cyrkulant ma 33, rekord 35. Dawna hipoteza H1 („γ=0 poza (5,5)”) jest fałszywa — tabela pomijała te przypadki. Brak ciasnych cyrkulantów w ogólności jest znany (Harborth–Krause 2003); tu policzone samodzielnie.
+Typ C (żaden graf krytyczny nie jest wierzchołkowo-przechodni) na pełnych katalogach: (3,6), (3,7), (5,5).
