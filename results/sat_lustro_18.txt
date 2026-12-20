@@ -1,0 +1,1 @@
+n=18 s=4: zmiennych 81, klauzul 3096, kodowanie 0s

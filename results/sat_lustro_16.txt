@@ -1,0 +1,3 @@
+n=16 s=4: zmiennych 64, klauzul 1848, kodowanie 0s
+wynik: ZNALEZIONO [0s]
+niezalezna kontrola: czerwona K4: False  niebieska K4: False

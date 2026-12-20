@@ -1,0 +1,8 @@
+SAT z wymuszonym lustrem (inwolucja bez punktow stalych v -> v+n/2), pelne kodowanie wszystkich K_s.
+  n=16, (4,4):  ZNALEZIONO od razu (kontrola niezalezna: brak K4 w obu kolorach)  -> kod dziala
+  n=18, (4,4):  brak odpowiedzi w 200 s (powinno byc NIEMOZLIWE, bo R(4,4)=18) - dowody niemozliwosci sa dla SAT trudne
+  n=42, (5,5):  441 zmiennych, 850 668 klauzul, stopnie 19..22: BRAK wyniku w 25 min
+Wniosek: kalibracja przy 42 NIE przeszla w tym czasie. Ten sam solver przy 102 = 2*51
+  (ok. 2600 zmiennych, ~10^9 klauzul K6) jest poza zasiegiem. Lustro samo nie wystarcza;
+  trzeba wiecej struktury (np. ksztalt jednego z 6 szkieletow 21-wierzcholkowych) albo innej metody
+  (lokalne przeszukiwanie, jak u Exoo).

@@ -219,3 +219,7 @@ Paley 101 → 102: niemożliwe (dołożenie 1 wierzchołka, wymiana 1–2). Kali
 `analysis/symetrie_k42.py`, `analysis/iloraz21.py`, wyniki w `results/`. Z 328 grafów (po jednym z pary dopełniającej): 212 ma |Aut|=1 i są dokładnie tymi z nierozkładalnym wielomianem; 116 ma |Aut|=2 i rozkładalny wielomian 21×21.
 Symetria to zawsze inwolucja bez punktów stałych (42 = 21 par), A=[[B,C],[C,B]], wielomian = char(B+C)·char(B−C) — sprawdzone dla wszystkich 116. Wszystkie 116 pochodzą z zaledwie 6 szkieletów 21-wierzchołkowych.
 Wskazówka (hipoteza robocza) dla (6,6): graf na 102 = 2·51 z inwolucją bez punktów stałych.
+
+## 62. Kalibracja: SAT z lustrem
+
+`analysis/sat_lustro.py`, `results/sat_lustro_ocena.txt`. Kod poprawny (n=16 dla (4,4) znaleziony od razu). Przy 42 = 2·21 dla (5,5) solver nie znalazł grafu w 25 min, więc wersja dla 102 = 2·51 jest na razie poza zasięgiem — lustro samo nie wystarcza, potrzeba więcej struktury.

@@ -1,0 +1,2 @@
+n=42 s=5: zmiennych 441, klauzul 850668, kodowanie 5s
+exit 124
