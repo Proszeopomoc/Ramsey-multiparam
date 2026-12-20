@@ -130,3 +130,12 @@ incomplete), not theorems. Literature not yet checked.
    R(6,8) ≤ 216, R(6,9) ≤ 267 (conditional statements, not theorems).
    Ratio assumed/ceiling: 0.84, 0.75, 0.86, 0.64, 0.62, 0.69 — the lower bounds
    for R(6,7) and R(6,8) sit unusually far below what counting allows.
+11. **Primes and rays** (`c/reszty.c`, `results/reszty.txt`). The "rays from the
+   centre" visible in circular drawings of Ramsey graphs are residue classes: a
+   circulant/Cayley graph on Z_p joins i,j when i−j lies in a union of cosets of
+   a multiplicative subgroup mod p — the same classes that make the arms of a
+   prime plate. Scanning primes p ≤ 113 and subgroup indices 2..6 reproduces
+   **R(3,5) > 13, R(4,4) > 17 and R(6,6) > 101 exactly at the official record**
+   (Paley graphs), but only R(5,5) > 37, short of Exoo's 42. So the (5,5) family
+   is precisely where the prime-ray constructions stop being optimal — consistent
+   with §6 (no critical (5,5,42) graph has any symmetry at all).
