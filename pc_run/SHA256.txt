@@ -1,0 +1,1 @@
+46dae4d57dca179c89c9bc2cb669042d0eb1d1682caba541fb05f430baef5f6f  silnik.exe (z analysis/silnik_st.c, zig cc -O3 -s -target x86_64-windows-gnu)
