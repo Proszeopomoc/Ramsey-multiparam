@@ -30,3 +30,22 @@ Numerical check: zeros of walk-difference sequences w_uv(k) - w_uw(k)
   (5,5,42)   (0, 1, 2): zeros 1, sign changes 1 in 24 terms
   (5,5,42)   (0, 2, 3): zeros 1, sign changes 1 in 24 terms
   (5,5,42)   (1, 3, 5): zeros 1, sign changes 1 in 24 terms
+
+PRIORITY CHECK (searched 20 Dec 2026)
+  The bridge is not new — it is the standard FORM of the Skolem problem.
+  * The Skolem problem is routinely written in matrix form a_n = u^T M^n v, and that
+    expression is exactly a (weighted) walk count in the graph of M.  Any LRS can be
+    put in this form and conversely, so the two formulations are equivalent
+    (see e.g. arXiv:1401.6249, Section "Skolem's Problem in Matrix Form";
+    arXiv:2404.15053, "generalized moment membership problem for matrices, a
+    formulation equivalent to Skolem's problem").
+  * Our observation that a symmetric matrix gives only easy instances is also known
+    and published: arXiv:2404.15053 proves the moment problem DECIDABLE for
+    "orthogonal, unitary and real eigenvalue matrices", and deduces that positivity is
+    decidable for LRS "whose characteristic polynomial has a unique dominant root, or
+    only real roots".  An adjacency matrix is symmetric, hence real-eigenvalue, hence
+    exactly the decidable case.
+  So: nobody needed to "carry graphs over to Skolem" — the matrix form IS the problem,
+  and the symmetric case was already settled as the easy one.  We claim nothing here.
+  What this check buys us is a clean reason to stop: the route is closed by a published
+  theorem, so no further effort should go into it.
