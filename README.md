@@ -268,3 +268,7 @@ Typ C (żaden graf krytyczny nie jest wierzchołkowo-przechodni) na pełnych kat
 `analysis/wymiana_wierzcholka.py`, `results/wymiana_55.txt`, `results/wymiana_37.txt`, `analysis/delta_male.py`, `results/delta_male.txt`.
 (5,5): po dodaniu ruchu wierzchołkowego 4 wyspy łączą się w **jedną**; 15 281 dobudowań, 0 nowych grafów. (3,7), choć ma pełny katalog, nadal ma 6 wysp. Spójność (5,5) wynika częściowo ze sposobu, w jaki zbudowano katalog (ruchy wierzchołkowe), więc przykład (3,7) to ostrzeżenie: pełny katalog może mieć wyspy nieosiągalne tymi ruchami.
 Dokładne Δ: (3,3)=2, (3,4)=1, (3,5)=4, (4,4)=12, (3,6)=3, (3,7)=2, (3,9)=8. Trzy wartości różnią się od tabeli w starym repo.
+
+## 72. Wyspy — formalna definicja
+
+`WYSPY_DEFINICJA.md`. Odległość krawędziowa (edycyjna) jest metryką na 𝓡(s,t,n). Wyspy przy promieniu r to klasy relacji równoważności „połączone ciągiem kroków ≤ r”, czyli składowe grafu progowego; razem tworzą kanoniczny dendrogram. Niezmiennik r* to promień, przy którym rodzina staje się jedną wyspą. Ruch wierzchołkowy odpowiada wspólnej „karcie” w sensie rekonstrukcji Ulama. Znane wartości: r*(3,6,17)=1, r*(3,7,22) ≥ 7.
