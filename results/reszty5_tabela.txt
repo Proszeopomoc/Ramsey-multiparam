@@ -1,0 +1,13 @@
+Residue-class (generalised Paley) colourings mod p, p < 181 scanned, subgroup index 2..12.
+Best p with no red K5 and no blue K_t, i.e. R(5,t) > p.
+
+ t | residue best | official lower | gap
+ 1 | R(5,1) >    0 |     1 | 0
+ 2 | R(5,2) >    4 |     5 | 0
+ 3 | R(5,3) >    5 |    14 | 8
+ 4 | R(5,4) >   17 |    25 | 7
+ 5 | R(5,5) >   37 |    43 | 5
+ 6 | R(5,6) >   37 |    59 | 21
+ 7 | R(5,7) >   37 |    80 | 42
+ 8 | R(5,8) >   43 |   101 | 57
+ 9 | R(5,9) >   73 |   133 | 59
