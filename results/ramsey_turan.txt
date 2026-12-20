@@ -1,0 +1,36 @@
+THE MISSING LEMMA HAS A NAME
+
+  RT(n, H, m) = the maximum number of edges in an n-vertex H-free graph whose
+  independence number is less than m.  Introduced by Sos (1969), studied since
+  by Erdos, Szemeredi, Bollobas and many others.
+
+  Our quantity: the maximum edges of a (4,5)-colouring on d points is exactly
+      RT(d, K4, 5)
+  - a K4-free graph with independence number at most 4.
+
+  d  | our Lean cap | true value          | gap
+  24 |   156        | 129 (catalogue)     | 27
+
+WHAT IS KNOWN ABOUT RT(n, K4, m)
+  Asymptotically the problem is solved: Szemeredi (1972) proved that a K4-free
+  graph with independence number o(n) has at most (1/8 + o(1)) n^2 edges - the
+  first published use of the Regularity Lemma - and Bollobas and Erdos (1976)
+  matched it with a geometric construction on a high-dimensional sphere.
+  Csaba (2025) reproved the bound without the Regularity Lemma.
+  Balogh, Chen, McCourt and Murley (2023) treat exactly the regime of SMALL
+  independence numbers, which is ours.
+
+  The asymptotic bound n^2/8 at d = 24 gives 72 - far BELOW the true 129.
+  That is because 1/8 is the limit for independence o(n), while ours is the
+  fixed constant 4, a much weaker restriction at small n.  So the asymptotic
+  theory does not apply here; what we need is an EXACT small-case value.
+
+STATUS OF THE THREE STEPS
+  1. formalise an upper bound in Lean  - DONE for 57, in this repo
+  2. feed the sieve with a better cap  - mechanical, once step 3 exists
+  3. prove RT(d, K4, 5) <= something near the truth, without a catalogue
+     -> this is the whole thing.  Steps 1 and 2 follow from it.
+
+  So it is ONE step, not three - and it is a named open small-case problem in
+  Ramsey-Turan theory, not an unmapped wilderness.  That is a much better
+  position than 'somewhere an inequality is missing'.
