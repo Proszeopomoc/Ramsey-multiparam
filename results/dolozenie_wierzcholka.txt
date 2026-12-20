@@ -1,0 +1,4 @@
+Paley 5 (3,3) kontrola, R=6: n=5 -> 6  czerwonych K2: 5  niebieskich K2: 5  NIEMOZLIWE (SAT: UNSAT)   [0.0s]
+Paley 17 (4,4) kontrola, R=18: n=17 -> 18  czerwonych K3: 68  niebieskich K3: 68  NIEMOZLIWE (SAT: UNSAT)   [0.0s]
+cyrkulant 41 (5,5) -> 42: n=41 -> 42  czerwonych K4: 1025  niebieskich K4: 1025  NIEMOZLIWE (SAT: UNSAT)   [0.0s]
+Paley 101 (6,6) -> 102: n=101 -> 102  czerwonych K5: 36360  niebieskich K5: 36360  NIEMOZLIWE (SAT: UNSAT)   [0.3s]

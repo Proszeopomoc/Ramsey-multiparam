@@ -208,3 +208,8 @@ Graf Exoo ma nierozkładalny wielomian charakterystyczny, więc nie jest sumą a
 Rodzina symetryczna (nigdy pierwsza): C5, C13, Paley17, (3,4)/8, (3,6)/17, (3,9)/35, (4,4)/16 — także rekord R(6,6)>101 (Paley 101).
 Rodzina pierwsza (większość): (3,7)/22 57/191, (4,5)/24 343/400 (próbka), (4,6)/35 21/37, (5,5)/42 212/328.
 Hipoteza (oznaczona, nie wynik): jeśli (6,6) zachowuje się jak (5,5), graf krytyczny (6,6) leży powyżej Paleya 101 i jest „pierwszy”.
+
+## 60. Test: dołożenie wierzchołka do rekordu symetrycznego
+
+`analysis/dolozenie_wierzcholka.py`, `analysis/wymiana_wierzcholkow.py` (SAT, CaDiCaL), wyniki w `results/`.
+Paley 101 → 102: niemożliwe (dołożenie 1 wierzchołka, wymiana 1–2). Kalibracja: cyrkulant 41 → 42 też niemożliwe, nawet przy wymianie do 9 wierzchołków — a graf na 42 istnieje. Metoda jest więc za słaba, by cokolwiek orzec o R(6,6); grafy K42 leżą daleko od cyrkulantu 41.

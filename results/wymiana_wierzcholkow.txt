@@ -1,0 +1,51 @@
+cyrk41: usun 1 [0], dodaj 2 -> 42 wierzch.  klauzul 5980: NIEMOZLIWE  [0.0s]
+cyrk41: usun 1 [8], dodaj 2 -> 42 wierzch.  klauzul 5980: NIEMOZLIWE  [0.0s]
+cyrk41: usun 1 [36], dodaj 2 -> 42 wierzch.  klauzul 5980: NIEMOZLIWE  [0.0s]
+cyrk41: usun 1 [4], dodaj 2 -> 42 wierzch.  klauzul 5980: NIEMOZLIWE  [0.0s]
+cyrk41: usun 2 [0, 1], dodaj 3 -> 42 wierzch.  klauzul 12081: NIEMOZLIWE  [0.0s]
+cyrk41: usun 2 [7, 16], dodaj 3 -> 42 wierzch.  klauzul 12081: NIEMOZLIWE  [0.0s]
+cyrk41: usun 2 [28, 31], dodaj 3 -> 42 wierzch.  klauzul 12060: NIEMOZLIWE  [0.0s]
+cyrk41: usun 2 [24, 30], dodaj 3 -> 42 wierzch.  klauzul 12084: NIEMOZLIWE  [0.0s]
+cyrk41: usun 3 [0, 1, 2], dodaj 4 -> 42 wierzch.  klauzul 20600: NIEMOZLIWE  [0.1s]
+cyrk41: usun 3 [6, 13, 31], dodaj 4 -> 42 wierzch.  klauzul 20544: NIEMOZLIWE  [0.0s]
+cyrk41: usun 3 [1, 24, 27], dodaj 4 -> 42 wierzch.  klauzul 20512: NIEMOZLIWE  [0.0s]
+cyrk41: usun 3 [0, 28, 38], dodaj 4 -> 42 wierzch.  klauzul 20558: NIEMOZLIWE  [0.0s]
+cyrk41: usun 4 [0, 1, 2, 3], dodaj 5 -> 42 wierzch.  klauzul 31762: NIEMOZLIWE  [0.1s]
+cyrk41: usun 4 [6, 14, 17, 37], dodaj 5 -> 42 wierzch.  klauzul 31537: NIEMOZLIWE  [0.1s]
+cyrk41: usun 4 [0, 1, 20, 34], dodaj 5 -> 42 wierzch.  klauzul 31647: NIEMOZLIWE  [0.1s]
+cyrk41: usun 4 [1, 13, 24, 27], dodaj 5 -> 42 wierzch.  klauzul 31527: NIEMOZLIWE  [0.1s]
+cyrk41: usun 5 [0, 1, 2, 3, 4], dodaj 6 -> 42 wierzch.  klauzul 45798: NIEMOZLIWE  [0.3s]
+cyrk41: usun 5 [14, 28, 31, 33, 35], dodaj 6 -> 42 wierzch.  klauzul 45540: NIEMOZLIWE  [0.3s]
+cyrk41: usun 5 [1, 14, 18, 22, 29], dodaj 6 -> 42 wierzch.  klauzul 45567: NIEMOZLIWE  [0.2s]
+cyrk41: usun 5 [6, 11, 26, 35, 40], dodaj 6 -> 42 wierzch.  klauzul 45528: NIEMOZLIWE  [0.3s]
+cyrk41: usun 6 [0, 1, 2, 3, 4, 5], dodaj 7 -> 42 wierzch.  klauzul 62972: NIEMOZLIWE  [0.6s]
+cyrk41: usun 6 [7, 18, 21, 27, 32, 37], dodaj 7 -> 42 wierzch.  klauzul 62391: NIEMOZLIWE  [0.7s]
+cyrk41: usun 6 [12, 18, 19, 31, 32, 37], dodaj 7 -> 42 wierzch.  klauzul 62755: NIEMOZLIWE  [0.7s]
+cyrk41: usun 6 [2, 15, 25, 30, 37, 40], dodaj 7 -> 42 wierzch.  klauzul 62468: NIEMOZLIWE  [1.0s]
+cyrk41: usun 7 [0, 1, 2, 3, 4, 5, 6], dodaj 8 -> 42 wierzch.  klauzul 83360: NIEMOZLIWE  [1.5s]
+cyrk41: usun 7 [5, 11, 23, 26, 28, 35, 38], dodaj 8 -> 42 wierzch.  klauzul 81960: NIEMOZLIWE  [1.6s]
+cyrk41: usun 7 [6, 10, 23, 25, 31, 32, 33], dodaj 8 -> 42 wierzch.  klauzul 82704: NIEMOZLIWE  [1.9s]
+cyrk41: usun 7 [1, 2, 10, 19, 25, 30, 35], dodaj 8 -> 42 wierzch.  klauzul 82176: NIEMOZLIWE  [1.3s]
+cyrk41: usun 8 [0, 1, 2, 3, 4, 5, 6, 7], dodaj 9 -> 42 wierzch.  klauzul 107100: NIEMOZLIWE  [14.3s]
+cyrk41: usun 8 [0, 12, 14, 25, 32, 34, 35, 39], dodaj 9 -> 42 wierzch.  klauzul 105723: NIEMOZLIWE  [4.4s]
+cyrk41: usun 8 [0, 17, 22, 24, 29, 32, 36, 39], dodaj 9 -> 42 wierzch.  klauzul 105435: NIEMOZLIWE  [9.1s]
+cyrk41: usun 8 [3, 8, 13, 27, 30, 32, 33, 35], dodaj 9 -> 42 wierzch.  klauzul 105363: NIEMOZLIWE  [3.8s]
+cyrk41: usun 9 [0, 1, 2, 3, 4, 5, 6, 7, 8], dodaj 10 -> 42 wierzch.  klauzul 134344: NIEMOZLIWE  [134.9s]
+cyrk41: usun 9 [12, 22, 23, 26, 31, 32, 35, 36, 38], dodaj 10 -> 42 wierzch.  klauzul 132824: NIEMOZLIWE  [16.4s]
+cyrk41: usun 9 [0, 1, 11, 14, 21, 22, 29, 34, 38], dodaj 10 -> 42 wierzch.  klauzul 131814: NIEMOZLIWE  [14.9s]
+cyrk41: usun 9 [2, 4, 5, 11, 16, 35, 37, 39, 40], dodaj 10 -> 42 wierzch.  klauzul 132314: NIEMOZLIWE  [13.8s]
+
+[exited with code 144]
+Paley101: usun 1 [0], dodaj 2 -> 102 wierzch.  klauzul 240090: NIEMOZLIWE  [1.0s]
+Paley101: usun 2 [0, 1], dodaj 3 -> 102 wierzch.  klauzul 528344: NIEMOZLIWE  [2.5s]
+
+WNIOSEK (kalibracja przed interpretacja):
+- Dolozenie 1 wierzcholka: Paley5->6, Paley17->18 niemozliwe (zgodne z R(3,3)=6, R(4,4)=18).
+- Cyrkulant 41 -> 42: niemozliwe nawet po usunieciu do 9 wierzcholkow i dodaniu 10 nowych
+  (4 zbiory usunietych na kazde d, krawedzie nowych dowolne, SAT). A graf (5,5) na 42 ISTNIEJE.
+  Wiec grafy K42 sa "daleko" od cyrkulantu 41: zaden nie zawiera cyrkulantu 41 bez <=9
+  wierzcholkow (dla sprawdzonych zbiorow).
+- Paley 101 -> 102: niemozliwe dla wymiany 0, 1, 2 wierzcholkow.
+- Interpretacja: ta droga ("napraw symetryczny rekord") zawodzi przy (5,5), gdzie prawda jest znana,
+  wiec jej porazka przy (6,6) NIC nie mowi o R(6,6). Graf (6,6) na 102, jesli istnieje,
+  tak jak Exoo 42 musi byc zbudowany inaczej niz z Paleya 101.
