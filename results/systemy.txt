@@ -1,0 +1,12 @@
+Red triangles forced in a (4,5)-colouring of 28 vertices with 182 edges: 28*26/3
+  base 10: 242.66666666...  (repeats)   integer? False
+  base 60: 4;2.40  (terminates)   integer? False
+  base 30: 8;2.20  (terminates)   integer? False
+  base 12: 1;8;2.8  (terminates)   integer? False
+  base  3: 22222.2  (terminates)   integer? False
+  base  2: 11110010.10101010...  (repeats)   integer? False
+
+Residues of a hypothetical (5,5)-graph's counts that survive all formulas:
+  n = 53:  mod 30: E 30/30, T 30/30 |  mod 12: E 12/12, T 12/12 |  mod 3: E 3/3, T 3/3 |  mod 2: E 2/2, T 2/2 |
+  n = 46:  mod 30: E 30/30, T 30/30 |  mod 12: E 12/12, T 12/12 |  mod 3: E 3/3, T 3/3 |  mod 2: E 2/2, T 2/2 |
+  n = 43:  mod 30: E 30/30, T 30/30 |  mod 12: E 12/12, T 12/12 |  mod 3: E 3/3, T 3/3 |  mod 2: E 2/2, T 2/2 |
