@@ -114,3 +114,11 @@ incomplete), not theorems. Literature not yet checked.
    critical families: they are **less clumpy** than random graphs (best cluster
    silhouette lower in every family: e.g. (3,7,22) 0.25 vs 0.32, (4,6,35) 0.22 vs
    0.27, (5,5,42) 0.22 vs 0.25) — points spread more evenly.
+9. **Evenness as numbers** (`rownosc.py`, `even_test.py`). Measures vs random:
+   second eigenvalue λ2/d and the spread of common-neighbour counts. Complete
+   separation from random in (3,6,17), (3,7,22) (λ2/d 0.38–0.40 vs 0.58; blue-pair
+   codegree spread 0.43 vs 0.64), (4,5,24) and (4,6,35) (red-pair codegree spread
+   0.14–0.18 vs 0.29–0.33). Weak in (5,5,42) (0.154 vs 0.185). As a hypothesis in
+   the third-order sieve ("spread of common neighbours ≤ 0.18 in both colours",
+   the maximum over all 328 real graphs) it narrows the average codegree at n = 53
+   to 11.75–12.25 but **does not exclude** n = 51–53.

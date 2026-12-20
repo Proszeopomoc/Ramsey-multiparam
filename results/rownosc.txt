@@ -1,0 +1,8 @@
+family   |  lam2/d       |  |lmin|/d     |  spread codeg red pairs | spread codeg blue pairs |  4th-moment
+         | real  random  | real  random  | real  random            | real  random            | real  random
+(3,6,17) | 0.395 0.585 * | 0.707 0.686   | nan 0.892   | 0.425 0.638 * | 1.158 0.999 *
+(3,7,22) | 0.378 0.579 * | 0.658 0.659   | nan 0.821   | 0.428 0.643 * | 1.237 1.081  
+(4,5,24) | 0.275 0.373   | 0.393 0.456   | 0.177 0.328 * | 0.209 0.279   | 0.534 0.676  
+(4,6,35) | 0.243 0.345 * | 0.365 0.396   | 0.139 0.293 * | 0.237 0.268   | 0.635 0.715  
+(5,5,42) | 0.269 0.269   | 0.312 0.315   | 0.154 0.185   | 0.187 0.170   | 0.513 0.544  
+* = every real graph is on one side of every random graph (complete separation)

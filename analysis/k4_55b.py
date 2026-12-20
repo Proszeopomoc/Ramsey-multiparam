@@ -7,7 +7,7 @@ from scipy.optimize import milp, LinearConstraint, Bounds
 from math import comb
 TAB={int(m):{int(e):v for e,v in t.items()} for m,t in json.load(open('../results/table45.json')).items()}
 R44m1=17; R45m1=max(TAB)
-def run(n, verbose=False, H=0):
+def run(n, verbose=False, H=0, even=None):
     D=[d for d in range(n) if d in TAB and n-1-d in TAB]
     var={}
     def v(key):
@@ -81,6 +81,11 @@ def run(n, verbose=False, H=0):
     # adjacency laws: for a monochromatic triangle v,u1,u2: x1 + x2 - z <= deg_v
     add([(('r',)+t, t[2]*(t[0]+t[1])-4*t[2]**2) for t in red]+[('K4R',24)],0,np.inf)
     add([(('b',)+t, t[2]*((n-1-t[0])+(n-1-t[1]))-4*t[2]**2) for t in blue]+[('K4B',24)],0,np.inf)
+    for c2,(ma,mb),col in (even or []):
+        T=red if col=='R' else blue; key='r' if col=='R' else 'b'
+        add([((key,)+t,t[2]-ma) for t in T],0,np.inf)              # sum x >= ma * E
+        add([((key,)+t,t[2]-mb) for t in T],-np.inf,0)             # sum x <= mb * E
+        add([((key,)+t,t[2]**2-(1+c2)*mb*t[2]) for t in T],-np.inf,0)   # sum x^2 <= (1+c^2) mb sum x
     res=milp(np.zeros(N),constraints=LinearConstraint(np.array(rows),lo,hi),
              integrality=np.ones(N),bounds=Bounds(0,np.inf),options={'time_limit':1200})
     if verbose and res.status==0:
