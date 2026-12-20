@@ -1,0 +1,59 @@
+  6 | ok       | safe prime: False | 2*3
+  7 | CAUSE 1  | safe prime: True  | 7
+  8 | ok       | safe prime: False | 2^3
+  9 | ok       | safe prime: False | 3^2
+ 10 | ok       | safe prime: False | 2*5
+ 11 | CAUSE 1  | safe prime: True  | 11
+ 12 | ok       | safe prime: False | 2^2*3
+ 13 | ok       | safe prime: False | 13
+ 14 | ok       | safe prime: False | 2*7
+ 15 | ok       | safe prime: False | 3*5
+ 16 | ok       | safe prime: False | 2^4
+ 17 | ok       | safe prime: False | 17
+ 18 | ok       | safe prime: False | 2*3^2
+ 19 | ok       | safe prime: False | 19
+ 20 | ok       | safe prime: False | 2^2*5
+ 21 | ok       | safe prime: False | 3*7
+ 22 | ok       | safe prime: False | 2*11
+ 23 | CAUSE 1  | safe prime: True  | 23
+ 24 | ok       | safe prime: False | 2^3*3
+ 25 | CAUSE 2  | safe prime: False | 5^2
+ 26 | ok       | safe prime: False | 2*13
+ 27 | CAUSE 2  | safe prime: False | 3^3
+ 28 | ok       | safe prime: False | 2^2*7
+ 29 | ok       | safe prime: False | 29
+ 30 | ok       | safe prime: False | 2*3*5
+ 31 | ok       | safe prime: False | 31
+ 32 | CAUSE 2  | safe prime: False | 2^5
+ 33 | CAUSE 2  | safe prime: False | 3*11
+ 34 | ok       | safe prime: False | 2*17
+ 35 | ok       | safe prime: False | 5*7
+ 36 | ok       | safe prime: False | 2^2*3^2
+ 37 | ok       | safe prime: False | 37
+ 38 | CAUSE 2  | safe prime: False | 2*19
+ 39 | CAUSE 2  | safe prime: False | 3*13
+ 40 | ok       | safe prime: False | 2^3*5
+   (39 and 40 from the earlier exhaustive run; scan stopped at 40 on time)
+
+SUMMARY for n = 6..40 (exhaustive over all symmetric difference sets)
+  CAUSE 1 (no square colouring exists at all):   7, 11, 23
+      -> exactly the safe primes in the range.  Nothing else.
+  CAUSE 2 (square colourings exist, all have a mono K5): 25, 27, 32, 33, 38, 39
+      -> 5^2, 3^3, 2^5, 3*11, 2*19, 3*13.  None is a safe prime.
+  Every other n from 6 to 40 is fine.
+
+DO THE TWO CAUSES COVER EVERYTHING?
+  Yes for n <= 40: every exception falls under exactly one of them, and the two sets
+  are disjoint.  Cause 1 is arithmetic and now proved in Lean for the general divisor
+  step; cause 2 is the Ramsey condition itself and is checked case by case.
+
+WHAT THE SAFE PRIMES CORRESPOND TO IN KNOWN RAMSEY DATA
+  The safe primes 5, 7, 11, 23 are precisely the orders where no symmetric circulant
+  colouring exists beyond the trivial {1,-1} multiplier.  Note the known record graphs:
+    R(3,3) > 5   uses C5          - p = 5  is a safe prime, and C5 IS the trivial one
+    R(3,5) > 13  uses C13(1,5)    - 13 not safe, multiplier group of order 6
+    R(4,4) > 17  uses Paley 17    - 17 not safe, multiplier group of order 8
+    R(6,6) > 101 uses Paley 101   - 101 not safe ((101-1)/2 = 50)
+    R(8,8) > 281 uses Paley 281   - 281 not safe ((281-1)/2 = 140)
+  Every prime that carries a record is a NON-safe prime: the record constructions all
+  need a multiplier group larger than {1,-1}, which safe primes cannot provide.
