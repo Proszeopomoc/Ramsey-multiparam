@@ -1,0 +1,35 @@
+GLUING BLOCKS: the merging of shared corners, tested
+
+The idea: put identical blocks face to face; the corners they share merge into one
+point, so the point count grows much slower than (blocks x corners), while the number
+of distinct distances may stay small.  Confirmed numerically:
+
+  blocks   corners if separate   after merging
+  1 cube          8                   8
+  2 cubes        16                  12
+  4 cubes (2x2x1) 32                 18
+  8 cubes (2x2x2) 64                 27
+  27 cubes (3x3x3) 216               64
+
+Efficiency measured as POINTS PER DISTANCE CLASS — the quantity that decides how far
+a distance colouring can go:
+
+  FCC radius 2        55 points, 14 classes = 3.93   -> no valid (5,5) colouring
+  cubes 3x3x3         64 points, 18 classes = 3.56   -> no valid (5,5) colouring
+  FCC radius 1.5      19 points,  6 classes = 3.17   -> R(5,5) > 19
+  cubes 2x2x2         27 points,  9 classes = 3.00   -> R(5,5) > 27
+  cubes 2x3x3         48 points, 17 classes = 2.82   -> no valid (5,5) colouring
+  flat 6x6 grid       36 points, 19 classes = 1.89   -> R(5,5) > 36  (best so far)
+
+WHAT THIS SHOWS
+  The user's merging insight is real and measurable: gluing is far more efficient per
+  distance class than a flat grid (3.0-3.9 against 1.9).  But efficiency is not the
+  binding constraint.  The structures with the BEST efficiency (FCC radius 2, cubes
+  3x3x3) admit NO valid (5,5) colouring at all: too many points share too few distance
+  classes, so some class is forced to carry a K5.
+  There is a sweet spot, not a monotone gain: the best (5,5) from a glued structure is
+  27 points (2x2x2 cubes), while the inefficient flat 6x6 grid reaches 36.
+
+  So merging buys compression, and compression past a point destroys the colouring.
+  That is the same wall seen everywhere in this repo: at the boundary the structure
+  becomes too rigid to colour.
