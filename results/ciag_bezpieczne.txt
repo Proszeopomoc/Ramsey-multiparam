@@ -1,0 +1,21 @@
+
+WHAT OFFICIAL MATHEMATICS SAYS, AND WHERE OUR FORMULATION SITS
+  1. The sequence is classical: safe primes, OEIS A005385; the matching Sophie Germain
+     primes are A005384.  Whether there are infinitely many is an OPEN problem.
+  2. Circulant (cyclic) colourings are the standard source of small-Ramsey lower bounds
+     since Kalbfleisch (1966); the largest known R(4,4) and R(6,6) graphs are cyclic.
+  3. Calkin, Erdos and Tovey ("New Ramsey bounds from cyclic graphs of prime order")
+     give theoretical motivation for searching at PRIME orders and computational
+     evidence that primes beat composites.  Lindsay and Cain build circulant graphs
+     from quadratic, cubic, quartic and higher-order residues - exactly the subgroups
+     of index k that our theorem counts.
+  4. So the ingredients are known.  What our formulation adds is the sharp arithmetic
+     line WITHIN the primes: the number of usable residue constructions at p equals the
+     number of divisors of (p-1)/2, so a safe prime offers exactly ONE (the trivial
+     {1,-1}) while a prime like 281 offers twelve.  This says which primes are worth
+     searching and which cannot help, and it matches the record table: every
+     record-carrying prime (13, 17, 37, 101, 109, 281, 373) is a non-safe prime.
+  5. Honest limits.  We have not found this stated as a theorem in the literature we
+     checked, but it is an elementary consequence of standard facts, so it may well be
+     folklore among people who build these graphs.  The Lean file proves the divisor
+     step and checks the combinatorial consequence for small primes only.
