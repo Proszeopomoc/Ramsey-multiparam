@@ -1,0 +1,48 @@
+Shape of the rigid embedding: 1.00 = perfectly 'square' (same spread every way).
+family       n  | 1st/3rd axis | 1st/2nd axis | shape
+R(3,3) n=5     | 7313553586213862.000       |  1.000       | prostokat
+R(3,4) n=8     |  1.195       |  1.078       | prostokat
+R(3,5) n=13    |  1.000       |  1.000       | kwadrat
+R(4,4) n=17    |  1.000       |  1.000       | kwadrat
+R(3,6) n=17    |  1.066       |  1.027       | kwadrat
+R(3,7) n=22    |  1.038       |  1.023       | kwadrat
+R(4,5) n=24    |  1.064       |  1.032       | kwadrat
+R(4,6) n=35    |  1.035       |  1.019       | kwadrat
+R(5,5) n=42    |  1.062       |  1.026       | kwadrat
+
+Same for the small solid figures we built:
+dwudziestoscian  |  1.000       |  1.000       | kwadrat
+
+For each n: the most 'square' cyclic colouring with no mono K5 (1.00 = perfect square)
+ n  | best aspect | #symmetric solutions
+  5 |       inf   | 2
+For each n: most 'square' cyclic colouring with no monochromatic K5
+ n  | best aspect (1.00 = perfect square) | solutions
+  6 |   1.0000   | 6
+  7 |   1.8019   | 6
+  8 |   1.0000   | 14
+  9 |   1.0000   | 14
+ 10 |   1.0000   | 16
+ 11 |   1.1483   | 20
+ 12 |   1.0000   | 38
+ 13 |   1.0000   | 38
+ 14 |   1.0000   | 66
+ 15 |   1.0000   | 28
+ 16 |   1.0000   | 134
+ 17 |   1.0000   | 102
+ 18 |   1.0000   | 168
+ 19 |   1.0000   | 168
+ 20 |   1.0000   | 204
+ 21 |   1.0000   | 174
+ 22 |   1.0000   | 450
+ 23 |   1.0099   | 286
+ 24 |   1.0000   | 354
+ 25 |   1.0112   | 344
+ 26 |   1.0000   | 658
+ 27 |   1.0030   | 360
+ 28 |   1.0000   | 330
+ 29 |   1.0000   | 394
+ 30 |   1.0000   | 200
+ 31 |   1.0000   | 370
+ 32 |   1.0075   | 384
+ 33 |   1.0046   | 140
