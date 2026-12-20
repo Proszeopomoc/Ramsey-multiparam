@@ -1,0 +1,35 @@
+WHAT WOULD IT TAKE TO ELIMINATE EVERYTHING AT n = 43?
+
+ROUTE A — the catalogue route (Michal Machura's Delta = 2)
+  Every (5,5)-graph on 43 points contains a (5,5)-graph on 42 points (delete any
+  vertex).  So if the 656 known K42 graphs are ALL of them, and no one-vertex
+  extension of any of them is clean, then no 43-graph exists and R(5,5) = 43.
+  The Delta = 2 computation already shows the second part on the known catalogue.
+  What is missing is COMPLETENESS of the catalogue - and that is the open part.
+  Cost of certifying the extension step inside Lean, by brute force:
+    656 graphs x 2^42 possible attachments = 2.89e+15 kernel checks
+    (for comparison, our biggest Lean check so far was about 2 x 10^7)
+  -> a factor of about 10^8 too many.  Not feasible as a direct kernel check.
+
+ROUTE B — symmetry elimination, continued
+  closed so far at n = 43: ALL vertex-transitive colourings (Turner + our sweep)
+  next family: automorphism of order 21  -> 2^43 = 10^13, feasible with pruning
+  after that: order 14 -> 2^66, order 7 -> 2^129 ... and then nothing works
+  graphs with NO symmetry at n = 43: about 10^219 up to isomorphism
+  -> symmetry elimination can never finish; it reaches a vanishing fraction.
+
+ROUTE C — counting (the sieve).  The only route with no size barrier.
+  It eliminates ALL colourings at once, with no enumeration.
+  currently in Lean: n >= 57 eliminated
+  with the K4 identities (level 3, planned): n >= 54
+  best known by anyone: n >= 46 (Angeltveit-McKay 2024, with catalogues + LP)
+  needed for R(5,5) = 43: n >= 43
+
+HONEST SUMMARY
+  The structure your intuition points at is real: every 43-graph is a 42-graph
+  plus one vertex, and the Delta = 2 result says the known 42-graphs cannot be
+  extended.  But turning that into a proof needs catalogue completeness, which
+  is exactly what nobody has shown - McKay has not completed it either.
+  Combining our Lean pieces does NOT reach 43: the pieces that are finished
+  (symmetry) cover a vanishing fraction, and the piece that scales (the sieve)
+  is at 57 and needs new inequalities to pass 46.
