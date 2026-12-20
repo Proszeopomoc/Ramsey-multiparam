@@ -213,3 +213,9 @@ Hipoteza (oznaczona, nie wynik): jeśli (6,6) zachowuje się jak (5,5), graf kry
 
 `analysis/dolozenie_wierzcholka.py`, `analysis/wymiana_wierzcholkow.py` (SAT, CaDiCaL), wyniki w `results/`.
 Paley 101 → 102: niemożliwe (dołożenie 1 wierzchołka, wymiana 1–2). Kalibracja: cyrkulant 41 → 42 też niemożliwe, nawet przy wymianie do 9 wierzchołków — a graf na 42 istnieje. Metoda jest więc za słaba, by cokolwiek orzec o R(6,6); grafy K42 leżą daleko od cyrkulantu 41.
+
+## 61. Symetryczny kawałek w grafach K42: 21 par
+
+`analysis/symetrie_k42.py`, `analysis/iloraz21.py`, wyniki w `results/`. Z 328 grafów (po jednym z pary dopełniającej): 212 ma |Aut|=1 i są dokładnie tymi z nierozkładalnym wielomianem; 116 ma |Aut|=2 i rozkładalny wielomian 21×21.
+Symetria to zawsze inwolucja bez punktów stałych (42 = 21 par), A=[[B,C],[C,B]], wielomian = char(B+C)·char(B−C) — sprawdzone dla wszystkich 116. Wszystkie 116 pochodzą z zaledwie 6 szkieletów 21-wierzchołkowych.
+Wskazówka (hipoteza robocza) dla (6,6): graf na 102 = 2·51 z inwolucją bez punktów stałych.

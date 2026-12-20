@@ -1,0 +1,21 @@
+|Aut|  pierwszy  liczba grafow
+    1  True      212
+    2  False     116
+
+najbardziej symetryczne:
+  |Aut|=  2  orbit 21  rozmiary orbit {2: 21}  pierwszy=False  czynniki st. [21, 21]
+  |Aut|=  2  orbit 21  rozmiary orbit {2: 21}  pierwszy=False  czynniki st. [21, 21]
+  |Aut|=  2  orbit 21  rozmiary orbit {2: 21}  pierwszy=False  czynniki st. [21, 21]
+  |Aut|=  2  orbit 21  rozmiary orbit {2: 21}  pierwszy=False  czynniki st. [21, 21]
+  |Aut|=  2  orbit 21  rozmiary orbit {2: 21}  pierwszy=False  czynniki st. [21, 21]
+  |Aut|=  2  orbit 21  rozmiary orbit {2: 21}  pierwszy=False  czynniki st. [21, 21]
+  |Aut|=  2  orbit 21  rozmiary orbit {2: 21}  pierwszy=False  czynniki st. [21, 21]
+  |Aut|=  2  orbit 21  rozmiary orbit {2: 21}  pierwszy=False  czynniki st. [21, 21]
+
+WNIOSEK (328 grafow z danych = po jednym z kazdej pary dopelniajacej z 656):
+  "pierwszy" (wielomian nierozkladalny)  <=>  |Aut| = 1     212 grafow
+  "zlozony"  (rozkladalny 21 x 21)       <=>  |Aut| = 2     116 grafow
+  Symetria to zawsze inwolucja bez punktow stalych: 42 = 21 par.
+  Wtedy A = [[B,C],[C,B]] i wielomian = char(B+C) * char(B-C)  (sprawdzone dla wszystkich 116).
+  116 grafow powstaje z tylko 6 roznych 21-wierzcholkowych szkieletow wazonych (iloraz B+C, wagi 0/1/2).
+  Wskazowka dla (6,6): szukac grafu na 102 = 2*51 z inwolucja bez punktow stalych (szkielet 51 par).
