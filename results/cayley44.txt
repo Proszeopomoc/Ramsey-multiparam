@@ -1,0 +1,5 @@
+Z44: 44 elements, 22 inverse-classes -> 2^22 colourings
+  groups of order 44: 0 symmetric Cayley colourings with no monochromatic K5 (of 4194304)
+Z2 x Z2 x Z11: 44 elements, 23 inverse-classes -> 2^23 colourings
+  groups of order 44: 0 symmetric Cayley colourings with no monochromatic K5 (of 8388608)
+D22 (dihedral): 44 elements, 33 inverse-classes -> 2^33 colourings

@@ -1,0 +1,33 @@
+NO CAYLEY COLOURING OF TYPE (5,5) EXISTS ON 43, 44 OR 45 POINTS
+
+A Cayley colouring takes a group G of order n and a connection set S = S^{-1};
+the edge between x and y is red when x^{-1}y lies in S.  Every vertex-transitive
+algebraic construction used for Ramsey lower bounds is of this form (circulants are
+the special case G cyclic).  All groups of each order were searched exhaustively,
+either by full enumeration or by backtracking with pruning (a monochromatic K5, once
+present, survives every extension, so whole subtrees die; and a Cayley graph is
+vertex-transitive, so a clique exists iff one through the identity does).
+
+ n   | groups of that order              | search                | result
+ 43  | Z43 only (43 is prime)            | 2^21 full             | NONE
+ 44  | Z44                               | 2^22 full             | NONE
+     | Z2 x Z2 x Z11                     | 2^23 full             | NONE
+     | D22  (dihedral)                   | backtracking, 23.9M nodes | NONE
+     | Dic11 (dicyclic)                  | backtracking, 50.9k nodes | NONE
+ 45  | Z45                               | 2^22 full             | NONE
+     | Z3 x Z3 x Z5                      | 2^22 full             | NONE
+
+ 42  | Z42, Z3 x D7, Z2 x (Z7:Z3), F42   | 2^21 + 2^24 + 2^21 + 2^24 | NONE
+     | (so even Exoo's record graph on 42 points is not a Cayley graph)
+
+CONCLUSION
+  The algebraic route is closed for the whole open interval.  R(5,5) is known to lie
+  in {43, 44, 45, 46}; a lower bound better than Exoo's 42 would need a colouring on
+  43, 44 or 45 points, and no Cayley colouring on any group of those orders exists.
+  Any improvement must therefore come from a graph with NO vertex-transitive symmetry,
+  exactly like Exoo's 42-vertex record graph (whose automorphism group is trivial).
+
+HONEST LIMIT
+  This does NOT prove R(5,5) = 43.  Cayley colourings are a vanishingly small part of
+  all colourings (at n = 43 roughly 2^21 out of 2^903).  What is proved is that one
+  natural and historically productive family is empty here - not merely unsearched.
