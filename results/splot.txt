@@ -1,0 +1,44 @@
+our 41-point circulant: |S| = 20 (20-regular), S = -S (reflection symmetric)
+autocorrelation a(d) = |S ∩ (S+d)| for d = 0..40:
+  20 12  8  8 11 12 11 10  9 11  8  7  9 12  9  8  8  8  9 11  9  9 11  9  8  8  8  9 12  9  7  8 11  9 10 11 12 11  8  8 12
+  on RED distances  (d in S):     [np.int64(7), np.int64(8), np.int64(10), np.int64(11)]  -> max 11 (funnel allows 13)
+  on BLUE distances (d not in S): [np.int64(8), np.int64(9), np.int64(11), np.int64(12)]  -> max 12
+
+FOURIER: convolution becomes multiplication, so the autocorrelation's transform
+is |S^(k)|^2, and those are exactly the graph's eigenvalues shifted.
+  |S^(k)|^2 takes 21 distinct values; min 0.03, max 400.00
+  graph eigenvalues = Re S^(k): min -5.857, max 20.000
+
+WHAT THIS BUYS
+  A circulant (5,5)-colouring IS a subset S of Z_n with S = -S whose autocorrelation
+  stays <= 13 on S and whose complement obeys the mirror condition.  That is a
+  classical object: a set with prescribed bounded autocorrelation, the same family
+  as difference sets and perfect difference families.
+  The Fourier side turns the convolution into multiplication, which is why the
+  spectral and the counting pictures are the same picture.
+
+  But the autocorrelation bound alone is NOT sufficient: it controls pairs, and
+  a K5 is a 5-point condition.  We checked the sufficient direction by brute force
+  (all 2^21 circulants at n=43) and found nothing, so no clever autocorrelation
+  criterion could have found a colouring there either - there is none to find.
+
+
+REFLECTIONS AND MAPPINGS
+  x -> -x  (reflection): REQUIRED for the graph to be undirected. Always present.
+  x -> u*x (multiplier): the group we studied; at a safe prime only {1,-1} exists,
+           which is the theorem now in SafePrime.lean.
+  x -> x+c (translation): always present in a circulant; it IS vertex-transitivity.
+  So the three natural maps are exactly: translation, reflection, multiplication,
+  and our work pinned down which multiplications can exist at which orders.
+
+THE TWO-RULING PICTURE
+  A hyperboloid carries two families of straight lines; through each point runs
+  exactly one line of each family.  The graph analogue is a proper 2-colouring of
+  the edges where each vertex sees both colours in a balanced way - which is just
+  our red/blue split.  The interesting part of the analogy is REGULARITY:
+    real (5,5,42) graph: red degrees 19..22, blue degrees 19..22
+    our 41-point circulant: red degree exactly 20, blue exactly 20 - perfectly ruled
+
+  The 42-point record graph is NOT regular, so it has no clean 'two rulings'
+  structure - another way of saying it has no symmetry.  The ruled picture fits
+  exactly the colourings we have already closed, and stops where the record lives.
