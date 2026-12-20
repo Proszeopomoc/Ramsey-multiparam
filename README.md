@@ -232,3 +232,8 @@ Wskazówka (hipoteza robocza) dla (6,6): graf na 102 = 2·51 z inwolucją bez pu
 - **Pangarić, Preprints.org 202611.1095 (XI 2026):** wspólne podgrafy w katalogu 656, czyli przełączenia krawędzi i bloki K4,4. Nie zajmuje się automorfizmami ani ilorazami.
 - **Bez znalezionego odpowiednika:** (a) rozdział „pierwszy” = nierozkładalny wielomian ⇔ |Aut|=1 na całym katalogu, (b) 116 grafów z zaledwie 6 szkieletów 21-wierzchołkowych, (c) kalibracja SAT z lustrem. Punkt (a) to obserwacja na tym katalogu: nierozkładalność nie wynika ogólnie z braku symetrii.
 - Metoda, którą znaleziono wszystkie 656 grafów: symulowane wyżarzanie Exoo, budowanie wierzchołek po wierzchołku (5812 przebiegów).
+
+## 64. Połączenie ze starym repo: skąd bierze się Δ = 2
+
+`analysis/para_delta2.py`, `results/para_delta2.txt`; dane Δ z `machura-ramsey-shadow-formula/05_EVIDENCE/R55_ALL_KNOWN_K42_DELTA_AUDIT.tsv`.
+Δ = 2 mają tylko 2 klasy (linie 42 i 256 w r55_42some.g6). Obie są „pierwsze” (|Aut|=1), a przy tym są sąsiadami: mają 3 wspólne rdzenie 41-wierzchołkowe. Rdzeń H plus oba wierzchołki v, v' daje 43 wierzchołki z dokładnie 2 K5, a każda z tych K5 zawiera krawędź v–v'. Przeszkoda dla K43 jest więc lokalna: we wspólnym sąsiedztwie v, v' leżą dokładnie 2 trójkąty w kolorze krawędzi v–v'.

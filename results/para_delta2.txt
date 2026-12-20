@@ -1,0 +1,18 @@
+rdzen: usun 11 z G42, 27 z G256 | v i v' roznia sie na 21 z 41 | krawedz v-v' nieb: czerwonych K5 0, niebieskich K5 10
+rdzen: usun 11 z G42, 27 z G256 | v i v' roznia sie na 21 z 41 | krawedz v-v' czerw: czerwonych K5 2, niebieskich K5 0
+rdzen: usun 13 z G42, 26 z G256 | v i v' roznia sie na 25 z 41 | krawedz v-v' nieb: czerwonych K5 0, niebieskich K5 2
+rdzen: usun 13 z G42, 26 z G256 | v i v' roznia sie na 25 z 41 | krawedz v-v' czerw: czerwonych K5 2, niebieskich K5 0
+rdzen: usun 24 z G42, 34 z G256 | v i v' roznia sie na 23 z 41 | krawedz v-v' nieb: czerwonych K5 0, niebieskich K5 2
+rdzen: usun 24 z G42, 34 z G256 | v i v' roznia sie na 23 z 41 | krawedz v-v' czerw: czerwonych K5 9, niebieskich K5 0
+
+INTERPRETACJA (laczenie ze starym repo machura-ramsey-shadow-formula):
+- Audyt starego repo: Delta = 2 tylko dla 4 z 674 grafow = 2 klasy: linie 42 i 256 w r55_42some.g6.
+- Obie klasy sa "pierwsze": |Aut| = 1, wielomian charakterystyczny nierozkladalny stopnia 42.
+  (Przy 212/328 pierwszych to nie jest istotne statystycznie: szansa ~0.42.)
+- Sa sasiadami: maja 3 wspolne podgrafy indukowane na 41 wierzcholkach (wymiana jednego wierzcholka).
+- Sklejenie H + v + v' (rdzen 41 + oba wierzcholki) daje 43 wierzcholki z DOKLADNIE 2 jednobarwnymi K5
+  (4 z 6 sposobow). Usuniecie v daje G256, usuniecie v' daje G42 - oba czyste. Wiec KAZDA K5 zawiera
+  jednoczesnie v i v', czyli krawedz v-v' i trojkat we wspolnym sasiedztwie v, v' w kolorze tej krawedzi.
+- Mechanizm Delta=2 jest wiec lokalny i dokladny: dwa "dobre" wierzcholki dla jednego rdzenia 41
+  maja we wspolnym sasiedztwie dokladnie 2 trojkaty w kolorze laczacej je krawedzi.
+  K43 tej postaci wymagalaby pary v, v' bez trojkata we wspolnym sasiedztwie (w kolorze krawedzi v-v').
