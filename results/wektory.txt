@@ -29,3 +29,23 @@ VERDICT
   The modern method that does beat counting - semidefinite programming / flag
   algebras - is exactly 'vectors and scalars' done at scale, and that is where a
   stronger sieve would have to come from.
+
+
+5. OTHER FIGURES: 2-paths and squares, now WITH the degree window
+   degree window (unconditional, from our pure R(4,5) <= 29): n-29 <= d <= 28
+   identity: sum over pairs of common red neighbours = sum over v of C(d,2)
+   windows:  <= 13 for a red pair, <= 28 for a blue pair (both provable)
+ n  | admissible red degrees | best r | 2-paths vs cap | verdict
+  43 | 14..28 |     14 | 3913 <= 20769 | feasible
+  46 | 17..28 |     17 | 6256 <= 23115 | feasible
+  50 | 21..28 |     21 | 10500 <= 26425 | feasible
+  54 | 25..28 |     25 | 16200 <= 29943 | feasible
+  56 | 27..28 |     27 | 19656 <= 31780 | feasible
+  57 | 28..28 |     28 | 21546 <= 32718 | feasible
+  58 | 29..28 | - | - | IMPOSSIBLE
+
+   So even with the degree window this family of figures does not reach 57.
+   CONCLUSION: triangles and K4 are the figures that carry the weight here;
+   2-paths and squares add nothing with the windows we can currently prove.
+   What WOULD help is a provable upper bound on the number of squares in a
+   K5-free colouring - we have none, and none follows from the funnel.
