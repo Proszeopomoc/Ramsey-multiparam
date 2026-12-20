@@ -1,0 +1,26 @@
+Points on a 3D lattice, evenly spaced in rows and columns.
+Colour of a pair decided by its (squared) distance: some distance classes red, rest blue.
+Exhaustive over all 2^k splits where k = number of distinct squared distances.
+
+grid      points  classes  best colouring found
+2x2x2        8       3     no red K3, no blue K5  -> R(3,5) > 8   (true R(3,5)=14)
+3x3x1        9       5     no red K4, no blue K4  -> R(4,4) > 9   (true 18)
+3x3x2       18       8     no red K5, no blue K5  -> R(5,5) > 18
+3x3x3       27       9     no red K5, no blue K5  -> R(5,5) > 27
+3x3x4       36      14     no red K5, no blue K6  -> R(5,6) > 36
+4x4x1       16       9     no red K3, no blue K6  -> R(3,6) > 16
+4x4x2       32      14     no red K6, no blue K5  -> R(6,5) > 32
+4x4x3       48      17     NONE with both cliques < 6
+4x4x4       64      18     NONE with both cliques < 6
+5x5x1       25      14     no red K5, no blue K5  -> R(5,5) > 25
+5x5x2       50      22     no red K5, no blue K6  -> R(5,6) > 50
+6x6x1       36      19     no red K5, no blue K5  -> R(5,5) > 36
+3x3x5       45      19     NONE with both cliques < 6
+
+Random search (4000 splits each) on larger lattices, looking for R(5,5) > n:
+  7x7x1 (49), 8x8x1 (64), 9x9x1 (81), 10x10x1 (100), 6x6x2 (72), 5x5x3 (75), 4x4x4 (64):
+  none found.
+
+BEST FROM A LATTICE: R(5,5) > 36 (flat 6x6 grid) and R(5,5) > 27 (cube 3x3x3).
+Record is R(5,5) > 42 (Exoo).  So lattice-distance colourings fall 6 short.
+Note the flat 6x6 grid beats every genuinely 3D lattice tried.
