@@ -1,0 +1,27 @@
+ROADMAP FOR THE LEAN SIEVE (what must be proved to push R(5,5) below 57)
+
+The sieve inequality, per vertex v with red degree r and blue degree b = n-1-r:
+    2*Emax_red(r) + 2*Emax_blue(b) + 3*r*b   must reach   (n-1)(n-2)
+where Emax(d) bounds the edges inside a neighbourhood (a (4,5)-colouring on d points).
+
+Level 0 (in Lean now, Sieve.lean):      Emax(d) = 13d/2          -> R(5,5) <= 58
+Level 1 (in Lean now, Sieve57.lean):    plus rigidity at d = 28  -> R(5,5) <= 57
+Level 2 (GENERAL rigidity, not yet):    Emax(d) = 13d/2 - 1 when d is even and
+        3 does not divide d.  Proof: hitting 13d/2 forces every red degree to be
+        exactly 13 (handshake), then every neighbourhood is 4-regular in red
+        (<= 4 by R(2,5)=5, >= 4 since blue <= 8 by R(3,4)=9), so the ordered red
+        triangles number d*52, which must be divisible by 3, forcing 3 | d.
+        This generalises Sieve57 from one degree to all of them, but the bound
+        is still                                             -> R(5,5) <= 57
+Level 3 (K4 identities, the real step):  the numerical table from k4_45.py gives
+        e.g. Emax(27) = 162 instead of 175, Emax(28) = 168 instead of 181, and then
+                                                              -> R(5,5) <= 54
+        (checked numerically: n = 54 impossible, n = 53 feasible)
+
+So the next Lean target is Level 3: formalise the two second-moment identities that
+link K4 counts to edge data.  Level 2 is a nice clean-up but buys nothing numerically.
+
+WHAT THE GAP COSTS PER VERTEX
+  n = 57: need 3080, level 2 gives 3076  -> impossible (margin 4)
+  n = 56: need 2970, level 2 gives 2980  -> feasible, must cut 10 more per vertex
+  n = 54: need 2756, level 3 gives 2744  -> impossible (margin 12)

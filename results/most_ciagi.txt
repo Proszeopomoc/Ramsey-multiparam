@@ -1,0 +1,32 @@
+A graph's walk counts satisfy a linear recurrence whose characteristic roots are
+the eigenvalues of its adjacency matrix.  An adjacency matrix is SYMMETRIC, so all
+its eigenvalues are REAL.  Check on our graphs:
+  C13 (3,5)       : 13 eigenvalues, max |imaginary part| = 0 exactly (symmetric matrix)
+      distinct values: 4, range [-2.651, 4.000]
+  Paley17 (4,4)   : 17 eigenvalues, max |imaginary part| = 0 exactly (symmetric matrix)
+      distinct values: 3, range [-2.562, 8.000]
+  (5,5,42) graph  : 42 eigenvalues, max |imaginary part| = 0 exactly (symmetric matrix)
+      distinct values: 42, range [-6.263, 20.279]
+
+WHY THIS MATTERS FOR THE SKOLEM PROBLEM
+  The order-6 Skolem sequence we worked on has roots 8+i and -4+7i and their
+  conjugates: COMPLEX, with argument not a rational multiple of pi.  That is exactly
+  what makes Skolem hard: the orbit spirals and never settles, so zeros can appear
+  at unpredictable places.
+  A sequence coming from a graph has only REAL roots.  Then a_k = sum c_i * lam_i^k
+  with real lam_i: eventually one term dominates in absolute value, so the sequence
+  has at most finitely many sign changes and its zeros are easy to bound.
+  CONSEQUENCE: the graph -> sequence bridge produces only EASY Skolem instances.
+  It cannot carry the hardness of the sequence problem into graphs, nor the other way.
+  This is a structural obstruction, not a failure of effort.
+
+Numerical check: zeros of walk-difference sequences w_uv(k) - w_uw(k)
+  C13        (0, 1, 2): zeros 24, sign changes 0 in 24 terms
+  C13        (0, 2, 3): zeros 24, sign changes 0 in 24 terms
+  C13        (1, 3, 5): zeros 0, sign changes 23 in 24 terms
+  Paley17    (0, 1, 2): zeros 24, sign changes 0 in 24 terms
+  Paley17    (0, 2, 3): zeros 24, sign changes 0 in 24 terms
+  Paley17    (1, 3, 5): zeros 0, sign changes 23 in 24 terms
+  (5,5,42)   (0, 1, 2): zeros 1, sign changes 1 in 24 terms
+  (5,5,42)   (0, 2, 3): zeros 1, sign changes 1 in 24 terms
+  (5,5,42)   (1, 3, 5): zeros 1, sign changes 1 in 24 terms
