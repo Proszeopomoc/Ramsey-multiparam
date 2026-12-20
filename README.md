@@ -237,3 +237,7 @@ Wskazówka (hipoteza robocza) dla (6,6): graf na 102 = 2·51 z inwolucją bez pu
 
 `analysis/para_delta2.py`, `results/para_delta2.txt`; dane Δ z `machura-ramsey-shadow-formula/05_EVIDENCE/R55_ALL_KNOWN_K42_DELTA_AUDIT.tsv`.
 Δ = 2 mają tylko 2 klasy (linie 42 i 256 w r55_42some.g6). Obie są „pierwsze” (|Aut|=1), a przy tym są sąsiadami: mają 3 wspólne rdzenie 41-wierzchołkowe. Rdzeń H plus oba wierzchołki v, v' daje 43 wierzchołki z dokładnie 2 K5, a każda z tych K5 zawiera krawędź v–v'. Przeszkoda dla K43 jest więc lokalna: we wspólnym sąsiedztwie v, v' leżą dokładnie 2 trójkąty w kolorze krawędzi v–v'.
+
+## 65. Typowanie przypadków: kryształ / mieszany / tylko asymetryczny
+
+`analysis/typy_przypadkow.py`, `results/typy_przypadkow.txt`. A (kryształ): (3,3),(3,4),(3,5),(3,9),(4,4). B (mieszany): (3,6),(3,7),(4,5),(4,6). C (bez żadnego grafu Cayleya): tylko (5,5). Typ nie rośnie monotonicznie — (3,9) wraca do A. „Pierwszy ⇔ |Aut|=1” nie jest prawem ogólnym (kontrprzykład w (3,6)).

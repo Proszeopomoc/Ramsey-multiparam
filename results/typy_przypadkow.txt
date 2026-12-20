@@ -1,0 +1,21 @@
+przypadek   n  grafow  |Aut|=1  wierzch.-przechodni max|Aut|  pierwszych (probka)
+(3,4)       8       3        0                    1       16                  0/3
+(3,5)      13       1        0                    1       52                  0/1
+(3,6)      17       7        1                    0        8                  0/7
+(3,7)      22     191      141                    0       22                22/60
+(3,9)      35       1        0                    1      210                  0/1
+(4,4)      17       1        0                    1      136                  0/1
+(4,5)      24  352366   341171                    6       48                33/60
+(4,6)*     35      37       21                    0        4                21/37
+(5,5)      42     328      212                    0        2                39/60
+
+TYPY (obserwacja na danych, nie twierdzenie):
+  A "krysztal"  : wszystkie grafy krytyczne symetryczne, malo grafow, jest graf wierzcholkowo-przechodni
+                  (3,3) (3,4) (3,5) (3,9) (4,4)
+  B "mieszany"  : wiekszosc grafow bez symetrii, symetryczne nadal istnieja (gamma = 0)
+                  (3,6) (3,7) (4,5) (4,6)
+  C "tylko asymetryczne": zaden graf krytyczny nie jest Cayleya (gamma = 1)
+                  (5,5)
+  Typ nie rosnie monotonicznie: (3,6),(3,7) sa typu B, a (3,9) wraca do A (jeden graf, |Aut|=210).
+  Uwaga: (3,6) ma graf z |Aut|=1, a mimo to rozkladalny wielomian - wiec "pierwszy <=> |Aut|=1"
+  nie jest ogolnym prawem; zachodzi na katalogu K42, nie wszedzie.
