@@ -9,6 +9,44 @@ exact claim below is checked by the Lean 4 kernel or by a reproducible script.
 
 **Status: research notes, not a proof of any new Ramsey bound.**
 
+## What here is new, and what is not (checked 20 Dec 2026)
+
+Read this first. It is deliberately at the top so no reader has to hunt for it.
+Details and search notes: `results/pierwszenstwo.txt`.
+
+**Already done by others — this repo is NOT first:**
+
+| Result | Where it already exists |
+|---|---|
+| R(5,5) ≥ 43 in Lean, from Exoo's 42-vertex graph | Kejriwal, *Small Ramsey numbers in Lean*, arXiv:2612.04412 (5 Dec 2026); github.com/ajprjx/ramsey-55; Singh (2026), arXiv:2612.16697 |
+| R(5,5) ≥ 42 in Lean, from the circulant C41 | github.com/BigO-Hunter/ramsey-5-5-lean-certificate |
+| R(3,3)=6, R(3,4)=9, R(3,5)=14, R(4,4)=18, R(3,6)=18 in Lean | Kejriwal, arXiv:2612.04412 |
+| R(4,5) ≤ 31 and R(3,7)…R(3,10) upper bounds in Lean | Kejriwal, arXiv:2612.04412 |
+| R(4,5) = 25 formally | arXiv:2404.01761 |
+| The conjecture R(5,5) = 43 | standard since Exoo 1989 / McKay–Radziszowski |
+| The arithmetic of safe primes and circulant automorphisms | Dobson & Morris, arXiv:1203.0707 |
+| Circulant colourings as the source of small-Ramsey lower bounds | Kalbfleisch 1966; Calkin–Erdős–Tovey; Lindsay–Cain |
+
+So `Witnesses.lean`, `Exoo42.lean`, `R55Lower.lean` and `Exact.lean` reproduce
+work that already exists. They were written independently here, but they are not
+new results.
+
+**What has no counterpart found so far:**
+
+1. **An unconditional upper bound for R(5,5) proved in Lean from scratch** —
+   `RamseyCore/Sieve.lean` (R(5,5) ≤ 58) and `RamseyCore/Sieve57.lean`
+   (R(5,5) ≤ 57), built from R(3,5) = 14 plus pure counting (Goodman, the funnel,
+   a rigidity lemma and integrality). Kejriwal's paper gives **no** upper bound
+   for R(5,5); its largest s for upper bounds is 4.
+2. The exhaustive circulant sweep for (5,5) at n = 37…45 as one table
+   (§30 below): best is n = 41, and nothing at 42, 43, 44, 45.
+3. The bridge from safe primes to which orders can carry residue constructions,
+   d((p−1)/2), and that every record-carrying prime is a non-safe prime (§26–29).
+
+These three are stated as *not found*, not as *proved first*. Anyone citing this
+repo should re-check the literature; the searches behind the table above are
+recorded in `results/pierwszenstwo.txt`.
+
 ## Lean 4 (core only: no Mathlib, no native_decide)
 
 | File | Statement | Axioms |
