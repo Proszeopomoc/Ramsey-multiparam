@@ -262,3 +262,9 @@ Typ C (żaden graf krytyczny nie jest wierzchołkowo-przechodni) na pełnych kat
 ## 70. Silnik Rubika na rodzinach z pełnym katalogiem
 
 `analysis/silnik_st.c`, `analysis/wyspy_st.py`, `results/wyspy_36.txt`, `results/wyspy_37.txt`, `results/wyspy.txt`. Wyniki: (3,6) to jedna wyspa przy 1 ruchu; **(3,7), katalog pełny, przy ≤ 6 ruchach ma nadal 6 wysp**. Silnik z promieniem 6 nie widzi więc wszystkiego nawet tam, gdzie znamy całą prawdę. Samotne wyspy w (3,7) to grafy najbardziej symetryczne (|Aut| 22, 10, 5, 4). W (5,5) grafy z Δ=2 leżą na różnych wyspach, a łączy je wymiana jednego wierzchołka, więc silnik potrzebuje też ruchu „wymień wierzchołek”.
+
+## 71. Ruch „wymień wierzchołek” i dokładne Δ dla małych rodzin
+
+`analysis/wymiana_wierzcholka.py`, `results/wymiana_55.txt`, `results/wymiana_37.txt`, `analysis/delta_male.py`, `results/delta_male.txt`.
+(5,5): po dodaniu ruchu wierzchołkowego 4 wyspy łączą się w **jedną**; 15 281 dobudowań, 0 nowych grafów. (3,7), choć ma pełny katalog, nadal ma 6 wysp. Spójność (5,5) wynika częściowo ze sposobu, w jaki zbudowano katalog (ruchy wierzchołkowe), więc przykład (3,7) to ostrzeżenie: pełny katalog może mieć wyspy nieosiągalne tymi ruchami.
+Dokładne Δ: (3,3)=2, (3,4)=1, (3,5)=4, (4,4)=12, (3,6)=3, (3,7)=2, (3,9)=8. Trzy wartości różnią się od tabeli w starym repo.

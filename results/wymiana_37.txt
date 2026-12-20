@@ -1,0 +1,2 @@
+tylko ruchy krawedziowe: wysp 6 [179, 6, 2, 2, 1, 1]
+z ruchem 'wymien wierzcholek': wysp 6 [179, 6, 2, 2, 1, 1]  dobudowan 6297  NOWYCH grafow 0  [3s]

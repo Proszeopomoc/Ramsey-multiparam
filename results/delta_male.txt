@@ -1,0 +1,13 @@
+(3,3) n=5: Delta = 2   (po grafach: min 2, max 2, grafow 1)
+(3,4) n=8: Delta = 1   (po grafach: min 1, max 2, grafow 3)
+(3,5) n=13: Delta = 4   (po grafach: min 4, max 4, grafow 1)
+(4,4) n=17: Delta = 12   (po grafach: min 12, max 12, grafow 1)
+(3,6) n=17: Delta = 3   (po grafach: min 3, max 4, grafow 7)
+(3,7) n=22: Delta = 2   (po grafach: min 2, max 6, grafow 191)
+(3,9) n=35: Delta = 8   (po grafach: min 8, max 8, grafow 1)
+
+Porownanie ze starym repo (machura-ramsey-shadow-formula, README "Delta_a,b"):
+  zgodne: (3,3)=2, (3,5)=4, (4,4)=12
+  ROZNE:  (3,4): dokladnie 1 (repo: 2); (3,6): dokladnie 3 (repo: 4); (3,7): dokladnie 2 (repo: 4)
+  Prawdopodobnie stare wartosci policzono dla jednego grafu, a nie minimum po calym katalogu
+  (maksima po grafach: (3,4) 2, (3,6) 4). Wykres "observed score" ze starego repo to jeszcze inna miara.

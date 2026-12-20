@@ -1,0 +1,12 @@
+tylko ruchy krawedziowe: wysp 4 [272, 40, 12, 4]
+z ruchem 'wymien wierzcholek': wysp 1 [328]  dobudowan 15281  NOWYCH grafow 0  [42s]
+koniec
+
+(3,7) dla porownania (results/wymiana_37.txt): z ruchem 'wymien wierzcholek' nadal 6 wysp [179,6,2,2,1,1].
+WNIOSEK:
+- (5,5): krawedzie (<=6) + wymiana wierzcholka => JEDNA wyspa (328 klas), 15281 dobudowan, 0 nowych.
+- (3,7): te same ruchy => nadal 6 wysp, choc katalog jest pelny (zbudowany wyczerpujaco, nie ruchami).
+- Ostroznie: katalog (5,5) zbudowano m.in. przez usuwanie wierzcholkow i dobudowywanie (McKay-Radziszowski
+  1997), wiec spojnosc przy tych ruchach jest czesciowo skutkiem metody budowy. Przyklad (3,7) pokazuje, ze
+  pelny katalog moze miec wyspy nieosiagalne tymi ruchami - takiej wyspy w (5,5) metoda ruchow by nie znalazla.
+  Przeciwwaga: wyzarzanie Exoo z losowych startow (5812 grafow) tez trafialo tylko w 656.
