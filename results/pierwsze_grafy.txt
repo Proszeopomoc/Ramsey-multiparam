@@ -1,0 +1,20 @@
+r34_8    grafow    3  pierwszych (nierozkl.)    0   najwiekszy czynnik: st. 3 z 8
+r35_13   grafow    1  pierwszych (nierozkl.)    0   najwiekszy czynnik: st. 3 z 13
+r36_17   grafow    7  pierwszych (nierozkl.)    0   najwiekszy czynnik: st. 9 z 17
+r37_22   grafow  191  pierwszych (nierozkl.)   57   najwiekszy czynnik: st. 22 z 22
+r39_35   grafow    1  pierwszych (nierozkl.)    0   najwiekszy czynnik: st. 4 z 35
+r44_16   grafow    2  pierwszych (nierozkl.)    0   najwiekszy czynnik: st. 2 z 16
+r44_17   grafow    1  pierwszych (nierozkl.)    0   najwiekszy czynnik: st. 2 z 17
+r45_24   grafow  400  pierwszych (nierozkl.)  343   najwiekszy czynnik: st. 24 z 24
+r46_35some grafow   37  pierwszych (nierozkl.)   21   najwiekszy czynnik: st. 35 z 35
+r55_42some grafow  328  pierwszych (nierozkl.)  212   najwiekszy czynnik: st. 42 z 42
+
+(r45_24: pierwsze 400 z 352366 grafow; r55_42some: 328 z 656; r46_35some: 37 grafow)
+WNIOSEK: dwie rodziny grafow krytycznych
+  SYMETRYCZNE (nigdy pierwsze): C5, C13, Paley17, (3,4)/8, (3,6)/17, (3,9)/35, (4,4)/16
+      -> rekordy z reszt mod p; rekord R(6,6)>101 (Paley101) tez tu nalezy (rzad 3)
+  PIERWSZE (wiekszosc nierozkladalna): (3,7)/22: 57/191, (4,5)/24: 343/400,
+      (4,6)/35: 21/37, (5,5)/42: 212/328
+HIPOTEZA (nie wynik): jesli (6,6) zachowuje sie jak (5,5), prawdziwy graf krytyczny (6,6)
+  lezy powyzej Paleya 101 i jest "pierwszy" (bez symetrii). Tabela uzytkownika
+  (hipotetycznie R(6,6) <= 118) dawalaby okno 102..117 wierzcholkow.

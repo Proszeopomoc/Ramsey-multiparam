@@ -201,3 +201,10 @@ Lean sprawdza wyrazy i rekurencje dla C5 i Paley17 na skończenie wielu k (nie d
 Suma rozłączna → dodawanie ciągów; iloczyn tensorowy → mnożenie wyraz po wyrazie; kartezjański → splot dwumianowy; leksykograficzny G[H] → ważony splot dwumianowy (rząd ≤ r₁+r₂−1). Wszystkie wzory zgadzają się z grafem.
 Tylko G[H] mnoży klikę i zbiór niezależny: C5[C5] daje R(5,5)>25 (pełny dowód w Lean), C5[P17] daje R(7,7)>85 — dużo poniżej rekordów.
 Graf Exoo ma nierozkładalny wielomian charakterystyczny, więc nie jest sumą ani sklejeniem grafów regularnych.
+
+## 59. Które grafy krytyczne są „pierwsze”?
+
+`analysis/pierwsze_grafy.py`, `results/pierwsze_grafy.txt`. „Pierwszy” = nierozkładalny wielomian charakterystyczny.
+Rodzina symetryczna (nigdy pierwsza): C5, C13, Paley17, (3,4)/8, (3,6)/17, (3,9)/35, (4,4)/16 — także rekord R(6,6)>101 (Paley 101).
+Rodzina pierwsza (większość): (3,7)/22 57/191, (4,5)/24 343/400 (próbka), (4,6)/35 21/37, (5,5)/42 212/328.
+Hipoteza (oznaczona, nie wynik): jeśli (6,6) zachowuje się jak (5,5), graf krytyczny (6,6) leży powyżej Paleya 101 i jest „pierwszy”.
