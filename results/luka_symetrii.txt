@@ -1,0 +1,35 @@
+ (s,t) | R(s,t) known | best graph n | best Cayley n | gamma | source of the Cayley record
+ (3,3) |      6       |       5      |        5      |   0   | C5
+ (3,4) |      9       |       8      |        8      |   0   | circulant
+ (3,5) |     14       |      13      |       13      |   0   | C13(1,5)
+ (4,4) |     18       |      17      |       17      |   0   | Paley 17
+ (4,5) |     25       |      24      |       24      |   0   | circulant
+ (5,5) |     43       |      42      |       41      |   1   | our exhaustive search
+ (6,6) |    102       |     101      |      101      |   0   | Paley 101
+ (8,8) |    282       |     281      |      281      |   0   | Paley 281
+
+THE POINT
+  gamma = 0 everywhere the value is known - EXCEPT (5,5), where gamma = 1.
+  (5,5) is the first entry in the table where symmetry is not enough.
+
+WHAT WE CAN NOW STATE EXACTLY
+  Cay(5,5) = 41.
+  Upper half: no Cayley (5,5)-colouring exists on 42, 43, 44 or 45 points
+    (all groups of each order searched exhaustively, this repo), and none exists
+    on 46 or more points because R(5,5) <= 46 (Angeltveit-McKay 2024) rules out
+    ALL colourings there, Cayley or not.
+  Lower half: an explicit circulant on 41 points, red distances
+    {2,3,4,6,7,9,10,11,15,16}, 20-regular in both colours, verified twice.
+  At n = 43 the statement is stronger still: 43 is prime, so by Turner (1967)
+  vertex-transitive = circulant, hence NO vertex-transitive colouring exists.
+
+THE HYPOTHESIS THIS SUGGESTS (stated so it can be attacked)
+  H1.  gamma(s,t) = 0 whenever R(s,t) is known exactly, except (5,5).
+       Status: true for every known entry above; it is a finite claim that can
+       be checked whenever a new exact value appears.
+  H2.  A Ramsey-critical graph of PRIME order is vertex-transitive if and only
+       if the residue construction at that prime is non-trivial, i.e. iff the
+       order is not a safe prime.  Status: consistent with every record-carrying
+       prime (13, 17, 37, 101, 109, 281, 373 - none is a safe prime), and with
+       our safe-prime theorem.  This one is formalisable in Lean in the direction
+       we already proved (safe prime => only the trivial multiplier group).

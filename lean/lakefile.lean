@@ -5,4 +5,4 @@ package RamseyCore
 
 @[default_target]
 lean_lib RamseyCore where
-  roots := #[`RamseyCore.Walks, `RamseyCore.Witnesses, `RamseyCore.Exoo42, `RamseyCore.Recursion, `RamseyCore.Parity, `RamseyCore.Exact, `RamseyCore.R55Lower, `RamseyCore.Goodman, `RamseyCore.Sieve, `RamseyCore.Sieve57, `RamseyCore.SafePrime]
+  roots := #[`RamseyCore.Walks, `RamseyCore.Witnesses, `RamseyCore.Exoo42, `RamseyCore.Recursion, `RamseyCore.Parity, `RamseyCore.Exact, `RamseyCore.R55Lower, `RamseyCore.Goodman, `RamseyCore.Sieve, `RamseyCore.Sieve57, `RamseyCore.SafePrime, `RamseyCore.Circ41]

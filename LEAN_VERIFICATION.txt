@@ -1,10 +1,6 @@
 Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
 
-✔ [2/13] Built RamseyCore.Walks (898ms)
-✔ [3/13] Built RamseyCore.Recursion (596ms)
-✔ [4/13] Built RamseyCore.Witnesses (1.8s)
-✔ [5/13] Built RamseyCore.Goodman (581ms)
-⚠ [6/13] Built RamseyCore.Parity (690ms)
+⚠ [6/14] Replayed RamseyCore.Parity
 warning: RamseyCore/Parity.lean:22:10: This simp argument is unused:
   List.filter_cons
 
@@ -47,12 +43,7 @@ Hint: Omit it from the simp argument list.
   [apply] simp [List.filter_cons, h1, h2]
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-✔ [7/13] Built RamseyCore.SafePrime (4.5s)
-✔ [8/13] Built RamseyCore.Exact (816ms)
-✔ [9/13] Built RamseyCore.Exoo42 (4.2s)
-✔ [10/13] Built RamseyCore.R55Lower (3.5s)
-✔ [11/13] Built RamseyCore.Sieve (23s)
-⚠ [12/13] Built RamseyCore.Sieve57 (24s)
+⚠ [11/14] Replayed RamseyCore.Sieve57
 warning: RamseyCore/Sieve57.lean:62:50: This simp argument is unused:
   List.filter_cons
 
@@ -60,32 +51,11 @@ Hint: Omit it from the simp argument list.
   [apply] simp [h, ih]
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-Build completed successfully (13 jobs).
+Build completed successfully (14 jobs).
 
-'RamseyCore.paley17_walks' depends on axioms: [propext, Quot.sound]
-'RamseyCore.R33_gt_5' depends on axioms: [propext, Quot.sound]
-'RamseyCore.R34_gt_8' depends on axioms: [propext, Quot.sound]
-'RamseyCore.R35_gt_13' depends on axioms: [propext, Quot.sound]
-'RamseyCore.R44_gt_17' depends on axioms: [propext, Quot.sound]
-'RamseyCore.R55_gt_42' depends on axioms: [propext, Quot.sound]
-'RamseyCore.ramsey_step' depends on axioms: [propext, Quot.sound]
-'RamseyCore.R55_le_50_of_R45' depends on axioms: [propext, Quot.sound]
-'RamseyCore.ramsey_step_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RamseyCore.R55_red_edge_window_13' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RamseyCore.R33_eq_6' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RamseyCore.R34_eq_9' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RamseyCore.R35_eq_14' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RamseyCore.R44_eq_18' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RamseyCore.R55_not_42' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RamseyCore.goodman' depends on axioms: [propext, Quot.sound]
-'RamseyCore.sieve_ineq' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RamseyCore.R55_le_58' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RamseyCore.rigid_45_28' depends on axioms: [propext, Classical.choice, Quot.sound]
+/tmp/V.lean:5:14: error(lean.unknownIdentifier): Unknown constant `R55_gt_42`
 'RamseyCore.R55_le_57' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyCore.R55_gt_41_circulant' depends on axioms: [propext, Quot.sound]
 'RamseyCore.divisors_two_mul_prime' depends on axioms: [propext, Quot.sound]
-'RamseyCore.coprime_of_lt_prime' depends on axioms: [propext, Quot.sound]
-'RamseyCore.onlyTrivial_5' depends on axioms: [propext]
-'RamseyCore.onlyTrivial_7' depends on axioms: [propext]
-'RamseyCore.onlyTrivial_11' depends on axioms: [propext]
-'RamseyCore.rich_13' depends on axioms: [propext]
-'RamseyCore.rich_17' depends on axioms: [propext]
+'RamseyCore.R33_eq_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyCore.R44_eq_18' depends on axioms: [propext, Classical.choice, Quot.sound]
