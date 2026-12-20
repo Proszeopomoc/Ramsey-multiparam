@@ -1,10 +1,10 @@
 Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
 
-✔ [2/12] Built RamseyCore.Walks (924ms)
-✔ [3/12] Built RamseyCore.Recursion (546ms)
-✔ [4/12] Built RamseyCore.Witnesses (1.9s)
-✔ [5/12] Built RamseyCore.Goodman (520ms)
-⚠ [6/12] Built RamseyCore.Parity (682ms)
+✔ [2/13] Built RamseyCore.Walks (898ms)
+✔ [3/13] Built RamseyCore.Recursion (596ms)
+✔ [4/13] Built RamseyCore.Witnesses (1.8s)
+✔ [5/13] Built RamseyCore.Goodman (581ms)
+⚠ [6/13] Built RamseyCore.Parity (690ms)
 warning: RamseyCore/Parity.lean:22:10: This simp argument is unused:
   List.filter_cons
 
@@ -47,11 +47,12 @@ Hint: Omit it from the simp argument list.
   [apply] simp [List.filter_cons, h1, h2]
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-✔ [7/12] Built RamseyCore.Exact (735ms)
-✔ [8/12] Built RamseyCore.Exoo42 (4.2s)
-✔ [9/12] Built RamseyCore.R55Lower (3.5s)
-✔ [10/12] Built RamseyCore.Sieve (21s)
-⚠ [11/12] Built RamseyCore.Sieve57 (21s)
+✔ [7/13] Built RamseyCore.SafePrime (4.5s)
+✔ [8/13] Built RamseyCore.Exact (816ms)
+✔ [9/13] Built RamseyCore.Exoo42 (4.2s)
+✔ [10/13] Built RamseyCore.R55Lower (3.5s)
+✔ [11/13] Built RamseyCore.Sieve (23s)
+⚠ [12/13] Built RamseyCore.Sieve57 (24s)
 warning: RamseyCore/Sieve57.lean:62:50: This simp argument is unused:
   List.filter_cons
 
@@ -59,7 +60,7 @@ Hint: Omit it from the simp argument list.
   [apply] simp [h, ih]
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-Build completed successfully (12 jobs).
+Build completed successfully (13 jobs).
 
 'RamseyCore.paley17_walks' depends on axioms: [propext, Quot.sound]
 'RamseyCore.R33_gt_5' depends on axioms: [propext, Quot.sound]
@@ -81,3 +82,10 @@ Build completed successfully (12 jobs).
 'RamseyCore.R55_le_58' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RamseyCore.rigid_45_28' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RamseyCore.R55_le_57' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyCore.divisors_two_mul_prime' depends on axioms: [propext, Quot.sound]
+'RamseyCore.coprime_of_lt_prime' depends on axioms: [propext, Quot.sound]
+'RamseyCore.onlyTrivial_5' depends on axioms: [propext]
+'RamseyCore.onlyTrivial_7' depends on axioms: [propext]
+'RamseyCore.onlyTrivial_11' depends on axioms: [propext]
+'RamseyCore.rich_13' depends on axioms: [propext]
+'RamseyCore.rich_17' depends on axioms: [propext]
