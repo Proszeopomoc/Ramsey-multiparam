@@ -139,3 +139,8 @@ incomplete), not theorems. Literature not yet checked.
    (Paley graphs), but only R(5,5) > 37, short of Exoo's 42. So the (5,5) family
    is precisely where the prime-ray constructions stop being optimal — consistent
    with §6 (no critical (5,5,42) graph has any symmetry at all).
+   **Prior art:** this is classical, not new. Paley/cyclic colourings are the
+   standard source of these bounds; R(6,6) ≥ 102 from the Paley colouring of K101
+   is due to Kalbfleisch (1966), and the same colouring was used by Exoo and
+   Tatarevic (arXiv:1504.02403) to improve R(6,7) and R(6,8). Our scan is an
+   independent reproduction.
