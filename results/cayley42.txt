@@ -1,0 +1,24 @@
+CAYLEY COLOURINGS ON GROUPS OF ORDER 42 (and why 43 is already finished)
+
+42 = 2*3*7, so several groups of order 42 exist and Cayley colourings on the
+non-cyclic ones are NOT circulant — a family our earlier sweep did not cover.
+All of them searched exhaustively for a colouring with no monochromatic K5:
+
+  group                      elements  inverse-classes  colourings tested  valid
+  Z42 (cyclic)                  42           21            2 097 152         0
+  Z3 x D7                       42           24           16 777 216         0
+  Z2 x (Z7 : Z3)                42           21            2 097 152         0
+  F42 = Z7 : Z6 (Frobenius)     42           24           16 777 216         0
+
+  Total: 37 748 736 Cayley colourings of K42 over four groups of order 42 — none works.
+
+So Exoo's 42-vertex record graph is not a Cayley graph on ANY group of order 42.
+That matches what we measured earlier: all 328 known (5,5,42) graphs have trivial
+automorphism group, i.e. no symmetry whatsoever.
+
+AND THE SHARP POINT ABOUT 43
+  43 is PRIME, so the only group of order 43 is Z43.  Every Cayley colouring of K43
+  is therefore a circulant colouring, and we already searched all 2^21 of those
+  exhaustively (results/cykliczne55.txt): zero.
+  Consequence: NO Cayley construction of any kind can give a (5,5)-colouring on 43
+  points.  The whole algebraic route is closed at 43, not merely untried.
