@@ -1,0 +1,50 @@
+Measured on complete/large samples of each critical family:
+ family      |  n |  m  |  T  |  C4  | red codeg range | blue codeg range | C4 / (n*C(d,2))
+ (3,3) n=5   |  5 |   5 |   0 |    0 |    0 ..  0        |    1 ..  1        | 0.000
+ (3,4) n=8   |  8 |  11 |   0 |    2 |    0 ..  0        |    0 ..  2        | 0.104
+ (3,5) n=13  | 13 |  26 |   0 |   13 |    0 ..  0        |    1 ..  2        | 0.167
+ (4,4) n=17  | 17 |  68 |  68 |  306 |    3 ..  3        |    4 ..  4        | 0.643
+ (3,6) n=17  | 17 |  41 |   0 |   38 |    0 ..  0        |    0 ..  3        | 0.242
+ (3,7) n=22  | 22 |  63 |   0 |   88 |    0 ..  0        |    0 ..  4        | 0.295
+ (4,5) n=24  | 24 | 122 | 142 |  964 |    1 ..  4        |    2 ..  9        | 0.862
+ (4,6) n=35  | 35 | 248 | 384 | 4009 |    2 ..  5        |    2 .. 11        | 1.227
+ (5,5) n=42  | 42 | 427 | 1327 | 18407 |    6 .. 13        |    6 .. 15        | 2.230
+
+The last column is C4 divided by the number of 2-paths — i.e. the average
+'how often does a 2-path close into a square'.  If that ratio were bounded
+above by something provable, it would be exactly the missing inequality.
+
+
+WHERE THE SLACK IS (read off the table above)
+  For a BLUE pair u,w the common RED neighbourhood N has no red K4 (a red K4
+  plus u would be a red K5) and no blue K5, so N is a (4,5)-colouring:
+    provable: |N| <= 28 (our pure sieve), or <= 24 if R(4,5) = 25.
+  Largest value actually observed in the (5,5,42) graphs: 15.
+  That is the biggest gap between what is true and what we can prove.
+
+HOW SUCH A CAP WOULD ENTER THE SIEVE (corrected derivation)
+  Identity:  sum over ALL pairs of common red neighbours = sum over v of C(d,2).
+  Split it:  3*T_red + sum over BLUE pairs = sum over v of C(d,2).
+  A cap K on blue pairs therefore gives a LOWER bound on red triangles:
+      3*T_red >= sum_v C(d_v,2) - K*m'
+  while the funnel gives the UPPER bound 3*T_red <= 13*m.
+  Combining, for a red-regular colouring of degree r on n points:
+      r^2 - 14r <= K*(n-1-r)       and the same with colours swapped.
+
+  K  | n excluded by this alone (degree window n-29 <= r <= 28 imposed)
+  28 | R(5,5) <= 58
+  24 | R(5,5) <= 58
+  20 | R(5,5) <= 58
+  18 | R(5,5) <= 58
+  16 | R(5,5) <= 58
+  15 | R(5,5) <= 58
+  13 | R(5,5) <= 54
+  11 | R(5,5) <= 50
+   9 | R(5,5) <= 46
+
+  Our current sieve already gives 57 by other means, so this constraint only
+  starts to help once K drops to single digits - well below the observed 15.
+  Conclusion: capping the blue-pair codegree is NOT the lever; the observed
+  gap 15 vs 24 is real but too weak on its own.  The lever remains the K4
+  identities (level 3), which bound the EDGES inside neighbourhoods, not the
+  codegrees of pairs.
