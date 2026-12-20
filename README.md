@@ -254,3 +254,7 @@ Typ C (żaden graf krytyczny nie jest wierzchołkowo-przechodni) na pełnych kat
 ## 68. Komutatory: katalog K42 jest zamknięty na zmiany ≤ 6 krawędzi
 
 `analysis/komutatory.c`, `analysis/komutatory_check.py`, `results/komutatory.txt`. Przeszukano sekwencje 1–6 zmian koloru krawędzi od każdego z 328 grafów, z dowolnie złymi grafami pośrednimi i warunkiem, że każdy ruch trafia w powstałą K5. To 1,8·10¹⁰ węzłów; przeszukanie jest pełne (uzasadnienie w pliku wyników). Każdy końcowy graf (5,5) leży w katalogu 656. Wynik uzupełnia Lieby–McKay (2014, niepubl.): oni obejmują zmiany skupione na ≤ 5 wierzchołkach, a tu dowolne 6 krawędzi, nawet na 12 wierzchołkach.
+
+## 69. Wyspy: ile poziomów trzeba sprawdzić?
+
+`analysis/wyspy.py`, `results/wyspy.txt`. Przy ≤ 6 ruchach katalog rozpada się na 4 wyspy: 272, 40, 12 i 4 klasy. Znane grafy leżą więc od siebie dalej niż 6 ruchów, a brak nowych grafów w promieniu 6 nie wyklucza odległej, nieznanej wyspy. §68 jest dowodem lokalnej zamkniętości, a nie kompletności.
