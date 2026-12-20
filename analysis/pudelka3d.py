@@ -7,13 +7,19 @@ def caps(C):
  2: ("one red edge uv", [("RR : (3,5)", 13), ("RB : (4,4)", 17), ("BR : (4,4)", 17), ("BB : (5,4)", C)]),
  3: ("a red triangle uvw", [("RRR: no red edge, blue clique, no blue K5", 4),
                             ("RRB: (3,4)", 8), ("RBR: (3,4)", 8), ("BRR: (3,4)", 8),
-                            ("RBB: (4,3)", 8), ("BRB: (4,3)", 8), ("BBR: (4,3)", 8),
+                            ("RBB: (4,4)", 17), ("BRB: (4,4)", 17), ("BBR: (4,4)", 17),
                             ("BBB: (5,4)", C)]),
  4: ("a red K4", [("RRRR: + the K4 = red K5", 0),
                   ("three R one B: no red edge, no blue K4", 3),("",3),("",3),("",3),
-                  ("two R two B: (3,3)", 5),("",5),("",5),("",5),("",5),("",5),
-                  ("one R three B: no blue edge, red clique < K4", 3),("",3),("",3),("",3),
+                  *[("two R two B: (3,4)", 8)] * 6,
+                  *[("one R three B: (4,4)", 17)] * 4,
                   ("BBBB: (5,4)", C)])}
+print("Correction by GPT Astra 6.2, 2026-12-20")
+print("In a red anchor, all red neighbours in the anchor extend a red clique,")
+print("but at most one blue neighbour in the anchor can extend a blue clique.")
+print("Triangle RBB: 8 -> 17. K4 RRBB: 5 -> 8. K4 RBBB: 3 -> 17 (all permutations).")
+print("Witness: data/r55_42some.g6, first graph, zero-based indices.")
+print("Red anchor (1,4,7,8), RBBB vertices (10,11,17,33).")
 for C,lab in [(28,"unconditional"),(24,"with R(4,5)=25")]:
     print(f"\n=== caps {lab} (a (4,5)-box holds at most {C}) ===")
     print(" k | structure fixed      | boxes | sum of caps | bound on n")
@@ -24,15 +30,10 @@ print()
 print("READING")
 print("  The best decomposition is the SMALLEST one: a single vertex.")
 print("  n <= 1 + 2C = 57 unconditional, 49 with R(4,5) = 25.")
-print("  That is exactly the Erdos-Szekeres step, and exactly the bound our Lean")
-print("  sieve reaches (57).  Fixing more vertices makes it WORSE, because the number")
-print("  of boxes doubles each time while the caps shrink only slowly.")
-print()
-print("  So 'going to 3D' here does not help: the geometry of the decomposition is")
-print("  already optimal at one vertex.  The only way forward is to count BETTER")
-print("  INSIDE the two boxes - which is precisely what the K4 identities do")
-print("  (they lower the cap C from 28 towards its true value).")
+print("  These bounds apply to the order n of a colouring avoiding monochromatic K5.")
+print("  The corresponding upper bound on the Ramsey number is one larger.")
+print("  Among these sums of separate box caps, one vertex gives the strongest bound.")
 print()
 print("  Effect of lowering C alone:")
-for C in [28,27,26,25,24,23,22,21]:
-    print(f"    C = {C} -> R(5,5) <= {1+2*C}")
+for C in range(28, 20, -1):
+    print(f"    C = {C} -> n <= {1+2*C}, R(5,5) <= {2+2*C}")
