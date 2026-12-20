@@ -1,0 +1,58 @@
+real (4,5,24) graphs, 3000 sampled:
+  red degree distribution: {6: 11, 7: 78, 8: 492, 9: 7156, 10: 39448, 11: 23967, 12: 837, 13: 11}
+  max red degree observed: 13   (our Lean bound allows 13)
+  min red degree observed: 6   (blue bound R(4,4)=18 forces >= 24-18 = 6)
+
+SO: the Lean cap 13d/2 assumes degree 13 everywhere, but the true maximum
+degree is 13.  THAT is what holds Lean back.
+
+Why can't the degree be 13?  If it were, the neighbourhood would be exactly C13
+(unique (3,5)-graph on 13 points).  Let us test whether that is actually
+impossible inside a (4,5)-colouring on 24 points:
+  graphs with a vertex of red degree >= 13: 10 of 3000
+
+MINIMUM edges of a (3,5)-colouring on r points, vs the threshold 2r:
+  r | min edges found | 2r | is min > 2r?  (then degree r is IMPOSSIBLE)
+  8 | 4               | 16 | False
+  9 | 8               | 18 | False
+ 10 | 11              | 20 | False
+ 11 | 16              | 22 | False
+ 12 | 22              | 24 | False
+ 13 | 26              | 26 | False
+
+Reading: at r = 13 the minimum equals 26 = 2r exactly, which is C13 and is
+why the rigidity lemma works there.  For smaller r the minimum sits below 2r,
+so no degree is excluded this way.  The slack in the cap is therefore NOT in
+the degree bound but in the fact that the degrees cannot all be large AT ONCE -
+and that is a global statement, which is exactly what the catalogue encodes
+and what no short argument is known to replace.
+
+
+FOUR ATTEMPTS TO BEAT THE CAP 13d/2  (d = 24, truth is 129, cap is 156)
+
+A. degree bound alone: every red degree <= 13 (R(3,5)=14)
+   e <= 13*24/2 = 156
+
+B. minimum-edge exclusion: 3T = sum e(N(v)) >= sum E35min(r_v), and 3T <= 4e.
+   g(r) = E35min(r) - 2r: 8:-12, 9:-10, 10:-9, 11:-6, 12:-2, 13:0
+   all <= 0, so NO degree is excluded.  Gives nothing.
+
+C. Goodman at the (4,5) level with both triangle caps:
+   3T_red <= 4e, 3T_blue <= 4*(d(d-1)-2e), Goodman is exact,
+   and Cauchy-Schwarz bounds sum r*b.  Solving the quadratic:
+   e must lie in [92, 168]  -> upper bound 168, WORSE than 156
+   (the lower bound e >= 92 is new but not what we need)
+
+D. four-box decomposition inside the (4,5)-colouring: gives degree windows
+   already used in A.  Nothing new.
+
+CONCLUSION - where Lean is held back, precisely
+  All four attempts are LOCAL: they bound one vertex, one edge or one
+  neighbourhood.  The truth (129 instead of 156) is a GLOBAL fact: the degrees
+  cannot all be near 13 simultaneously.  Degree 13 does occur - 10 of 3000
+  sampled (4,5,24) graphs have such a vertex - so no local argument can forbid
+  it.  What is forbidden is having many of them at once.
+  That global statement is exactly what the (4,5,24) catalogue encodes, and
+  it is why Angeltveit-McKay needed the catalogue to reach 46.
+  Finding a short proof of it is the open problem standing between our 57
+  and the published 46.
