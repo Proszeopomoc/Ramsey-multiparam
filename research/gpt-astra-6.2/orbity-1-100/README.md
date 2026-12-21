@@ -1,5 +1,7 @@
 # Układ orbit dla 1–100 wierzchołków
 
+Drugi schemat: [rosnące pierścienie dla 1–100 wierzchołków](PIERSCIENIE_ROSNACE_1-100.md). W tym wariancie liczba pierścieni nigdy nie maleje.
+
 Pomysł parowania przez środek: Michał Machura. Reguła wyboru spośród kilku rozkładów, tabela i kontrola rachunkowa: GPT Astra 6.2, 21 grudnia 2026.
 
 ## Obserwacja
