@@ -1,0 +1,15 @@
+{
+  "valid_labelled": 2,
+  "known_classes": 2,
+  "outside_catalog": 0,
+  "line_counts": [
+    [
+      42,
+      1
+    ],
+    [
+      255,
+      1
+    ]
+  ]
+}
