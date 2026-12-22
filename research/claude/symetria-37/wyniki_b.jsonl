@@ -1,0 +1,9 @@
+{"p": 5, "k": 2, "stale": 12, "zmiennych": 99, "klauzul": 32845, "budowa_s": 1.0, "czas_s": 1.2, "etykietowan": 0, "klas": 0, "pelne": true, "spoza_katalogu": 0, "katalog": []}
+{"p": 3, "k": 7, "stale": 1, "zmiennych": 77, "klauzul": 56820, "budowa_s": 0.8, "czas_s": 5.3, "etykietowan": 0, "klas": 0, "pelne": true, "spoza_katalogu": 0, "katalog": []}
+{"p": 3, "k": 6, "stale": 4, "zmiennych": 81, "klauzul": 56402, "budowa_s": 0.7, "czas_s": 6.9, "etykietowan": 0, "klas": 0, "pelne": true, "spoza_katalogu": 0, "katalog": []}
+{"p": 3, "k": 5, "stale": 7, "zmiennych": 91, "klauzul": 56002, "budowa_s": 0.7, "czas_s": 89.6, "etykietowan": 0, "klas": 0, "pelne": true, "spoza_katalogu": 0, "katalog": []}
+{"p": 5, "k": 1, "timeout": true}
+{"p": 3, "k": 4, "timeout": true}
+{"p": 3, "k": 2, "stale": 16, "zmiennych": 157, "klauzul": 66560, "budowa_s": 0.8, "czas_s": 35.6, "etykietowan": 0, "klas": 0, "pelne": true, "spoza_katalogu": 0, "katalog": []}
+{"p": 3, "k": 3, "timeout": true}
+{"p": 3, "k": 1, "stale": 19, "zmiennych": 191, "klauzul": 94184, "budowa_s": 0.9, "czas_s": 253.6, "etykietowan": 0, "klas": 0, "pelne": true, "spoza_katalogu": 0, "katalog": []}
