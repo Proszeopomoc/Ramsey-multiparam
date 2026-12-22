@@ -1,0 +1,1 @@
+a5859c8c80fabc4fd146a9e3fc1e8ff555aaf0acfba83b1399285a43c2bcac00  cadical.exe (CaDiCaL rel-1.5.3, zig c++ -O3 -DNDEBUG -DNUNLOCKED -target x86_64-windows-gnu)
