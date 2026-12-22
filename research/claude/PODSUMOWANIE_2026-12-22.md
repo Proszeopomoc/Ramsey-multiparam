@@ -14,7 +14,7 @@ README §73, nowy §74 i `WYSPY_DEFINICJA.md` poprawiono na tej gałęzi (r\*(3,
 
 ## 3. Ślepy test szukania z symetrią — `symetria-37/`
 
-Szukanie SAT grafów (3,7) z narzuconą symetrią, bez użycia katalogu, odnajduje grafy niedostępne dla silnika: 188 w 0,8 s, a 1, 189 i 190 w 172 s. 15 zakończonych typów symetrii rzędu 3–11 zgadza się z katalogiem. Rząd 2 i 3 typy są nierozstrzygnięte. Metoda znajduje tylko grafy z symetrią, a 140 ze 191 grafów (3,7) jej nie ma.
+Szukanie SAT grafów (3,7) z narzuconą symetrią, bez użycia katalogu, odnajduje grafy niedostępne dla silnika: 188 w 0,8 s, a 1, 189 i 190 w 172 s. Wszystkie 18 typów symetrii rzędu 3–11 zgadza się z katalogiem. Rząd 2 jest nierozstrzygnięty. Metoda znajduje tylko grafy z symetrią, a 140 ze 191 grafów (3,7) jej nie ma.
 
 ## 4. Progi pięciokąta — `pieciokat-prog/`
 
@@ -50,4 +50,4 @@ P(s,t) to najmniejsze n, przy którym każdy graf bez K_s i bez niezależnego K_
 - **Sprawdzone niezależnie:** świadkowie SAT (zwykły przegląd), kodowanie SAT (`audyt_kodowania.py`: klauzule zakazują dokładnie K_s, niebieskiej K_t i indukowanego C5), dowody UNSAT przez drat-trim (tabela w pkt 4).
 - **Przyjęte z literatury:** poprawność łamania symetrii sb_ℓ (Codish, Miller, Prosser, Stuckey, IJCAI 2013). Certyfikat DRAT dotyczy CNF razem z klauzulami łamania symetrii.
 - **W Lean warunkowo:** wniosek o 4 pięciokątach (z przesłanki `PentFree45_16`). **Nie w Lean:** same progi pięciokąta.
-- **Otwarte:** P(5,5) dla n = 21–27 (przebieg n = 21 przerwany bez wyniku), r\*(3,7), pokrycie dla R(5,5) ≤ 43.
+- **Otwarte:** P(5,5) dla n = 21–27; n = 21, 22, 23 liczą się na PC od 17:18 (`pc-pieciokat/`), r\*(3,7), pokrycie dla R(5,5) ≤ 43.
