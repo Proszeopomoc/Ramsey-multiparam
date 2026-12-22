@@ -1,0 +1,16 @@
+== 3 3 5
+CNF: p cnf 40 122  sha256 28c1bc8e59860cd3
+CaDiCaL: kod 20 (20 = UNSAT), dowód 4.0K
+drat-trim: s VERIFIED (0.044 seconds)
+== 3 4 8
+CNF: p cnf 196 1302  sha256 aac88b7ad8b54dea
+CaDiCaL: kod 20 (20 = UNSAT), dowód 4.0K
+drat-trim: s VERIFIED (0.050 seconds)
+== 3 5 10
+CNF: p cnf 405 4476  sha256 d72ed920dde2f30c
+CaDiCaL: kod 20 (20 = UNSAT), dowód 76K
+drat-trim: s VERIFIED (0.052 seconds)
+== 4 4 12
+CNF: p cnf 726 12474  sha256 d64ded99ed914d3e
+CaDiCaL: kod 20 (20 = UNSAT), dowód 1.1M
+drat-trim: s VERIFIED (0.210 seconds)

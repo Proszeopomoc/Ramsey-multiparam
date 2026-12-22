@@ -1,0 +1,6 @@
+== 4 5 16
+Tue Dec 22 16:00:22 CET 2026
+CNF: p cnf 1800 63644  sha256 10913e5ca5e97459
+CaDiCaL: kod 20 (20 = UNSAT), dowód 780M
+drat-trim: s VERIFIED (525.338 seconds)
+Tue Dec 22 16:15:08 CET 2026

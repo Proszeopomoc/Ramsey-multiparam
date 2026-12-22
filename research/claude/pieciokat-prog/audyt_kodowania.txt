@@ -1,0 +1,15 @@
+== 3 4 8
+{'K_s czerwona': 56, 'K_t niebieska': 70, 'C5': 672} niepoprawnych: 0 oczekiwane: {'K_s czerwona': 56, 'K_t niebieska': 70, 'C5': 672}
+KODOWANIE OK
+== 3 5 10
+{'K_s czerwona': 120, 'K_t niebieska': 252, 'C5': 3024} niepoprawnych: 0 oczekiwane: {'K_s czerwona': 120, 'K_t niebieska': 252, 'C5': 3024}
+KODOWANIE OK
+== 4 4 12
+{'K_s czerwona': 495, 'K_t niebieska': 495, 'C5': 9504, 'kolor 01': 1} niepoprawnych: 0 oczekiwane: {'K_s czerwona': 495, 'K_t niebieska': 495, 'C5': 9504}
+KODOWANIE OK
+== 4 5 16
+{'K_s czerwona': 1820, 'K_t niebieska': 4368, 'C5': 52416} niepoprawnych: 0 oczekiwane: {'K_s czerwona': 1820, 'K_t niebieska': 4368, 'C5': 52416}
+KODOWANIE OK
+== 5 5 20
+{'K_s czerwona': 15504, 'K_t niebieska': 15504, 'C5': 186048, 'kolor 01': 1} niepoprawnych: 0 oczekiwane: {'K_s czerwona': 15504, 'K_t niebieska': 15504, 'C5': 186048}
+KODOWANIE OK

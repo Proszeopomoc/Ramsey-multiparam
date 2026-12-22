@@ -33,11 +33,11 @@ Kalibracja: bez łamania symetrii (4,4) przy n = 12 nie kończy się w 5 minut, 
 
 | (s,t) | Największy graf bez indukowanego C5 | P(s,t) | Granica w Lean | Czas UNSAT |
 |---|---|---|---|---|
-| (3,3) | 4 | **5** | 5 | 0 s |
-| (3,4) | 7 | **8** | 8 | 0 s |
-| (3,5) | 9 | **10** | 12 | 0,01 s |
-| (4,4) | 11 | **12** | 12 | 0,1 s |
-| (4,5) | 15 | **16** | 20 | 247 s (CaDiCaL), 763 s (Glucose) |
+| (3,3) | 4 | **5** | 5 | 0 s, DRAT sprawdzony |
+| (3,4) | 7 | **8** | 8 | 0 s, DRAT sprawdzony |
+| (3,5) | 9 | **10** | 12 | 0,01 s, DRAT sprawdzony |
+| (4,4) | 11 | **12** | 12 | 0,1 s, DRAT sprawdzony |
+| (4,5) | 15 | **16** | 20 | 247 s (CaDiCaL), 763 s (Glucose); DRAT sprawdzony (525 s) |
 | (5,5) | ≥ 20 | **21–28** | 32 | n = 20: SAT w 211 s (Glucose); n = 21: brak wyniku po 10 min |
 
 Wszyscy świadkowie przeszli `sprawdz.py`. Surowe wyniki: `male.jsonl`, `p45.jsonl`, `p55.jsonl`, `p55_n20_glucose.json`.
@@ -57,10 +57,16 @@ Krok `pent_step` z Lean przy s = t = 4 daje P(5,5) ≤ P(4,4) + max(P(4,5), P(5,
 
 Wtedy z 43 wierzchołków kontrprzykładu wycina się pięciokąty z kolejnych zbiorów 43, 38, 33 i 28, więc **każdy kontrprzykład ma 4 rozłączne pięciokąty i zostaje 23 wierzchołków**, a nie 3 i 28.
 
-Ten wniosek jest warunkowy: opiera się na wyniku UNSAT dla (4,5) przy n = 16, który nie ma jeszcze sprawdzonego certyfikatu ani dowodu w Lean. Do Lean wystarczy dodać jedno twierdzenie `PentFreeBound 4 5 16`, a dalej użyć istniejących `pent_step` i `pack_bound` z k = 3.
+Ten wniosek opiera się na wyniku UNSAT dla (4,5) przy n = 16 (dwa solwery i dowód DRAT sprawdzony przez drat-trim), który nie ma jeszcze dowodu w Lean. Do Lean wystarczy dodać jedno twierdzenie `PentFreeBound 4 5 16`, a dalej użyć istniejących `pent_step` i `pack_bound` z k = 3.
+
+## Certyfikaty i audyt
+
+- `certyfikat.sh s t n CADICAL DRAT_TRIM` zapisuje CNF, rozwiązuje go CaDiCaL-em 3.1.1 (github.com/arminbiere/cadical, commit 601d873) z dowodem DRAT i sprawdza dowód programem drat-trim (github.com/marijnheule/drat-trim, commit 2e3b2dc). Wyniki: `certyfikaty_male.txt`, `certyfikat_45_16.txt`. Dowody DRAT nie są w repo, bo dla (4,5) ma 780 MiB; odtwarza je skrypt.
+- `audyt_kodowania.py s t n` sprawdza bez SAT, że klauzule (bez łamania symetrii) zakazują dokładnie: czerwonej K_s, niebieskiej K_t i każdego z 12 indukowanych C5 na każdym 5-zbiorze, bez powtórzeń. Wynik `audyt_kodowania.txt`: zgodne dla (3,4,8), (3,5,10), (4,4,12), (4,5,16), (5,5,20).
 
 ## Status i ograniczenia
 
-- **Nie jest to dowód w Lean.** Wyniki UNSAT pochodzą z solwera SAT, bez sprawdzonego certyfikatu. Do przeniesienia do Lean potrzebny jest dowód DRAT (`prog.py s t n plik.drat`) sprawdzony np. przez cake_lpr albo przez weryfikator w Lean.
+- **Nie jest to dowód w Lean.** Dowody UNSAT sprawdził drat-trim, a nie jądro Lean. Do przeniesienia potrzebny jest weryfikator w Lean albo zweryfikowany formalnie checker, np. cake_lpr.
+- Certyfikat DRAT dotyczy CNF razem z klauzulami łamania symetrii. Poprawność samego łamania symetrii przyjmujemy z literatury.
 - Łamanie symetrii jest standardowe, ale jego poprawność przyjmujemy z literatury, a nie z dowodu w repo.
 - **Korekta (22.12, 14:50).** Wcześniej było tu napisane, że P(4,5) = 16 nie poprawia granicy dla (5,5). To błąd: krok rekurencji w Lean (`pent_step`, `PentagonCover.lean`) to P(s+1,t+1) ≤ P(s,t) + max(P(s,t+1), P(s+1,t)), a nie suma dwóch sąsiednich progów.
