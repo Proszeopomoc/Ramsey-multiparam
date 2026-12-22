@@ -20,5 +20,3 @@
 {"s": 4, "t": 4, "n": 9, "zmiennych": 36, "klauzul": 1765, "czas_s": 0.0, "wynik": "SAT", "graph6": "HekeA[~"}
 {"s": 4, "t": 4, "n": 10, "zmiennych": 45, "klauzul": 3445, "czas_s": 0.0, "wynik": "SAT", "graph6": "Ikx]fAfFw"}
 {"s": 4, "t": 4, "n": 11, "zmiennych": 55, "klauzul": 6205, "czas_s": 0.0, "wynik": "SAT", "graph6": "Jd^t^RoSw^_"}
-
-
