@@ -275,4 +275,8 @@ Dokładne Δ: (3,3)=2, (3,4)=1, (3,5)=4, (4,4)=12, (3,6)=3, (3,7)=2, (3,9)=8. Tr
 
 ## 73. r*(3,7) ≥ 8 — liczone na PC
 
-`pc_run/` (silnik.exe + skrypt PowerShell), `analysis/wyspy_pc.py`, `pc_run/wyniki/`. Przy promieniu 7 rodzina (3,7) nadal ma 6 wysp, więc r*(3,7) ≥ 8. Poprawne sekwencje to często zamknięte cykle zmian krawędzi („kwadraty”, „sześciokąty”), czyli odpowiednik komutatorów. Głębokość 8 liczy się na PC.
+`pc_run/` (silnik.exe + skrypt PowerShell), `analysis/wyspy_pc.py`, `pc_run/wyniki/`. Przy promieniu 7 rodzina (3,7) nadal ma 6 wysp, więc r*(3,7) ≥ 8. Poprawne sekwencje to często zamknięte cykle zmian krawędzi („kwadraty”, „sześciokąty”), czyli odpowiednik komutatorów. Głębokość 8 (PC, 20.12, 895 s) łączy 6 wysp w 4, więc **r\*(3,7) ≥ 9** (§74).
+
+## 74. r*(3,7) ≥ 9 i szukanie z symetrią (Claude, 22.12.2026)
+
+`research/claude/wyspy-37/`, `research/claude/symetria-37/`. Przy promieniu 8 wyspy (3,7) łączą się w 4 (182, 6, 2, 1 grafów); graf 188 (|Aut| = 22) nadal jest samotny, więc r*(3,7) ≥ 9. Szukanie SAT z narzuconą symetrią, bez użycia katalogu, odnajduje graf 188 w 0,8 s, a 1, 189, 190 w 172 s, czyli grafy, do których silnik nie dochodzi. Progi pięciokąta i wniosek o 4 pięciokątach: `research/claude/pieciokat-prog/`, gałąź `claude/lean-pieciokaty`.

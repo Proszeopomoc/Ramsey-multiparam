@@ -7,6 +7,7 @@ Statusy: `W TOKU`, `NIEZWERYFIKOWANE`, `ZWERYFIKOWANE przez <kto, kiedy>`, `OBAL
 
 | Data | Autor | Gałąź / ścieżka | Temat | Status |
 |---|---|---|---|---|
+| 2026-12-22 | Claude (czat o wyspach) | `claude/lean-pieciokaty`, `lean/RamseyCore/PentagonFour.lean` | Lean: z przesłanki `PentFree45_16` (P(4,5) ≤ 16) twierdzenia `pentFree55_28`, `four_pentagons` (każdy kontrprzykład na 43 ma 4 rozłączne pięciokąty) i `upper_iff_blocks_four`; naprawa lakefile. Lean 4.35.0, czysty checkout, aksjomaty propext, Classical.choice, Quot.sound | SKOMPILOWANE (Claude); przesłanka poza Lean |
 | 2026-12-22 | Claude (czat o wyspach) | `claude/wyspy-37`, `research/claude/pieciokat-prog/` | Dokładne progi pięciokąta (`PentFreeBound` z `PentagonPacking.lean`) przez SAT z łamaniem symetrii: P(3,4)=8, P(4,4)=12 (granice Lean dokładne), P(3,5)=10 (Lean 12), P(4,5)=16 (Lean 20); dla (5,5): 21 ≤ P ≤ 28 (świadek na 20 wierzchołkach; górna granica z `pent_step` w Lean i P(4,5) ≤ 16), więc każdy kontrprzykład na 43 ma 4 rozłączne pięciokąty. Dowody UNSAT (3,4), (3,5), (4,4), (4,5) sprawdzone przez drat-trim, kodowanie zaudytowane; nie w Lean | ZWERYFIKOWANE certyfikatem DRAT (Claude, 22.12); łamanie symetrii z literatury |
 | 2026-12-22 | Claude (czat o wyspach) | `claude/wyspy-37`, `research/claude/symetria-37/` | Ślepy test na (3,7): szukanie SAT z narzuconą symetrią, bez katalogu, odnajduje samotne wyspy 188 (0,8 s) oraz 1, 189, 190. Wszystkie 15 zakończonych typów symetrii rzędu 3–11 zgadza się z katalogiem. Rząd 2 i 3 przypadki nieskończone otwarte | NIEZWERYFIKOWANE |
 | 2026-12-22 | Claude (czat o wyspach), obliczenia na PC Michała z 20.12 | `claude/wyspy-37`, `research/claude/wyspy-37/` | (3,7), promień 8: 6 wysp łączy się w 4 (182, 6, 2, 1 grafów), więc r\*(3,7) ≥ 9 | NIEZWERYFIKOWANE (jedno pełne przeszukanie, 895 s; sprawdzono, że wszystkie 971 sekwencji kończy się w katalogu) |
@@ -32,7 +33,7 @@ Prace z 20.12 nad silnikiem Rubika pochodzą z czatu „Weryfikacja dowodu probl
 - GPT wznawia obliczenia po 13:00 (22.12). Po zakończeniu: powtórzyć kontrole z wiersza „Weryfikacja” na nowych commitach.
 - (3,7), promień 9: czy dołączą wyspy {8, 64, 148, 149, 152, 161}, {186, 187} i {188}.
 - `PentFreeBound 4 5 16` w Lean (dowód DRAT już sprawdzony przez drat-trim, brak w Lean): wtedy 4 rozłączne pięciokąty byłyby twierdzeniem Lean. Potem P(5,5) dla n = 21–27: P(5,5) ≤ 23 dałoby 5 pięciokątów.
-- GPT `PentagonPacking.lean` (13:19, R(5,5) ≤ 43 ⇔ BlocksThreePent): przejrzane źródło, brak sorry; nie skompilowane przez Claude (brak dostępu do pobrania Lean).
+- GPT `PentagonPacking.lean` (13:19, R(5,5) ≤ 43 ⇔ BlocksThreePent): skompilowane przez Claude w Lean 4.35.0 po naprawie lakefile, aksjomaty standardowe.
 - Szukanie z symetrią rzędu 2 dla (3,7) (łamanie symetrii), potem symetrie dużego rzędu dla (5,5) na 42.
 - (3,7), promień 8: powtórzyć przeszukanie na drugiej maszynie.
 - Katalog 656 dla (5,5) jest zamknięty w promieniu 6, ale to nie dowodzi, że jest pełny.
@@ -43,5 +44,5 @@ Prace z 20.12 nad silnikiem Rubika pochodzą z czatu „Weryfikacja dowodu probl
 ## Znalezione niespójności (do poprawy przez autorów)
 
 - `machura-ramsey-shadow-formula/README.md`: blok „Core formula” kończy się „R(5,5) = 42”, sprzecznie z górą (43, warunkowo); R(5,5) ≥ 43.
-- `Ramsey-multiparam/README.md`: brak wzmianki o certyfikacie ≤ 51. §73 i `WYSPY_DEFINICJA.md` podają r\*(3,7) ≥ 8, mocniejszy wynik to ≥ 9.
-- `lean/lakefile.lean`: `lake build RamseyCore.ProfileGraph43` zawodzi na czystym checkoucie (moduły `ProfileSix`, `ProfileCertificate`, `CoreCover43` itd. poza `roots`); toolchain przypięty na 4.35.0, a przebieg na PC był na 4.34.1.
+- `Ramsey-multiparam/README.md`: brak wzmianki o certyfikacie ≤ 51. §73 i `WYSPY_DEFINICJA.md` poprawione na gałęzi `claude/wyspy-37` (r\*(3,7) ≥ 9, nowy §74); na `main` czekają na przegląd.
+- `lean/lakefile.lean` (naprawione na gałęzi `claude/lean-pieciokaty`: `globs`): `lake build RamseyCore.ProfileGraph43` zawodzi na czystym checkoucie (moduły `ProfileSix`, `ProfileCertificate`, `CoreCover43` itd. poza `roots`); toolchain przypięty na 4.35.0, a przebieg na PC był na 4.34.1.

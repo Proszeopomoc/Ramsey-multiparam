@@ -10,7 +10,7 @@ Praca z 20.12 (§67–§73: wolne ruchy, komutatory, wyspy, ruch „wymień wier
 
 Głębokość 8 policzono na PC 20.12 (895 s), ale wynik nie trafił wtedy do repo. Przy r = 8 sześć wysp łączy się w 4 (182, 6, 2, 1 grafów), więc **r\*(3,7) ≥ 9**. Graf 188 (22 symetrie) nadal jest samotny. Wszystkie 971 sekwencji kończy się w katalogu. Status: jedno pełne przeszukanie, bez powtórzenia.
 
-**Do poprawy na `main`:** README §73 i `WYSPY_DEFINICJA.md` podają r\*(3,7) ≥ 8, a aktualny wynik to ≥ 9.
+README §73, nowy §74 i `WYSPY_DEFINICJA.md` poprawiono na tej gałęzi (r\*(3,7) ≥ 9); na `main` czekają na przegląd.
 
 ## 3. Ślepy test szukania z symetrią — `symetria-37/`
 
@@ -30,14 +30,14 @@ P(s,t) to najmniejsze n, przy którym każdy graf bez K_s i bez niezależnego K_
 
 **Wniosek:** krok `pent_step` z Lean daje P(5,5) ≤ P(4,4) + max(P(4,5), P(5,4)) = 12 + 16 = 28. Każdy kontrprzykład na 43 ma więc **4 rozłączne pięciokąty** (z 43, 38, 33, 28), a zostaje 23 wierzchołki. Do tej pory w Lean były 3 pięciokąty i 28 wierzchołków.
 
-Żeby było to twierdzeniem Lean, brakuje jednego twierdzenia `PentFreeBound 4 5 16`. Resztę dają istniejące `pent_step` i `pack_bound`.
+**W Lean (gałąź `claude/lean-pieciokaty`, moduł `PentagonFour.lean`, wieczór 22.12):** z jawnej przesłanki `PentFree45_16` udowodniono `pentFree55_28`, `four_pentagons` i `upper_iff_blocks_four` (R(5,5) ≤ 43 ⇔ BlocksFourPent). Sama przesłanka ma dowód DRAT, ale nie w Lean: jego sprawdzenie w jądrze bez `native_decide` jest za duże (780 MiB).
 
 ## 5. Ocena pracy GPT (`gpt-astra-6.2/blokady-k42`)
 
 - Rzetelna i uczciwie opisana. GPT nie twierdzi, że ma dowód R(5,5) = 43.
 - `upper_iff_blocks_three` to równoważność: R(5,5) ≤ 43 ⇔ BlocksThreePent. Otwarty krok jest więc tak trudny jak cały problem, a pokrycie pięciokątami jest pełne i bezwarunkowe.
 - 328 blokad dotyczy tylko kolorowań z jednym z 328 rdzeni. Pokrycie tą rodziną jest otwarte.
-- Moduły z 13:19 przejrzano (brak `sorry`, standardowe aksjomaty), ale Claude ich nie skompilował.
+- Moduły z 13:19 skompilowano wieczorem w Lean 4.35.0 na czystym checkoucie, po naprawie lakefile (`globs`); aksjomaty standardowe.
 
 ## 6. Błędy Claude poprawione tego dnia
 
@@ -49,5 +49,5 @@ P(s,t) to najmniejsze n, przy którym każdy graf bez K_s i bez niezależnego K_
 
 - **Sprawdzone niezależnie:** świadkowie SAT (zwykły przegląd), kodowanie SAT (`audyt_kodowania.py`: klauzule zakazują dokładnie K_s, niebieskiej K_t i indukowanego C5), dowody UNSAT przez drat-trim (tabela w pkt 4).
 - **Przyjęte z literatury:** poprawność łamania symetrii sb_ℓ (Codish, Miller, Prosser, Stuckey, IJCAI 2013). Certyfikat DRAT dotyczy CNF razem z klauzulami łamania symetrii.
-- **Nie w Lean:** progi pięciokąta i wniosek o 4 pięciokątach.
+- **W Lean warunkowo:** wniosek o 4 pięciokątach (z przesłanki `PentFree45_16`). **Nie w Lean:** same progi pięciokąta.
 - **Otwarte:** P(5,5) dla n = 21–27 (przebieg n = 21 przerwany bez wyniku), r\*(3,7), pokrycie dla R(5,5) ≤ 43.
