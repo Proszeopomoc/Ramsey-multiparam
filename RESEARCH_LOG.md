@@ -1,0 +1,42 @@
+# Dziennik badań (RESEARCH_LOG)
+
+Format: najnowsze na górze. Zasady w `CONTRIBUTING.md`.
+Statusy: `W TOKU`, `NIEZWERYFIKOWANE`, `ZWERYFIKOWANE przez <kto, kiedy>`, `OBALONE`.
+
+## Wpisy
+
+| Data | Autor | Gałąź / ścieżka | Temat | Status |
+|---|---|---|---|---|
+| 2026-12-22 | Claude (czat o wyspach), obliczenia na PC Michała z 20.12 | `claude/wyspy-37`, `research/claude/wyspy-37/` | (3,7), promień 8: 6 wysp łączy się w 4 (182, 6, 2, 1 grafów), więc r\*(3,7) ≥ 9 | NIEZWERYFIKOWANE (jedno pełne przeszukanie, 895 s; sprawdzono, że wszystkie 971 sekwencji kończy się w katalogu) |
+| 2026-12-22 | Claude (czat o weryfikacji) | brak zmian w repo | Weryfikacja gałęzi `gpt-astra-6.2/blokady-k42`: 328/328 plików Lean (Lean 4.35.0, 14 min 46 s, aksjomaty propext, Classical.choice, Quot.sound), SHA-256 328/328 zgodne z `kernel328.jsonl`, arytmetyka 8 nierówności (0 ≤ −10) i tabela 651/693/620, 626/612/477 odtworzone | ZWERYFIKOWANE przez Claude, 2026-12-22 |
+| 2026-12-22 | GPT Astra 6.2 | `gpt-astra-6.2/blokady-k42` | 328 blokad 37 → 43 w Lean, pięciokąt przez każdy wierzchołek (warunkowo: `Ramsey 4 5 25`), ograniczenia arytmetyczne dla podziałów 22+20, 23+19, 24+18 | ZWERYFIKOWANE przez Claude (patrz wyżej); pokrycie wszystkich kolorowań OTWARTE |
+| 2026-12-21 | GPT Astra 6.2 | `gpt-astra-6.2/orbity-1-100` | Orbity, pierścienie, spirala 1–100 | NIEZWERYFIKOWANE |
+| 2026-12-21 | GPT Astra 6.2 | `gpt-astra-6.2/pangaric-k42` | Mostki między składowymi K42 Pangarića, zegar 328 klas, przeszkoda dla cyklu Hamiltona | NIEZWERYFIKOWANE |
+| 2026-12-21 | GPT Astra 6.2 | `main` (12aea0b), `results/root_flags_51.*` | Certyfikat R(5,5) ≤ 51 (arytmetyka całkowita, `verify_root_flags.py`) | ZWERYFIKOWANE przez Claude, 2026-12-22 (weryfikator przechodzi: 144 typy, minimum 62400); lematy bez formalizacji w Lean |
+| 2026-12-20 | GPT Astra 6.2 | `main` (41313cf) | Korekta limitów klas w `pudelka3d.py`: R(5,5) ≤ 2+2C | NIEZWERYFIKOWANE |
+| 2026-12-20 21:51 | Claude, obliczenia na PC Michała | `main` (2f16982), §73, `pc_run/wyniki/` | (3,7), promień 7: nadal 6 wysp, r\*(3,7) ≥ 8 | NIEZWERYFIKOWANE (podział na wyspy odtworzono 22.12 z zapisanych danych, bez ponownego przeszukania) |
+| 2026-12-20 21:46 | Claude | `main` (1c438d6), `pc_run/` | Silnik na Windows: `silnik.exe` i skrypt PowerShell | narzędzie |
+| 2026-12-20 21:35 | Claude | `main` (9111ab1), §72, `WYSPY_DEFINICJA.md` | Definicja wysp: metryka edycyjna, klasy równoważności, niezmiennik r\* | definicja |
+| 2026-12-20 21:28 | Claude | `main` (94fc732), §71 | Ruch „wymień wierzchołek”: (5,5) 4 wyspy łączą się w 1, 0 nowych grafów; (3,7) nadal 6 | NIEZWERYFIKOWANE |
+| 2026-12-20 21:13 | Claude | `main` (383952b), §70 | Silnik na (3,6): 1 wyspa przy 1 ruchu; (3,7): 6 wysp przy r ≤ 6 | (3,7) przeliczone od nowa 22.12 tym samym silnikiem, wynik zgodny; (3,6) NIEZWERYFIKOWANE |
+| 2026-12-20 20:36 | Claude | `main` (18772fb), §69 | (5,5), K42: 4 wyspy przy r ≤ 6 (272, 40, 12, 4 klasy) | NIEZWERYFIKOWANE |
+| 2026-12-20 20:31 | Claude | `main` (ed2a496), §68 | Komutatory: zmiany ≤ 6 krawędzi nie wyprowadzają poza katalog 656 | NIEZWERYFIKOWANE |
+| 2026-12-20 20:14 | Claude | `main` (073083f), §67 | Wolne ruchy na K42: 2040 ruchów jednej krawędzi, wszystkie w katalogu | NIEZWERYFIKOWANE |
+
+Prace z 20.12 nad silnikiem Rubika pochodzą z czatu „Weryfikacja dowodu problemu Skolema”.
+
+## Otwarte / w toku
+
+- GPT wznawia obliczenia po 13:00 (22.12). Po zakończeniu: powtórzyć kontrole z wiersza „Weryfikacja” na nowych commitach.
+- (3,7), promień 9: czy dołączą wyspy {8, 64, 148, 149, 152, 161}, {186, 187} i {188}.
+- (3,7), promień 8: powtórzyć przeszukanie na drugiej maszynie.
+- Katalog 656 dla (5,5) jest zamknięty w promieniu 6, ale to nie dowodzi, że jest pełny.
+- Pokrycie wszystkich kolorowań na 43 wierzchołkach przez rodzinę blokad: OTWARTE.
+- Podziały 22+20, 23+19, 24+18: wykluczono tylko po jednym przydziale każdego.
+- `Ramsey 4 5 25` w Lean: obecnie hipoteza.
+
+## Znalezione niespójności (do poprawy przez autorów)
+
+- `machura-ramsey-shadow-formula/README.md`: blok „Core formula” kończy się „R(5,5) = 42”, sprzecznie z górą (43, warunkowo); R(5,5) ≥ 43.
+- `Ramsey-multiparam/README.md`: brak wzmianki o certyfikacie ≤ 51. §73 i `WYSPY_DEFINICJA.md` podają r\*(3,7) ≥ 8, mocniejszy wynik to ≥ 9.
+- `lean/lakefile.lean`: `lake build RamseyCore.ProfileGraph43` zawodzi na czystym checkoucie (moduły `ProfileSix`, `ProfileCertificate`, `CoreCover43` itd. poza `roots`); toolchain przypięty na 4.35.0, a przebieg na PC był na 4.34.1.
