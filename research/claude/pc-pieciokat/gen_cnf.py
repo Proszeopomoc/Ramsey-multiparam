@@ -38,4 +38,4 @@ if SB:
 elif s == t and n >= 2: cl.append([X(0, 1)])
 t0 = time.time()
 if True:
-    open(args[3] if len(args) > 3 else f"p{s}{t}_n{n}.cnf","w").write(f"p cnf {top} {len(cl)}\n"+"".join(" ".join(map(str,c))+" 0\n" for c in cl))
+    open(args[3] if len(args) > 3 else f"p{s}{t}_n{n}.cnf","w",newline="\n").write(f"p cnf {top} {len(cl)}\n"+"".join(" ".join(map(str,c))+" 0\n" for c in cl))
