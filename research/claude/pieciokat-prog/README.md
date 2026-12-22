@@ -37,20 +37,30 @@ Kalibracja: bez łamania symetrii (4,4) przy n = 12 nie kończy się w 5 minut, 
 | (3,4) | 7 | **8** | 8 | 0 s |
 | (3,5) | 9 | **10** | 12 | 0,01 s |
 | (4,4) | 11 | **12** | 12 | 0,1 s |
-| (4,5) | 15 | **16** | 20 | 247 s |
-| (5,5) | ≥ 20 | **21–32** | 32 | n = 20: SAT w 211 s (Glucose); n = 21: brak wyniku po 10 min |
+| (4,5) | 15 | **16** | 20 | 247 s (CaDiCaL), 763 s (Glucose) |
+| (5,5) | ≥ 20 | **21–28** | 32 | n = 20: SAT w 211 s (Glucose); n = 21: brak wyniku po 10 min |
 
 Wszyscy świadkowie przeszli `sprawdz.py`. Surowe wyniki: `male.jsonl`, `p45.jsonl`, `p55.jsonl`, `p55_n20_glucose.json`.
 
 ## Co to znaczy
 
 - Granice z Lean dla (3,4) i (4,4) są dokładne. Dla (3,5) i (4,5) prawdziwe progi są niższe: 10 zamiast 12 i 16 zamiast 20.
-- Dla (5,5) wiadomo teraz, że **21 ≤ P(5,5) ≤ 32**. Dolna granica pochodzi ze świadka na 20 wierzchołkach (`p55_n20_glucose.json`).
-- Ta droga daje więc najwyżej 5 rozłącznych pięciokątów, i to tylko jeśli P(5,5) wynosi 21–23. Żeby mieć 4 pięciokąty, trzeba wykazać P(5,5) ≤ 28.
+- Dla (5,5) wiadomo teraz, że **21 ≤ P(5,5) ≤ 28** (górna granica: sekcja niżej). Dolna granica pochodzi ze świadka na 20 wierzchołkach (`p55_n20_glucose.json`).
+- Ta droga daje więc najwyżej 5 rozłącznych pięciokątów, i to tylko jeśli P(5,5) wynosi 21–23. Granica 28 daje już 4 pięciokąty (sekcja niżej). Do 5 potrzeba P(5,5) ≤ 23.
 - Czas rośnie szybko: n = 18 trwało 0,9 s, n = 19 22 s, n = 20 211 s. Rozstrzygnięcie n = 21–28, a zwłaszcza UNSAT, wymaga godzin lub dni na jednym komputerze i prawdopodobnie lepszego łamania symetrii.
+
+## Skutek dla (5,5): P(5,5) ≤ 28, więc 4 rozłączne pięciokąty
+
+Krok `pent_step` z Lean przy s = t = 4 daje P(5,5) ≤ P(4,4) + max(P(4,5), P(5,4)). W Lean jest `pentFree44_twelve` (P(4,4) ≤ 12) i P(4,5) ≤ 20, stąd 32. Po wstawieniu P(4,5) ≤ 16:
+
+**P(5,5) ≤ 12 + 16 = 28**, czyli łącznie **21 ≤ P(5,5) ≤ 28**.
+
+Wtedy z 43 wierzchołków kontrprzykładu wycina się pięciokąty z kolejnych zbiorów 43, 38, 33 i 28, więc **każdy kontrprzykład ma 4 rozłączne pięciokąty i zostaje 23 wierzchołków**, a nie 3 i 28.
+
+Ten wniosek jest warunkowy: opiera się na wyniku UNSAT dla (4,5) przy n = 16, który nie ma jeszcze sprawdzonego certyfikatu ani dowodu w Lean. Do Lean wystarczy dodać jedno twierdzenie `PentFreeBound 4 5 16`, a dalej użyć istniejących `pent_step` i `pack_bound` z k = 3.
 
 ## Status i ograniczenia
 
 - **Nie jest to dowód w Lean.** Wyniki UNSAT pochodzą z solwera SAT, bez sprawdzonego certyfikatu. Do przeniesienia do Lean potrzebny jest dowód DRAT (`prog.py s t n plik.drat`) sprawdzony np. przez cake_lpr albo przez weryfikator w Lean.
 - Łamanie symetrii jest standardowe, ale jego poprawność przyjmujemy z literatury, a nie z dowodu w repo.
-- Dokładne P(4,5) = 16 nie poprawia automatycznie granicy dla (5,5): rekurencja z sąsiedztw daje n ≤ 1 + 15 + 15, czyli P(5,5) ≤ 32, tyle co w Lean.
+- **Korekta (22.12, 14:50).** Wcześniej było tu napisane, że P(4,5) = 16 nie poprawia granicy dla (5,5). To błąd: krok rekurencji w Lean (`pent_step`, `PentagonCover.lean`) to P(s+1,t+1) ≤ P(s,t) + max(P(s,t+1), P(s+1,t)), a nie suma dwóch sąsiednich progów.
