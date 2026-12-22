@@ -1,0 +1,25 @@
+{"s": 5, "t": 5, "n": 43, "p": 37, "k": 1, "stale": 6, "zmiennych": 39, "klauzul": 25945, "budowa_s": 3.7, "czas_s": 3.7, "wynik": "UNSAT"}
+{"s": 5, "t": 5, "n": 43, "p": 41, "k": 1, "stale": 2, "zmiennych": 23, "klauzul": 22309, "budowa_s": 3.8, "czas_s": 3.8, "wynik": "UNSAT"}
+{"s": 5, "t": 5, "n": 43, "p": 19, "k": 2, "stale": 5, "zmiennych": 57, "klauzul": 95753, "budowa_s": 3.9, "czas_s": 3.9, "wynik": "UNSAT"}
+{"s": 5, "t": 5, "n": 43, "p": 13, "k": 3, "stale": 4, "zmiennych": 75, "klauzul": 145561, "budowa_s": 3.8, "czas_s": 7.6, "wynik": "UNSAT"}
+{"s": 5, "t": 5, "n": 43, "p": 17, "k": 2, "stale": 9, "zmiennych": 87, "klauzul": 106801, "budowa_s": 4.1, "czas_s": 4.2, "wynik": "UNSAT"}
+{"s": 5, "t": 5, "n": 43, "p": 31, "k": 1, "stale": 12, "zmiennych": 93, "klauzul": 36991, "budowa_s": 3.4, "czas_s": 3.5, "wynik": "UNSAT"}
+{"s": 5, "t": 5, "n": 43, "p": 29, "k": 1, "stale": 14, "zmiennych": 119, "klauzul": 44129, "budowa_s": 3.5, "czas_s": 3.5, "wynik": "UNSAT"}
+{"s": 5, "t": 5, "n": 43, "p": 11, "k": 3, "stale": 10, "zmiennych": 123, "klauzul": 172111, "budowa_s": 3.8, "czas_s": 5.2, "wynik": "UNSAT"}
+{"n": 43, "p": 7, "k": 6, "wynik": "TIMEOUT"}
+{"n": 43, "p": 7, "k": 5, "wynik": "TIMEOUT"}
+{"s": 5, "t": 5, "n": 43, "p": 13, "k": 2, "stale": 17, "zmiennych": 195, "klauzul": 152265, "budowa_s": 4.8, "czas_s": 5.8, "wynik": "UNSAT"}
+{"n": 43, "p": 5, "k": 8, "wynik": "TIMEOUT"}
+{"n": 43, "p": 5, "k": 7, "wynik": "TIMEOUT"}
+{"s": 5, "t": 5, "n": 43, "p": 23, "k": 1, "stale": 20, "zmiennych": 221, "klauzul": 91233, "budowa_s": 4.3, "czas_s": 4.4, "wynik": "UNSAT"}
+{"s": 5, "t": 5, "n": 43, "p": 7, "k": 4, "stale": 15, "zmiennych": 219, "klauzul": 278337, "budowa_s": 4.3, "czas_s": 36.6, "wynik": "UNSAT"}
+{"s": 5, "t": 5, "n": 43, "p": 11, "k": 2, "stale": 21, "zmiennych": 273, "klauzul": 205857, "budowa_s": 4.1, "czas_s": 5.3, "wynik": "UNSAT"}
+{"n": 43, "p": 5, "k": 6, "wynik": "TIMEOUT"}
+{"n": 43, "p": 3, "k": 14, "wynik": "TIMEOUT"}
+{"s": 5, "t": 5, "n": 43, "p": 19, "k": 1, "stale": 24, "zmiennych": 309, "klauzul": 164367, "budowa_s": 4.6, "czas_s": 4.8, "wynik": "UNSAT"}
+{"s": 5, "t": 5, "n": 43, "p": 17, "k": 1, "stale": 26, "zmiennych": 359, "klauzul": 222303, "budowa_s": 4.8, "czas_s": 5.1, "wynik": "UNSAT"}
+{"s": 5, "t": 5, "n": 43, "p": 11, "k": 1, "stale": 32, "zmiennych": 533, "klauzul": 534909, "budowa_s": 7.4, "czas_s": 505.8, "wynik": "UNSAT"}
+{"s": 5, "t": 5, "n": 43, "p": 7, "k": 3, "stale": 22, "zmiennych": 327, "klauzul": 317995, "budowa_s": 4.5, "czas_s": 29.3, "wynik": "UNSAT"}
+{"s": 5, "t": 5, "n": 43, "p": 7, "k": 2, "stale": 29, "zmiennych": 477, "klauzul": 476429, "budowa_s": 4.4, "czas_s": 31.3, "wynik": "UNSAT"}
+{"n": 43, "p": 13, "k": 1, "wynik": "TIMEOUT"}
+{"n": 43, "p": 7, "k": 1, "wynik": "TIMEOUT"}

@@ -7,6 +7,7 @@ Statusy: `W TOKU`, `NIEZWERYFIKOWANE`, `ZWERYFIKOWANE przez <kto, kiedy>`, `OBAL
 
 | Data | Autor | Gałąź / ścieżka | Temat | Status |
 |---|---|---|---|---|
+| 2026-12-22 | Claude (czat o wyspach) | `claude/wyspy-37`, `research/claude/symetria-55/`, `research/claude/NOWOSCI_I_KIERUNKI.md` | Przegląd całego repo: co nowe, co znane, niespójności, 6 kierunków. Pilot K1: kolorowanie (5,5) na 43 nie ma automorfizmu rzędu pierwszego ≥ 17 ani rzędu 11; rzędy 13 i 7 częściowo; 5, 3, 2 otwarte | 16 dowodów UNSAT sprawdzonych przez drat-trim; NIEZWERYFIKOWANE niezależnie |
 | 2026-12-22 | Claude (czat o wyspach) | `claude/lean-pieciokaty`, `lean/RamseyCore/PentagonFour.lean` | Lean: z przesłanki `PentFree45_16` (P(4,5) ≤ 16) twierdzenia `pentFree55_28`, `four_pentagons` (każdy kontrprzykład na 43 ma 4 rozłączne pięciokąty) i `upper_iff_blocks_four`; naprawa lakefile. Lean 4.35.0, czysty checkout, aksjomaty propext, Classical.choice, Quot.sound | SKOMPILOWANE (Claude); przesłanka poza Lean |
 | 2026-12-22 | Claude (czat o wyspach) | `claude/wyspy-37`, `research/claude/pieciokat-prog/` | Dokładne progi pięciokąta (`PentFreeBound` z `PentagonPacking.lean`) przez SAT z łamaniem symetrii: P(3,4)=8, P(4,4)=12 (granice Lean dokładne), P(3,5)=10 (Lean 12), P(4,5)=16 (Lean 20); dla (5,5): 21 ≤ P ≤ 28 (świadek na 20 wierzchołkach; górna granica z `pent_step` w Lean i P(4,5) ≤ 16), więc każdy kontrprzykład na 43 ma 4 rozłączne pięciokąty. Dowody UNSAT (3,4), (3,5), (4,4), (4,5) sprawdzone przez drat-trim, kodowanie zaudytowane; nie w Lean | ZWERYFIKOWANE certyfikatem DRAT (Claude, 22.12); łamanie symetrii z literatury |
 | 2026-12-22 | Claude (czat o wyspach) | `claude/wyspy-37`, `research/claude/symetria-37/` | Ślepy test na (3,7): szukanie SAT z narzuconą symetrią, bez katalogu, odnajduje samotne wyspy 188 (0,8 s) oraz 1, 189, 190. Wszystkie 18 typów symetrii rzędu 3–11 zgadza się z katalogiem. Rząd 2 otwarty | NIEZWERYFIKOWANE |
@@ -34,7 +35,8 @@ Prace z 20.12 nad silnikiem Rubika pochodzą z czatu „Weryfikacja dowodu probl
 - (3,7), promień 9: czy dołączą wyspy {8, 64, 148, 149, 152, 161}, {186, 187} i {188}.
 - `PentFreeBound 4 5 16` w Lean (dowód DRAT już sprawdzony przez drat-trim, brak w Lean): wtedy 4 rozłączne pięciokąty byłyby twierdzeniem Lean. Potem P(5,5) dla n = 21–27: P(5,5) ≤ 23 dałoby 5 pięciokątów.
 - GPT `PentagonPacking.lean` (13:19, R(5,5) ≤ 43 ⇔ BlocksThreePent): skompilowane przez Claude w Lean 4.35.0 po naprawie lakefile, aksjomaty standardowe.
-- P(5,5) przy n = 21, 22, 23: liczy się na PC od 22.12, 17:18 (`research/claude/pc-pieciokat/`).
+- Automorfizmy (5,5,43): rzędy 5, 3, 2 oraz (13,1), (7;1,5,6) — `research/claude/symetria-55/`.
+- P(5,5) przy n = 21, 22, 23: liczy się na PC (próba 2 od 22.12, 19:40) (`research/claude/pc-pieciokat/`).
 - r\*(3,7), głębokość 9 (ok. 13 godzin procesora, na PC po zakończeniu P(5,5)).
 - Szukanie z symetrią rzędu 2 dla (3,7) (łamanie symetrii), potem symetrie dużego rzędu dla (5,5) na 42.
 - (3,7), promień 8: powtórzyć przeszukanie na drugiej maszynie.
@@ -44,6 +46,8 @@ Prace z 20.12 nad silnikiem Rubika pochodzą z czatu „Weryfikacja dowodu probl
 - `Ramsey 4 5 25` w Lean: obecnie hipoteza.
 
 ## Znalezione niespójności (do poprawy przez autorów)
+
+- `PLAN_PUBLIKACJI.md`: „γ(5,5) = 1 jedyna niezerowa luka” sprzeczne z §66; poprawione na `claude/wyspy-37`. Pełna lista: `research/claude/NOWOSCI_I_KIERUNKI.md` §3.
 
 - `machura-ramsey-shadow-formula/README.md`: blok „Core formula” kończy się „R(5,5) = 42”, sprzecznie z górą (43, warunkowo); R(5,5) ≥ 43.
 - `Ramsey-multiparam/README.md`: brak wzmianki o certyfikacie ≤ 51. §73 i `WYSPY_DEFINICJA.md` poprawione na gałęzi `claude/wyspy-37` (r\*(3,7) ≥ 9, nowy §74); na `main` czekają na przegląd.
