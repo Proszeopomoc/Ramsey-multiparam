@@ -1,0 +1,56 @@
+# Dokładne progi pięciokąta P(s,t)
+
+Autor: Claude, 22.12.2026. Gałąź `claude/wyspy-37`. Python 3.13, python-sat 1.8 (CaDiCaL 1.5.3, Glucose 4), 2 rdzenie.
+
+## Po co
+
+Moduł GPT `lean/RamseyCore/PentagonPacking.lean` (gałąź `gpt-astra-6.2/blokady-k42`) dowodzi:
+
+- `pentFree55_32`: każde dwukolorowanie 32 wierzchołków bez jednobarwnej K5 zawiera pięciokąt, czyli czerwony C5 z niebieskimi przekątnymi (`Pentagon`);
+- stąd każdy kontrprzykład na 43 ma 3 rozłączne pięciokąty (43 → 38 → 33 ≥ 32), a `upper_iff_blocks_three` mówi, że R(5,5) ≤ 43 ⇔ `BlocksThreePent`.
+
+Liczba 32 jest granicą z góry. Im mniejszy prawdziwy próg, tym więcej rozłącznych pięciokątów ma każdy kontrprzykład:
+
+| Próg P(5,5) | Rozłącznych pięciokątów na 43 wierzchołkach | Zostaje wierzchołków |
+|---|---|---|
+| 29–32 | 3 | 28 |
+| 24–28 | 4 | 23 |
+| 19–23 | 5 | 18 |
+
+## Definicja
+
+P(s,t) to najmniejsze n, przy którym każdy graf na n wierzchołkach bez K_s i bez niezależnego K_t ma indukowany C5. To dokładnie `PentFreeBound s t n` z Lean: czerwony C5 z niebieskimi przekątnymi to indukowany C5 w grafie czerwonych krawędzi. Dopełnienie C5 to C5, więc P(s,t) = P(t,s).
+
+## Metoda
+
+`prog.py s t n` koduje w SAT wszystkie grafy na n wierzchołkach bez K_s, bez niezależnego K_t i bez żadnego z 12 cykli C5 na każdym 5-zbiorze. Łamanie symetrii: dla wszystkich i < j wiersz i ≤lex wiersz j po usunięciu kolumn i, j. Jest poprawne, bo każdy graf ma takie etykietowanie (Codish, Miller, Prosser, Stuckey, IJCAI 2013, „sb_ℓ”). Wynik SAT daje świadka w graph6, a UNSAT oznacza, że P(s,t) ≤ n.
+
+`sprawdz.py s t graph6` sprawdza świadka zwykłym przeglądem, bez SAT.
+
+Kalibracja: bez łamania symetrii (4,4) przy n = 12 nie kończy się w 5 minut, z łamaniem trwa 0,1 s. Wyniki obu wersji zgadzają się na wszystkich przypadkach, które skończyły się bez łamania.
+
+## Wyniki
+
+| (s,t) | Największy graf bez indukowanego C5 | P(s,t) | Granica w Lean | Czas UNSAT |
+|---|---|---|---|---|
+| (3,3) | 4 | **5** | 5 | 0 s |
+| (3,4) | 7 | **8** | 8 | 0 s |
+| (3,5) | 9 | **10** | 12 | 0,01 s |
+| (4,4) | 11 | **12** | 12 | 0,1 s |
+| (4,5) | 15 | **16** | 20 | 247 s |
+| (5,5) | ≥ 20 | **21–32** | 32 | n = 20: SAT w 211 s (Glucose); n = 21: brak wyniku po 10 min |
+
+Wszyscy świadkowie przeszli `sprawdz.py`. Surowe wyniki: `male.jsonl`, `p45.jsonl`, `p55.jsonl`, `p55_n20_glucose.json`.
+
+## Co to znaczy
+
+- Granice z Lean dla (3,4) i (4,4) są dokładne. Dla (3,5) i (4,5) prawdziwe progi są niższe: 10 zamiast 12 i 16 zamiast 20.
+- Dla (5,5) wiadomo teraz, że **21 ≤ P(5,5) ≤ 32**. Dolna granica pochodzi ze świadka na 20 wierzchołkach (`p55_n20_glucose.json`).
+- Ta droga daje więc najwyżej 5 rozłącznych pięciokątów, i to tylko jeśli P(5,5) wynosi 21–23. Żeby mieć 4 pięciokąty, trzeba wykazać P(5,5) ≤ 28.
+- Czas rośnie szybko: n = 18 trwało 0,9 s, n = 19 22 s, n = 20 211 s. Rozstrzygnięcie n = 21–28, a zwłaszcza UNSAT, wymaga godzin lub dni na jednym komputerze i prawdopodobnie lepszego łamania symetrii.
+
+## Status i ograniczenia
+
+- **Nie jest to dowód w Lean.** Wyniki UNSAT pochodzą z solwera SAT, bez sprawdzonego certyfikatu. Do przeniesienia do Lean potrzebny jest dowód DRAT (`prog.py s t n plik.drat`) sprawdzony np. przez cake_lpr albo przez weryfikator w Lean.
+- Łamanie symetrii jest standardowe, ale jego poprawność przyjmujemy z literatury, a nie z dowodu w repo.
+- Dokładne P(4,5) = 16 nie poprawia automatycznie granicy dla (5,5): rekurencja z sąsiedztw daje n ≤ 1 + 15 + 15, czyli P(5,5) ≤ 32, tyle co w Lean.

@@ -1,0 +1,5 @@
+{"s": 4, "t": 5, "n": 12, "zmiennych": 66, "klauzul": 12771, "czas_s": 0.01, "wynik": "SAT", "graph6": "K@TRkQ_jt^^b"}
+{"s": 4, "t": 5, "n": 13, "zmiennych": 78, "klauzul": 20020, "czas_s": 0.03, "wynik": "SAT", "graph6": "L?Ciixb^M_Y@sd"}
+{"s": 4, "t": 5, "n": 14, "zmiennych": 91, "klauzul": 30303, "czas_s": 0.31, "wynik": "SAT", "graph6": "M@TRbiAaCTPUzazc?"}
+{"s": 4, "t": 5, "n": 15, "zmiennych": 105, "klauzul": 44499, "czas_s": 4.15, "wynik": "SAT", "graph6": "N?CaQlXUbIOUg@h?yS_"}
+{"s": 4, "t": 5, "n": 16, "zmiennych": 120, "klauzul": 63644, "czas_s": 246.96, "wynik": "UNSAT"}

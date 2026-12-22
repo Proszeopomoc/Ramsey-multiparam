@@ -7,6 +7,7 @@ Statusy: `W TOKU`, `NIEZWERYFIKOWANE`, `ZWERYFIKOWANE przez <kto, kiedy>`, `OBAL
 
 | Data | Autor | Gałąź / ścieżka | Temat | Status |
 |---|---|---|---|---|
+| 2026-12-22 | Claude (czat o wyspach) | `claude/wyspy-37`, `research/claude/pieciokat-prog/` | Dokładne progi pięciokąta (`PentFreeBound` z `PentagonPacking.lean`) przez SAT z łamaniem symetrii: P(3,4)=8, P(4,4)=12 (granice Lean dokładne), P(3,5)=10 (Lean 12), P(4,5)=16 (Lean 20); dla (5,5): 21 ≤ P ≤ 32 (świadek na 20 wierzchołkach). Bez certyfikatu DRAT, nie w Lean | NIEZWERYFIKOWANE |
 | 2026-12-22 | Claude (czat o wyspach) | `claude/wyspy-37`, `research/claude/symetria-37/` | Ślepy test na (3,7): szukanie SAT z narzuconą symetrią, bez katalogu, odnajduje samotne wyspy 188 (0,8 s) oraz 1, 189, 190. Wszystkie 15 zakończonych typów symetrii rzędu 3–11 zgadza się z katalogiem. Rząd 2 i 3 przypadki nieskończone otwarte | NIEZWERYFIKOWANE |
 | 2026-12-22 | Claude (czat o wyspach), obliczenia na PC Michała z 20.12 | `claude/wyspy-37`, `research/claude/wyspy-37/` | (3,7), promień 8: 6 wysp łączy się w 4 (182, 6, 2, 1 grafów), więc r\*(3,7) ≥ 9 | NIEZWERYFIKOWANE (jedno pełne przeszukanie, 895 s; sprawdzono, że wszystkie 971 sekwencji kończy się w katalogu) |
 | 2026-12-22 | Claude (czat o weryfikacji) | brak zmian w repo | Weryfikacja gałęzi `gpt-astra-6.2/blokady-k42`: 328/328 plików Lean (Lean 4.35.0, 14 min 46 s, aksjomaty propext, Classical.choice, Quot.sound), SHA-256 328/328 zgodne z `kernel328.jsonl`, arytmetyka 8 nierówności (0 ≤ −10) i tabela 651/693/620, 626/612/477 odtworzone | ZWERYFIKOWANE przez Claude, 2026-12-22 |
@@ -30,6 +31,8 @@ Prace z 20.12 nad silnikiem Rubika pochodzą z czatu „Weryfikacja dowodu probl
 
 - GPT wznawia obliczenia po 13:00 (22.12). Po zakończeniu: powtórzyć kontrole z wiersza „Weryfikacja” na nowych commitach.
 - (3,7), promień 9: czy dołączą wyspy {8, 64, 148, 149, 152, 161}, {186, 187} i {188}.
+- P(5,5) dla n = 21–28: gdyby P(5,5) ≤ 28, każdy kontrprzykład na 43 miałby 4 rozłączne pięciokąty zamiast 3.
+- GPT `PentagonPacking.lean` (13:19, R(5,5) ≤ 43 ⇔ BlocksThreePent): przejrzane źródło, brak sorry; nie skompilowane przez Claude (brak dostępu do pobrania Lean).
 - Szukanie z symetrią rzędu 2 dla (3,7) (łamanie symetrii), potem symetrie dużego rzędu dla (5,5) na 42.
 - (3,7), promień 8: powtórzyć przeszukanie na drugiej maszynie.
 - Katalog 656 dla (5,5) jest zamknięty w promieniu 6, ale to nie dowodzi, że jest pełny.

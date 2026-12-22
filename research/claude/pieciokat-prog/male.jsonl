@@ -1,0 +1,24 @@
+{"s": 3, "t": 3, "n": 4, "zmiennych": 6, "klauzul": 9, "czas_s": 0.0, "wynik": "SAT", "graph6": "C`"}
+{"s": 3, "t": 3, "n": 5, "zmiennych": 10, "klauzul": 33, "czas_s": 0.0, "wynik": "UNSAT"}
+{"s": 3, "t": 4, "n": 4, "zmiennych": 6, "klauzul": 5, "czas_s": 0.0, "wynik": "SAT", "graph6": "Cs"}
+{"s": 3, "t": 4, "n": 5, "zmiennych": 10, "klauzul": 27, "czas_s": 0.0, "wynik": "SAT", "graph6": "D_["}
+{"s": 3, "t": 4, "n": 6, "zmiennych": 15, "klauzul": 107, "czas_s": 0.0, "wynik": "SAT", "graph6": "E`@W"}
+{"s": 3, "t": 4, "n": 7, "zmiennych": 21, "klauzul": 322, "czas_s": 0.0, "wynik": "SAT", "graph6": "FkC_W"}
+{"s": 3, "t": 4, "n": 8, "zmiennych": 28, "klauzul": 798, "czas_s": 0.02, "wynik": "UNSAT"}
+{"s": 3, "t": 5, "n": 4, "zmiennych": 6, "klauzul": 4, "czas_s": 0.0, "wynik": "SAT", "graph6": "C?"}
+{"s": 3, "t": 5, "n": 5, "zmiennych": 10, "klauzul": 23, "czas_s": 0.0, "wynik": "SAT", "graph6": "Ds_"}
+{"s": 3, "t": 5, "n": 6, "zmiennych": 15, "klauzul": 98, "czas_s": 0.0, "wynik": "SAT", "graph6": "E_@w"}
+{"s": 3, "t": 5, "n": 7, "zmiennych": 21, "klauzul": 308, "czas_s": 0.0, "wynik": "SAT", "graph6": "F[?@w"}
+{"s": 3, "t": 5, "n": 8, "zmiennych": 28, "klauzul": 784, "czas_s": 0.0, "wynik": "SAT", "graph6": "G_C?JS"}
+{"s": 3, "t": 5, "n": 9, "zmiennych": 36, "klauzul": 1722, "czas_s": 0.0, "wynik": "SAT", "graph6": "HAos?_F"}
+{"s": 3, "t": 5, "n": 10, "zmiennych": 45, "klauzul": 3396, "czas_s": 12.55, "wynik": "UNSAT"}
+{"s": 4, "t": 4, "n": 4, "zmiennych": 6, "klauzul": 3, "czas_s": 0.0, "wynik": "SAT", "graph6": "C_"}
+{"s": 4, "t": 4, "n": 5, "zmiennych": 10, "klauzul": 23, "czas_s": 0.0, "wynik": "SAT", "graph6": "D}o"}
+{"s": 4, "t": 4, "n": 6, "zmiennych": 15, "klauzul": 103, "czas_s": 0.0, "wynik": "SAT", "graph6": "E_CW"}
+{"s": 4, "t": 4, "n": 7, "zmiennych": 21, "klauzul": 323, "czas_s": 0.0, "wynik": "SAT", "graph6": "Fw?zw"}
+{"s": 4, "t": 4, "n": 8, "zmiennych": 28, "klauzul": 813, "czas_s": 0.0, "wynik": "SAT", "graph6": "GrQCz{"}
+{"s": 4, "t": 4, "n": 9, "zmiennych": 36, "klauzul": 1765, "czas_s": 0.0, "wynik": "SAT", "graph6": "HekeA[~"}
+{"s": 4, "t": 4, "n": 10, "zmiennych": 45, "klauzul": 3445, "czas_s": 0.0, "wynik": "SAT", "graph6": "Ikx]fAfFw"}
+{"s": 4, "t": 4, "n": 11, "zmiennych": 55, "klauzul": 6205, "czas_s": 0.0, "wynik": "SAT", "graph6": "Jd^t^RoSw^_"}
+
+
