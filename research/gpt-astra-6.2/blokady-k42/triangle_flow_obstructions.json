@@ -1,0 +1,71 @@
+[
+ {
+  "degree": 22,
+  "by_number_of_anchor_vertices": {
+   "1": 141,
+   "0": 485
+  },
+  "example": {
+   "vertices": [
+    0,
+    10,
+    15,
+    22,
+    41
+   ],
+   "red": 0,
+   "profiles": [
+    4,
+    8,
+    14,
+    30
+   ]
+  }
+ },
+ {
+  "degree": 23,
+  "by_number_of_anchor_vertices": {
+   "1": 195,
+   "0": 417
+  },
+  "example": {
+   "vertices": [
+    0,
+    8,
+    10,
+    31,
+    40
+   ],
+   "red": 0,
+   "profiles": [
+    2,
+    4,
+    24,
+    30
+   ]
+  }
+ },
+ {
+  "degree": 24,
+  "by_number_of_anchor_vertices": {
+   "1": 109,
+   "0": 368
+  },
+  "example": {
+   "vertices": [
+    0,
+    5,
+    10,
+    37,
+    39
+   ],
+   "red": 0,
+   "profiles": [
+    0,
+    4,
+    26,
+    28
+   ]
+  }
+ }
+]
