@@ -1,0 +1,56 @@
+[
+ {
+  "degree": 22,
+  "tested": 651,
+  "violations": 19,
+  "minimum": "0",
+  "example": {
+   "anchor": [
+    0,
+    1
+   ],
+   "profiles": [
+    11,
+    15,
+    27
+   ],
+   "anchor_red": 1
+  }
+ },
+ {
+  "degree": 23,
+  "tested": 693,
+  "violations": 37,
+  "minimum": "0",
+  "example": {
+   "anchor": [
+    0,
+    1
+   ],
+   "profiles": [
+    3,
+    15,
+    31
+   ],
+   "anchor_red": 1
+  }
+ },
+ {
+  "degree": 24,
+  "tested": 620,
+  "violations": 34,
+  "minimum": "0",
+  "example": {
+   "anchor": [
+    0,
+    2
+   ],
+   "profiles": [
+    0,
+    8,
+    16
+   ],
+   "anchor_red": 0
+  }
+ }
+]
