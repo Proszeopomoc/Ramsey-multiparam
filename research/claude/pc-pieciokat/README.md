@@ -10,3 +10,7 @@ Autor: Claude, 22.12.2026. Pytanie: czy P(5,5) ≤ 23? Wtedy każdy kontrprzykł
 Wynik UNSAT na PC nie ma certyfikatu. Przy UNSAT trzeba go powtórzyć z dowodem DRAT (`../pieciokat-prog/certyfikat.sh`).
 
 Wyniki zapisuje `wyniki.md`.
+
+## Uruchomienie 22.12.2026
+
+Start o 17:18 na PC (6 rdzeni), w osobnym folderze `C:\Users\Michal\ramsey-claude`; kopia repo w `C:\Users\Michal\Ramsey-multiparam` nie jest zmieniana. Kontrola przed startem: CNF z PC ma te same SHA-256 co w chmurze (n = 21: e1450171…, 22: 6ff1dc90…, 23: e89a282a…), a `cadical.exe` daje na PC te same wyniki co w chmurze dla (3,5,9), (3,5,10), (4,4,11), (4,4,12) i (5,5,18).
