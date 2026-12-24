@@ -103,9 +103,28 @@ Tu reguła „skupiania” **nie** się potwierdza: odchylenie stopni ma odwrotn
 - W środowisku C5 grupa przedłużalna to podgrafy jednego grafu.
 - To korelacje, nie przyczyny.
 
+## Test przyczynowy: czy sterowanie ku skupianiu pomaga przetrwać? (24.12, 09:30)
+
+`populacja.c` z `BETA`: przy krawędzi z dwoma dopuszczalnymi kolorami kolor c wybierany z p_c ∝ exp(β · liczba jednobarwnych trójkątów, które tworzy). Pliki: `sterowanie/`.
+
+**Wersja z poprawką wag (bezstronna).** Liczby N(n) przy n = 7–9 zgodne z dokładnymi w 1% dla β = 0,3 i 1. Populacja ginie przy n = 30–32 dla każdego β od −0,3 do 2 (3 ziarna każdy). Ale skład populacji przy n = 26 jest taki sam jak bez sterowania (K4 264 wobec 264): **poprawka wag przy resamplingu dokładnie znosi sterowanie**, więc ta wersja niczego nie testuje. Błąd w projekcie pierwszej wersji testu, opisany tu jawnie.
+
+**Wersja z prawdziwą selekcją (`SELEKCJA=1`, bez poprawki wag, liczby N(n) obciążone).**
+
+| β | populacja żyje do n (3 ziarna) | n = 26: odchylenie stopni | jednobarwne K4 |
+|---|---|---|---|
+| 0 (bez sterowania) | 31, 31, 31 | 1,17 | 264 |
+| +1 (skupianie) | 29, 29, 30 | 2,23 | 343 |
+| +3 (silne skupianie) | 25, 23, 24 | — | — |
+| −1 (rozpraszanie) | 30, 29, 29 | 1,09 | 259 |
+
+Mediany liczby przedłużeń o jeden wierzchołek w populacjach (150 cząstek, w większości kopie kilku przodków) wahały się między próbami od 815 do 6 868 i nie nadają się do porównań.
+
+**Wniosek:** wymuszone lokalne skupianie (więcej jednobarwnych trójkątów i K4, nierówne stopnie — nawet silniej niż w podgrafach grafów z katalogu) **nie wydłuża przetrwania, a silne je skraca**. Korelacja „skupienie ↔ więcej przedłużeń” z poprzedniej sekcji nie jest więc dźwignią: krótkoterminowe „miejsce na wzrost” nie przekłada się na dojście do końca. Grafy z katalogu zawdzięczają przetrwanie globalnej strukturze (rodzina cyrkulantu 41), a nie lokalnej regule wyboru koloru. W języku biologii: szybki przyrost w krótkim okresie (strategia r) nie zapewnia przetrwania przy pojemności środowiska.
+
 ## Następne kroki
 1. Kalibracja na (4,5) z pełnym katalogiem 352 366 grafów na 24 (wymaga pliku z users.cecs.anu.edu.au/~bdm/data/).
 2. Lepsze przewidywanie potomków (np. ocena „ile kolorowań nowego wierzchołka przeżyje” zamiast losowego wyboru koloru), żeby sięgnąć dalej niż n = 31.
 3. Zakaz C5 i porównanie cech zrobione (sekcje wyżej).
-4. Test przyczynowy: SMC, w którym przy wyborze koloru preferuje się skupianie (np. kolor tworzący więcej jednobarwnych trójkątów, z poprawką wag, żeby estymator pozostał bezstronny). Jeśli populacja dojdzie dalej niż 31, reguła działa jak sterowanie, a nie tylko korelacja.
+4. Test przyczynowy lokalnego skupiania zrobiony: wynik negatywny (sekcja wyżej). Kolejny pomysł: sterowanie globalne, np. ku strukturze cyklicznej (kolor krawędzi zależny od różnicy etykiet), i sprawdzenie, czy taka populacja dochodzi dalej.
 5. Więcej przedłużalnych grafów w środowisku C5 (SAT na 20 z różnymi ziarnami) zamiast podgrafów jednego świadka.

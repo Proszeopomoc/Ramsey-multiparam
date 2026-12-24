@@ -13,7 +13,7 @@
 #include <string.h>
 #include <math.h>
 typedef unsigned __int128 u128;
-static int S, T, NMAX, C5 = 0;
+static int S, T, NMAX, C5 = 0; static double BETA = 0;
 static uint64_t rs = 88172645463325252ull;
 static inline uint64_t rnd(void) { rs ^= rs << 13; rs ^= rs >> 7; rs ^= rs << 17; return rs; }
 static inline double urand(void) { return (rnd() >> 11) * (1.0 / 9007199254740992.0); }
@@ -74,6 +74,7 @@ int main(int argc, char **argv) {
     S = atoi(argv[1]); T = atoi(argv[2]); NMAX = atoi(argv[3]); long P = atol(argv[4]);
     rs ^= (uint64_t)atoll(argv[5]) * 0x9E3779B97F4A7C15ull; if (!rs) rs = 1;
     if (getenv("C5")) C5 = atoi(getenv("C5"));   // C5=1: dodatkowo zakaz indukowanego pięciokąta
+    if (getenv("BETA")) BETA = atof(getenv("BETA"));   // BETA > 0: sterowanie „skupianiem” (patrz niżej)
     size_t row = (size_t)NMAX;                       // R i B: P x NMAX słów 128-bitowych
     u128 *R = calloc(P * row, sizeof(u128)), *B = calloc(P * row, sizeof(u128));
     u128 *R2 = malloc(P * row * sizeof(u128)), *B2 = malloc(P * row * sizeof(u128));
@@ -111,9 +112,20 @@ int main(int argc, char **argv) {
                 if (C5) { if (ok1 && c5_closes(Ri, v, u, 1, mask)) ok1 = 0; if (ok0 && c5_closes(Ri, v, u, 0, mask)) ok0 = 0; }
                 int k = ok0 + ok1;
                 if (!k) { w[i] = 0; continue; }
-                int c = (k == 2) ? (int)(rnd() & 1) : ok1;
+                // Sterowanie: kolor c wybierany z prawdopodobieństwem p_c ~ exp(BETA * liczba jednobarwnych trójkątów, które tworzy).
+                // Waga mnożona przez 1/p_c, więc estymator pozostaje bezstronny (suma po dzieciach p_c * 1/p_c = liczba dzieci).
+                int c; double mult;
+                if (k == 2) {
+                    double p1 = 0.5;
+                    if (BETA != 0) {
+                        int t1 = popc(Ri[v] & Ri[u] & mask), t0 = popc(Bi[v] & Bi[u] & mask);
+                        p1 = 1.0 / (1.0 + exp(-BETA * (double)(t1 - t0)));
+                    }
+                    c = urand() < p1; mult = c ? 1.0 / p1 : 1.0 / (1.0 - p1);
+                    if (getenv("SELEKCJA")) mult = 2.0;   // bez poprawki: populacja naprawdę przesunięta (liczby N(n) wtedy obciążone)
+                } else { c = ok1; mult = 1.0; }
                 if (c) { Ri[v] |= (u128)1 << u; Ri[u] |= (u128)1 << v; } else { Bi[v] |= (u128)1 << u; Bi[u] |= (u128)1 << v; }
-                w[i] *= k;
+                w[i] *= mult;
             }
             double sw = 0, sw2 = 0; for (long i = 0; i < P; i++) { sw += w[i]; sw2 += w[i] * w[i]; }
             if (sw == 0) { for (int n = v + 1; n <= NMAX; n++) printf("%d -inf 0 0 %ld\n", n, resamples); return 0; }
