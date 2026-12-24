@@ -47,3 +47,9 @@ Inwolucja na 43 wierzchołkach ma k par i 43 − 2k punktów na osi (k = 1…21)
 **Przebiegi:** PC (6 procesów CaDiCaL 1.5.3, start 10:25, `uruchom_rz2.ps1`, `gen_sym_cnf.py` daje CNF identyczny z `sym55.py`; SHA-256: n=42 k=21 87d5d9b8…, n=43 k=21 7449c95f…): 42/k=21 (kalibracja, oczekiwane SAT), 43/k=21, 20, 19, 18, 17. Chmura: 42/k=21 i 43/k=21 niezależnie (pysat). Wyniki: `wyniki_rz2/` na PC, potem tutaj.
 
 **Stan 24.12, 12:28:** wszystkie 6 procesów na PC działa (po ok. 92 min procesora każdy, 200–280 MB), żaden nie skończył, także kalibracja 42/k=21, w której rozwiązanie na pewno istnieje. Przebiegi w chmurze zostały przerwane przy wyłączeniu środowiska, bez wyniku.
+
+### Stan 24.12.2026, 18:30 (kontrola zaplanowana)
+Wszystkie 6 procesów CaDiCaL na PC żyje (heartbeat `ZYCIE.txt` co 5 min, ostatni wpis 18:27).
+Każdy zużył ok. 6 h CPU (21 500–21 700 s), pamięć 220–340 MB. Pliki wynikowe są nadal puste: nie ma ani SAT, ani UNSAT.
+Kalibracja 42/k=21 też jeszcze nie dała SAT, choć 116 znanych grafów ma taką inwolucję.
+To oznacza, że kodowanie z inwolucją jest dla solvera trudne. Brak wyniku dla 43 nie jest więc żadną wskazówką.
