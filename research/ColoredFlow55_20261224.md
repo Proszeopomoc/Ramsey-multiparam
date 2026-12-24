@@ -1,0 +1,3 @@
+Exhaustive labeled two-color enumeration for n=5,6,7, excluding monochromatic K5. Counts of valid colorings and unordered endpoint pairs with both monochromatic two-step paths:
+[{"n":5,"valid":1022,"both":2880,"pairs":10220},{"n":6,"valid":32424,"both":210240,"pairs":486360},{"n":7,"valid":2028536,"both":23968560,"pairs":42599256}]
+Correction to ColoredFlow_20261224.md: R(3,3) control had zero pairs with both paths, contrary to its concluding sentence. R(5,5) does allow coexistence. No inference of R(5,5) from these small tests. No Lean compilation.
