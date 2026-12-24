@@ -1,0 +1,40 @@
+rozmiar 2: 2 nowych, razem 6
+rozmiar 3: 33 nowych, razem 39
+rozmiar 4: 53 nowych, razem 92
+rozmiar 5: 328 nowych, razem 420
+rozmiar 6: 911 nowych, razem 1331
+rozmiar 7: 3792 nowych, razem 5123
+rozmiar 8: 14660 nowych, razem 19783
+rozmiar 9: 51765 nowych, razem 71548
+rozmiar 10: 229101 nowych, razem 300649
+rozmiar 11: 786008 nowych, razem 1086657
+Wszystkich różnych reguł (rozmiar ≤11): 1086657
+Reguł zgodnych z przekątną 2,6,18: 12
+Ile z 5 wartości testowych trafia reguła -> liczba reguł: {0: 11, 1: 1}
+R(3, 6) prawdziwe 18: trafia 1 z 12 reguł; najczęstsze przewidywania [('6', 1), ('21/2', 1), ('39/2', 1), ('9/2', 1)]
+R(3, 7) prawdziwe 23: trafia 0 z 12 reguł; najczęstsze przewidywania [('6', 1), ('12', 1), ('26', 1), ('4', 1)]
+R(3, 8) prawdziwe 28: trafia 0 z 12 reguł; najczęstsze przewidywania [('6', 1), ('27/2', 1), ('67/2', 1), ('7/2', 1)]
+R(3, 9) prawdziwe 36: trafia 0 z 12 reguł; najczęstsze przewidywania [('6', 1), ('15', 1), ('42', 1), ('3', 1)]
+R(4, 5) prawdziwe 25: trafia 0 z 12 reguł; najczęstsze przewidywania [('18', 1), ('20', 1), ('45/2', 1), ('35/2', 1)]
+Przewidywania R(5,5) w przedziale 43..46: 0 z 12
+Reguły trafiające wszystkie 5: []
+  przykład: (((s)!-(s-(s*s)))/2) -> ['6', '6', '6', '6', '18', '70']
+  przykład: (((s)!-(s-(s*t)))/2) -> ['21/2', '12', '27/2', '15', '20', '70']
+  przykład: (((s)!-(s-(t*t)))/2) -> ['39/2', '26', '67/2', '42', '45/2', '70']
+  przykład: (((s)!-(t-(s*s)))/2) -> ['9/2', '4', '7/2', '3', '35/2', '70']
+  przykład: (((s)!-(t-(s*t)))/2) -> ['9', '10', '11', '12', '39/2', '70']
+  przykład: (((s)!-(t-(t*t)))/2) -> ['18', '24', '31', '39', '22', '70']
+  przykład: (((t)!-(s-(s*s)))/2) -> ['363', '2523', '20163', '181443', '66', '70']
+  przykład: (((t)!-(s-(s*t)))/2) -> ['735/2', '2529', '40341/2', '181452', '68', '70']
+
+KONTROLA (zmyślone przekątne):
+  (2, 6, 17): 0 zgodnych reguł
+  (2, 6, 19): 0 zgodnych reguł
+  (2, 7, 18): 0 zgodnych reguł
+  (3, 6, 18): 28 zgodnych reguł
+  (2, 5, 18): 50 zgodnych reguł
+  (2, 6, 20): 44 zgodnych reguł
+
+real	2m14.585s
+user	2m13.827s
+sys	0m0.576s
