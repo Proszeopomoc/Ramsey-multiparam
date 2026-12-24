@@ -35,3 +35,13 @@ Autor: Claude, 22.12.2026. `sym55.py s t n p k`: czy istnieje kolorowanie bez je
 **Wniosek (przy poprawności kodowania i solwera):** żadne kolorowanie (5,5) na 43 wierzchołkach nie ma automorfizmu rzędu pierwszego p ≥ 17, więc |Aut| nie dzieli się przez żadną liczbę pierwszą ≥ 17. Także p = 11 jest wykluczone (k = 1 bez certyfikatu), a dla 13 i 7 zostają typy z tabeli. Otwarte: 13, 7 (częściowo), 5, 3, 2.
 
 Nie znaleziono w literaturze wyniku o automorfizmach hipotetycznego grafu (5,5,43) poza grafami wierzchołkowo przechodnimi. To wynik obliczeniowy bez formalizacji w Lean; przy publikacji trzeba go niezależnie powtórzyć.
+
+## Inwolucje (rząd 2) dla n = 43 — uruchomione 24.12.2026
+
+Inwolucja na 43 wierzchołkach ma k par i 43 − 2k punktów na osi (k = 1…21). Bez łamania symetrii nawet kalibracja (42 wierzchołki, 21 par, rozwiązania znane: 116 grafów) nie kończy się w 10 minut.
+
+**Łamanie symetrii (`--sb`, tylko p = 2):** zamiana bliźniaków w parze a ≠ 0 zamienia kolory krawędzi (0, 2a) i (0, 2a+1), więc wolno żądać B_a ≥ C_a; przestawienie par 1…k−1 pozwala posortować je po typie B_a + C_a. `kontrola_sb.py`: zbiór klas izomorfizmu rozwiązań z łamaniem i bez jest ten sam dla (3,4,8) z 3 i 4 parami oraz (3,5,13) z 6 parami; dla (4,4,16/17) pełna lista bez łamania nie mieści się w 4 minutach.
+
+**Redukcja dla k = 21:** przy 21 parach na osi leży 1 wierzchołek v, a G − v to graf (5,5,42) z inwolucją bez punktów stałych. Żaden z 328 znanych grafów (5,5,42) nie ma przedłużenia o wierzchołek (`../krzywa-przezycia/rozszerzenia.c`, 0 dla wszystkich). Jeśli 116 znanych grafów z taką inwolucją to wszystkie, przypadek k = 21 jest UNSAT.
+
+**Przebiegi:** PC (6 procesów CaDiCaL 1.5.3, start 10:25, `uruchom_rz2.ps1`, `gen_sym_cnf.py` daje CNF identyczny z `sym55.py`; SHA-256: n=42 k=21 87d5d9b8…, n=43 k=21 7449c95f…): 42/k=21 (kalibracja, oczekiwane SAT), 43/k=21, 20, 19, 18, 17. Chmura: 42/k=21 i 43/k=21 niezależnie (pysat). Wyniki: `wyniki_rz2/` na PC, potem tutaj.
