@@ -53,3 +53,8 @@ Wszystkie 6 procesów CaDiCaL na PC żyje (heartbeat `ZYCIE.txt` co 5 min, ostat
 Każdy zużył ok. 6 h CPU (21 500–21 700 s), pamięć 220–340 MB. Pliki wynikowe są nadal puste: nie ma ani SAT, ani UNSAT.
 Kalibracja 42/k=21 też jeszcze nie dała SAT, choć 116 znanych grafów ma taką inwolucję.
 To oznacza, że kodowanie z inwolucją jest dla solvera trudne. Brak wyniku dla 43 nie jest więc żadną wskazówką.
+
+### Stan 24.12.2026, 23:15: kierunek WSTRZYMANY
+Procesy na PC zakończyły się między 20:47 a 20:52 (ostatni wpis w ZYCIE.txt), po ok. 10,5 h. Nie ma żadnego wyniku.
+Kalibracja 42/k=21 (znana odpowiedź SAT) nie zakończyła się w tym czasie, więc obecne kodowanie inwolucji jest za słabe dla 43 wierzchołków.
+Decyzja M. Machury: na razie nie kontynuujemy. Wciąż obowiązują wyniki z DRAT: brak automorfizmów rzędu ≥17 i rzędu 11.
