@@ -13,7 +13,7 @@
 #include <string.h>
 #include <math.h>
 typedef unsigned __int128 u128;
-static int S, T, NMAX;
+static int S, T, NMAX, C5 = 0;
 static uint64_t rs = 88172645463325252ull;
 static inline uint64_t rnd(void) { rs ^= rs << 13; rs ^= rs >> 7; rs ^= rs << 17; return rs; }
 static inline double urand(void) { return (rnd() >> 11) * (1.0 / 9007199254740992.0); }
@@ -28,6 +28,7 @@ static int has_clique(u128 P, int k, const u128 *adj) {
     }
     return 0;
 }
+static int c5_closes(const u128 *Rr, int v, int u, int c, u128 mask);
 static u128 *gR, *gB; static int gv; static long long gcnt, gcap; static uint64_t gpickidx, gpickmask; static int gpicking;
 static void ext_dfs(int u, uint64_t red) {
     if (gcnt > gcap) return;
@@ -36,22 +37,50 @@ static void ext_dfs(int u, uint64_t red) {
     for (int c = 0; c < 2; c++) {
         u128 *A = c ? gR : gB; int k = c ? S : T;
         if (has_clique(A[gv] & A[u] & mask, k - 2, A)) continue;
+        if (C5 && c5_closes(gR, gv, u, c, mask)) continue;
         A[gv] |= (u128)1 << u; A[u] |= (u128)1 << gv;
         ext_dfs(u + 1, red | ((uint64_t)c << u));
         A[gv] &= ~((u128)1 << u); A[u] &= ~((u128)1 << gv);
         if (gcnt > gcap) return;
     }
 }
+// Indukowany C5 (czerwony cykl, niebieskie przekątne) przez parę {v,u}; pozostałe 3 wierzchołki < u (wszystkie pary ustalone).
+static int c5_closes(const u128 *Rr, int v, int u, int c, u128 mask) {
+    u128 Nv = Rr[v] & mask, Nu = Rr[u] & mask;
+    if (c) {   // vu czerwona: cykl v-u-a-b-w-v, a ~ u, a !~ v; w ~ v, w !~ u; b ~ a, b ~ w, b !~ u, b !~ v; a !~ w
+        u128 A = Nu & ~Nv, W = Nv & ~Nu, Bset = mask & ~Nu & ~Nv;
+        for (u128 X = A; X; X &= X - 1) {
+            int a = (uint64_t)X ? __builtin_ctzll((uint64_t)X) : 64 + __builtin_ctzll((uint64_t)(X >> 64));
+            u128 Wa = W & ~Rr[a];
+            for (u128 Y = Wa; Y; Y &= Y - 1) {
+                int w = (uint64_t)Y ? __builtin_ctzll((uint64_t)Y) : 64 + __builtin_ctzll((uint64_t)(Y >> 64));
+                if (Bset & Rr[a] & Rr[w]) return 1;
+            }
+        }
+    } else {   // vu niebieska: cykl v-x-u-z-y-v, x ~ v,u; y ~ v, y !~ u; z ~ u, z !~ v; y ~ z; x !~ y, x !~ z
+        u128 X0 = Nv & Nu, Y0 = Nv & ~Nu, Z0 = Nu & ~Nv;
+        for (u128 X = X0; X; X &= X - 1) {
+            int x = (uint64_t)X ? __builtin_ctzll((uint64_t)X) : 64 + __builtin_ctzll((uint64_t)(X >> 64));
+            u128 Ys = Y0 & ~Rr[x], Zs = Z0 & ~Rr[x];
+            for (u128 Y = Ys; Y; Y &= Y - 1) {
+                int y = (uint64_t)Y ? __builtin_ctzll((uint64_t)Y) : 64 + __builtin_ctzll((uint64_t)(Y >> 64));
+                if (Zs & Rr[y]) return 1;
+            }
+        }
+    }
+    return 0;
+}
 int main(int argc, char **argv) {
     S = atoi(argv[1]); T = atoi(argv[2]); NMAX = atoi(argv[3]); long P = atol(argv[4]);
     rs ^= (uint64_t)atoll(argv[5]) * 0x9E3779B97F4A7C15ull; if (!rs) rs = 1;
+    if (getenv("C5")) C5 = atoi(getenv("C5"));   // C5=1: dodatkowo zakaz indukowanego pięciokąta
     size_t row = (size_t)NMAX;                       // R i B: P x NMAX słów 128-bitowych
     u128 *R = calloc(P * row, sizeof(u128)), *B = calloc(P * row, sizeof(u128));
     u128 *R2 = malloc(P * row * sizeof(u128)), *B2 = malloc(P * row * sizeof(u128));
     double *w = malloc(P * sizeof(double)); long *pick = malloc(P * sizeof(long));
     for (long i = 0; i < P; i++) w[i] = 1;
     long double logC = 0; long resamples = 0;
-    printf("# s=%d t=%d P=%ld\n# n log10_N N ESS_po_wierzcholku resamplingow\n", S, T, P);
+    printf("# s=%d t=%d C5=%d P=%ld\n# n log10_N N ESS_po_wierzcholku resamplingow\n", S, T, C5, P);
     printf("1 0 1 %ld 0\n", P);
     int VW = argc > 6 ? atoi(argv[6]) : 1000; long long CAP = argc > 7 ? atoll(argv[7]) : 1000000;
     char *vdone = calloc(P, 1);
@@ -79,6 +108,7 @@ int main(int argc, char **argv) {
                 u128 *Ri = R + i * row, *Bi = B + i * row;
                 int ok1 = !has_clique(Ri[v] & Ri[u] & mask, S - 2, Ri);
                 int ok0 = !has_clique(Bi[v] & Bi[u] & mask, T - 2, Bi);
+                if (C5) { if (ok1 && c5_closes(Ri, v, u, 1, mask)) ok1 = 0; if (ok0 && c5_closes(Ri, v, u, 0, mask)) ok0 = 0; }
                 int k = ok0 + ok1;
                 if (!k) { w[i] = 0; continue; }
                 int c = (k == 2) ? (int)(rnd() & 1) : ok1;
@@ -89,6 +119,17 @@ int main(int argc, char **argv) {
             if (sw == 0) { for (int n = v + 1; n <= NMAX; n++) printf("%d -inf 0 0 %ld\n", n, resamples); return 0; }
             double ess = sw * sw / sw2;
             int last = (u == v - 1);
+            if (last && getenv("ZAPISZ")) {   // zapisz jednego ocalałego (graph6 grafu czerwonego) dla każdego n
+                for (long i = 0; i < P; i++) if (w[i] > 0) {
+                    int n = v + 1; u128 *Ri = R + i * row; char g[1024]; int p = 0, bit = 0, acc6 = 0;
+                    g[p++] = (char)(63 + n);
+                    for (int b2 = 1; b2 < n; b2++) for (int a2 = 0; a2 < b2; a2++) {
+                        acc6 = (acc6 << 1) | (int)((Ri[b2] >> a2) & 1); if (++bit == 6) { g[p++] = (char)(63 + acc6); acc6 = 0; bit = 0; }
+                    }
+                    if (bit) { acc6 <<= (6 - bit); g[p++] = (char)(63 + acc6); }
+                    g[p] = 0; FILE *f = fopen(getenv("ZAPISZ"), "a"); fprintf(f, "%d %s\n", n, g); fclose(f); break;
+                }
+            }
             if (last) {   // koniec wierzchołka v: estymator N(v+1)
                 long double logN = logC + logl(sw / P);
                 printf("%d %.6Lf %.6Le %.0f %ld\n", v + 1, logN / logl(10), expl(logN), ess, resamples);

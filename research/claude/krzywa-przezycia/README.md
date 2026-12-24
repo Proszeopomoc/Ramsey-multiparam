@@ -51,7 +51,22 @@ Pełny katalog (4,5,24) jest niedostępny z tego środowiska (strona McKaya zabl
 - Liczba 33 rzędów opiera się na N(42) z katalogu; nieznane grafy (5,5,42) mogłyby ją zmniejszyć, ale nie do poziomu kalibracji bez astronomicznej liczby nowych grafów.
 - Żaden z tych wyników nie dowodzi niczego o R(5,5).
 
+## Drugie „środowisko”: zakaz indukowanego pięciokąta (24.12, 02:00)
+
+Ten sam program z `C5=1`: dodatkowo zakazany indukowany C5 (czerwony cykl z niebieskimi przekątnymi, jak `Pentagon` w Lean). Progi są tu znane dokładnie z certyfikatów DRAT (`../pieciokat-prog/`), więc kalibracja jest pełna. Dokładne liczby z `knuth.c dokladnie` (z `C5=1`): (3,4): 310, 2200, 360, 0 dla n = 5…8; (3,5): 84 045, 1 283 985, 985 680, 0 dla n = 7…10.
+
+| Rodzina z zakazem C5 | ostatnie n z kolorowaniem (dokładnie) | populacja P = 10⁵ dochodzi do | odległość wymarcia od końca |
+|---|---|---|---|
+| (3,5) | 9 | 9 (N(9): 0,99–1,02·10⁶ wobec 985 680) | 0 |
+| (4,4) | 11 | 11 | 0 |
+| (4,5) | 15 | 14 | 1 |
+| **(5,5)** | **≥ 20** (świadek SAT), prawdziwy koniec 20–27 | **18**, także w trybie wierzchołkowym od 17 | **≥ 2** |
+
+Wszystkie 15 zapisanych ocalałych na 16–18 wierzchołkach przeszło niezależne sprawdzenie (`../pieciokat-prog/sprawdz.py`): `wyniki/ocaleni_c5_55.txt`.
+
+**Wynik w obu środowiskach jest ten sam:** w rodzinach kalibracyjnych populacja dochodzi do końca rodziny albo ginie krok wcześniej, a w (5,5) ginie wyraźnie wcześniej. Kolorowania, które w (5,5) da się przedłużyć do końca, są więc rzadkie i nietypowe także przy dodatkowym zakazie. Populacja nie dała nowej dolnej granicy P(5,5); świadek na 20 wierzchołkach z SAT pozostaje najlepszy.
+
 ## Następne kroki
 1. Kalibracja na (4,5) z pełnym katalogiem 352 366 grafów na 24 (wymaga pliku z users.cecs.anu.edu.au/~bdm/data/).
 2. Lepsze przewidywanie potomków (np. ocena „ile kolorowań nowego wierzchołka przeżyje” zamiast losowego wyboru koloru), żeby sięgnąć dalej niż n = 31.
-3. Różne „środowiska”: ten sam program dla zakazu indukowanego C5 (progi P(s,t) z `../pieciokat-prog/`).
+3. Zakaz C5 zrobiony (sekcja wyżej). Kolejny krok: sprawdzić, *czym* różnią się przedłużalne kolorowania od typowych (np. symetria, rozkład stopni), na przykład dla świadka na 20 i ocalałych na 18.

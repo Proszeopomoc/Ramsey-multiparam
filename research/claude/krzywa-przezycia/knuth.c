@@ -11,7 +11,7 @@
 #include <string.h>
 #include <math.h>
 typedef unsigned __int128 u128;
-static int S, T, NMAX;
+static int S, T, NMAX, C5 = 0;
 static u128 R[64], B[64];   // R[v]: czerwoni sąsiedzi v, B[v]: niebiescy
 static uint64_t rs = 88172645463325252ull;
 static inline uint64_t rnd(void) { rs ^= rs << 13; rs ^= rs >> 7; rs ^= rs << 17; return rs; }
@@ -37,14 +37,37 @@ static int closes(int v, int u, int c) {
 static inline void setc(int v, int u, int c) { if (c) { R[v] |= (u128)1 << u; R[u] |= (u128)1 << v; } else { B[v] |= (u128)1 << u; B[u] |= (u128)1 << v; } }
 static inline void clr(int v, int u) { R[v] &= ~((u128)1 << u); R[u] &= ~((u128)1 << v); B[v] &= ~((u128)1 << u); B[u] &= ~((u128)1 << v); }
 
+static int c5_closes(int v, int u, int c) {
+    u128 mask = ((u128)1 << u) - 1, Nv = R[v] & mask, Nu = R[u] & mask;
+    for (int a = 0; a < u; a++) for (int b = a + 1; b < u; b++) for (int d = b + 1; d < u; d++) {
+        int V[5] = {v, u, a, b, d}, deg[5] = {0};
+        for (int i = 0; i < 5; i++) for (int j = i + 1; j < 5; j++) {
+            int e; if (i == 0 && j == 1) e = c; else e = (int)((R[V[i]] >> V[j]) & 1);
+            if (e) { deg[i]++; deg[j]++; }
+        }
+        int ok = 1; for (int i = 0; i < 5; i++) if (deg[i] != 2) ok = 0;
+        if (ok) {  // 2-regularny na 5 wierzchołkach to C5 albo K3+K2; K3+K2 ma trójkąt: sprawdzamy spójność przez liczbę trójkątów
+            int tri = 0;
+            for (int i = 0; i < 5; i++) for (int j = i + 1; j < 5; j++) for (int l = j + 1; l < 5; l++) {
+                int e1 = (i == 0 && j == 1) ? c : (int)((R[V[i]] >> V[j]) & 1);
+                int e2 = (i == 0 && l == 1) ? c : (int)((R[V[i]] >> V[l]) & 1);
+                int e3 = (j == 0 && l == 1) ? c : (int)((R[V[j]] >> V[l]) & 1);
+                tri += e1 && e2 && e3;
+            }
+            if (!tri) return 1;
+        }
+    }
+    (void)Nv; (void)Nu; return 0;
+}
 static unsigned long long cnt[64];
 static void dfs(int v, int u) {           // dokładny licznik
     if (u == v) { cnt[v + 1]++; if (v + 1 == NMAX) return; dfs(v + 1, 0); return; }
-    for (int c = 0; c < 2; c++) if (!closes(v, u, c)) { setc(v, u, c); dfs(v, u + 1); clr(v, u); }
+    for (int c = 0; c < 2; c++) if (!closes(v, u, c) && !(C5 && c5_closes(v, u, c))) { setc(v, u, c); dfs(v, u + 1); clr(v, u); }
 }
 int main(int argc, char **argv) {
     S = atoi(argv[1]); T = atoi(argv[2]); NMAX = atoi(argv[3]);
     if (NMAX > 120) return 1;
+    if (getenv("C5")) C5 = atoi(getenv("C5"));
     if (!strcmp(argv[4], "dokladnie")) {
         memset(R, 0, sizeof R); memset(B, 0, sizeof B); cnt[1] = 1; dfs(1, 0);
         for (int n = 1; n <= NMAX; n++) printf("%d %llu\n", n, cnt[n]);
