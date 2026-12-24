@@ -1,0 +1,7 @@
+cyrkulant (i-j)^2: UNSAT (klauzul 20874, 0.1s)
+suma i+j: ? (klauzul 1919778, 358.6s)
+iloczyn i*j: UNSAT (klauzul 929578, 12.1s)
+i^2+j^2: UNSAT (klauzul 116340, 0.2s)
+i^3+j^3: UNSAT (klauzul 21098, 0.1s)
+(i+j)(i-j)^2: UNSAT (klauzul 638316, 25.4s)
+ij(i+j): UNSAT (klauzul 636118, 1.1s)

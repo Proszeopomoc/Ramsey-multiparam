@@ -17,3 +17,17 @@ Kontrola: graf (4,4,17) potrzebuje d = 6, a losowe G(17, 1/2) d = 4–5.
 Graf Ramseya jest więc trudniejszy do wpisania niż losowy.
 Wyjaśnienie: w małym wymiarze bliskie punkty tworzą klikę, a odległe zbiór niezależny,
 więc geometria „odległościowa” działa przeciw własności Ramseya.
+
+## Reguły niegeometryczne: wielomiany nad F_43 (25.12.2026)
+Kolor krawędzi {i,j} zależy tylko od g(i,j) mod 43. Dla każdego g jest to SAT na 43 zmiennych (`reguly43.py`).
+| reguła g | wynik |
+|---|---|
+| (i−j)², czyli cyrkulant | UNSAT (zgodne z wcześniejszym przeszukaniem) |
+| i·j | UNSAT |
+| i²+j² | UNSAT |
+| i³+j³ | UNSAT |
+| (i+j)(i−j)² | UNSAT |
+| ij(i+j) | UNSAT |
+| i+j („graf sum”) | nierozstrzygnięte (Glucose, 200 000 konfliktów, 6 min) |
+Rodziny i²+j²+c·ij i (i−j)²+c(i+j) dla c = 1…42 nie zostały policzone, bo proces przerwał restart.
+Status: UNSAT bez certyfikatu DRAT, czyli NIEZWERYFIKOWANE niezależnie.
