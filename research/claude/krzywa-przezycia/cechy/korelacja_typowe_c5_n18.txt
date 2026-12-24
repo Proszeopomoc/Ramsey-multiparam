@@ -1,0 +1,6 @@
+cechy/typowe_c5_55_n18.txt: 400 grafów, przedłużeń: mediana 0, zero: 396
+  odch_stopni    rho = -0.130  (p = 9.1e-03)
+  trojkaty_mono  rho = -0.134  (p = 7.4e-03)
+  K4_mono        rho = -0.132  (p = 8.3e-03)
+  lambda_min     rho = -0.056  (p = 2.6e-01)
+  lambda_max     rho = +0.058  (p = 2.5e-01)

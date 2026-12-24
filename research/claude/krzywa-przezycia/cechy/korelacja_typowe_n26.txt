@@ -1,0 +1,6 @@
+cechy/typowe_55_n26.txt: 400 grafów, przedłużeń: mediana 2012, zero: 0
+  odch_stopni    rho = +0.253  (p = 2.8e-07)
+  trojkaty_mono  rho = +0.261  (p = 1.3e-07)
+  K4_mono        rho = +0.249  (p = 4.8e-07)
+  lambda_min     rho = +0.097  (p = 5.3e-02)
+  lambda_max     rho = -0.099  (p = 4.9e-02)

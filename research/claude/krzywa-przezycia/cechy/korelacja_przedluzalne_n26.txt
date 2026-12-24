@@ -1,0 +1,6 @@
+cechy/przedluzalne_55_n26.txt: 400 grafów, przedłużeń: mediana 54451, zero: 0
+  odch_stopni    rho = +0.213  (p = 1.8e-05)
+  trojkaty_mono  rho = +0.204  (p = 4.1e-05)
+  K4_mono        rho = +0.101  (p = 4.3e-02)
+  lambda_min     rho = +0.189  (p = 1.4e-04)
+  lambda_max     rho = -0.003  (p = 9.5e-01)

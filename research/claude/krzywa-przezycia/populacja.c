@@ -119,6 +119,19 @@ int main(int argc, char **argv) {
             if (sw == 0) { for (int n = v + 1; n <= NMAX; n++) printf("%d -inf 0 0 %ld\n", n, resamples); return 0; }
             double ess = sw * sw / sw2;
             int last = (u == v - 1);
+            if (last && getenv("ZAPISZ_N") && v + 1 == atoi(getenv("ZAPISZ_N"))) {   // zapisz całą populację przy danym n
+                FILE *f = fopen(getenv("ZAPISZ_PLIK"), "w"); int n = v + 1;
+                for (long i = 0; i < P; i++) if (w[i] > 0) {
+                    u128 *Ri = R + i * row; char g[1024]; int p = 0, bit = 0, acc6 = 0;
+                    g[p++] = (char)(63 + n);
+                    for (int b2 = 1; b2 < n; b2++) for (int a2 = 0; a2 < b2; a2++) {
+                        acc6 = (acc6 << 1) | (int)((Ri[b2] >> a2) & 1); if (++bit == 6) { g[p++] = (char)(63 + acc6); acc6 = 0; bit = 0; }
+                    }
+                    if (bit) { acc6 <<= (6 - bit); g[p++] = (char)(63 + acc6); }
+                    g[p] = 0; fprintf(f, "%s %.6e\n", g, w[i]);
+                }
+                fclose(f);
+            }
             if (last && getenv("ZAPISZ")) {   // zapisz jednego ocalałego (graph6 grafu czerwonego) dla każdego n
                 for (long i = 0; i < P; i++) if (w[i] > 0) {
                     int n = v + 1; u128 *Ri = R + i * row; char g[1024]; int p = 0, bit = 0, acc6 = 0;

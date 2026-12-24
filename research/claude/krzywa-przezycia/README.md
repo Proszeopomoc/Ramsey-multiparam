@@ -66,7 +66,46 @@ Wszystkie 15 zapisanych ocalałych na 16–18 wierzchołkach przeszło niezależ
 
 **Wynik w obu środowiskach jest ten sam:** w rodzinach kalibracyjnych populacja dochodzi do końca rodziny albo ginie krok wcześniej, a w (5,5) ginie wyraźnie wcześniej. Kolorowania, które w (5,5) da się przedłużyć do końca, są więc rzadkie i nietypowe także przy dodatkowym zakazie. Populacja nie dała nowej dolnej granicy P(5,5); świadek na 20 wierzchołkach z SAT pozostaje najlepszy.
 
+## Czym przedłużalne różnią się od typowych (24.12, rano)
+
+`rozszerzenia.c` liczy dokładnie, na ile sposobów da się dołożyć jeden wierzchołek (kontrola: graf (4,4,16) przedłużalny ma 1 przedłużenie, drugi 0; grafy (4,4,17) i (5,5,42) mają 0). `cechy.py`: gęstość, odchylenie stopni, jednobarwne trójkąty i K4, skrajne wartości własne, |Aut| > 1. `korelacja.py`: korelacja Spearmana cech z liczbą przedłużeń w obrębie jednej grupy. Pliki w `cechy/`.
+
+**Grupy.** *Typowe*: populacja SMC przy danym n (po resamplingu w przybliżeniu jednostajna wśród dobrych kolorowań; duplikaty usunięte). *Przedłużalne*: losowe podgrafy na n wierzchołkach z 656 znanych grafów (5,5,42), czyli kolorowania na pewno przedłużalne do 42.
+
+### (5,5), bez dodatkowego zakazu, n = 26 (n = 22 podobnie)
+
+| | typowe (770) | przedłużalne do 42 (1000) |
+|---|---|---|
+| przedłużenia o 1 wierzchołek, mediana (200 próbek) | 3 578 | **52 237** (≈ 15×) |
+| odchylenie stopni | 1,17 ± 0,17 | **1,62 ± 0,20** |
+| jednobarwne trójkąty | 588 ± 5 | **605 ± 8** |
+| jednobarwne K4 | 263 ± 9 | **308 ± 16** |
+| λ_min | −4,63 ± 0,20 | −4,91 ± 0,29 |
+| gęstość, λ_max, symetria | bez różnicy (0,500; 12,6–12,7; 0% z |Aut| > 1) | |
+
+W obrębie typowych (400 próbek): więcej przedłużeń mają te z bardziej nierównymi stopniami (ρ = +0,25), większą liczbą jednobarwnych trójkątów (ρ = +0,26) i K4 (ρ = +0,25), wszystkie p < 10⁻⁶. W obrębie przedłużalnych kierunek ten sam (ρ = +0,10 do +0,21).
+
+**Odczyt.** Wbrew intuicji kolorowania z „przyszłością” nie unikają prawie-zakazanych struktur, tylko je *skupiają*: więcej jednobarwnych K4, nierówne stopnie. Typowe kolorowanie rozprasza ograniczenia równomiernie, więc każdy nowy wierzchołek natrafia na nie wszędzie. Skupione kolorowanie zostawia „wolne nisze”. Analogia z populacją: kolonie zajmujące część zasobów intensywnie, a część zostawiające wolną.
+
+### (5,5) z zakazem indukowanego C5, n = 18
+
+| | typowe (618 różnych z 30 ziaren) | podgrafy świadka na 20 (380, graf i dopełnienie) |
+|---|---|---|
+| przedłużenia o 1 wierzchołek | 396 z 400 ma **0** | wszystkie ≥ 1, mediana 5 |
+| odchylenie stopni | 2,10 ± 0,17 | 1,95 ± 0,16 |
+| jednobarwne K4 | 81 ± 7 | 84 ± 5 |
+| |Aut| > 1 | 15,5% | 4,2% |
+
+Tu reguła „skupiania” **nie** się potwierdza: odchylenie stopni ma odwrotny kierunek, różnica w K4 jest mała, a korelacje w obrębie typowych są słabe (|ρ| ≈ 0,13) i opierają się na 4 kolorowaniach z niezerową liczbą przedłużeń.
+
+### Ograniczenia
+- „Przedłużalne” (5,5) pochodzą z 328 blisko spokrewnionych grafów (rodzina cyrkulantu 41); cechy mogą opisywać tę rodzinę, a nie każde kolorowanie przedłużalne do 42.
+- W środowisku C5 grupa przedłużalna to podgrafy jednego grafu.
+- To korelacje, nie przyczyny.
+
 ## Następne kroki
 1. Kalibracja na (4,5) z pełnym katalogiem 352 366 grafów na 24 (wymaga pliku z users.cecs.anu.edu.au/~bdm/data/).
 2. Lepsze przewidywanie potomków (np. ocena „ile kolorowań nowego wierzchołka przeżyje” zamiast losowego wyboru koloru), żeby sięgnąć dalej niż n = 31.
-3. Zakaz C5 zrobiony (sekcja wyżej). Kolejny krok: sprawdzić, *czym* różnią się przedłużalne kolorowania od typowych (np. symetria, rozkład stopni), na przykład dla świadka na 20 i ocalałych na 18.
+3. Zakaz C5 i porównanie cech zrobione (sekcje wyżej).
+4. Test przyczynowy: SMC, w którym przy wyborze koloru preferuje się skupianie (np. kolor tworzący więcej jednobarwnych trójkątów, z poprawką wag, żeby estymator pozostał bezstronny). Jeśli populacja dojdzie dalej niż 31, reguła działa jak sterowanie, a nie tylko korelacja.
+5. Więcej przedłużalnych grafów w środowisku C5 (SAT na 20 z różnymi ziarnami) zamiast podgrafów jednego świadka.
