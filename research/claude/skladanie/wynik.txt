@@ -1,0 +1,48 @@
+(3,3) n=5: C5
+   grafów: 1
+   inwolucja z 1 punktami stałymi: 1
+   z inwolucją: 1
+   |Aut|=10: 1
+data/r44_16.g6 n=16
+   grafów: 2
+   inwolucja z 0 punktami stałymi: 2
+   inwolucja z 4 punktami stałymi: 1
+   z inwolucją: 2
+   |Aut|=8: 2
+data/r44_17.g6 n=17
+   grafów: 1
+   inwolucja z 1 punktami stałymi: 1
+   z inwolucją: 1
+   |Aut|=136: 1
+data/r55_42some.g6 n=42
+   bez inwolucji: 212
+   grafów: 328
+   inwolucja z 0 punktami stałymi: 116
+   z inwolucją: 116
+   |Aut|=1: 212
+   |Aut|=2: 116
+data/r44_16.g6 n=16: szkielet po złożeniu ma 8 wierzchołków; zawiera jednobarwną K_k: False
+data/r55_42some.g6 n=42: szkielet po złożeniu ma 21 wierzchołków; zawiera jednobarwną K_k: False
+
+Bliźniaczość połówek (inwolucje bez punktów stałych):
+  n=16: 1 graf(ów): pary par z B = C: 10/28 (36%), czerwonych krawędzi wewnątrz par: 4/8
+  n=16: 1 graf(ów): pary par z B = C: 12/28 (43%), czerwonych krawędzi wewnątrz par: 4/8
+  n=42: 1 graf(ów): pary par z B = C: 97/210 (46%), czerwonych krawędzi wewnątrz par: 7/21
+  n=42: 7 graf(ów): pary par z B = C: 97/210 (46%), czerwonych krawędzi wewnątrz par: 8/21
+  n=42: 15 graf(ów): pary par z B = C: 97/210 (46%), czerwonych krawędzi wewnątrz par: 9/21
+  n=42: 20 graf(ów): pary par z B = C: 97/210 (46%), czerwonych krawędzi wewnątrz par: 10/21
+  n=42: 15 graf(ów): pary par z B = C: 97/210 (46%), czerwonych krawędzi wewnątrz par: 11/21
+  n=42: 6 graf(ów): pary par z B = C: 97/210 (46%), czerwonych krawędzi wewnątrz par: 12/21
+  n=42: 2 graf(ów): pary par z B = C: 98/210 (47%), czerwonych krawędzi wewnątrz par: 9/21
+  n=42: 8 graf(ów): pary par z B = C: 98/210 (47%), czerwonych krawędzi wewnątrz par: 10/21
+  n=42: 12 graf(ów): pary par z B = C: 98/210 (47%), czerwonych krawędzi wewnątrz par: 11/21
+  n=42: 8 graf(ów): pary par z B = C: 98/210 (47%), czerwonych krawędzi wewnątrz par: 12/21
+  n=42: 2 graf(ów): pary par z B = C: 98/210 (47%), czerwonych krawędzi wewnątrz par: 13/21
+  n=42: 1 graf(ów): pary par z B = C: 99/210 (47%), czerwonych krawędzi wewnątrz par: 9/21
+  n=42: 4 graf(ów): pary par z B = C: 99/210 (47%), czerwonych krawędzi wewnątrz par: 10/21
+  n=42: 6 graf(ów): pary par z B = C: 99/210 (47%), czerwonych krawędzi wewnątrz par: 11/21
+  n=42: 4 graf(ów): pary par z B = C: 99/210 (47%), czerwonych krawędzi wewnątrz par: 12/21
+  n=42: 1 graf(ów): pary par z B = C: 99/210 (47%), czerwonych krawędzi wewnątrz par: 13/21
+  n=42: 1 graf(ów): pary par z B = C: 104/210 (50%), czerwonych krawędzi wewnątrz par: 9/21
+  n=42: 2 graf(ów): pary par z B = C: 104/210 (50%), czerwonych krawędzi wewnątrz par: 10/21
+  n=42: 1 graf(ów): pary par z B = C: 104/210 (50%), czerwonych krawędzi wewnątrz par: 11/21
