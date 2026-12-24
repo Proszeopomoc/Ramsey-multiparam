@@ -26,8 +26,8 @@ Największy rząd niosący kolorowanie Cayleya bez jednokolorowego K5.
 Nieistnienie: wszystkie grupy rzędu 42, 43, 44 i 45, wyczerpująco
 (37,7 mln kolorowań przy 42; przy 44 z odcinaniem gałęzi), plus R(5,5) ≤ 46.
 Przy 43, z twierdzenia Turnera, mocniej: żadnego grafu wierzchołkowo przechodniego.
-Konsekwencja: **luka symetrii γ(5,5) = 1 jest jedyną niezerową w całej tabeli
-znanych wartości** — (5,5) jest pierwszym miejscem, gdzie symetria nie wystarcza.
+Konsekwencja: luka symetrii γ(5,5) = 1. **Korekta (Claude, 22.12.2026, za §66):** nie jest to jedyna niezerowa
+luka — wartość 1 mają też (3,6), (3,7) i (3,8), więc (5,5) nie jest pierwszym miejscem, gdzie symetria nie wystarcza.
 
 **3. Lokalizacja przeszkody: RT(d, K₄, 5).**
 Wszystko sprowadza się do jednej liczby Ramseya–Turána. Pokazujemy, że cztery
