@@ -43,7 +43,7 @@ Pełny katalog (4,5,24) jest niedostępny z tego środowiska (strona McKaya zabl
 
 λ(n) dla (5,5) spada od 99,8% (n = 4) przez 7,6% (n = 20) do ~10⁻⁹ (n = 30); dla (4,4) od 97% do ~5·10⁻⁶ przy n = 14.
 
-**Co to znaczy.** W rodzinach kalibracyjnych „populacja” kolorowań po szczycie spada o niecałe 4 rzędy wielkości i kończy się 1–2 kroki później. W (5,5), jeśli 656 znanych grafów to wszystkie, spadek od szczytu do 42 wynosi co najmniej 33 rzędy wielkości i trwa co najmniej 11 kroków. Kolorowania na 42 wierzchołkach są więc niezwykle rzadkimi „ocalałymi”, zupełnie niepodobnymi do typowych kolorowań przy szczycie. Zgadza się to z tym, że wszystkie znane są zbudowane z cyrkulantu 41 i jego modyfikacji, ale samo tego nie dowodzi.
+**Co to znaczy.** W rodzinach kalibracyjnych „populacja” kolorowań po szczycie spada o niecałe 4 rzędy wielkości i kończy się 1–2 kroki później. W (5,5), jeśli 656 znanych grafów to wszystkie, spadek od szczytu do 42 wynosi co najmniej 33 rzędy wielkości i trwa co najmniej 11 kroków. Kolorowania na 42 wierzchołkach są więc niezwykle rzadkimi „ocalałymi”, zupełnie niepodobnymi do typowych kolorowań przy szczycie. (Korekta 24.12: wcześniej było tu napisane, że wszystkie znane grafy na 42 są zbudowane z cyrkulantu 41. To nieprawda: żaden z 656 grafów po usunięciu wierzchołka nie daje cyrkulantu 41 (sprawdzone), a §-owa kalibracja w README głównym pokazuje, że cyrkulant 41 nie przechodzi w graf na 42 nawet przy wymianie 9 wierzchołków.)
 
 ## Ograniczenia
 - Wartości dla n ≥ 27 w (5,5) mają rozrzut 10–140%; szczyt jest znany tylko z dołu.
@@ -99,7 +99,7 @@ W obrębie typowych (400 próbek): więcej przedłużeń mają te z bardziej nie
 Tu reguła „skupiania” **nie** się potwierdza: odchylenie stopni ma odwrotny kierunek, różnica w K4 jest mała, a korelacje w obrębie typowych są słabe (|ρ| ≈ 0,13) i opierają się na 4 kolorowaniach z niezerową liczbą przedłużeń.
 
 ### Ograniczenia
-- „Przedłużalne” (5,5) pochodzą z 328 blisko spokrewnionych grafów (rodzina cyrkulantu 41); cechy mogą opisywać tę rodzinę, a nie każde kolorowanie przedłużalne do 42.
+- „Przedłużalne” (5,5) pochodzą z 328 blisko spokrewnionych grafów (jedna rodzina w sensie McKaya–Radziszowskiego; nie pochodzą od cyrkulantu 41 — korekta 24.12); cechy mogą opisywać tę rodzinę, a nie każde kolorowanie przedłużalne do 42.
 - W środowisku C5 grupa przedłużalna to podgrafy jednego grafu.
 - To korelacje, nie przyczyny.
 
@@ -120,11 +120,11 @@ Tu reguła „skupiania” **nie** się potwierdza: odchylenie stopni ma odwrotn
 
 Mediany liczby przedłużeń o jeden wierzchołek w populacjach (150 cząstek, w większości kopie kilku przodków) wahały się między próbami od 815 do 6 868 i nie nadają się do porównań.
 
-**Wniosek:** wymuszone lokalne skupianie (więcej jednobarwnych trójkątów i K4, nierówne stopnie — nawet silniej niż w podgrafach grafów z katalogu) **nie wydłuża przetrwania, a silne je skraca**. Korelacja „skupienie ↔ więcej przedłużeń” z poprzedniej sekcji nie jest więc dźwignią: krótkoterminowe „miejsce na wzrost” nie przekłada się na dojście do końca. Grafy z katalogu zawdzięczają przetrwanie globalnej strukturze (rodzina cyrkulantu 41), a nie lokalnej regule wyboru koloru. W języku biologii: szybki przyrost w krótkim okresie (strategia r) nie zapewnia przetrwania przy pojemności środowiska.
+**Wniosek:** wymuszone lokalne skupianie (więcej jednobarwnych trójkątów i K4, nierówne stopnie — nawet silniej niż w podgrafach grafów z katalogu) **nie wydłuża przetrwania, a silne je skraca**. Korelacja „skupienie ↔ więcej przedłużeń” z poprzedniej sekcji nie jest więc dźwignią: krótkoterminowe „miejsce na wzrost” nie przekłada się na dojście do końca. Grafy z katalogu zawdzięczają przetrwanie globalnej strukturze (jedna rodzina w sensie McKaya–Radziszowskiego; nie pochodzą od cyrkulantu 41 — korekta 24.12), a nie lokalnej regule wyboru koloru. W języku biologii: szybki przyrost w krótkim okresie (strategia r) nie zapewnia przetrwania przy pojemności środowiska.
 
 ## Następne kroki
 1. Kalibracja na (4,5) z pełnym katalogiem 352 366 grafów na 24 (wymaga pliku z users.cecs.anu.edu.au/~bdm/data/).
 2. Lepsze przewidywanie potomków (np. ocena „ile kolorowań nowego wierzchołka przeżyje” zamiast losowego wyboru koloru), żeby sięgnąć dalej niż n = 31.
 3. Zakaz C5 i porównanie cech zrobione (sekcje wyżej).
-4. Test przyczynowy lokalnego skupiania zrobiony: wynik negatywny (sekcja wyżej). Kolejny pomysł: sterowanie globalne, np. ku strukturze cyklicznej (kolor krawędzi zależny od różnicy etykiet), i sprawdzenie, czy taka populacja dochodzi dalej.
+4. Test przyczynowy lokalnego skupiania zrobiony: wynik negatywny (sekcja wyżej). Kolejny pomysł: sterowanie globalne, np. ku strukturze podwojenia 21 → 42 (inwolucja bez punktów stałych, §61), a nie ku cyrkulantowi 41, który do 42 nie prowadzi, i sprawdzenie, czy taka populacja dochodzi dalej.
 5. Więcej przedłużalnych grafów w środowisku C5 (SAT na 20 z różnymi ziarnami) zamiast podgrafów jednego świadka.
