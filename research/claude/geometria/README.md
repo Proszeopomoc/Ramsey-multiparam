@@ -39,3 +39,18 @@ Wszystkie **85 reguł daje UNSAT**: 0 SAT, 0 nierozstrzygniętych. Wszystko sko�
 - r43–r84, (i−j)²+c(i+j) dla c = 1…42: wszystkie UNSAT.
 Razem z 6 regułami z chmury: w żadnej z 91 badanych reguł wielomianowych nad F_43 nie da się pokolorować K43 bez jednokolorowej K5.
 Status: UNSAT bez certyfikatów DRAT, czyli NIEZWERYFIKOWANE niezależnie. Najbardziej wart certyfikatu jest graf sum (r0).
+
+## Ukryty okrąg: numeracja, przy której graf jest „prawie cykliczny” (25.12.2026)
+`uklad.c` (wyżarzanie, 4 starty po 400 000 kroków) szuka numeracji wierzchołków K42,
+przy której kolor krawędzi najczęściej zależy tylko od odległości na okręgu.
+Liczy krawędzie niezgodne z kolorem większościowym swojej odległości (z 861).
+| zbiór | niezgodnych krawędzi |
+|---|---|
+| 12 losowych G(42, 0,495) | 229–247 |
+| wszystkie 328 grafów (5,5,42) | min 88, mediana 185, max 239 |
+Grafy ekstremalne mają wyraźnie ukryty układ cykliczny, którego losowe nie mają.
+Najlepsze są w ok. 90% zgodne z grafem cyklicznym. W przykładzie z 100 niezgodnościami (`uk2.c`)
+odległości 5, 10, 12, 14, 20 i 21 są w pełni zgodne, a niezgodności skupiają się na odległościach 3, 4, 6, 15 i 16.
+Odległość 4 dzieli się po połowie (20/42), co sugeruje strukturę dwublokową (np. Z21 × Z2).
+Status: heurystyka. Wyniki zależą od losowości, więc minimum jest tylko górnym oszacowaniem.
+Następny krok: dokładny test struktur dwublokowych i porównanie z katalogiem.
