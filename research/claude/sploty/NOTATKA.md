@@ -50,3 +50,8 @@ Sprawdzono wszystkie kolorowania K6 i K7 (`wzorce.py`): nie ma wzorców mieszany
 2. Dokładna wartość T, albo choćby T < R(6,6).
 3. Wersja prostoliniowa (Negami 1991: istnienie przy dowolnym kolorowaniu, bez dokładnych wartości).
 4. Niezmiennik mieszający kolory (pełne liczby splotu zamiast parzystości, sploty trójkąt–czworokąt).
+
+## 8. Związek z grafami (5,5,42)
+`lic.c`: każdy z 328 grafów (5,5,42) ma w **obu** kolorach tysiące kopii K(3,3,2) (np. 5096 i 2850).
+Wniosek: każde ułożenie w R³ dowolnego ekstremalnego kolorowania dla R(5,5) ma spleciona trójkąty czerwone i spleciona trójkąty niebieskie.
+Grafy Ramseya unikają jednokolorowego K5, ale nie unikają topologii. Nie zmienia to wartości R(5,5).
