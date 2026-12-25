@@ -58,3 +58,24 @@ To oznacza, że kodowanie z inwolucją jest dla solvera trudne. Brak wyniku dla 
 Procesy na PC zakończyły się między 20:47 a 20:52 (ostatni wpis w ZYCIE.txt), po ok. 10,5 h. Nie ma żadnego wyniku.
 Kalibracja 42/k=21 (znana odpowiedź SAT) nie zakończyła się w tym czasie, więc obecne kodowanie inwolucji jest za słabe dla 43 wierzchołków.
 Decyzja M. Machury: na razie nie kontynuujemy. Wciąż obowiązują wyniki z DRAT: brak automorfizmów rzędu ≥17 i rzędu 11.
+
+## Symetrie grafów (5,5) na 42 wierzchołkach: test kompletności katalogu (25.12.2026)
+Cel: pokazać, że każdy graf (5,5,42) z automorfizmem rzędu pierwszego p ≥ 3 jest w katalogu.
+W katalogu nie ma takich grafów (|Aut| ∈ {1, 2}), więc chodzi o wynik UNSAT dla każdego typu (p, k).
+Wniosek byłby taki: brakujący graf (5,5,42), jeśli istnieje, ma |Aut| = 2^a.
+Skrypty: `uruchom42.sh` (chmura: CaDiCaL 3.1.1 z DRAT i drat-trim) i `uruchom42_pc.ps1` (PC: CaDiCaL 1.5.3, 4 wątki, 30 min na typ, bez DRAT).
+Wyniki: `wyniki42.jsonl` (chmura) i `wyniki42_pc/wyniki.jsonl` (PC).
+
+| p | k | punkty stałe | wynik |
+|---|---|---|---|
+| 41, 37, 31, 29, 23 | 1 | 1, 5, 11, 13, 19 | UNSAT, DRAT |
+| 19 | 1, 2 | 23, 4 | UNSAT, DRAT |
+| 17 | 1, 2 | 25, 8 | UNSAT, DRAT |
+| 13 | 2, 3 | 16, 3 | UNSAT, DRAT |
+| 11 | 2, 3 | 20, 9 | UNSAT, DRAT |
+| 7 | 2, 3, 4 | 28, 21, 14 | UNSAT, DRAT (63–87 s) |
+| 13 / 11 / 7 | 1 / 1 / 1, 5, 6 | | chmura: brak wyniku po 200 s; liczone na PC |
+| 5 (k = 1–8), 3 (k = 1–14), 2 (k = 1–20, z punktami stałymi) | | | liczone na PC od 25.12 20:34 |
+
+Uwaga: typ p = 2, k = 21 (inwolucja bez punktów stałych) istnieje, bo ma go 116 grafów z katalogu, więc nie jest liczony.
+Wyklucza się tylko inwolucje z punktami stałymi, których w katalogu nie ma.
