@@ -55,3 +55,13 @@ Sprawdzono wszystkie kolorowania K6 i K7 (`wzorce.py`): nie ma wzorców mieszany
 `lic.c`: każdy z 328 grafów (5,5,42) ma w **obu** kolorach tysiące kopii K(3,3,2) (np. 5096 i 2850).
 Wniosek: każde ułożenie w R³ dowolnego ekstremalnego kolorowania dla R(5,5) ma spleciona trójkąty czerwone i spleciona trójkąty niebieskie.
 Grafy Ramseya unikają jednokolorowego K5, ale nie unikają topologii. Nie zmienia to wartości R(5,5).
+
+## 9. Wszystko sprowadzone do liczenia punktów na jednym płaskim rysunku (pomysł M. Machury „S–O do jednego punktu”)
+W rzucie na płaszczyznę lk(T1, T2) = ½ Σ znaków skrzyżowań krawędzi T1 z krawędziami T2.
+Po zsumowaniu po wszystkich 36 parach: Σ lk = ½ Σ_c ε_c · N(e, f), gdzie c przebiega skrzyżowania rozłącznych krawędzi e, f na rysunku.
+Modulo 2 znaki ε nie mają znaczenia, a N(e, f) ∈ {2, 6, 2, 4, 2} (sekcja 4), więc:
+**λ ≡ liczba skrzyżowań typu o nieparzystym N/2 (N = 2 albo 6) (mod 2).**
+Skrzyżowania typu ai c1 – bl c2 (N = 4) się nie liczą.
+Wniosek czysto płaski: **każdy rysunek K(3,3,2) na płaszczyźnie (w położeniu ogólnym) ma nieparzystą liczbę skrzyżowań „nieparzystego typu”**,
+bo to właśnie oznacza λ = 1.
+Kontrola (`rzut.py`): rzut ułożenia z sekcji 4 daje 25 skrzyżowań rozłącznych krawędzi i Σ lk = 11 przy dowolnych orientacjach. 11 jest nieparzyste, zgodnie z λ = 1.
