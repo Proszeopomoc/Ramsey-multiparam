@@ -45,3 +45,11 @@ Stąd T ≤ R(K(3,3,2), K(3,3,2)), a ta liczba jest dużo mniejszym problemem ni
 Wiadomo, że R(K(3,3,2)) ≥ R(K(3,3)) = 18, a T ≥ 11.
 Status: NIEZWERYFIKOWANE niezależnie; nie znalazłem tego wyniku w literaturze.
 Dalej: oszacować R(K(3,3,2)) (SAT), poszukać mniejszych grafów wymuszających i ustalić T.
+
+## R(K(3,3,2)) ≥ 37 (25.12.2026)
+`szuk.c` (wyżarzanie) znalazł 2-kolorowania K_n bez jednokolorowego K(3,3,2) dla n = 18, 20, …, 36.
+Dla n = 40 nie znalazł (koszt 94 po 300 000 krokach).
+Świadków dla n = 24, 32 i 36 sprawdzono niezależnie (`spr.py`, networkx GraphMatcher, inny algorytm).
+Świadek dla 36 jest w `swiadek_K332_n36.txt`. Wniosek: **R(K(3,3,2), K(3,3,2)) ≥ 37**.
+Uwaga: to DOLNA granica, więc nie poprawia górnej granicy T. Mamy 11 ≤ T ≤ min(R(K(3,3,2)), R(6,6)).
+Do T < R(6,6) brakuje dowodu R(K(3,3,2)) < R(6,6), czyli górnej granicy, najlepiej poniżej 102.
