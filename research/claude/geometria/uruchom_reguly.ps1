@@ -13,7 +13,9 @@ $blok = {
     $cnf = Join-Path $W "r$nr.cnf"; $out = Join-Path $W "r$nr.txt"
     python (Join-Path $G 'reguly43_pc.py') cnf $nr $cnf
     $t = [int][Math]::Min($limit, ($koniec - (Get-Date)).TotalSeconds)
-    & $Cad -q -t $t $cnf | Out-File -Encoding ascii $out
+    # CaDiCaL 1.5.3 dla Windows nie ma opcji limitu czasu: limit przez Wait-Process
+    $pr = Start-Process -FilePath $Cad -ArgumentList '-q',$cnf -RedirectStandardOutput $out -NoNewWindow -PassThru
+    if (-not $pr.WaitForExit([int]($t*1000))) { Stop-Process -Id $pr.Id -Force; Add-Content -Encoding ascii $out "s UNKNOWN (limit $t s)" }
     python (Join-Path $G 'reguly43_pc.py') verify $nr $out | Out-File -Encoding utf8 (Join-Path $W "r$nr.spr.txt")
     Remove-Item $cnf
   }
