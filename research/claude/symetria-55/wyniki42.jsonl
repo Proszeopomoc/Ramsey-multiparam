@@ -1,0 +1,19 @@
+{"n":42,"p":41,"k":1,"stale":1,"wynik":"s UNSATISFIABLE","czas_s":0,"drat":"s VERIFIED"}
+{"n":42,"p":37,"k":1,"stale":5,"wynik":"s UNSATISFIABLE","czas_s":0,"drat":"s VERIFIED"}
+{"n":42,"p":31,"k":1,"stale":11,"wynik":"s UNSATISFIABLE","czas_s":0,"drat":"s VERIFIED"}
+{"n":42,"p":29,"k":1,"stale":13,"wynik":"s UNSATISFIABLE","czas_s":0,"drat":"s VERIFIED"}
+{"n":42,"p":23,"k":1,"stale":19,"wynik":"s UNSATISFIABLE","czas_s":0,"drat":"s VERIFIED"}
+{"n":42,"p":19,"k":1,"stale":23,"wynik":"s UNSATISFIABLE","czas_s":0,"drat":"s VERIFIED"}
+{"n":42,"p":19,"k":2,"stale":4,"wynik":"s UNSATISFIABLE","czas_s":0,"drat":"s VERIFIED"}
+{"n":42,"p":17,"k":1,"stale":25,"wynik":"s UNSATISFIABLE","czas_s":1,"drat":"s VERIFIED"}
+{"n":42,"p":17,"k":2,"stale":8,"wynik":"s UNSATISFIABLE","czas_s":0,"drat":"s VERIFIED"}
+{"n":42,"p":13,"k":3,"stale":3,"wynik":"s UNSATISFIABLE","czas_s":5,"drat":"s VERIFIED"}
+{"n":42,"p":13,"k":2,"stale":16,"wynik":"s UNSATISFIABLE","czas_s":1,"drat":"s VERIFIED"}
+{"n":42,"p":11,"k":3,"stale":9,"wynik":"s UNSATISFIABLE","czas_s":2,"drat":"s VERIFIED"}
+{"n":42,"p":11,"k":2,"stale":20,"wynik":"s UNSATISFIABLE","czas_s":1,"drat":"s VERIFIED"}
+{"n":42,"p":7,"k":5,"stale":7,"wynik":"brak wyniku (limit 200s)","czas_s":200,"drat":""}
+{"n":42,"p":7,"k":6,"stale":0,"wynik":"brak wyniku (limit 200s)","czas_s":200,"drat":""}
+{"n":42,"p":7,"k":4,"stale":14,"wynik":"s UNSATISFIABLE","czas_s":63,"drat":"s VERIFIED"}
+{"n":42,"p":7,"k":3,"stale":21,"wynik":"s UNSATISFIABLE","czas_s":63,"drat":"s VERIFIED"}
+{"n":42,"p":7,"k":2,"stale":28,"wynik":"s UNSATISFIABLE","czas_s":87,"drat":"s VERIFIED"}
+{"n":42,"p":13,"k":1,"stale":29,"wynik":"brak wyniku (limit 200s)","czas_s":200,"drat":""}
