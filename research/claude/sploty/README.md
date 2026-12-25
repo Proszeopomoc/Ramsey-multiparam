@@ -53,3 +53,17 @@ Dla n = 40 nie znalazł (koszt 94 po 300 000 krokach).
 Świadek dla 36 jest w `swiadek_K332_n36.txt`. Wniosek: **R(K(3,3,2), K(3,3,2)) ≥ 37**.
 Uwaga: to DOLNA granica, więc nie poprawia górnej granicy T. Mamy 11 ≤ T ≤ min(R(K(3,3,2)), R(6,6)).
 Do T < R(6,6) brakuje dowodu R(K(3,3,2)) < R(6,6), czyli górnej granicy, najlepiej poniżej 102.
+
+## Bezpośredni argument topologiczny dla T (25.12.2026): lemat o rozdzieleniu
+Pomysł: zamiast szukać jednokolorowego grafu wymuszającego, policzyć Λ = Σ lk mod 2 po wszystkich parach
+rozłącznych trójkątów jednokolorowych w tym samym kolorze (RR i BB) w całym pokolorowanym K_n.
+**Lemat (prosty dowód).** Zmiana skrzyżowania krawędzi czerwonej z niebieską nie zmienia Λ,
+bo żadna para RR ani BB nie zawiera obu tych krawędzi. Zmiana skrzyżowania dwóch czerwonych krawędzi zmienia tylko część czerwoną.
+Λ jest więc niezmiennikiem dokładnie wtedy, gdy oba kolory osobno spełniają kryterium, a Λ = Λ_R + Λ_B.
+Stąd mieszanie kolorów nic nie daje: Λ = 1 wymaga koloru, który sam jest „parzystościowo wymuszający”.
+**Sprawdzenie (`wzorce.py`):** wszystkie 2-kolorowania K6 (32 768) i K7 (2 097 152).
+Na K6 wymusza tylko jednokolorowe K6. Na K7 jest 16 klas wymuszających i każda zawiera jednokolorowe K6 albo K7 − trójkąt.
+Brak wzorców mieszanych, zgodnie z lematem.
+Wniosek: przy tym niezmienniku T sprowadza się do liczby Ramseya rodziny grafów wymuszających (K6, K7 − K3, K(3,3,2), …).
+Świadek na 36 wierzchołkach bez K(3,3,2) zawiera jednokolorowe K6, więc nie ogranicza tej rodziny.
+Brakuje górnej granicy dla rodziny (teoria) albo nowego niezmiennika, który miesza kolory.
