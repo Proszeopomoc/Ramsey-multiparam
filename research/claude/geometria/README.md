@@ -31,3 +31,11 @@ Kolor krawędzi {i,j} zależy tylko od g(i,j) mod 43. Dla każdego g jest to SAT
 | i+j („graf sum”) | nierozstrzygnięte (Glucose, 200 000 konfliktów, 6 min) |
 Rodziny i²+j²+c·ij i (i−j)²+c(i+j) dla c = 1…42 nie zostały policzone, bo proces przerwał restart.
 Status: UNSAT bez certyfikatu DRAT, czyli NIEZWERYFIKOWANE niezależnie.
+
+### Wynik z PC (25.12.2026, 01:22–02:42, `uruchom_reguly.ps1`, CaDiCaL 1.5.3)
+Wszystkie **85 reguł daje UNSAT**: 0 SAT, 0 nierozstrzygniętych. Wszystko skończyło się w 1 h 20 min z dostępnych 6 h.
+- r0, graf sum i+j: UNSAT (w chmurze Glucose nie rozstrzygnął go w 6 min);
+- r1–r42, i²+j²+c·ij dla c = 1…42: wszystkie UNSAT;
+- r43–r84, (i−j)²+c(i+j) dla c = 1…42: wszystkie UNSAT.
+Razem z 6 regułami z chmury: w żadnej z 91 badanych reguł wielomianowych nad F_43 nie da się pokolorować K43 bez jednokolorowej K5.
+Status: UNSAT bez certyfikatów DRAT, czyli NIEZWERYFIKOWANE niezależnie. Najbardziej wart certyfikatu jest graf sum (r0).
