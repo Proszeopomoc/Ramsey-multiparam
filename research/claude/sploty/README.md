@@ -24,3 +24,24 @@ Pytanie jest więc czysto kombinatoryczne: od jakiego n któryś kolor jest zaws
   Jeśli każdy graf wymuszający splot trójkątów zawiera K6, to **T = R(6,6)**: topologia nie upraszcza problemu, tylko wraca do Ramseya.
 - Otwarte pytanie (sprawdzalne): czy istnieje graf bez K6, w którym każde ułożenie ma spleciona trójkąty?
 Status: rozumowanie niezweryfikowane formalnie; wersja z cyklami potwierdzona literaturą.
+
+## Wynik (25.12.2026): istnieją grafy bez K6, które wymuszają splot trójkątów
+Kryterium (`tl.py`, w duchu Conwaya–Gordona): λ(G) = Σ lk mod 2 po parach rozłącznych trójkątów.
+λ jest niezmiennikiem ułożenia, gdy dla każdej pary rozłącznych krawędzi e, f liczba par rozłącznych trójkątów
+(T1 ∋ e, T2 ∋ f) jest parzysta, bo zmiana skrzyżowania e z f zmienia sumę o tę liczbę.
+Wtedy λ liczymy w jednym ułożeniu prostoliniowym. λ = 1 oznacza, że każde ułożenie ma splecioną parę trójkątów.
+Kontrola: K6 daje λ = 1. Każdy wynik sprawdzono też na 3 losowych ułożeniach (`chk.py`) i zawsze wychodzi to samo λ.
+| graf | wierzchołki | największa klika | λ |
+|---|---|---|---|
+| K6 | 6 | 6 | 1 |
+| K7 − trójkąt = K(3,1,1,1,1) | 7 | 5 | **1** |
+| K(3,3,2) | 8 | **3** | **1** |
+| K(3,3,1,1) | 8 | 4 | 1 |
+| K(3,3,3) | 9 | 3 | 1 |
+| K(2,2,2,2), K(2,2,2,1), K(4,4,1,1) | – | – | kryterium nie działa |
+| K(3,3,3,1) | 10 | 4 | 0 (kryterium nie rozstrzyga) |
+Wniosek: przypuszczenie „wymusza splot trójkątów ⇔ zawiera K6” jest **fałszywe**. K(3,3,2) nie ma nawet K4.
+Stąd T ≤ R(K(3,3,2), K(3,3,2)), a ta liczba jest dużo mniejszym problemem niż R(6,6).
+Wiadomo, że R(K(3,3,2)) ≥ R(K(3,3)) = 18, a T ≥ 11.
+Status: NIEZWERYFIKOWANE niezależnie; nie znalazłem tego wyniku w literaturze.
+Dalej: oszacować R(K(3,3,2)) (SAT), poszukać mniejszych grafów wymuszających i ustalić T.
