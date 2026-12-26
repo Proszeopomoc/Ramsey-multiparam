@@ -105,3 +105,10 @@ Wyniki odczytano z kodów wyjścia w logach zadań (20 = UNSAT, 10 = SAT, 124 = 
 | 2:21 (kalibracja, oczekiwane SAT) | brak wyniku po 5 h 40 min (jak wcześniej na PC: kalibracja nadal niepotwierdzona) |
 | 3:1–3:7, 5:1–5:8, 7:1, 7:6 | brak wyniku po 5 h 40 min |
 | pozostałe 27 typów | w toku albo w kolejce |
+
+### Dowód, że kalibracja 2:21 ma rozwiązanie (26.12.2026, `kalibracja_2_21.py`)
+Każdy z 116 grafów katalogu z inwolucją bez punktów stałych (inwolucję znajduje pynauty) przenumerowano tak, żeby pary miały numery (2c, 2c+1).
+Graf dopełniono, gdy krawędź 0–1 była niebieska, bo klauzula [1] wymaga czerwonej.
+Wynikające wartości zmiennych orbit spełniają wszystkie 850 669 klauzul CNF z `gen_sym_cnf.py 5 5 42 2 21`, i to dla wszystkich 116 grafów.
+CNF jest więc spełnialny i ma co najmniej 116 różnych świadków.
+Brak wyniku po 5 h 40 min oznacza, że solver nie trafił w rozwiązanie, a nie że go nie ma.
