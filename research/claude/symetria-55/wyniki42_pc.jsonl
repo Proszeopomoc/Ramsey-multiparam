@@ -1,0 +1,47 @@
+﻿{"n":42,"p":13,"k":1,"stale":29,"wynik":"s UNSATISFIABLE","czas_s":668,"drat":"brak (PC)"}
+{"n":42,"p":7,"k":6,"stale":0,"wynik":"s UNKNOWN (limit 1800 s)","czas_s":1800,"drat":"brak (PC)"}
+{"n":42,"p":7,"k":5,"stale":7,"wynik":"s UNKNOWN (limit 1800 s)","czas_s":1800,"drat":"brak (PC)"}
+{"n":42,"p":11,"k":1,"stale":31,"wynik":"s UNKNOWN (limit 1800 s)","czas_s":1800,"drat":"brak (PC)"}
+{"n":42,"p":7,"k":1,"stale":35,"wynik":"s UNKNOWN (limit 1800 s)","czas_s":1800,"drat":"brak (PC)"}
+{"n":42,"p":5,"k":7,"stale":7,"wynik":"s UNKNOWN (limit 1800 s)","czas_s":1800,"drat":"brak (PC)"}
+{"n":42,"p":5,"k":6,"stale":12,"wynik":"","czas_s":1800,"drat":"brak (PC)"}
+{"n":42,"p":5,"k":8,"stale":2,"wynik":"s UNKNOWN (limit 1800 s)","czas_s":1800,"drat":"brak (PC)"}
+{"n":42,"p":5,"k":5,"stale":17,"wynik":"s UNKNOWN (limit 1800 s)","czas_s":1800,"drat":"brak (PC)"}
+{"n":42,"p":5,"k":3,"stale":27,"wynik":"s UNKNOWN (limit 1800 s)","czas_s":1800,"drat":"brak (PC)"}
+{"n":42,"p":5,"k":4,"stale":22,"wynik":"s UNKNOWN (limit 1800 s)","czas_s":1800,"drat":"brak (PC)"}
+{"n":42,"p":5,"k":2,"stale":32,"wynik":"s UNKNOWN (limit 1800 s)","czas_s":1800,"drat":"brak (PC)"}
+{"n":42,"p":5,"k":1,"stale":37,"wynik":"","czas_s":1800,"drat":"brak (PC)"}
+{"n":42,"p":3,"k":13,"stale":3,"wynik":"s UNKNOWN (limit 1800 s)","czas_s":1800,"drat":"brak (PC)"}
+{"n":42,"p":3,"k":12,"stale":6,"wynik":"","czas_s":1800,"drat":"brak (PC)"}
+{"n":42,"p":3,"k":14,"stale":0,"wynik":"","czas_s":1801,"drat":"brak (PC)"}
+{"n":42,"p":3,"k":11,"stale":9,"wynik":"s UNKNOWN (limit 1800 s)","czas_s":1800,"drat":"brak (PC)"}
+{"n":42,"p":3,"k":9,"stale":15,"wynik":"s UNKNOWN (limit 1800 s)","czas_s":1800,"drat":"brak (PC)"}
+{"n":42,"p":3,"k":8,"stale":18,"wynik":"s UNKNOWN (limit 1800 s)","czas_s":1800,"drat":"brak (PC)"}
+{"n":42,"p":3,"k":10,"stale":12,"wynik":"s UNKNOWN (limit 1800 s)","czas_s":1800,"drat":"brak (PC)"}
+{"n":42,"p":3,"k":7,"stale":21,"wynik":"s UNKNOWN (limit 1800 s)","czas_s":1800,"drat":"brak (PC)"}
+{"n":42,"p":3,"k":5,"stale":27,"wynik":"s UNKNOWN (limit 1800 s)","czas_s":1800,"drat":"brak (PC)"}
+{"n":42,"p":3,"k":4,"stale":30,"wynik":"s UNKNOWN (limit 1800 s)","czas_s":1800,"drat":"brak (PC)"}
+{"n":42,"p":3,"k":6,"stale":24,"wynik":"s UNKNOWN (limit 1800 s)","czas_s":1800,"drat":"brak (PC)"}
+{"n":42,"p":3,"k":3,"stale":33,"wynik":"s UNKNOWN (limit 1800 s)","czas_s":1800,"drat":"brak (PC)"}
+{"n":42,"p":2,"k":20,"stale":2,"wynik":"s UNKNOWN (limit 1800 s)","czas_s":1800,"drat":"brak (PC)"}
+{"n":42,"p":3,"k":1,"stale":39,"wynik":"s UNKNOWN (limit 1800 s)","czas_s":1800,"drat":"brak (PC)"}
+{"n":42,"p":3,"k":2,"stale":36,"wynik":"s UNKNOWN (limit 1800 s)","czas_s":1800,"drat":"brak (PC)"}
+{"n":42,"p":2,"k":19,"stale":4,"wynik":"s UNKNOWN (limit 1800 s)","czas_s":1800,"drat":"brak (PC)"}
+{"n":42,"p":2,"k":16,"stale":10,"wynik":"s UNKNOWN (limit 1800 s)","czas_s":1800,"drat":"brak (PC)"}
+{"n":42,"p":2,"k":17,"stale":8,"wynik":"s UNKNOWN (limit 1800 s)","czas_s":1800,"drat":"brak (PC)"}
+{"n":42,"p":2,"k":18,"stale":6,"wynik":"s UNKNOWN (limit 1800 s)","czas_s":1800,"drat":"brak (PC)"}
+{"n":42,"p":2,"k":15,"stale":12,"wynik":"s UNKNOWN (limit 1800 s)","czas_s":1800,"drat":"brak (PC)"}
+{"n":42,"p":2,"k":12,"stale":18,"wynik":"","czas_s":1800,"drat":"brak (PC)"}
+{"n":42,"p":2,"k":13,"stale":16,"wynik":"s UNKNOWN (limit 1800 s)","czas_s":1800,"drat":"brak (PC)"}
+{"n":42,"p":2,"k":14,"stale":14,"wynik":"","czas_s":1800,"drat":"brak (PC)"}
+{"n":42,"p":2,"k":11,"stale":20,"wynik":"","czas_s":1800,"drat":"brak (PC)"}
+{"n":42,"p":2,"k":8,"stale":26,"wynik":"s UNKNOWN (limit 1800 s)","czas_s":1800,"drat":"brak (PC)"}
+{"n":42,"p":2,"k":10,"stale":22,"wynik":"s UNKNOWN (limit 1800 s)","czas_s":1800,"drat":"brak (PC)"}
+{"n":42,"p":2,"k":9,"stale":24,"wynik":"s UNKNOWN (limit 1800 s)","czas_s":1800,"drat":"brak (PC)"}
+{"n":42,"p":2,"k":7,"stale":28,"wynik":"s UNKNOWN (limit 1800 s)","czas_s":1800,"drat":"brak (PC)"}
+{"n":42,"p":2,"k":4,"stale":34,"wynik":"s UNKNOWN (limit 1800 s)","czas_s":1800,"drat":"brak (PC)"}
+{"n":42,"p":2,"k":6,"stale":30,"wynik":"s UNKNOWN (limit 1800 s)","czas_s":1800,"drat":"brak (PC)"}
+{"n":42,"p":2,"k":5,"stale":32,"wynik":"s UNKNOWN (limit 1800 s)","czas_s":1800,"drat":"brak (PC)"}
+{"n":42,"p":2,"k":3,"stale":36,"wynik":"s UNKNOWN (limit 1800 s)","czas_s":1800,"drat":"brak (PC)"}
+{"n":42,"p":2,"k":2,"stale":38,"wynik":"s UNKNOWN (limit 1800 s)","czas_s":1800,"drat":"brak (PC)"}
+{"n":42,"p":2,"k":1,"stale":40,"wynik":"s UNKNOWN (limit 1800 s)","czas_s":1800,"drat":"brak (PC)"}

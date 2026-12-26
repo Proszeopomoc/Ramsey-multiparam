@@ -55,3 +55,10 @@ Prace z 20.12 nad silnikiem Rubika pochodzą z czatu „Weryfikacja dowodu probl
 - `machura-ramsey-shadow-formula/README.md`: blok „Core formula” kończy się „R(5,5) = 42”, sprzecznie z górą (43, warunkowo); R(5,5) ≥ 43.
 - `Ramsey-multiparam/README.md`: brak wzmianki o certyfikacie ≤ 51. §73 i `WYSPY_DEFINICJA.md` poprawione na gałęzi `claude/wyspy-37` (r\*(3,7) ≥ 9, nowy §74); na `main` czekają na przegląd.
 - `lean/lakefile.lean` (naprawione na gałęzi `claude/lean-pieciokaty`: `globs`): `lake build RamseyCore.ProfileGraph43` zawodzi na czystym checkoucie (moduły `ProfileSix`, `ProfileCertificate`, `CoreCover43` itd. poza `roots`); toolchain przypięty na 4.35.0, a przebieg na PC był na 4.34.1.
+
+## 2026-12-26 — Claude: symetrie grafów (5,5,42), test kompletności katalogu — W TOKU
+Cel: wykluczyć automorfizmy rzędu pierwszego p ≥ 3 (w katalogu |Aut| ∈ {1, 2}) oraz inwolucje z punktami stałymi.
+ZWERYFIKOWANE (DRAT, chmura): p ≥ 17 wszystkie typy; 13:2, 13:3; 11:2, 11:3; 7:2, 7:3, 7:4.
+NIEZWERYFIKOWANE (UNSAT bez DRAT, PC): 13:1.
+Bez wyniku po 30 min: 11:1, 7:1/5/6, 5:1–8, 3:1–14, 2:1–20. Nie znaleziono żadnego nowego grafu.
+Szczegóły: research/claude/symetria-55/README.md, wyniki42.jsonl, wyniki42_pc.jsonl.

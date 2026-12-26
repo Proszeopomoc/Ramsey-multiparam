@@ -79,3 +79,18 @@ Wyniki: `wyniki42.jsonl` (chmura) i `wyniki42_pc/wyniki.jsonl` (PC).
 
 Uwaga: typ p = 2, k = 21 (inwolucja bez punktów stałych) istnieje, bo ma go 116 grafów z katalogu, więc nie jest liczony.
 Wyklucza się tylko inwolucje z punktami stałymi, których w katalogu nie ma.
+
+### Wynik z PC (25.12 20:34 – 26.12 02:39, 4 wątki, CaDiCaL 1.5.3, 30 min na typ, bez DRAT; `wyniki42_pc.jsonl`)
+| p | k | wynik |
+|---|---|---|
+| 13 | 1 | **UNSAT** w 668 s (bez DRAT) |
+| 11 | 1 | brak wyniku po 30 min |
+| 7 | 1, 5, 6 | brak wyniku po 30 min |
+| 5 | 1–8 | brak wyniku po 30 min |
+| 3 | 1–14 | brak wyniku po 30 min |
+| 2 | 1–20 (z punktami stałymi) | brak wyniku po 30 min |
+Razem: 1 UNSAT i 46 bez wyniku. Nie było żadnego SAT, czyli żadnego nowego grafu.
+Siedem wpisów ma pusty wynik, bo limit czasu przerwał zapis wiersza statusu. W ich plikach .txt jest to samo: brak wyniku.
+**Stan twierdzenia dla n = 42:** wykluczone (DRAT) są wszystkie typy rzędów p ≥ 17, rzędy 13 i 11 z k = 2, 3 oraz rząd 7 z k = 2, 3, 4.
+Bez DRAT wykluczony jest typ 13:1. Otwarte: 11:1, 7:1/5/6, wszystkie typy rzędów 5 i 3 oraz inwolucje z punktami stałymi.
+Dalej: GitHub Actions (zgoda M. Machury), zadania do 6 h, potem podział na podprzypadki.
