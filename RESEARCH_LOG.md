@@ -64,3 +64,4 @@ Bez wyniku po 30 min: 11:1, 7:1/5/6, 5:1–8, 3:1–14, 2:1–20. Nie znaleziono
 Szczegóły: research/claude/symetria-55/README.md, wyniki42.jsonl, wyniki42_pc.jsonl.
 
 - 2026-12-26 09:30 UTC (GitHub Actions): 11:1 i 7:5 UNSAT (bez DRAT). Kalibracja 2:21 bez wyniku po 5 h 40 min. 18 typów bez wyniku, 27 w toku.
+- 2026-12-26 15:30 UTC (GitHub Actions, druga tura): bez nowych UNSAT. Limit przekroczyły 7:1, 7:6, 5:*, 3:*, 2:1–2:15 i 2:21; brak SAT. W toku 2:16–2:20.

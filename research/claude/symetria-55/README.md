@@ -118,3 +118,10 @@ Brak wyniku po 5 h 40 min oznacza, że solver nie trafił w rozwiązanie, a nie 
 Dwa przebiegi po 240 s skończyły się 147 i 157 niespełnionymi klauzulami (najlepszy stan), daleko od 0, choć 116 rozwiązań istnieje.
 Wniosek: sama zmiana solvera na lokalne przeszukiwanie nie pomaga. CDCL (CaDiCaL) też nie znalazł rozwiązania w 5 h 40 min.
 Potrzebna jest struktura problemu: podział na podprzypadki, mocniejsze łamanie symetrii, ruchy dopasowane do grafów (jak w przeszukiwaniach Exoo) albo start od grafów z katalogu.
+
+### GitHub Actions 51892410909: druga tura (stan 26.12 15:30 UTC, z kodów wyjścia w logach)
+42 z 47 zadań zakończone. UNSAT: tylko 11:1 i 7:5 (już opisane wyżej).
+Limit 5 h 40 min (kod 124) przekroczyły wszystkie pozostałe zakończone typy: 7:1, 7:6, 5:1–5:8, 3:1–3:14, 2:1–2:15 i kalibracja 2:21.
+Nie było żadnego SAT (kod 10), więc nie utracono żadnego modelu. W toku: 2:16–2:20.
+Wniosek: przy obecnym kodowaniu i 6 h na zadanie typy rzędów 5, 3 i 2 są poza zasięgiem, tak jak kalibracja, która na pewno jest SAT.
+Dalej potrzebny jest podział na podprzypadki albo silniejsze łamanie symetrii, a nie dłuższe liczenie.
