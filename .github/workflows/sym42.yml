@@ -31,7 +31,10 @@ jobs:
           python3 research/claude/symetria-55/gen_sym_cnf.py 5 5 42 $P $K /tmp/f.cnf
           head -1 /tmp/f.cnf
           start=$(date +%s)
+          set +e
           timeout 20400 /tmp/cadical/build/cadical -q /tmp/f.cnf > /tmp/out.txt; rc=$?
+          set -e
+          echo "kod wyjścia cadical: $rc (10 = SAT, 20 = UNSAT, 124 = limit czasu)"
           end=$(date +%s)
           st=$(grep '^s ' /tmp/out.txt | head -1); [ -z "$st" ] && st="s UNKNOWN (limit 20400 s)"
           echo "{\"n\":42,\"p\":$P,\"k\":$K,\"wynik\":\"$st\",\"czas_s\":$((end-start)),\"runner\":\"github\",\"cadical\":\"rel-2.1.3\"}" | tee wynik_${P}_${K}.txt
@@ -39,6 +42,7 @@ jobs:
         env:
           MATRIX_PK: ${{ matrix.pk }}
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: wynik-${{ strategy.job-index }}
           path: wynik_*.txt

@@ -62,3 +62,5 @@ ZWERYFIKOWANE (DRAT, chmura): p ≥ 17 wszystkie typy; 13:2, 13:3; 11:2, 11:3; 7
 NIEZWERYFIKOWANE (UNSAT bez DRAT, PC): 13:1.
 Bez wyniku po 30 min: 11:1, 7:1/5/6, 5:1–8, 3:1–14, 2:1–20. Nie znaleziono żadnego nowego grafu.
 Szczegóły: research/claude/symetria-55/README.md, wyniki42.jsonl, wyniki42_pc.jsonl.
+
+- 2026-12-26 09:30 UTC (GitHub Actions): 11:1 i 7:5 UNSAT (bez DRAT). Kalibracja 2:21 bez wyniku po 5 h 40 min. 18 typów bez wyniku, 27 w toku.

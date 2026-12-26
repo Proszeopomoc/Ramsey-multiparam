@@ -94,3 +94,14 @@ Siedem wpisów ma pusty wynik, bo limit czasu przerwał zapis wiersza statusu. W
 **Stan twierdzenia dla n = 42:** wykluczone (DRAT) są wszystkie typy rzędów p ≥ 17, rzędy 13 i 11 z k = 2, 3 oraz rząd 7 z k = 2, 3, 4.
 Bez DRAT wykluczony jest typ 13:1. Otwarte: 11:1, 7:1/5/6, wszystkie typy rzędów 5 i 3 oraz inwolucje z punktami stałymi.
 Dalej: GitHub Actions (zgoda M. Machury), zadania do 6 h, potem podział na podprzypadki.
+
+### GitHub Actions, przebieg 51892410909 (start 26.12 03:47 UTC): stan częściowy o 09:30 UTC
+Błąd w pliku zadań: `bash -e` przerywał krok, gdy CaDiCaL zwracał 20 (UNSAT) albo timeout zwracał 124. Wiersz z wynikiem nie powstawał.
+Wyniki odczytano z kodów wyjścia w logach zadań (20 = UNSAT, 10 = SAT, 124 = limit). Poprawka (set +e, if: always()) jest wysłana z [skip ci], więc obecny przebieg liczy dalej bez dublowania.
+| typ | wynik (GitHub, CaDiCaL rel-2.1.3, bez DRAT) |
+|---|---|
+| 11:1 | **UNSAT** po ok. 8 min |
+| 7:5 | **UNSAT** po ok. 18 min |
+| 2:21 (kalibracja, oczekiwane SAT) | brak wyniku po 5 h 40 min (jak wcześniej na PC: kalibracja nadal niepotwierdzona) |
+| 3:1–3:7, 5:1–5:8, 7:1, 7:6 | brak wyniku po 5 h 40 min |
+| pozostałe 27 typów | w toku albo w kolejce |
