@@ -112,3 +112,9 @@ Graf dopełniono, gdy krawędź 0–1 była niebieska, bo klauzula [1] wymaga cz
 Wynikające wartości zmiennych orbit spełniają wszystkie 850 669 klauzul CNF z `gen_sym_cnf.py 5 5 42 2 21`, i to dla wszystkich 116 grafów.
 CNF jest więc spełnialny i ma co najmniej 116 różnych świadków.
 Brak wyniku po 5 h 40 min oznacza, że solver nie trafił w rozwiązanie, a nie że go nie ma.
+
+### Inny rodzaj solvera na kalibracji 2:21 (26.12.2026)
+`probsat.c`: lokalne przeszukiwanie probSAT (Balint–Schöning), czyli solver do znajdowania rozwiązań, a nie do dowodzenia UNSAT.
+Dwa przebiegi po 240 s skończyły się 147 i 157 niespełnionymi klauzulami (najlepszy stan), daleko od 0, choć 116 rozwiązań istnieje.
+Wniosek: sama zmiana solvera na lokalne przeszukiwanie nie pomaga. CDCL (CaDiCaL) też nie znalazł rozwiązania w 5 h 40 min.
+Potrzebna jest struktura problemu: podział na podprzypadki, mocniejsze łamanie symetrii, ruchy dopasowane do grafów (jak w przeszukiwaniach Exoo) albo start od grafów z katalogu.
