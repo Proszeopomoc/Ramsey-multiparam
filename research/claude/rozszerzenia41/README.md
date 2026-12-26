@@ -36,3 +36,12 @@ Brak różnicy nie jest dowodem, bo domknięcie to warunek konieczny, a nie wyst
 | (3,7) | 23 | 23 × 22: **0** | 23 × 21: **0** (7 246 rozszerzeń, 0 nowych) |
 | (5,5) | 43? | 43 × 42: **0** | 43 × 41: **0** (18 500 rozszerzeń, 0 nowych) |
 `jeden_st.c` liczy pierwszą kolumnę, `dwa_st.c` i `nowe_st.py` drugą.
+
+## Stan literatury (sprawdzony 26.12.2026): wynik ZNANY, i to w mocniejszej wersji
+- McKay i Radziszowski (1997) piszą wprost, że z 656 grafów (5,5,42) nie da się zbudować żadnego grafu (5,5,43). To nasza kolumna „43 × 42”.
+- Lehavi (arXiv:2411.04267) niezależnie sprawdził, że R(5,5,43) jest puste przy obecnym zbiorze R(5,5,42).
+- Angeltveit i McKay (arXiv:1703.08768) podają niepublikowany wynik Lieby'ego i McKaya z 2014 r.:
+  każdy graf (5,5,42) spoza 656 **nie ma wspólnego podgrafu na 37 wierzchołkach** z żadnym z 656.
+  To dużo mocniej niż nasz wniosek dla 41 wierzchołków.
+Wniosek: nasze obliczenia to **niezależne odtworzenie** znanych faktów (z kodem i kalibracją na (3,6) i (3,7)), a nie nowy wynik.
+Kierunek „43 × 40, 39, …” wypada sensownie tylko wtedy, gdy sięgnie poniżej 37 wierzchołków, a to raczej poza zasięgiem.
