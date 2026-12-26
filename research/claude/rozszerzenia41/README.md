@@ -28,3 +28,11 @@ Prośba M. Machury: ta sama metoda na rodzinach z luką zegara 1, jak (5,5), gdz
 Wniosek: (5,5) zachowuje się dokładnie tak jak rodziny, w których katalog jest pełny, a R równe n+1.
 Brak różnicy nie jest dowodem, bo domknięcie to warunek konieczny, a nie wystarczający, ale żaden test tej metody nie odróżnia (5,5) od przypadków rozstrzygniętych.
 (3,8): katalog (3,8,27) nie jest dostępny lokalnie, więc tę rodzinę pominięto.
+
+## Obie operacje we wszystkich trzech rodzinach (nazewnictwo M. Machury: R × (R−1) i R × (R−2))
+| rodzina | R | R × (R−1): dołożenia 1 wierzchołka do katalogu | R × (R−2): pary dołożeń do podgrafów |
+|---|---|---|---|
+| (3,6) | 18 | 18 × 17: **0** | 18 × 16: **0** (183 rozszerzeń, 0 nowych) |
+| (3,7) | 23 | 23 × 22: **0** | 23 × 21: **0** (7 246 rozszerzeń, 0 nowych) |
+| (5,5) | 43? | 43 × 42: **0** | 43 × 41: **0** (18 500 rozszerzeń, 0 nowych) |
+`jeden_st.c` liczy pierwszą kolumnę, `dwa_st.c` i `nowe_st.py` drugą.
