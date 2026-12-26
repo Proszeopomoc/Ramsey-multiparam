@@ -16,3 +16,15 @@ Wnioski:
    (Wynika to też z punktu 1 i z braku rozszerzeń 42 → 43; tu sprawdzone bezpośrednio.)
 3. Brakujący graf (5,5,42), jeśli istnieje, nie ma żadnego podgrafu na 41 wierzchołkach wspólnego z katalogiem, czyli leży w zupełnie osobnym „skupisku”.
 Status: obliczenia sprawdzone dwiema drogami (kontrola K5 w dfs i izomorfizm przez pynauty). Dowód zależy od katalogu tylko jako punktu startu.
+
+## Kalibracja na rodzinach o dokładnie znanym R (26.12.2026)
+Prośba M. Machury: ta sama metoda na rodzinach z luką zegara 1, jak (5,5), gdzie R jest znane, a katalog grafów ekstremalnych pełny.
+`dwa_st.c` to wersja dla dowolnych (s,t). Odtwarza liczby dla (5,5), więc kod jest zgodny z `dwa.c`.
+| rodzina | katalog | podgrafy n−1 | rozszerzenia | nowe spoza katalogu | pary dające n+1 | znane R |
+|---|---|---|---|---|---|---|
+| (3,6) | 7 grafów na 17 w. | 119 | 183 (max 3) | 0 | 0 | 18 |
+| (3,7) | 191 grafów na 22 w. | 4 202 | 7 246 (max 3) | 0 | 0 | 23 |
+| (5,5) | 656 grafów na 42 w. | 13 776 | 18 500 (max 6) | 0 | 0 | 43–46 |
+Wniosek: (5,5) zachowuje się dokładnie tak jak rodziny, w których katalog jest pełny, a R równe n+1.
+Brak różnicy nie jest dowodem, bo domknięcie to warunek konieczny, a nie wystarczający, ale żaden test tej metody nie odróżnia (5,5) od przypadków rozstrzygniętych.
+(3,8): katalog (3,8,27) nie jest dostępny lokalnie, więc tę rodzinę pominięto.
