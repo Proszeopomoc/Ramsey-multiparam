@@ -24,3 +24,19 @@ Argument wymagałby: min #jednokolorowych K4 w kolorowaniu K43 > ¼ Σ_v [T(4,5,
 1. **Górne oszacowanie minimum** (`u43.py`): graf (5,5,42) nr 42 (2318 jednokolorowych K4) plus 43. wierzchołek o kolorach dobranych lokalnym przeszukiwaniem (233 nowe K4) daje kolorowanie K43 z **2551** jednokolorowymi K4. Zatem min ≤ 2551.
 2. **Dolne oszacowanie prawej strony:** sąsiedztwa w grafach (5,5,42) to prawdziwe grafy (4,5,d), więc T(4,5,20) ≥ 118, T(4,5,21) ≥ 124 i T(4,5,22) ≥ 134. Dla ciągu stopni z 42 wierzchołkami stopnia 21 i jednym stopnia 22 (suma parzysta) prawa strona ≥ ¼·(42·248 + 252) = **2667**.
 Ponieważ 2551 < 2667, porównanie liczby K4 nie wykluczy 43, nawet przy dokładnych wartościach T i dokładnym SDP. Ten poziom jest zamknięty, podobnie jak poziom krawędzi.
+
+## Ten sam test dla n = 44…49 (czy da się wykluczyć grafy na 44, 45, 46?)
+Dane wejściowe:
+- U(n): kolorowanie K_n z małą liczbą jednokolorowych K4, znalezione wyżarzaniem (`sa4.c`). To górne oszacowanie minimum.
+- T(4,5,d), dolne oszacowania: 19: 110, 20: 118, 21: 124 (sąsiedztwa w grafach (5,5,42)), 22: 136, 23: 154 (usuwanie wierzchołków z grafów (4,5,24), `del.c`), 24: **176 dokładnie** (pełny katalog).
+Prawa strona: ¼·n·max[T(d)+T(n−1−d)] dla ciągu stopni z dozwolonymi d. Test zawodzi na pewno, gdy U(n) ≤ prawa strona.
+| n | U(n) | prawa strona ≥ | wynik |
+|---|---|---|---|
+| 43 | 2387 | 2667 | nie wyklucza |
+| 44 | 2650 | 3146 | nie wyklucza |
+| 45 | 2919 | 3308 | nie wyklucza |
+| 46 | 3254 | 3450 | nie wyklucza |
+| 47 | 3622 | 3666 | nie wyklucza |
+| 48 | 3889 | 3960 | nie wyklucza |
+| 49 | 4376 | = 4312 (dokładnie: tylko d = 24) | nierozstrzygnięte; wykluczyłby 49 tylko, gdyby min K4 przy 49 przekraczało 4312 |
+Poziom K4 sięga najwyżej do 49, czyli do granicy znanej od 1995 r. Grafów na 44–46 nie wykluczy. Poziom 46 wymaga sklejania (Angeltveit–McKay).
