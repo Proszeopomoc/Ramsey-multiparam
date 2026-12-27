@@ -1,0 +1,6 @@
+graf 1                     śr. kąt do czerwonego  73.6°, do niebieskiego 109.7° | suma kątów z wierzchołka: czerw   1489± 147, nieb   2277± 156 | nadmiar trójkątów: czerwone  45.7°, niebieskie 150.2°, mieszane  94.7°
+losowy (te same stopnie)   śr. kąt do czerwonego  74.9°, do niebieskiego 107.3° | suma kątów z wierzchołka: czerw   1515± 150, nieb   2229± 187 | nadmiar trójkątów: czerwone  45.6°, niebieskie 150.6°, mieszane  92.2°
+graf 42                    śr. kąt do czerwonego  74.4°, do niebieskiego 109.0° | suma kątów z wierzchołka: czerw   1513± 162, nieb   2252± 169 | nadmiar trójkątów: czerwone  48.5°, niebieskie 154.3°, mieszane  94.0°
+losowy (te same stopnie)   śr. kąt do czerwonego  74.0°, do niebieskiego 108.6° | suma kątów z wierzchołka: czerw   1504± 138, nieb   2244± 164 | nadmiar trójkątów: czerwone  43.2°, niebieskie 156.3°, mieszane  92.5°
+graf 256                   śr. kąt do czerwonego  74.6°, do niebieskiego 108.8° | suma kątów z wierzchołka: czerw   1520± 169, nieb   2244± 178 | nadmiar trójkątów: czerwone  49.0°, niebieskie 153.3°, mieszane  93.7°
+losowy (te same stopnie)   śr. kąt do czerwonego  75.2°, do niebieskiego 107.7° | suma kątów z wierzchołka: czerw   1533± 138, nieb   2221± 144 | nadmiar trójkątów: czerwone  46.3°, niebieskie 152.9°, mieszane  93.2°
