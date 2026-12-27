@@ -85,3 +85,13 @@ Brakuje pliku z grafami (3,8,27) (strona McKaya: users.cecs.anu.edu.au/~bdm/data
 
 ### Dodatkowy punkt: pełna rodzina (3,6,16) z PC (2576 grafów, poprawne)
 r = 0,439, losowe 0,528, odstęp 0,089 (próbka z wyżarzania dawała 0,058). Punkt n = R − 2 krzywej ściskania (3,6).
+
+### WYNIK TESTU (3,8), n = 27: pełny katalog 477 142 grafów (plik od M. Machury, sprawdzone 100 grafów: poprawne)
+Zmierzony porządek: r = 0,476, losowe 0,513, **odstęp 0,037** (próbka 400). Symetryczne: 1%.
+- Model 1 przewidywał −0,012, błąd 0,049.
+- Model 2 przewidywał −0,103, błąd 0,140. **Model 2 obalony.**
+- Model 1 jest lepszy, ale też chybia: postać liniowa w log N daje wartości ujemne przy dużym N.
+**Nowy model (potęgowy, 8 rodzin rozwiązanych):** porządek ≈ 10^(−0,625) · N^(−0,145) · 10^(0,169·[zegar na granicy]). Błąd „ukryj jedną” wynosi 0,087 (najlepszy z dotychczasowych). Model nie daje wartości ujemnych.
+Z niego zmierzony porządek (5,5) = 0,071 odpowiada N ≈ 4 000 grafów (znamy 656), a (4,6) = 0,045 odpowiada N ≈ 92 000 (znamy 37).
+Niepewność jest bardzo duża: N ∝ porządek^(−6,9), więc ±0,02 w porządku daje N od około 700 do 39 000. Liczba 656 leży na brzegu tego przedziału.
+Wniosek: dane nie rozstrzygają pełności katalogu (5,5). Hipoteza H4 jest słabo żywa, nie potwierdzona i nie obalona.
