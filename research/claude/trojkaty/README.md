@@ -18,3 +18,9 @@ Zjawisko na poziomie K4: grafy (5,5,42) mają tylko około 2/3 jednokolorowych K
 To mniej niż asymptotyczne minimum (około 0,03 według flag algebr). Gęstość minimalna rośnie z n, więc na skończonym n może być niższa.
 Droga dowodu na tym poziomie: (a) dolna granica liczby jednokolorowych K4 dla dokładnie n = 43, czyli skończona krotność Ramseya, np. flagami/SDP jak u Lidický'ego–Pfendera; (b) górna granica z braku K5: #K4 = ¼ Σ_v [t(N_v⁺) + t(N_v⁻)] ≤ ¼ Σ_v [T(4,5,d) + T(4,5,42−d)], gdzie T to maksimum trójkątów.
 Sprzeczność (a) > (b) dałaby R(5,5) ≤ 43. Nie wiadomo, czy te granice są dość mocne. Do (b) potrzeba T(4,5,d) dla d = 18…23, które nie są znane dokładnie.
+
+## Test poziomu K4 przy n = 43: rozstrzygnięty negatywnie (bez SDP)
+Argument wymagałby: min #jednokolorowych K4 w kolorowaniu K43 > ¼ Σ_v [T(4,5,d_v) + T(4,5,42−d_v)] dla **każdego** dopuszczalnego ciągu stopni.
+1. **Górne oszacowanie minimum** (`u43.py`): graf (5,5,42) nr 42 (2318 jednokolorowych K4) plus 43. wierzchołek o kolorach dobranych lokalnym przeszukiwaniem (233 nowe K4) daje kolorowanie K43 z **2551** jednokolorowymi K4. Zatem min ≤ 2551.
+2. **Dolne oszacowanie prawej strony:** sąsiedztwa w grafach (5,5,42) to prawdziwe grafy (4,5,d), więc T(4,5,20) ≥ 118, T(4,5,21) ≥ 124 i T(4,5,22) ≥ 134. Dla ciągu stopni z 42 wierzchołkami stopnia 21 i jednym stopnia 22 (suma parzysta) prawa strona ≥ ¼·(42·248 + 252) = **2667**.
+Ponieważ 2551 < 2667, porównanie liczby K4 nie wykluczy 43, nawet przy dokładnych wartościach T i dokładnym SDP. Ten poziom jest zamknięty, podobnie jak poziom krawędzi.
