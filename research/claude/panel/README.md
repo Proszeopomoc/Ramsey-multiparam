@@ -100,3 +100,10 @@ Wniosek: dane nie rozstrzygają pełności katalogu (5,5). Hipoteza H4 jest sła
 - „Kryształy”, czyli dokładny zegar na granicy (luka 0): (3,4) 0,31; (3,5) 0,485; (3,9) 0,515; (4,4) 0,174; (4,5) 0,052 (352 366 grafów, prawie same rozmyte).
 - „Stopy”, czyli bez zegara na granicy (luka 1): (3,6) N = 7: 0,166 · (3,7) N = 191: 0,114 · (3,8) N = 477 142: 0,037. Spadek jest monotoniczny w N.
 - Dopasowanie potęgowe tylko na „stopach” s = 3: porządek ≈ 10^(−0,665) · N^(−0,135). Dla (5,5), też „stop” (luka 1), zmierzone 0,071 odpowiada N ≈ 3 800. To ta sama skala co w modelu na wszystkich rodzinach.
+
+### Czy (5,5) leży „pomiędzy” kryształami a stopami? (pytanie M. Machury)
+Skala ciągła: 0 = stop, 1 = kryształ, według modelu potęgowego. Liczba grafów jak w katalogu:
+- (5,5), N = 656: zmierzone 0,071. Stop z tym N dałby 0,090, kryształ 0,137. Położenie **−0,68**, czyli poniżej stopów, a nie pomiędzy.
+- (4,6), N = 37: zmierzone 0,045. Stop dałby 0,133, kryształ 0,207. Położenie −2,93.
+Pod względem budowy (5,5) wygląda na „pomiędzy”: zegar istnieje do 41 (luka tylko 1), 39% grafów ma symetrię, a zgodność z zegarem wynosi ok. 90%.
+Widmowo jest jednak bardziej chaotyczna niż stop z 656 grafami. Napięcie da się wyjaśnić tylko na dwa sposoby: (a) grafów jest więcej niż 656 (H4), albo (b) (5,5) to trzeci typ, którego model nie opisuje.
