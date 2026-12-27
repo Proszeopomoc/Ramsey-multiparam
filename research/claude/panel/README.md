@@ -14,7 +14,7 @@
 | 9 |  |  |  |  |  |  |  | 565–6588 | 581–12677 |
 | 10 |  |  |  |  |  |  |  |  | 798–23556 |
 
-Dokładnie znane: 9 par (s=2 i (3,3)…(3,9), (4,4), (4,5)); otwartych w tej tabeli: 36 par. Grafy na granicy są w repo tylko dla rodzin z części 2.
+Dokładnie znane: 18 z 45 par (9 trywialnych z s = 2, (3,3)…(3,9) i (4,4), (4,5)). Otwartych: 27 par. Nowsze od przeglądu: R(6,8) ≥ 135 i R(8,10) ≥ 345 (arXiv:2610.12122). Grafy na granicy są w repo tylko dla rodzin z części 2.
 
 ## 2. Panel miar (rodziny z grafami na granicy; próbka do 150 grafów)
 
