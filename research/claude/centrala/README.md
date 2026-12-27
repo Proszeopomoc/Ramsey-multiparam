@@ -27,5 +27,5 @@ Kolejność „najpierw najbardziej zagrożona rozmowa” daje gorszy wynik niż
 ## Telefonistka z planem: 43. abonent (`ostatni.py`, MaxSAT dokładnie)
 Graf (5,5,42) jest w całości połączony. Ile z 42 rozmów nowego abonenta da się połączyć bez jednokolorowej K5?
 Wynik: **we wszystkich 328 grafach dokładnie 41 z 42.** Zawsze zostaje dokładnie jedna rozmowa, której nie da się połączyć żadną linią.
-To jest 902 z 903 rozmów. Wynik zgadza się z Δ = 2: obie wymuszone K5 przechodzą przez tę samą ostatnią krawędź.
+To jest 902 z 903 rozmów. Przy najlepszym ustawieniu wszystkie jednokolorowe K5, które powstałyby po połączeniu ostatniej rozmowy, przechodzą przez tę jedną krawędź.
 Dotyczy to tylko znanego katalogu.
