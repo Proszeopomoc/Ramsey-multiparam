@@ -58,3 +58,15 @@ Dopasowanie na 7 rodzinach rozwiązanych: porządek ≈ 0,340 − 0,062·log10 N
 **Hipoteza H4 (prowokacyjna, słaba):** z tego wzoru zmierzony porządek (5,5) odpowiada N ≈ 23 000 grafom, a nie 656. Dla (4,6) daje N ≈ 61 000, a znanych jest 37.
 Jeśli model jest trafny, oba katalogi byłyby niepełne. Dla (4,6) jest to zgodne z wiedzą, bo katalog „some” jest uznany za niepełny. Dla (5,5) przeczyłoby to przypuszczeniu McKaya–Radziszowskiego.
 Zastrzeżenia: tylko 7 punktów, duży szum miary (±0,1), mieszanie się efektu cyrkulantów i rozmiaru n. Nowe grafy musiałyby też być dalekie od znanych (Lieby–McKay: brak wspólnych 37 wierzchołków). Traktować jako trop do sprawdzenia, nie wniosek.
+
+### Poprawka modelu włókien: drobna zmiana usuwa H4 dla (5,5)
+Do modelu dodajemy jedną cechę: czy na granicy istnieje idealny zegar (luka zegara 0 albo 1). Błąd „ukryj jedną”:
+| model | błąd | (5,5): N zgodne ze zmierzonym porządkiem | (4,6): N zgodne |
+|---|---|---|---|
+| porządek ~ log N | 0,180 | 23 227 | 61 383 |
+| **porządek ~ log N + zegar na granicy** | **0,106** (najlepszy) | **550** (znanych: 656) | 1 528 (znanych: 37) |
+| porządek ~ log N + udział symetrycznych | 0,260 | absurdalnie dużo | absurdalnie dużo |
+| tylko symetryczne / tylko zegar | 0,123 / 0,154 | – | – |
+W lepszym modelu katalog 656 grafów (5,5,42) jest **zgodny** z pełnością, bo przewiduje ok. 550. Hipoteza H4 dla (5,5) upada.
+Dla (4,6) model dalej wskazuje na więcej grafów, niż znamy, co zgadza się z uznaną niepełnością tamtego katalogu.
+Wcześniejsza sprzeczność brała się z pominięcia efektu idealnego zegara: rodziny (3,5), (3,9), (4,4), (3,4) mają cyrkulant na granicy i przez to zawyżony porządek. Zastrzeżenie: 7 punktów i 3 parametry, więc ryzyko przeuczenia.
