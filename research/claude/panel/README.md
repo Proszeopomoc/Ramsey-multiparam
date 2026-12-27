@@ -95,3 +95,8 @@ Zmierzony porządek: r = 0,476, losowe 0,513, **odstęp 0,037** (próbka 400). S
 Z niego zmierzony porządek (5,5) = 0,071 odpowiada N ≈ 4 000 grafów (znamy 656), a (4,6) = 0,045 odpowiada N ≈ 92 000 (znamy 37).
 Niepewność jest bardzo duża: N ∝ porządek^(−6,9), więc ±0,02 w porządku daje N od około 700 do 39 000. Liczba 656 leży na brzegu tego przedziału.
 Wniosek: dane nie rozstrzygają pełności katalogu (5,5). Hipoteza H4 jest słabo żywa, nie potwierdzona i nie obalona.
+
+### Dwie „podgrupy” jak kryształy i stopy (analogia M. Machury z metalami)
+- „Kryształy”, czyli dokładny zegar na granicy (luka 0): (3,4) 0,31; (3,5) 0,485; (3,9) 0,515; (4,4) 0,174; (4,5) 0,052 (352 366 grafów, prawie same rozmyte).
+- „Stopy”, czyli bez zegara na granicy (luka 1): (3,6) N = 7: 0,166 · (3,7) N = 191: 0,114 · (3,8) N = 477 142: 0,037. Spadek jest monotoniczny w N.
+- Dopasowanie potęgowe tylko na „stopach” s = 3: porządek ≈ 10^(−0,665) · N^(−0,135). Dla (5,5), też „stop” (luka 1), zmierzone 0,071 odpowiada N ≈ 3 800. To ta sama skala co w modelu na wszystkich rodzinach.
