@@ -48,3 +48,13 @@ Odniesienie R ≈ c·C(s+t−2, s−1) ma błąd 1,8 na rodzinach małych, ale d
 **Wniosek:** prawo widma (porządek przy granicy, kruchość, skok fazowy) jest prawdziwą cechą grafów ekstremalnych, ale **nie koduje wartości R**.
 Pomysł „termometru” (odczytanie R z ostrości) obalam na obecnych danych. Ostrość rośnie z R tylko jakościowo i z dużym szumem.
 Odstęp od chaosu zależy głównie od tego, czy na granicy leży cyrkulant: (3,5), (3,9) i (3,4) mają wysoki odstęp, bo mają luka 0 i mało grafów.
+
+## 4. Model „włókien”: liczba grafów na granicy a siła porządku
+Pomysł M. Machury: mało grafów na granicy daje ciasny splot (silny porządek), dużo grafów daje luźną linę z wielu cienkich włókien.
+Dane (N = liczba grafów na granicy, porządek = odstęp od chaosu):
+(3,5) 1: 0,485 · (3,9) 1: 0,515 · (4,4) 1: 0,174 · (3,4) 3: 0,31 · (3,6) 7: 0,166 · (3,7) 191: 0,114 · (4,5) 352 366: 0,052 · (4,6) ≥ 37: 0,045 · (5,5) ≥ 656: 0,071
+Korelacja Spearmana N z porządkiem: **−0,85 (p = 0,004)**. Im więcej włókien, tym słabszy splot.
+Dopasowanie na 7 rodzinach rozwiązanych: porządek ≈ 0,340 − 0,062·log10 N.
+**Hipoteza H4 (prowokacyjna, słaba):** z tego wzoru zmierzony porządek (5,5) odpowiada N ≈ 23 000 grafom, a nie 656. Dla (4,6) daje N ≈ 61 000, a znanych jest 37.
+Jeśli model jest trafny, oba katalogi byłyby niepełne. Dla (4,6) jest to zgodne z wiedzą, bo katalog „some” jest uznany za niepełny. Dla (5,5) przeczyłoby to przypuszczeniu McKaya–Radziszowskiego.
+Zastrzeżenia: tylko 7 punktów, duży szum miary (±0,1), mieszanie się efektu cyrkulantów i rozmiaru n. Nowe grafy musiałyby też być dalekie od znanych (Lieby–McKay: brak wspólnych 37 wierzchołków). Traktować jako trop do sprawdzenia, nie wniosek.
