@@ -43,3 +43,26 @@ Najlepsza zgodność z łańcuchem na n = R−1 (lub na największym znanym n):
 **Obalone:** (3,7) ma prawie tę samą zgodność co (5,5) (96,1% wobec 95,9%), a wartość R(3,7) = 23 jest znana dokładnie.
 (3,9) ma dużo więcej błędów (14,4%) i też jest znana dokładnie. Odsetek błędów nie koduje szerokości zakresu niepewności.
 Uwaga: wyżarzanie daje dolne oszacowanie zgodności, a katalogi (4,6) i (5,5) to znane grafy, nie udowodnione pełne zbiory.
+
+## 5. Klasy grafów i test „100% na znanych rodzinach” (`klasy.py`, `lan2.c`)
+Definicje (liczone wyżarzaniem 150 000 kroków, więc są to dolne oszacowania):
+- **zegarowy**: zgodność z kolorem zależnym od odległości na okręgu = 100% (cyrkulant)
+- **łańcuchowy**: zgodność z kolorem zależnym od |i−j| = 100% (Toeplitz)
+- **uporządkowany**: zgodność wyższa niż u każdego z 30 losowych grafów o tych samych stopniach
+- **chaotyczny**: nieuporządkowany
+- **symetryczny**: |Aut| > 1
+- **prawie regularny**: różnica stopni (w jednym kolorze) ≤ 3
+| rodzina | n | stan | grafów | stopnie | symetryczne | uporządkowane (łańcuch / zegar) |
+|---|---|---|---|---|---|---|
+| (3,4) | 8 | R=9 | 3 | 2–3 | 100% | 0% / 0% (graf rzadki, losowe też wysoko) |
+| (3,5) | 13 | R=14 | 1 | 4 | 100% | 100% / 100% (cyrkulant) |
+| (4,4) | 17 | R=18 | 1 | 8 | 100% | 100% / 100% (cyrkulant) |
+| (3,6) | 17 | R=18 | 7 | 4–5 | 86% | 86% / 86% |
+| (3,7) | 22 | R=23 | 191 | 4–6 | 26% | 54% / 68% |
+| (3,9) | 35 | R=36 | 1 | 8 | 100% | **0% / 0%** |
+| (5,5) | 42 | 43–46 | 328 | 19–22 | 35% | 75% / 93% |
+| (4,6) | 35 | 36–40 | 37 | 11–16 | 43% | 3% / 5% |
+Wniosek:
+- Cechy „wzorcowe” (zegar, łańcuch, porządek, symetria) **nie** zachodzą w 100% nawet w rodzinach znanych dokładnie. Graf (3,9) na 35 jest pod tym względem chaotyczny, a (3,7) w większości niesymetryczny.
+- Jedyna cecha z tej listy, która zachodzi wszędzie, to prawie regularne stopnie. Jest to cecha **wymuszona twierdzeniem**: stopień czerwony ≤ R(s−1,t)−1, a niebieski ≤ R(s,t−1)−1.
+- Na takich wymuszonych cechach opierają się prawdziwe dowody górnych granic. Ich najmocniejsza wersja (Angeltveit–McKay) daje dla (5,5) granicę 46.
