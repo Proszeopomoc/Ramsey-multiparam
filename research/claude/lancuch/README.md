@@ -66,3 +66,14 @@ Wniosek:
 - Cechy „wzorcowe” (zegar, łańcuch, porządek, symetria) **nie** zachodzą w 100% nawet w rodzinach znanych dokładnie. Graf (3,9) na 35 jest pod tym względem chaotyczny, a (3,7) w większości niesymetryczny.
 - Jedyna cecha z tej listy, która zachodzi wszędzie, to prawie regularne stopnie. Jest to cecha **wymuszona twierdzeniem**: stopień czerwony ≤ R(s−1,t)−1, a niebieski ≤ R(s,t−1)−1.
 - Na takich wymuszonych cechach opierają się prawdziwe dowody górnych granic. Ich najmocniejsza wersja (Angeltveit–McKay) daje dla (5,5) granicę 46.
+
+## 6. Rodzina (4,5), n = 24 (próbka 2000 z pełnego katalogu 352 366 grafów; e = 116…132 w całym katalogu)
+- Łańcuch: 78,6%–97,5%, średnio 82,6%. Losowe o tych samych stopniach: 79,4%–82,3%. Uporządkowanych: 39%. Nadwyżka najlepszego: 0,86.
+- Zegar: 77,5%–97,8%. Losowe: 77,9%–81,2%. Uporządkowanych: 52%. Nadwyżka: 0,88.
+Nadwyżka porządku najlepszego grafu (0 = poziom losowy, 1 = idealny łańcuch):
+| s \ t | 5 | 6 | 7 | 9 |
+|---|---|---|---|---|
+| 3 | 1,0 | 0,25 | 0,50 | 0,0 |
+| 4 | **0,87** | 0,0 (otwarte) | | |
+| 5 | 0,6–0,8 (otwarte) | | | |
+(4,4) = 1,0. Nawet przy s = 4 porządek nie zależy w prosty sposób od t.
