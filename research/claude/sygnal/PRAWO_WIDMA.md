@@ -36,3 +36,17 @@ Wyżarzanie nie znalazło grafu (5,5,39): zostawało 21–34 jednokolorowych K5.
 - H1: każdy graf (5,5,42), także ewentualny 657., ma ⟨r⟩ wyraźnie poniżej 0,53. Za tym przemawia to, że w pełnych katalogach (3,7) i (4,5) dotyczy to wszystkich grafów.
 - H2: gdyby istniał graf (5,5,43), byłby ekstremalny i również miałby ⟨r⟩ < 0,5.
 - H3: prawo wynika z przybliżonej globalnej symetrii (prawie-automorfizmu), która dzieli widmo na sektory. Test: szukać prawie-inwolucji w grafach bez symetrii i porównać z losowymi.
+
+## Krzywa ściskania: pełna rodzina (3,5), wszystkie grafy dla każdego n (`e35r.py`)
+| n | grafów | ⟨r⟩ grafów (3,5,n) | losowe o tych samych stopniach | różnica |
+|---|---|---|---|---|
+| 7 | 71 | 0,359 | 0,411 | 0,05 |
+| 8 | 179 | 0,401 | 0,465 | 0,06 |
+| 9 | 290 | 0,436 | 0,481 | 0,05 |
+| 10 | 313 | 0,420 | 0,514 | 0,09 |
+| 11 | 105 | 0,412 | 0,507 | 0,10 |
+| 12 | 12 | 0,259 | 0,481 | 0,22 |
+| 13 = R−1 | 1 | **0,011** | 0,583 | 0,57 |
+Porządek widma rośnie gwałtownie, gdy n zbliża się do R − 1 = 13. Na samej granicy jedyny graf to cyrkulant (Paley 13) z niemal całkowicie zdegenerowanym widmem.
+Przy małym n poziom odniesienia też jest niski (mało wartości własnych), dlatego porównujemy różnice.
+To jest liczbowa postać tezy „ściskanie daje porządek”: odstęp od losowości jest mały w środku rodziny i eksploduje przy granicy.
