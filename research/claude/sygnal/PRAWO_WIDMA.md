@@ -90,3 +90,17 @@ Z_n(x) = Σ_m N_m x^m, gdzie N_m to liczba kolorowań K_n z dokładnie m jednoko
 Zero idzie do punktu 0 w miarę zbliżania się do R, tak jak zera Lee–Yanga do osi rzeczywistej przy przejściu fazowym.
 Przy n = 5 najbliższe zero ≈ −N_0/N_1 = −12/260. Na granicy „stan podstawowy” (kolorowania idealne) staje się rzadki w porównaniu z kolorowaniami z jednym złym trójkątem.
 Pozostałe zera nie leżą na jednym okręgu (|x| od 0,8 do 2,5), więc nie ma tu prostej wersji twierdzenia o okręgu.
+
+## Ostrość zamarzania w 7 rodzinach (usuwanie wierzchołków z grafów na granicy)
+Miara ostrości: jaka część porządku z pełnego grafu pojawia się w ostatnich 10% wierzchołków.
+| rodzina | n | R | część porządku w ostatnich 10% |
+|---|---|---|---|
+| (3,7) | 22 | 23 | 0,36 |
+| (3,6) | 17 | 18 | 0,42 |
+| (4,5) | 24 | 25 | 0,56 |
+| (3,9) | 35 | 36 | 0,59 |
+| (4,6) | 35 | 36–40 | 0,79 |
+| (5,5) | 42 | 43–46 | 0,79 |
+| (4,4), Paley 17 | 17 | 18 | nie monotoniczne: usunięcie wierzchołka z grafu o pełnej symetrii najpierw zwiększa porządek |
+Trend: im większe R, tym ostrzejsze zamarzanie. Wyjątkiem jest para (3,6)/(3,7). W fizyce odpowiada to wyostrzaniu przejścia ze wzrostem układu (skalowanie skończonych rozmiarów).
+Obie otwarte rodziny, (4,6) i (5,5), zamarzają najostrzej. Hipoteza: ostrość przejścia jest jedną z przyczyn ich trudności obliczeniowej. Próbki są małe ((4,6) to 37 grafów), więc to wstępne.
