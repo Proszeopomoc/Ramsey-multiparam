@@ -18,3 +18,28 @@ Kolorowanie K_n, w którym kolor zależy **tylko** od |i−j| (macierz Toeplitza
 - n = 42, 43, 44: **UNSAT, DRAT VERIFIED**.
 Łańcuch na n zawiera łańcuch na n−1, więc nie ma go dla żadnego n ≥ 42.
 Granica jest ta sama co dla okręgu (cyrkulantów): 41. Prawdziwe grafy (5,5,42) to łańcuch „z błędami”, zgodny w 74–96%.
+
+## 3. Łańcuch z k błędami na 43 wierzchołkach (`bledy_gen.py`, CaDiCaL 3.1.1)
+| k | wynik |
+|---|---|
+| 0 | UNSAT (DRAT VERIFIED w części 2) |
+| 1 | UNSAT, 318 s (bez weryfikacji DRAT) |
+| 2 | brak wyniku po 300 s |
+Na 42 wierzchołkach znany graf ma około 35 błędów (4,1%). Każdy graf jest łańcuchem z najwyżej 451 błędami.
+„Najmniejsza liczba błędów na 43” istnieje więc tylko wtedy, gdy R(5,5) > 43. Ten problem w pełnej skali jest tak samo trudny jak R(5,5).
+
+## 4. Test hipotezy „4% błędów ↔ zakres 43–46” na innych rodzinach
+Najlepsza zgodność z łańcuchem na n = R−1 (lub na największym znanym n):
+| rodzina | n | stan wiedzy | najlepsza zgodność |
+|---|---|---|---|
+| (3,4) | 8 | R = 9 | 100% |
+| (3,5) | 13 | R = 14 | 100% |
+| (4,4) | 17 | R = 18 | 100% |
+| (3,6) | 17 | R = 18 | 94,1% |
+| (3,7) | 22 | R = 23 | **96,1%** |
+| (3,9) | 35 | R = 36 | 85,6% |
+| (5,5) | 42 | 43–46 | **95,9%** |
+| (4,6) | 35 (37 grafów z „some”) | 36–40 | 79,7% |
+**Obalone:** (3,7) ma prawie tę samą zgodność co (5,5) (96,1% wobec 95,9%), a wartość R(3,7) = 23 jest znana dokładnie.
+(3,9) ma dużo więcej błędów (14,4%) i też jest znana dokładnie. Odsetek błędów nie koduje szerokości zakresu niepewności.
+Uwaga: wyżarzanie daje dolne oszacowanie zgodności, a katalogi (4,6) i (5,5) to znane grafy, nie udowodnione pełne zbiory.
