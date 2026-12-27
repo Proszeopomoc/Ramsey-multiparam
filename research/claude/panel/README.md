@@ -70,3 +70,18 @@ Do modelu dodajemy jedną cechę: czy na granicy istnieje idealny zegar (luka ze
 W lepszym modelu katalog 656 grafów (5,5,42) jest **zgodny** z pełnością, bo przewiduje ok. 550. Hipoteza H4 dla (5,5) upada.
 Dla (4,6) model dalej wskazuje na więcej grafów, niż znamy, co zgadza się z uznaną niepełnością tamtego katalogu.
 Wcześniejsza sprzeczność brała się z pominięcia efektu idealnego zegara: rodziny (3,5), (3,9), (4,4), (3,4) mają cyrkulant na granicy i przez to zawyżony porządek. Zastrzeżenie: 7 punktów i 3 parametry, więc ryzyko przeuczenia.
+
+### Przewidywania zapisane PRZED pomiarem rodziny (3,8), n = 27 (R = 28, luka zegara 1, więc „zegar” = 0)
+- Model 1: porządek = 0,340 − 0,062·log10 N
+- Model 2: porządek = 0,232 − 0,059·log10 N + 0,146·[zegar na granicy]
+| N grafów (3,8,27) | model 1 | model 2 |
+|---|---|---|
+| 10³ | 0,154 | 0,056 |
+| 10⁴ | 0,092 | −0,003 |
+| 10⁵ | 0,030 | −0,061 |
+| 5·10⁵ | −0,013 | −0,102 |
+Model 2 daje ujemny porządek przy dużym N, czyli wartość niemożliwą (minimum to około 0). Jeśli rodzina (3,8,27) okaże się liczna, model 2 przegra.
+Brakuje pliku z grafami (3,8,27) (strona McKaya: users.cecs.anu.edu.au/~bdm/data/ramsey.html). Na PC jest tylko r36_16.g6.gz.
+
+### Dodatkowy punkt: pełna rodzina (3,6,16) z PC (2576 grafów, poprawne)
+r = 0,439, losowe 0,528, odstęp 0,089 (próbka z wyżarzania dawała 0,058). Punkt n = R − 2 krzywej ściskania (3,6).
