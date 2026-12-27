@@ -16,3 +16,16 @@ K5 jest jednokolorowa, gdy wszystkie 10 kątów (sum kolejnych łuków) ma ten s
 Przy 43 najlepszy znaleziony zegar (czerwone d = 1,2,3,6,8,9,10,12,14,17,21) psuje **jeden jedyny wzór kątowy**: pięć punktów w równych odstępach 3 (łuki 25,1°, 25,1°, 25,1°, 25,1°, 259,5°), czyli wszystkie jego obroty (43 kopie). Wszystkie cięciwy 3, 6, 9, 12 są czerwone.
 Naprawa tego zegara: CaDiCaL, „najwyżej k zmienionych krawędzi i brak jednokolorowej K5”. k = 11: UNSAT (24 s). k = 14: UNSAT (153 s). Obu nie zweryfikowano DRAT.
 Jest to wynik tylko dla tego jednego zegara, nie dla wszystkich grafów.
+
+## Zegar dla każdego wierzchołka (`lanp.c`, `lok.py`, 60 grafów (5,5,42) i 20 losowych o tych samych stopniach)
+Ułożenie na okręgu dobiera wyżarzanie. Zegar wierzchołka to jego rząd kolorów odczytany od jego miejsca: przesunięcie k = 1…41.
+| miara | (5,5,42) | losowe |
+|---|---|---|
+| zgodność zegara wierzchołka z zegarem wspólnym | 0,821 | 0,734 |
+| zgodność z sąsiadem na okręgu (synchronizacja) | 0,740 | 0,613 |
+| wierzchołki z przesuniętą fazą (najlepiej pasują po przesunięciu) | 3% | 6% |
+| „obcy” wierzchołki (zgodność < 0,65) na graf | 0: 38 grafów, 1: 10, 2: 5, 3: 6, 4: 1 | zwykle 2–7 |
+- Zegary są zsynchronizowane. Fazy prawie nie dryfują: błąd nie polega na przesunięciu, tylko na pojedynczych krawędziach.
+- Część grafów ma 1–4 „obce” wierzchołki o zegarze na poziomie losowym.
+- Przykład: graf nr 19 ma jeden obcy wierzchołek (zgodność 0,51), a pozostałe 41 mają 0,78–1,00. Jeden wierzchołek ma zegar idealny (1,00).
+- Na 43 wierzchołkach dokładny zegar ma każdy stopień parzysty (2|S|), więc wierzchołek „21 czerwonych + 21 niebieskich” w zegarze nie występuje.
