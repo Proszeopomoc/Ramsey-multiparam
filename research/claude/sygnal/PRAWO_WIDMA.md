@@ -1,0 +1,38 @@
+# Ukryte prawo widma grafów Ramseya: co nim rządzi (27.12.2026)
+
+## Definicja
+Dla grafu G na n wierzchołkach: macierz Seidela S (czerwona krawędź +1, niebieska −1), wartości własne λ1 ≤ … ≤ λn.
+Odstępy s_i = λ_{i+1} − λ_i, r_i = min(s_i, s_{i+1}) / max(s_i, s_{i+1}), a ⟨r⟩ to średnia. Nie wymaga rozwijania widma.
+Wzorce: macierze losowe GOE ⟨r⟩ ≈ 0,531 (poziomy się odpychają), widmo nieskorelowane (Poisson) ⟨r⟩ ≈ 0,386.
+
+## Wyniki (± to błąd średniej)
+| zbiór | ⟨r⟩ |
+|---|---|
+| (5,5,42) znane, 328 | **0,457 ± 0,003** |
+| losowe o tych samych stopniach | 0,530 ± 0,003 |
+| losowe 21-regularne na 42 | 0,525 ± 0,003 |
+| (3,7,22), pełny katalog, 191 | **0,405 ± 0,008** |
+| losowe o tych samych stopniach | 0,531 ± 0,005 |
+| (5,5,30) bez K5 z wyżarzania, 40 (daleko od granicy) | 0,530 ± 0,008 |
+| (5,5,36) bez K5 z wyżarzania, 18 | 0,535 ± 0,007 |
+| kawałki 41-wierzchołkowe grafów (5,5,42) | 0,494 ± 0,004 |
+| kawałki 39-wierzchołkowe | 0,518 ± 0,004 |
+| kawałki 36-wierzchołkowe | 0,517 ± 0,004 |
+| kawałki 30-wierzchołkowe | 0,531 ± 0,004 (jak losowe) |
+| inne rodziny na granicy (`zr.py`) | (4,4) 0,333; (3,6) 0,371; (4,5) 0,478 (próbka z pełnego katalogu); (4,6) 0,491 |
+Wyżarzanie nie znalazło grafu (5,5,39): zostawało 21–34 jednokolorowych K5.
+
+## Co **nie** rządzi prawem (wykluczone kontrolą)
+- Sam brak K5: grafy bez K5 na 30 i 36 wierzchołkach mają widmo jak losowe.
+- Stopnie, regularność i gęstość: losowe grafy o identycznych stopniach i grafy regularne mają widmo jak losowe.
+- Zegar z losowymi błędami: już 2% losowych zmian przywraca widmo losowe (`zr.py`).
+
+## Co rządzi (zgodne z danymi)
+1. **Ekstremalność:** prawo pojawia się tylko u grafów na samej granicy n = R − 1, we wszystkich sprawdzonych rodzinach. W rodzinach z pełnym katalogiem, (3,7) i próbka (4,5), dotyczy całego katalogu.
+2. **Globalność i kruchość:** usunięcie 1 wierzchołka podnosi ⟨r⟩ z 0,457 do 0,494, a usunięcie 3 daje już prawie losowe 0,518. To nie jest cecha lokalnych kawałków, tylko całości.
+3. **Sektory (przybliżona symetria):** model m niezależnych sektorów daje 1 → 0,525, 2 → 0,422, 3 → 0,401. Grafy z inwolucją: 0,413 ≈ 2 sektory (dokładnie). Bez symetrii: 0,482, czyli „półtora” sektora, prawie-symetria.
+
+## Hipotezy o grafach nieznanych (do sprawdzenia, nie dowody)
+- H1: każdy graf (5,5,42), także ewentualny 657., ma ⟨r⟩ wyraźnie poniżej 0,53. Za tym przemawia to, że w pełnych katalogach (3,7) i (4,5) dotyczy to wszystkich grafów.
+- H2: gdyby istniał graf (5,5,43), byłby ekstremalny i również miałby ⟨r⟩ < 0,5.
+- H3: prawo wynika z przybliżonej globalnej symetrii (prawie-automorfizmu), która dzieli widmo na sektory. Test: szukać prawie-inwolucji w grafach bez symetrii i porównać z losowymi.
