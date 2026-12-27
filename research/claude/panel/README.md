@@ -1,0 +1,50 @@
+# Panel wszystkich rodzin 2 ≤ s ≤ t ≤ 10 (27.12.2026)
+
+## 1. Stan wiedzy (Radziszowski DS1.18, 2026; tabele Ia/Ib; dla s ≥ 7 wyciąg z PDF, możliwe przesunięcie kolumn)
+
+| s\t | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|---|---|---|---|---|---|---|---|---|
+| 2 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+| 3 |  | 6 | 9 | 14 | 18 | 23 | 28 | 36 | 40–41 |
+| 4 |  |  | 18 | 25 | 36–40 | 49–58 | 59–79 | 73–105 | 92–135 |
+| 5 |  |  |  | 43–46 | 59–85 | 80–133 | 101–193 | 133–282 | 149–381 |
+| 6 |  |  |  |  | 102–160 | 115–270 | 134–423 | 183–651 | 204–944 |
+| 7 |  |  |  |  |  | 205–540 | 219–1031 | 252–1713 | 292–2826 |
+| 8 |  |  |  |  |  |  | 282–1870 | 329–3583 | 343–6090 |
+| 9 |  |  |  |  |  |  |  | 565–6588 | 581–12677 |
+| 10 |  |  |  |  |  |  |  |  | 798–23556 |
+
+Dokładnie znane: 9 par (s=2 i (3,3)…(3,9), (4,4), (4,5)); otwartych w tej tabeli: 36 par. Grafy na granicy są w repo tylko dla rodzin z części 2.
+
+## 2. Panel miar (rodziny z grafami na granicy; próbka do 150 grafów)
+
+| rodzina | R | grafy w repo | stopnie | symetryczne | r | r losowe | odstęp od chaosu | ostrość (ostatnie 10%) | łańcuch (nadwyżka) | luka zegara | ładunek |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| (3,3) | 6 | C5 | 2–2 | 1.0 | 0.333 | 0.333 | -0.0 | None | None | 0 | 0 |
+| (3,4) | 9 | 3 grafy | 2–3 | 1.0 | 0.147 | 0.457 | 0.31 | 0.93 | 1.0 | 0 | 1 |
+| (3,5) | 14 | 1 graf | 4–4 | 1.0 | 0.011 | 0.496 | 0.485 | 0.45 | 1.0 | 0 | 0 |
+| (3,6) | 18 | 7 (pełny) | 4–5 | 0.86 | 0.371 | 0.537 | 0.166 | 0.5 | 0.71 | 1 | 2 |
+| (3,7) | 23 | 191 (pełny) | 4–6 | 0.24 | 0.409 | 0.523 | 0.114 | 0.5 | 0.21 | 1 | 2 |
+| (3,9) | 36 | 1 (pełny) | 8–8 | 1.0 | 0.0 | 0.515 | 0.515 | 0.58 | 0.01 | 0 | 1 |
+| (4,4) | 18 | 1 (pełny) | 8–8 | 1.0 | 0.333 | 0.507 | 0.174 | -1.16 | 1.0 | 0 | 0 |
+| (4,5) | 25 | 352 366 (pełny) | 7–13 | 0.02 | 0.48 | 0.532 | 0.052 | 0.82 | 0.78 | 0 | 7 |
+| (4,6) | 36–40 | 37 (niepełny) | 11–16 | 0.43 | 0.491 | 0.535 | 0.045 | 0.79 | 0.01 | ≥2 | 3–7 |
+| (5,5) | 43–46 | 656 (niepełny?) | 19–22 | 0.39 | 0.453 | 0.524 | 0.071 | 0.94 | 0.43 | 1 | 4–7 |
+
+(2,t): graf na granicy to K_{t−1} cały niebieski, a widmo jest całkowicie zdegenerowane. To trywialny „idealny porządek”.
+(3,3) C5: za mało wartości własnych, by r coś znaczyło.
+
+## 3. Analiza hipotez (walidacja „ukryj jedną rodzinę i przewiduj”)
+**Powtarzalność ostrości (5 losowań):** (3,7) 0,38 ± 0,13; (4,5) 0,62 ± 0,18; (5,5) 0,92 ± 0,12.
+Kolejność (3,7) < (4,5) < (5,5) się utrzymuje, ale miara jest szumna. Pojedyncze wartości z wcześniejszej tabeli (0,36 / 0,56 / 0,79) mieszczą się w tym rozrzucie.
+**Czy miary widma przewidują wartość R?** Regresja R ≈ a·miara + b na 7 rozwiązanych rodzinach, test „ukryj jedną”:
+| miara | korelacja z R | średni błąd przewidywania R |
+|---|---|---|
+| odstęp od chaosu | +0,09 | 11,7 |
+| ostrość | −0,24 | 11,7 |
+| udział symetrycznych | −0,26 | 8,0 |
+Wszystkie zawodzą: korelacja jest bliska 0, a „przewidywania” dla (4,6) i (5,5) wynoszą ok. 17–22, czyli mniej niż znane dolne granice.
+Odniesienie R ≈ c·C(s+t−2, s−1) ma błąd 1,8 na rodzinach małych, ale dla (5,5) daje ok. 59, ponad udowodnioną granicę 46. Ekstrapolacja zawodzi.
+**Wniosek:** prawo widma (porządek przy granicy, kruchość, skok fazowy) jest prawdziwą cechą grafów ekstremalnych, ale **nie koduje wartości R**.
+Pomysł „termometru” (odczytanie R z ostrości) obalam na obecnych danych. Ostrość rośnie z R tylko jakościowo i z dużym szumem.
+Odstęp od chaosu zależy głównie od tego, czy na granicy leży cyrkulant: (3,5), (3,9) i (3,4) mają wysoki odstęp, bo mają luka 0 i mało grafów.
