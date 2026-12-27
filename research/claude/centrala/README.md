@@ -29,3 +29,13 @@ Graf (5,5,42) jest w całości połączony. Ile z 42 rozmów nowego abonenta da 
 Wynik: **we wszystkich 328 grafach dokładnie 41 z 42.** Zawsze zostaje dokładnie jedna rozmowa, której nie da się połączyć żadną linią.
 To jest 902 z 903 rozmów. Przy najlepszym ustawieniu wszystkie jednokolorowe K5, które powstałyby po połączeniu ostatniej rozmowy, przechodzą przez tę jedną krawędź.
 Dotyczy to tylko znanego katalogu.
+
+## Drabina planów 41 → 46 (`drabina.py`, MaxSAT dokładnie)
+Gotowy plan (graf bez K5 na m punktach) i k nowych abonentów. Liczymy najmniejszą liczbę rozmów, które muszą zostać niepołączone.
+| plan | n = 42 | 43 | 44 | 45 | 46 |
+|---|---|---|---|---|---|
+| cyrkulant 41 | 1 z 41 | 2 z 83 | 3 z 126 | 4 z 170 | – |
+| 41-punktowe kawałki grafów (5,5,42) | **0** (z definicji) | | | | |
+| grafy (5,5,42) nr 1, 42, 256 | – | 1 z 42 | 2 z 85 | 3 z 129 | 4 z 174 (graf 42) |
+Każdy nowy abonent kosztuje dokładnie jedną rozmowę. To minimum osiąga się „bliźniakiem”: nowy abonent kopiuje kolory istniejącego, a rozmowa między nimi zostaje niepołączona. Dlatego koszt nigdy nie przekracza k.
+Plan przechodzi do następnego n bez strat tylko wtedy, gdy koszt wynosi 0. Tak jest przy 41 → 42 (dla kawałków grafów z katalogu, ale nie dla cyrkulantu) i nigdzie przy 42 → 43.
