@@ -77,3 +77,16 @@ Wspólny kształt we wszystkich rodzinach: płasko (chaos) mniej więcej do x �
 Kolorowania prawie dobre (100 złych K5 na 850 668 piątek) są dalej całkowicie chaotyczne. Porządek pojawia się dopiero przy prawdziwych rozwiązaniach.
 Wygląda to na skok (przejście „pierwszego rodzaju”): rozwiązania leżą w innej, uporządkowanej fazie niż kolorowania prawie dobre. To zgodne z tym, że wyżarzanie nie umie dojść do 0. Utyka w fazie chaotycznej.
 Wniosek praktyczny (hipoteza): szukając grafu na 43, trzeba szukać w fazie uporządkowanej (przybliżona symetria), a nie schodzić lokalnie z chaosu.
+
+## Funkcja podziału Ramseya i jej zera (R(3,3), dokładnie, wszystkie kolorowania)
+Z_n(x) = Σ_m N_m x^m, gdzie N_m to liczba kolorowań K_n z dokładnie m jednokolorowymi trójkątami. R(3,3) = 6 ⇔ N_0 znika przy n = 6.
+| n | N_0 | najbliższe zero Z_n |
+|---|---|---|
+| 3 | 6 | 3,000 |
+| 4 | 18 | 1,000 |
+| 5 | 12 | **0,049** |
+| 6 = R | 0 | **0** (zero podwójne, bo minimum Goodmana to 2) |
+| 7 | 0 | 0 (zero poczwórne, minimum Goodmana 4) |
+Zero idzie do punktu 0 w miarę zbliżania się do R, tak jak zera Lee–Yanga do osi rzeczywistej przy przejściu fazowym.
+Przy n = 5 najbliższe zero ≈ −N_0/N_1 = −12/260. Na granicy „stan podstawowy” (kolorowania idealne) staje się rzadki w porównaniu z kolorowaniami z jednym złym trójkątem.
+Pozostałe zera nie leżą na jednym okręgu (|x| od 0,8 do 2,5), więc nie ma tu prostej wersji twierdzenia o okręgu.
