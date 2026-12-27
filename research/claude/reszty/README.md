@@ -11,4 +11,4 @@ R(5,5) = 70 − 6 [reszty (3,4),(4,3)] − 14 [reszty (4,5),(5,4)] − c(5,5) = 
 Cechy: s, t, s+t, st, s², t², R(s−1,t), R(s,t−1), parzystość, reszty mod 3 i 4, C(s+t−2,s−1).
 - Wzory (a·f1 + b·f2 + c)//k, a,b ∈ −3…3, k ∈ {1,2,3,4,6}, c ∈ −12…12: **0** zgodnych z 9 resztami. Także 0 w każdym teście „bez jednego punktu”.
 - Wzory (a·f1 + b·f2 + d·f3 + c)//k, współczynniki −2…2, k ≤ 4, c ∈ −30…30 (ok. 11 mln wzorów): **0** zgodnych.
-Wniosek: reszty nie są prostą funkcją (s,t) ani sąsiednich R. Hipoteza „reszta = 7 dla s ≥ 4” odpada, bo wymagałaby R(3,10) = 39, a udowodniono R(3,10) ≥ 40.
+Wniosek: reszty nie są prostą funkcją (s,t) ani sąsiednich R. Hipoteza „reszta = 7 dla wszystkich dużych przypadków” odpada, bo wymagałaby R(3,10) = 39, a udowodniono R(3,10) ≥ 40. Wersji „7 tylko dla s ≥ 4” to nie obala, ale ma ona za sobą jeden dokładny punkt, (4,5).
