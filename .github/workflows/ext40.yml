@@ -15,9 +15,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        with: {python-version: '3.12'}
+        with:
+          python-version: '3.12'
       - run: pip install python-sat networkx pynauty
       - run: python3 research/claude/rozszerzenia40/e40.py ${{ matrix.shard }} 20 | tee wynik_${{ matrix.shard }}.txt
       - uses: actions/upload-artifact@v4
         if: always()
-        with: {name: ext40-${{ matrix.shard }}, path: wynik_${{ matrix.shard }}.txt}
+        with:
+          name: ext40-${{ matrix.shard }}
+          path: wynik_${{ matrix.shard }}.txt
