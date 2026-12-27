@@ -77,3 +77,9 @@ Nadwyżka porządku najlepszego grafu (0 = poziom losowy, 1 = idealny łańcuch)
 | 4 | **0,87** | 0,0 (otwarte) | | |
 | 5 | 0,6–0,8 (otwarte) | | | |
 (4,4) = 1,0. Nawet przy s = 4 porządek nie zależy w prosty sposób od t.
+
+## 7. (4,5): dokładny zegar i łańcuch (pełny katalog, `cyrk45.py`, `top45.py`)
+- Zegar: na 24 punktach 4 zbiory odległości S dają kolorowanie (4,5). Wszystkie są tym samym grafem z dokładnością do izomorfizmu. W pełnym katalogu 352 366 grafów jest **dokładnie 1** cyrkulant.
+- Łańcuch (Toeplitz): istnieje dla n = 20…24 (SAT), w tym dla 24 = R(4,5) − 1.
+Porównanie: dla (4,5) idealny zegar i łańcuch sięgają do samej granicy R − 1 = 24. Dla (5,5) oba kończą się na 41, czyli jeden punkt przed 42.
+Ten jeden wyjątkowy graf to 1 na 352 366. Pozostałe są „rozmytymi” zegarami (zgodność 78–98%).
