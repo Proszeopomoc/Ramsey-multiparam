@@ -12,3 +12,20 @@ Po każdym kroku liczymy niepołączone rozmowy: wolne (obie linie dozwolone), w
 | 46 | 1035 | 54,4% | 628 |
 Przebieg dla n = 43: przez pierwsze około 460 połączeń nic nie jest zakazane ani wymuszone. Potem, w ciągu kilku kroków, pojawia się wymuszenie i od razu blokada (lawina).
 Losowy „telefonista” przegrywa już od około 26 punktów. Przy 42 dobre połączenie wszystkich rozmów istnieje (656 grafów), ale tylko z planem, czyli z zegarem. Między 42 a 43 losowa centrala nie widzi różnicy.
+
+## Mądrzejsza telefonistka (`madra.c`, 20 przebiegów)
+Kolor wybierany według mniejszego ryzyka (mniej jednokolorowych K4 przez krawędź), plus jeden krok patrzenia naprzód z propagacją wymuszeń.
+| n | losowa (bez planu) | mądrzejsza: losowa kolejność + ryzyko + patrzenie | połączyła wszystko |
+|---|---|---|---|
+| 25 | 87,0% | 90,8% | 7 z 20 |
+| 30 | 71,1% | 75,5% | 0 |
+| 36 | – | 65,8% | 0 |
+| 42 | 57,1% | 60,9% | 0 |
+| 43 | 57,0% | 60,3% | 0 |
+Kolejność „najpierw najbardziej zagrożona rozmowa” daje gorszy wynik niż kolejność losowa (bez patrzenia 50% przy n = 30).
+
+## Telefonistka z planem: 43. abonent (`ostatni.py`, MaxSAT dokładnie)
+Graf (5,5,42) jest w całości połączony. Ile z 42 rozmów nowego abonenta da się połączyć bez jednokolorowej K5?
+Wynik: **we wszystkich 328 grafach dokładnie 41 z 42.** Zawsze zostaje dokładnie jedna rozmowa, której nie da się połączyć żadną linią.
+To jest 902 z 903 rozmów. Wynik zgadza się z Δ = 2: obie wymuszone K5 przechodzą przez tę samą ostatnią krawędź.
+Dotyczy to tylko znanego katalogu.
