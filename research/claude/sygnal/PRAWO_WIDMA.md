@@ -50,3 +50,30 @@ Wyżarzanie nie znalazło grafu (5,5,39): zostawało 21–34 jednokolorowych K5.
 Porządek widma rośnie gwałtownie, gdy n zbliża się do R − 1 = 13. Na samej granicy jedyny graf to cyrkulant (Paley 13) z niemal całkowicie zdegenerowanym widmem.
 Przy małym n poziom odniesienia też jest niski (mało wartości własnych), dlatego porównujemy różnice.
 To jest liczbowa postać tezy „ściskanie daje porządek”: odstęp od losowości jest mały w środku rodziny i eksploduje przy granicy.
+
+## Krzywe ściskania dla trzech rodzin (próbki z wyżarzania, `sast.c`, `krzywe.py`)
+Różnica = ⟨r⟩ losowych o tych samych stopniach − ⟨r⟩ grafów (s,t), według x = n/(R−1). Po 40 grafów na każde n.
+| x | (3,5) | (3,6) | (4,4) |
+|---|---|---|---|
+| ≈0,6 | −0,04 | +0,02 | −0,03 |
+| ≈0,7 | −0,03 | +0,02 | −0,03 |
+| ≈0,77 | +0,07 | +0,05 | 0,00 |
+| ≈0,85 | +0,03 | +0,04 | +0,03 |
+| ≈0,9 | +0,21 | +0,02 / +0,06 | +0,02 |
+| ≈0,94 | – | +0,06 | **+0,32** |
+| 1,0 | **+0,48** | +0,09 | +0,19 |
+Kalibracja na (3,5): przy x ≥ 0,9 próbki z wyżarzania zgadzają się z pełnym wyliczeniem (0,21 wobec 0,22 i 0,48 wobec 0,57). Przy małych n rozrzut jest duży.
+Wspólny kształt we wszystkich rodzinach: płasko (chaos) mniej więcej do x ≈ 0,85, potem gwałtowny wzrost porządku przy x ≥ 0,9. Wielkość skoku zależy od rodziny, więc to nie jest jedna uniwersalna krzywa.
+
+## (5,5), n = 42: ściskanie liczbą jednokolorowych K5 (wyżarzanie)
+| jednokolorowych K5 (średnio) | ⟨r⟩ | losowe o tych samych stopniach |
+|---|---|---|
+| 1653 | 0,534 | 0,532 |
+| 992 | 0,536 | 0,521 |
+| 398 | 0,528 | 0,525 |
+| 200 | 0,525 | 0,542 |
+| 100 (najlepsze, co znalazło wyżarzanie) | 0,527 | 0,522 |
+| **0 (znane grafy)** | **0,457** | 0,530 |
+Kolorowania prawie dobre (100 złych K5 na 850 668 piątek) są dalej całkowicie chaotyczne. Porządek pojawia się dopiero przy prawdziwych rozwiązaniach.
+Wygląda to na skok (przejście „pierwszego rodzaju”): rozwiązania leżą w innej, uporządkowanej fazie niż kolorowania prawie dobre. To zgodne z tym, że wyżarzanie nie umie dojść do 0. Utyka w fazie chaotycznej.
+Wniosek praktyczny (hipoteza): szukając grafu na 43, trzeba szukać w fazie uporządkowanej (przybliżona symetria), a nie schodzić lokalnie z chaosu.
