@@ -3,7 +3,7 @@ name: lean-mathlib
 on:
   push:
     branches: [claude/lean-pieciokaty]
-    paths: ['lean-mathlib/**', '.github/workflows/lean-mathlib.yml']
+    paths: ['lean-mathlib/**', 'lean/RamseyCore/**', '.github/workflows/lean-mathlib.yml']
   workflow_dispatch:
 permissions:
   contents: read
