@@ -1,0 +1,9 @@
+(3,4) R-1=8: grafów 3, entropia konfiguracyjna -0.0426 bit na krawędź
+(3,5) R-1=13: grafów 1, entropia konfiguracyjna -0.0731 bit na krawędź
+(3,6) R-1=17: grafów 7, entropia konfiguracyjna +0.0137 bit na krawędź
+(3,7) R-1=22: grafów 191, entropia konfiguracyjna +0.0318 bit na krawędź
+(3,8) R-1=27: grafów 477142, entropia konfiguracyjna +0.0537 bit na krawędź
+(3,9) R-1=35: grafów 1, entropia konfiguracyjna -0.0130 bit na krawędź
+(4,4) R-1=17: grafów 1, entropia konfiguracyjna -0.0521 bit na krawędź
+(4,5) R-1=24: grafów 352366, entropia konfiguracyjna +0.0667 bit na krawędź
+(5,5) n=42, katalog 656: grafów 656, entropia konfiguracyjna +0.0105 bit na krawędź

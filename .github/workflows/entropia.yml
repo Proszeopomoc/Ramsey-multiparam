@@ -18,3 +18,4 @@ jobs:
           python-version: '3.12'
       - run: pip install pynauty==2.8.8.1
       - run: python research/claude/entropia/entropia.py data/mckay
+      - run: python research/claude/entropia/brzeg.py data
