@@ -56,3 +56,27 @@ Niedobór chaosu ⟨r⟩_graf − ⟨r⟩_kontrola: (3,5) −0.004, −0.035, �
 Niedobór pojawia się 2–3 wierzchołki przed brzegiem i rośnie płynnie: to mierzalny parametr porządku „przejścia szklistego”.
 Na samym brzegu: (3,6) −0.111, (3,7) −0.089, (3,8) −0.038, (4,5) −0.060, (4,6)* −0.046, (5,5)* −0.067 — rozrzut zbyt duży,
 by z wartości dla (5,5) odczytać odległość od brzegu.
+
+## Ukryty podział na bloki i pryzmat, przebieg 52411391232, `bloki.py`
+
+Defekt podziału równomiernego (0 = dokładna „komórka elementarna”), grupowanie spektralne na k bloków; pryzmat: udział
+energii fluktuacji liczby trójkątów przy wierzchołku w ćwiartce modów o najwyższych i najniższych wartościach własnych A.
+
+| rodzina | defekt k=2 | k=3 | k=4 | k=6 | pryzmat wysokie | niskie || kontrola k=2 | k=3 | k=4 | k=6 | wysokie | niskie |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| (3,6) | 0.107 | 0.101 | 0.093 | 0.082 | 0.090 | 0.320 || 0.142 | 0.122 | 0.113 | 0.081 | 0.395 | 0.167 |
+| (3,7) | 0.111 | 0.110 | 0.100 | 0.077 | 0.078 | 0.217 || 0.132 | 0.121 | 0.107 | 0.086 | 0.317 | 0.182 |
+| (3,8) | 0.104 | 0.101 | 0.093 | 0.078 | 0.098 | 0.245 || 0.127 | 0.117 | 0.105 | 0.084 | 0.291 | 0.183 |
+| (4,5) | 0.081 | 0.077 | 0.071 | 0.057 | 0.162 | 0.132 || 0.093 | 0.086 | 0.077 | 0.060 | 0.232 | 0.226 |
+| (4,6)* | 0.071 | 0.067 | 0.063 | 0.052 | 0.018 | 0.079 || 0.086 | 0.079 | 0.070 | 0.058 | 0.264 | 0.211 |
+| (5,5)* | 0.061 | 0.062 | 0.053 | 0.046 | 0.150 | 0.103 || 0.066 | 0.063 | 0.057 | 0.047 | 0.246 | 0.261 |
+
+(kryształy: pryzmat nieokreślony, bo liczba trójkątów jest stała.)
+
+Zmierzone:
+- **Brak komórki elementarnej.** Defekt jest daleki od 0 i tylko nieco mniejszy niż w kontroli ((5,5) k=2: 0.061 vs 0.066;
+  wiersz (3,t) 15–20% mniej). Ukryty podział na bloki nie wyjaśnia porządku.
+- **Pryzmat.** W kontroli fluktuacje trójkątów leżą głównie na skrajach widma (sprzężone ze stopniem i z dużymi strukturami).
+  Na brzegu przesuwają się: w wierszu (3,t) ku niskim wartościom własnym (wzór naprzemienny), a w (5,5) **w środek widma**
+  (skraje 0.25 zamiast 0.51): lokalna gęstość trójkątów nie układa się ani w bloki, ani we wzór naprzemienny, jest „lokalna”.
+  Zgodne z obrazem porządku krótkozasięgowego więzów.
