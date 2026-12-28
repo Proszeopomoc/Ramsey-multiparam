@@ -46,6 +46,20 @@ Kontrola: w żadnej rodzinie zmiana jednej krawędzi nie wyprowadziła poza kata
 4. Rodziny z jednym grafem brzegowym ((3,5), (3,9), (4,4)) kończą jako rozwiązania całkowicie zamrożone.
    Dla C13(1,5) i P17 jest to **udowodnione w Lean** (`lean/RamseyCore/Zamrozenie.lean`, gałąź `claude/lean-pieciokaty`).
 
+## Twierdzenie: ładunek zero ⇒ pełne zamrożenie
+
+`lean/RamseyCore/ZeroLadunek.lean` (`zero_charge_frozen`, gałąź `claude/lean-pieciokaty`): jeśli
+R(s,t) = R(s−1,t) + R(s,t−1) (ładunek c(s,t) = 0), to na R − 1 wierzchołkach **każde** dobre kolorowanie jest
+rozwiązaniem izolowanym. Powód: stopnie są wymuszone, a zmiana jednej krawędzi zmienia stopień jej końca o 1.
+Nie potrzeba katalogu ani izomorfizmów. Wnioski w Lean: (3,3) na 5, (3,5) na 13, (4,4) na 17 wierzchołkach.
+
+Zgodność z pomiarem: rodziny z ładunkiem 0 ((3,5), (4,4)) kończą jako punkty izolowane. Rodziny z dodatnim ładunkiem
+mają miękkie krawędzie: (3,4) c = 1, (3,6) c = 2, (3,7) c = 2, (3,8) c = 3, (4,5) c = 7. Wyjątek w drugą stronę:
+(3,9) ma c = 1, a jego jedyny graf jest izolowany, więc twierdzenie nie odwraca się.
+
+Hipoteza do sprawdzenia: ładunek mierzy „luz” na brzegu; im większy ładunek, tym więcej miękkich krawędzi
+i drobniejsze skupiska. (4,5) z c = 7 jest najbardziej pokawałkowane (największe skupisko 25%), co pasuje.
+
 ## Zastrzeżenia
 
 * Skupiska liczymy na klasach izomorfizmu, nie na kolorowaniach z etykietami. To obraz zgrubny: dwa kolorowania
