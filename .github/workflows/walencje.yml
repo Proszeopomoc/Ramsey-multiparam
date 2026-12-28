@@ -1,0 +1,16 @@
+# Claude, 28.12.2026: wartościowości (stopnie w oknie) i podział zamrożenia na nasycenie / frustrację.
+name: walencje
+on:
+  push:
+    branches: [claude/krzywa-przezycia]
+    paths: ['.github/workflows/walencje.yml', 'research/claude/walencje/*.c', 'research/claude/walencje/*.py', 'research/claude/walencje/*.sh']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  walencje:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash research/claude/walencje/run.sh
