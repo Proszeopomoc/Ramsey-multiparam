@@ -26,3 +26,10 @@ Zmierzone (pełny przegląd, wynik dokładny):
 - (4,6): Δ ≥ 2 (znany graf Exoo na 35 wierzchołkach, cykliczne kończą się na 33).
   **Reguła „Δ ≤ 1” nie jest więc ogólna** i nie wolno z niej wnioskować R(5,5) = 43.
 - Δ nie pokrywa się z fazą: (4,5) jest szkłem, a ma Δ = 0, bo w jego brzegu jest jeden graf cykliczny.
+
+## Test „kryształ + jeden defekt” (wynik negatywny), przebieg Actions 52393377387, `defekt.py`
+
+Hipoteza: brzeg szkła na R−1 to kryształ na R−2 z dołożonym jednym wierzchołkiem. Sprawdzone dla każdego grafu brzegowego
+i każdego wierzchołka v, czy G−v jest przechodni wierzchołkowo. Wynik: **0 trafień we wszystkich rodzinach**, także
+w (3,8) (477142 grafy), (4,5) (352366) i (5,5,42) (328 klas). Poprawka Δ = 1 nie bierze się z prostego dołożenia
+wierzchołka do kryształu; szkło na R−1 ma inną budowę.
