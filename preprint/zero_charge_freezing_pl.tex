@@ -143,6 +143,16 @@ izolowany (obliczenie, rozdział~\ref{sec:measure}). (iii) Z argumentu parzysto�
 gdy $\R(s-1,t)$ i $\R(s,t-1)$ są obie parzyste; zerowy ładunek wymaga, by co najmniej jedna była nieparzysta.
 \end{remark}
 
+\begin{corollary}[odległość co najmniej cztery]\label{cor:dist}
+Jeśli $c(s,t)=0$, dwa różne $(s,t)$-dobre kolorowania tego samego $K_{\R(s,t)-1}$ różnią się na co najmniej $4$ krawędziach.
+\end{corollary}
+\begin{proof}
+Oba kolorowania mają w każdym wierzchołku czerwony stopień $a-1$ (Twierdzenie~\ref{thm:main}). W zbiorze $D$ krawędzi,
+na których się różnią, każdy wierzchołek ma więc tyle samo krawędzi ,,czerwona $\to$ niebieska'' co
+,,niebieska $\to$ czerwona'', zatem $D$ rozkłada się na zamknięte ścieżki naprzemienne. Taka ścieżka ma parzystą
+długość, a długość $2$ powtarzałaby krawędź. Stąd $|D|\ge 4$. (Jeszcze nie sformalizowane.)
+\end{proof}
+
 \begin{corollary}[zawężona przestrzeń poszukiwań dla $c\ge 1$]\label{cor:search}
 Niech $a=\R(s-1,t)$ i $b=\R(s,t-1)$. Wtedy $c(s,t)=0$ wtedy i tylko wtedy, gdy istnieje $(s,t)$-dobre kolorowanie
 $K_{a+b-1}$, a każde takie kolorowanie jest czerwono $(a-1)$-regularne i izolowane. Aby dowieść $c(s,t)\ge 1$,
@@ -151,7 +161,7 @@ wystarczy więc wykluczyć czerwono-regularne, całkowicie zamrożone kolorowani
 
 \paragraph{Znaczenie dynamiczne.} W każdej dynamice zmieniającej jedną krawędź naraz (Glauber w zerowej temperaturze,
 Metropolis, WalkSAT) ograniczonej do dobrych kolorowań kolorowanie brzegowe o zerowym ładunku nie może się w ogóle
-poruszyć. Szukanie lokalne musi zmieniać co najmniej dwie krawędzie naraz, co zgadza się z praktyczną trudnością
+poruszyć. Szukanie lokalne musi zmieniać co najmniej cztery krawędzie naraz, wzdłuż cyklu naprzemiennego zachowującego stopnie (Wniosek~\ref{cor:dist}), co zgadza się z praktyczną trudnością
 znajdowania ekstremalnych kolorowań Ramseya i z trudnością rozwiązań izolowanych w losowych CSP \cite{zm-isolated}.
 
 \section{Tożsamość ładunków}
@@ -308,7 +318,7 @@ jest całkowicie zamrożone, a ładunek jest dokładnym, całkowitym parametrem 
 z losowych CSP \cite{zm-locked,kz-freezing}, teraz na strukturalnych, dokładnie wyliczonych przypadkach.
 
 \paragraph{Gdzie stosować.} (1) Sprawdzanie katalogów grafów ekstremalnych. (2) Projektowanie przeszukiwania: przy
-zerowym ładunku ruchy zmieniające jedną krawędź są bezużyteczne; trzeba zmieniać co najmniej dwie. (3) Weryfikacja
+zerowym ładunku ruchy zmieniające jedną krawędź są bezużyteczne; trzeba zmieniać co najmniej cztery krawędzie wzdłuż cyklu naprzemiennego. (3) Weryfikacja
 formalna: szablony w Lean (\lean{Rval}, \lean{rval\_le}, \lean{rval\_gt}) zamieniają każdy przyszły wynik obliczeniowy
 o liczbie Ramseya w sprawdzone stwierdzenie o jej ładunku. (4) Każdy CSP z więzem liczącym typu stopnia: gdy wielkość
 lokalna jest wymuszona dokładnie, a każdy pojedynczy ruch ją zmienia, wszystkie rozwiązania są izolowane.

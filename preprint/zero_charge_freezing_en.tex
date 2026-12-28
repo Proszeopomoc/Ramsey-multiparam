@@ -140,6 +140,16 @@ unknown ones. (ii) The converse fails: $c(3,9)=1$, yet the unique $(3,9)$-good g
 $\R(s-1,t)$ and $\R(s,t-1)$ are both even; zero charge requires at least one of them to be odd.
 \end{remark}
 
+\begin{corollary}[distance at least four]\label{cor:dist}
+If $c(s,t)=0$, any two distinct $(s,t)$-good colourings of the same $K_{\R(s,t)-1}$ differ on at least $4$ edges.
+\end{corollary}
+\begin{proof}
+Both colourings have red degree $a-1$ at every vertex (Theorem~\ref{thm:main}). Hence in the set $D$ of edges where
+they differ, every vertex meets as many red-to-blue as blue-to-red edges, so $D$ splits into closed trails alternating
+between the two kinds. An alternating closed trail has even length, and length $2$ would repeat an edge. So $|D|\ge 4$.
+(Not yet formalized.)
+\end{proof}
+
 \begin{corollary}[restricted search space for $c\ge 1$]\label{cor:search}
 Let $a=\R(s-1,t)$ and $b=\R(s,t-1)$. Then $c(s,t)=0$ if and only if there exists an $(s,t)$-good colouring of
 $K_{a+b-1}$, and every such colouring is $(a-1)$-regular in red and isolated. Hence, to prove $c(s,t)\ge 1$ it
@@ -148,7 +158,7 @@ suffices to exclude red-regular, completely frozen colourings of $K_{a+b-1}$.
 
 \paragraph{Dynamical meaning.} Under any single-edge (zero-temperature Glauber, Metropolis or WalkSAT-type) dynamics
 restricted to good colourings, a zero-charge boundary colouring cannot move at all. Local search must use moves of
-at least two edges, which matches the empirical difficulty of finding extremal Ramsey colourings and the hardness of
+at least four edges (Corollary~\ref{cor:dist}), alternating cycles that preserve all degrees,, which matches the empirical difficulty of finding extremal Ramsey colourings and the hardness of
 isolated solutions in random CSPs \cite{zm-isolated}.
 
 \section{The charge identity}
@@ -306,7 +316,7 @@ sequence of clustering and freezing transitions of random CSPs \cite{zm-locked,k
 exactly enumerated instances.
 
 \paragraph{Where it applies.} (1) Validating catalogues of extremal graphs. (2) Designing search: at zero charge,
-single-flip moves are useless; moves must change at least two edges. (3) Formal verification: the Lean templates
+single-flip moves are useless; moves must change at least four edges along an alternating cycle. (3) Formal verification: the Lean templates
 (\lean{Rval}, \lean{rval\_le}, \lean{rval\_gt}) turn any future computational result on a Ramsey number into a checked
 statement about its charge. (4) Any CSP with a degree-type counting constraint: whenever a local quantity is forced
 exactly and every single move changes it, all solutions are isolated.
