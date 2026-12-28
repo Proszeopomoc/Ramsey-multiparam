@@ -30,6 +30,7 @@ H1–H3 (widmo grafów nieznanych), H4 (włókna a pełność katalogu, nierozst
 Wzór ρ = 4(1−r)² (tempo wzrostu z średniego ładunku względnego) jest heurystyczny. Twierdzeniem są tylko granice: ρ ≤ 3,45 wymusza średni r ≥ 0,071, a ρ ≥ √2 wymusza r ≤ 0,405, przy założeniu regularnego uśredniania.
 
 ## D. Plan Lean (realny)
+Stan na 28.12.2026: punkt 2 (wymuszona regularność i „ładunek 0 ⇒ idealne sklejenie”, kierunek konieczny) jest już udowodniony w Lean: `perfect_gluing` w `lean/RamseyCore/Sklejanie.lean` na gałęzi `claude/lean-pieciokaty`. Pełna mapa jest w `lean/BLUEPRINT_SKLEJANIE.md`.
 1. A2 (tożsamość ładunków): czysta algebra na funkcjach ℕ×ℕ → ℤ, indukcja. Łatwe.
 2. Pierwszy krok A4: jeśli kolorowanie K_n, n = a + b − 1, nie ma czerwonej K_s ani niebieskiej K_t, a Ramsey(s−1,t,a) i Ramsey(s,t−1,b), to **każdy** wierzchołek ma dokładnie a−1 czerwonych sąsiadów (regularność wymuszona). Na bazie `Parity.lean` i `Recursion.lean`. Średnie.
 3. Wniosek: A5 jest już w Lean. A2 i A4 dałyby w Lean pełny opis „kiedy ładunek jest zerem”, czyli matematyczną część obrazu fizycznego.
