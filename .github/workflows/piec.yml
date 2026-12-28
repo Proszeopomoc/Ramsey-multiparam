@@ -1,0 +1,39 @@
+# Claude, 28.12.2026: pięciokąty w grafach (5,5,42) - kalibracja i pilot SAT (czy szkielet 4 pięciokątów rozszerza się do 42 / 43).
+name: piec
+on:
+  push:
+    branches: [claude/krzywa-przezycia]
+    paths: ['.github/workflows/piec.yml', 'research/claude/piec_kalibracja/*.c', 'research/claude/piec_kalibracja/*.sh']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  kalibracja:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash research/claude/piec_kalibracja/run.sh
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        szkielet: [1, 2, 3, 4]
+        n: [42, 43]
+    steps:
+      - uses: actions/checkout@v4
+      - name: CaDiCaL
+        run: |
+          git clone --depth 1 --branch rel-2.1.3 https://github.com/arminbiere/cadical /tmp/cadical
+          (cd /tmp/cadical && ./configure && make -j4)
+      - name: Szkielet ${{ matrix.szkielet }}, n = ${{ matrix.n }}
+        run: |
+          gcc -O2 -o /tmp/szk research/claude/piec_kalibracja/szkielet.c
+          sed -n '${{ matrix.szkielet }}p' research/claude/piec_kalibracja/szkielety.g6 | /tmp/szk ${{ matrix.n }} > s.cnf
+          head -1 s.cnf
+          set +e
+          timeout 20000 /tmp/cadical/build/cadical -q s.cnf > wynik.txt
+          echo "kod wyjscia: $?"
+          grep '^s ' wynik.txt || echo "s PRZERWANE (limit czasu)"
+          echo "czas: $SECONDS s"
