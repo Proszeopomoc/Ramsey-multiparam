@@ -420,6 +420,44 @@ The criterion locates the boundary to within $\pm1$--$2$ vertices only and does 
 For $(5,5)$ the charge is only known to lie in $[0,7]$ (vertical bar; $7$ iff $\R(5,5)=43$).}\label{fig:osie}
 \end{figure}
 
+
+\section{The crystal line and spectroscopy of the boundary}
+
+\paragraph{Crystal line.} Let $\R_{cyc}(s,t)$ be one more than the largest $n$ with a circulant good colouring of $K_n$, and
+$\Delta=\R-\R_{cyc}$. Exhaustive search (GitHub Actions runs 52391942396, 52405344783) gives $\Delta=0$ for the whole row $(2,t)$
+and for $(3,3),(3,4),(3,5),(3,9),(4,4),(4,5)$, and $\Delta=1$ for $(3,6),(3,7),(3,8)$; for unknown values $\Delta(3,10)\in[1,2]$,
+$\Delta(3,11)\in[1,4]$, $\Delta(4,6)\in[2,6]$, $\Delta(4,7)\in[2,11]$, $\Delta(3,12)\in[4,10]$ and $\Delta(5,5)=\R(5,5)-42\in[1,4]$.
+So $\Delta\le1$ for every exactly known value, but $(4,6)$ shows that this is not a law. Allowing every group: no good Cayley graph
+exists for $(5,5)$ on $42$--$45$ vertices ($13$ groups), for $(4,6)$ on $34$--$37$ ($18$) or for $(3,10)$ on $39$--$41$ ($17$)
+(run 52405918911; group tables from GAP SmallGroups, axioms checked). The complete catalogues of $(3,6),(3,7),(3,8)$ contain no
+vertex-transitive graph at $\R-1$. A ``crystal plus one defect'' hypothesis also fails: no boundary graph $G$ of any family has a
+vertex $v$ with $G-v$ vertex-transitive (run 52393377387). The correction $\Delta$ does not come from choosing the wrong group or
+from a point defect.
+
+\paragraph{Spectroscopy.} Against random graphs with the same degree sequence (run 52408446252), crystals have sharp, degenerate
+spectra and glasses continuous ones. The ratio of consecutive level spacings $\langle r\rangle$ (Poisson $0.386$, GOE $0.531$)
+is $0.44$--$0.49$ for every boundary glass, against $0.53$ for the controls: boundary graphs are less chaotic than random
+graphs with their degrees. The deficit appears $2$--$3$ vertices before the boundary and grows smoothly
+(Figure~\ref{fig:poziomy}; run 52410260283). At the boundary it ranges from $-0.04$ to $-0.11$ ($(5,5)$: $-0.067$),
+too widely to read off a distance.
+
+\paragraph{No hidden gauge symmetry.} By analogy with superconductors (order without visible symmetry, revealed through gauge
+symmetry), we used Seidel switching as the gauge transformation. In every glass the two-graph has exactly the automorphism group
+of the graph, the Seidel spectrum is continuous, and only the crystal $P_{17}$ is switching-equivalent to its own complement
+(run 52410070905). The order of the $(5,5)$ boundary is therefore not a symmetry, visible or hidden; together with the excess of
+pentagons, the reduced level repulsion and the Ihara result it is a short-range order of constraints.
+
+\begin{figure}[ht]\centering
+\includegraphics[width=.62\textwidth]{rys_wszystkie_en.pdf}
+\caption{All pairs with a computed crystal line on the axes $(\R_{cyc},\Delta)$; bars are the intervals allowed by known bounds.}
+\label{fig:wszystkie}
+\end{figure}
+\begin{figure}[ht]\centering
+\includegraphics[width=.9\textwidth]{rys_poziomy_en.pdf}
+\caption{Deficit of level repulsion $\langle r\rangle_{\mathrm{graph}}-\langle r\rangle_{\mathrm{control}}$ approaching the boundary
+(left) and at the boundary (right).}\label{fig:poziomy}
+\end{figure}
+
 \section{Formalization}
 
 All statements marked below are proved in Lean~4 (core, no Mathlib) in the module \lean{RamseyCore}, and checked on

@@ -421,6 +421,46 @@ brzeg tylko z dokładnością $\pm1$--$2$ wierzchołków i nie odróżnia $43$ o
 osią. Dla $(5,5)$ wiadomo tylko, że $c\in[0,7]$ (pionowy pręt; $7$ wtedy i tylko wtedy, gdy $\R(5,5)=43$).}\label{fig:osie}
 \end{figure}
 
+
+\section{Linia kryształu i spektroskopia brzegu}
+
+\paragraph{Linia kryształu.} Niech $\R_{cyc}(s,t)$ będzie o jeden większe od największego $n$, dla którego istnieje cykliczne
+dobre kolorowanie $K_n$, i $\Delta=\R-\R_{cyc}$. Pełny przegląd (przebiegi GitHub Actions 52391942396, 52405344783) daje
+$\Delta=0$ dla całego wiersza $(2,t)$ oraz $(3,3),(3,4),(3,5),(3,9),(4,4),(4,5)$, a $\Delta=1$ dla $(3,6),(3,7),(3,8)$;
+dla wartości nieznanych $\Delta(3,10)\in[1,2]$, $\Delta(3,11)\in[1,4]$, $\Delta(4,6)\in[2,6]$, $\Delta(4,7)\in[2,11]$,
+$\Delta(3,12)\in[4,10]$ i $\Delta(5,5)=\R(5,5)-42\in[1,4]$. Zatem $\Delta\le1$ dla każdej dokładnie znanej wartości, ale
+$(4,6)$ pokazuje, że to nie jest prawo. Dla dowolnych grup: nie istnieje dobry graf Cayleya dla $(5,5)$ na $42$--$45$
+wierzchołkach ($13$ grup), dla $(4,6)$ na $34$--$37$ ($18$) ani dla $(3,10)$ na $39$--$41$ ($17$) (przebieg 52405918911;
+tablice grup z biblioteki SmallGroups GAP-a, aksjomaty sprawdzone). Pełne katalogi $(3,6),(3,7),(3,8)$ nie zawierają na
+$\R-1$ żadnego grafu przechodniego wierzchołkowo. Hipoteza ,,kryształ plus jeden defekt'' też upada: w żadnej rodzinie żaden
+graf brzegowy $G$ nie ma wierzchołka $v$, dla którego $G-v$ byłby przechodni wierzchołkowo (przebieg 52393377387). Poprawka
+$\Delta$ nie bierze się ani z wyboru złej grupy, ani z defektu punktowego.
+
+\paragraph{Spektroskopia.} Wobec losowych grafów o tym samym ciągu stopni (przebieg 52408446252) kryształy mają ostre,
+zdegenerowane widma, a szkła ciągłe. Stosunek sąsiednich odstępów poziomów $\langle r\rangle$ (Poisson $0{,}386$, GOE
+$0{,}531$) wynosi $0{,}44$--$0{,}49$ dla każdego szkła brzegowego wobec $0{,}53$ w kontroli: grafy brzegowe są mniej
+chaotyczne niż losowe grafy o ich stopniach. Niedobór pojawia się $2$--$3$ wierzchołki przed brzegiem i rośnie płynnie
+(rysunek~\ref{fig:poziomy}; przebieg 52410260283). Na brzegu wynosi od $-0{,}04$ do $-0{,}11$ (dla $(5,5)$: $-0{,}067$),
+zbyt różnie, by odczytać z niego odległość.
+
+\paragraph{Brak ukrytej symetrii cechowania.} Przez analogię z nadprzewodnikami (porządek bez widocznej symetrii,
+odsłaniany przez symetrię cechowania) użyliśmy przełączania Seidla jako transformacji cechowania. W każdym szkle dwugraf ma
+dokładnie tę samą grupę automorfizmów co graf, widmo Seidla jest ciągłe, a jedynie kryształ $P_{17}$ jest przełączeniowo
+równoważny swojemu dopełnieniu (przebieg 52410070905). Porządek brzegu $(5,5)$ nie jest więc symetrią, ani widoczną, ani
+ukrytą; razem z nadmiarem pięciokątów, słabszym odpychaniem poziomów i wynikiem dla dzety Ihary jest to porządek krótkozasięgowy
+więzów.
+
+\begin{figure}[ht]\centering
+\includegraphics[width=.62\textwidth]{rys_wszystkie_pl.pdf}
+\caption{Wszystkie pary z policzoną linią kryształu na osiach $(\R_{cyc},\Delta)$; pręty to przedziały dopuszczone przez znane
+granice.}\label{fig:wszystkie}
+\end{figure}
+\begin{figure}[ht]\centering
+\includegraphics[width=.9\textwidth]{rys_poziomy_pl.pdf}
+\caption{Niedobór odpychania poziomów $\langle r\rangle_{\mathrm{graf}}-\langle r\rangle_{\mathrm{kontrola}}$ przy zbliżaniu się
+do brzegu (z lewej) i na brzegu (z prawej).}\label{fig:poziomy}
+\end{figure}
+
 \section{Formalizacja}
 
 Wszystkie wymienione niżej stwierdzenia są udowodnione w Lean~4 (rdzeń, bez Mathlib) w module \lean{RamseyCore}
