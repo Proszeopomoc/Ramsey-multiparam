@@ -1,0 +1,30 @@
+# Claude, 28.12.2026: etap Mathlib (lean-mathlib/): Ramsey jako ValuedCSP, zamrożenie, funkcja podziału.
+name: lean-mathlib
+on:
+  push:
+    branches: [claude/lean-pieciokaty]
+    paths: ['lean-mathlib/**', '.github/workflows/lean-mathlib.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+      - name: Mathlib (pamięć podręczna)
+        working-directory: lean-mathlib
+        run: lake exe cache get
+      - name: lake build
+        working-directory: lean-mathlib
+        run: lake build 2>&1 | grep -v "^✔" | tail -80
+      - name: aksjomaty
+        working-directory: lean-mathlib
+        run: |
+          lake env lean Sprawdz.lean | tee aksjomaty.txt
+          if grep -q sorryAx aksjomaty.txt; then echo "BŁĄD: sorry"; exit 1; fi
