@@ -1,0 +1,18 @@
+# Claude, 28.12.2026: liczby klikowe grafów Paleya do p = 1000 i dolne granice R(k,k).
+name: paley
+on:
+  push:
+    branches: [claude/krzywa-przezycia]
+    paths: ['.github/workflows/paley.yml', 'research/claude/paley/*.c']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  paley:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          gcc -O3 -march=native -o /tmp/paley research/claude/paley/paley.c
+          /tmp/paley 1000 | tee /tmp/w.txt | tail -5
+          cmp /tmp/w.txt research/claude/paley/omega_do1000.txt && echo "zgodne z zapisanym wynikiem"
