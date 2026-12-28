@@ -359,6 +359,42 @@ sugerował, że granica może wynosić $2$, co przeczyłoby H-W3. Nie znaleźli�
 krytyczną; pokrewne są hipoteza Sós, że kolorowania ekstremalne są quasilosowe \cite{cfw}, oraz liczenie liczb Ramseya
 w duchu Czebyszewa \cite{distr}. Nasze dane dla małych $n$ są daleko od asymptotyki i niczego tu nie rozstrzygają.
 
+
+\section{Konstrukcje arytmetyczne: dlaczego $(5,5)$ jest wyjątkiem}
+
+Graf Paleya $P_p$ ($p\equiv1\bmod4$ pierwsze) łączy $x,y\in\mathbb Z_p$, gdy $x-y$ jest niezerowym kwadratem. Jego kliki
+kontrolują sumy charakterów, które twierdzenie Weila (hipoteza Riemanna dla krzywych nad ciałami skończonymi) ogranicza przez
+około $\sqrt p$; jeśli $\omega(P_p)<k$, to $\R(k,k)>p$. Policzyliśmy dokładnie $\omega(P_p)$ dla wszystkich takich $p\le1000$
+(pięć wartości sprawdzonych niezależnie).
+
+\begin{center}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccccccc}
+\toprule
+$k$ & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10\\
+\midrule
+Paley, $p\le1000$: $\R(k,k)>$ & 5 & 17 & 37 & 101 & 109 & 281 & 373 & 797\\
+najlepsza znana dolna granica $\R(k,k)\ge$ & 6 & 18 & 43 & 102 & 205 & 282 & 565 & 798\\
+źródło najlepszej granicy & $P_5$ & $P_{17}$ & Exoo & $P_{101}$ & $2\times P_{101}$ & $P_{281}$ & $2\times P_{281}$ & $P_{797}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent Dla $k=3,4,6,8,10$ najlepszą znaną granicę daje sam graf Paleya \cite{gg,burling}; dla $k=7,9$ podwojenie grafu
+Paleya Shearera--Mathona, graf na $2p+2$ wierzchołkach w $\R(\alpha_p+2,\alpha_p+2)$ \cite{shearer,mathon}. \emph{Wśród
+$k\le10$ jedynie dla $(5,5)$ najlepsza dolna granica nie pochodzi z grafów Paleya}: Paley daje $38$, podwojenie $P_{17}$
+daje $37$, a kolorowanie $K_{42}$ Exoo nie ma symetrii. W naszym języku grafy Paleya to kryształy (wierzchołkowo i krawędziowo
+przechodnie; $P_5$, $P_{17}$, $P_{101}$ to rozwiązania izolowane), a grafy $(5,5,42)$ ($|\mathrm{Aut}|\le2$) zamarzają przez
+frustrację jak szkło. Arytmetyka (dzeta przez Weila) liczy więc wierzchołki tam, gdzie brzeg jest kryształem, a dla $(5,5)$
+daje tylko $38$.
+
+\paragraph{Dzeta Ihary.} Graf spełnia hipotezę Riemanna dla swojej dzety Ihary (jest ramanujanowski w sensie nieregularnym),
+gdy każda nietrywialna wartość własna jego macierzy bez cofania ma $|\lambda|\le\sqrt\rho$ \cite{ihara,ks}. Spełniają ją grafy
+Paleya i jedyne grafy brzegowe $(3,5)$, $(3,9)$, $(4,4)$; nieregularne rodziny brzegowe nie ($\max|\lambda|/\sqrt\rho\approx
+1{,}01$--$1{,}02$). Wobec losowych grafów o \emph{tych samych stopniach} grafy brzegowe są dalej od hipotezy Riemanna (dla
+$(5,5,42)$ w $97$ na $100$ par): przy małych $n$ kolorowania ekstremalne mają strukturę, a nie pseudolosowość, zgodnie
+z ich $60\%$ nadmiarem pięciokątów.
+
 \section{Formalizacja}
 
 Wszystkie wymienione niżej stwierdzenia są udowodnione w Lean~4 (rdzeń, bez Mathlib) w module \lean{RamseyCore}
@@ -458,6 +494,11 @@ Repozytorium \repo: źródła i sprawdzanie Lean na gałęzi \texttt{claude/lean
 \bibitem{erdos77} Problem Erdősa nr 77, \url{https://www.erdosproblems.com/77}.
 \bibitem{cfw} D.~Conlon, J.~Fox, Y.~Wigderson, Ramsey numbers of books and quasirandomness, arXiv:2001.00407.
 \bibitem{distr} The distribution of Ramsey numbers, arXiv:1303.3793.
+\bibitem{burling} J.~P.~Burling, S.~W.~Reyner, Some lower bounds of the Ramsey numbers $n(k,k)$, \emph{J. Combin. Theory Ser. B} 13 (1972) 168--169.
+\bibitem{shearer} J.~B.~Shearer, Lower bounds for small diagonal Ramsey numbers, \emph{J. Combin. Theory Ser. A} 42 (1986) 302--304.
+\bibitem{mathon} R.~Mathon, Lower bounds for Ramsey numbers and association schemes, \emph{J. Combin. Theory Ser. B} 42 (1987) 122--127.
+\bibitem{ihara} Y.~Ihara, On discrete subgroups of the two by two projective linear group over $p$-adic fields, \emph{J. Math. Soc. Japan} 18 (1966) 219--235.
+\bibitem{ks} M.~Kotani, T.~Sunada, Zeta functions of finite graphs, \emph{J. Math. Sci. Univ. Tokyo} 7 (2000) 7--25.
 \bibitem{dvorak} M.~Dvořák i in., General-valued CSP w Lean 4 / Mathlib (\lean{Mathlib.Combinatorics.Optimization.ValuedCSP}).
 \end{thebibliography}
 \end{document}

@@ -358,6 +358,42 @@ suggested the limit might be $2$, which would contradict H-W3. We found no work 
 critical line; related are Sós's conjecture that extremal colourings are quasirandom \cite{cfw} and a Chebyshev-type
 count of Ramsey numbers \cite{distr}. Our small-$n$ data are far from the asymptotic regime and decide nothing here.
 
+
+\section{Arithmetic constructions: why $(5,5)$ is the exception}
+
+The Paley graph $P_p$ ($p\equiv1\bmod4$ prime) joins $x,y\in\mathbb Z_p$ when $x-y$ is a non-zero square. Its cliques are
+controlled by character sums, which Weil's theorem (the Riemann hypothesis for curves over finite fields) bounds by about
+$\sqrt p$; if $\omega(P_p)<k$ then $\R(k,k)>p$. We computed $\omega(P_p)$ exactly for all such $p\le1000$ (cross-checked
+independently for five values).
+
+\begin{center}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccccccc}
+\toprule
+$k$ & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10\\
+\midrule
+Paley, $p\le1000$: $\R(k,k)>$ & 5 & 17 & 37 & 101 & 109 & 281 & 373 & 797\\
+best known lower bound $\R(k,k)\ge$ & 6 & 18 & 43 & 102 & 205 & 282 & 565 & 798\\
+source of the best bound & $P_5$ & $P_{17}$ & Exoo & $P_{101}$ & $2\times P_{101}$ & $P_{281}$ & $2\times P_{281}$ & $P_{797}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent For $k=3,4,6,8,10$ the Paley graph itself gives the best known bound \cite{gg,burling}; for $k=7,9$ it is the
+Shearer--Mathon doubling of a Paley graph, a graph on $2p+2$ vertices in $\R(\alpha_p+2,\alpha_p+2)$ \cite{shearer,mathon}.
+\emph{Among $k\le10$, $(5,5)$ is the only case where the best lower bound does not come from Paley graphs}: Paley gives $38$,
+doubling $P_{17}$ gives $37$, while Exoo's colouring of $K_{42}$ has no symmetry. In our language the Paley graphs are
+crystals (vertex- and edge-transitive; $P_5$, $P_{17}$, $P_{101}$ are isolated solutions), whereas the $(5,5,42)$ graphs
+($|\mathrm{Aut}|\le2$) freeze by frustration like a glass. Arithmetic (zeta, via Weil) thus counts vertices where the boundary
+is a crystal, and for $(5,5)$ it gives only $38$.
+
+\paragraph{Ihara zeta.} A graph satisfies the Riemann hypothesis for its Ihara zeta function (is Ramanujan in the irregular
+sense) when every non-trivial eigenvalue of its non-backtracking matrix has $|\lambda|\le\sqrt\rho$ \cite{ihara,ks}. Paley graphs
+and the unique boundary graphs of $(3,5)$, $(3,9)$, $(4,4)$ satisfy it; the irregular boundary families do not
+($\max|\lambda|/\sqrt\rho\approx1.01$--$1.02$). Against random graphs with the \emph{same degree sequence} the boundary graphs are
+further from the Riemann hypothesis (for $(5,5,42)$ in $97$ of $100$ pairs): at small $n$ extremal colourings are structured, not
+pseudorandom, in line with their $60\%$ excess of pentagons.
+
 \section{Formalization}
 
 All statements marked below are proved in Lean~4 (core, no Mathlib) in the module \lean{RamseyCore}, and checked on
@@ -456,6 +492,11 @@ Repository \repo: Lean sources and checks on branch \texttt{claude/lean-piecioka
 \bibitem{erdos77} Erdős Problem \#77, \url{https://www.erdosproblems.com/77}.
 \bibitem{cfw} D.~Conlon, J.~Fox, Y.~Wigderson, Ramsey numbers of books and quasirandomness, arXiv:2001.00407.
 \bibitem{distr} The distribution of Ramsey numbers, arXiv:1303.3793.
+\bibitem{burling} J.~P.~Burling, S.~W.~Reyner, Some lower bounds of the Ramsey numbers $n(k,k)$, \emph{J. Combin. Theory Ser. B} 13 (1972) 168--169.
+\bibitem{shearer} J.~B.~Shearer, Lower bounds for small diagonal Ramsey numbers, \emph{J. Combin. Theory Ser. A} 42 (1986) 302--304.
+\bibitem{mathon} R.~Mathon, Lower bounds for Ramsey numbers and association schemes, \emph{J. Combin. Theory Ser. B} 42 (1987) 122--127.
+\bibitem{ihara} Y.~Ihara, On discrete subgroups of the two by two projective linear group over $p$-adic fields, \emph{J. Math. Soc. Japan} 18 (1966) 219--235.
+\bibitem{ks} M.~Kotani, T.~Sunada, Zeta functions of finite graphs, \emph{J. Math. Sci. Univ. Tokyo} 7 (2000) 7--25.
 \bibitem{dvorak} M.~Dvořák et al., General-valued CSP in Lean 4 / Mathlib (\lean{Mathlib.Combinatorics.Optimization.ValuedCSP}).
 \end{thebibliography}
 \end{document}
