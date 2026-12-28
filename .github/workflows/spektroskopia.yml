@@ -1,0 +1,20 @@
+# Claude, 29.12.2026: spektroskopia brzegów (widmo, statystyka poziomów, lokalizacja, drgania) z kontrolą losową.
+name: spektroskopia
+on:
+  push:
+    branches: [claude/krzywa-przezycia]
+    paths: ['.github/workflows/spektroskopia.yml', 'research/claude/spektroskopia/*.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  spektr:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy networkx
+      - run: python research/claude/spektroskopia/spektr.py data
