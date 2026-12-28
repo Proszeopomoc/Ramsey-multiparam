@@ -306,6 +306,18 @@ a wzdłuż wiersza $\R(3,t)$ ilorazy \emph{nie} są monotoniczne, więc ostrożn
 średnio malejąca, lokalnie falująca). Wiadomo: $\R(n,n)/\binom{2n-2}{n-1}\to0$ \cite{conlon,cgms}, natomiast
 $\log_2 q_n$ nie może średnio dążyć do $0$, bo $2^{n/2}<\R(n,n)<(4-\varepsilon)^n$ \cite{erdos47,cgms}.
 
+
+\paragraph{Trzecie pytanie: ,,linia krytyczna''.} Problem Erdősa pyta o $C=\lim\R(k,k)^{1/k}$; wiadomo tylko, że
+$C\in[\sqrt2;\,3{,}7992\ldots]$ \cite{erdos47,cgms,gnnw,erdos77}, czyli w naszym zapisie średnia $\log_2 q_n$ leży między
+$\tfrac12$ a około $1{,}93$. Wartość $\tfrac12$ to skala losowa: klika $K_k$ ma około $k^2/2$ krawędzi, każda w danym
+kolorze z prawdopodobieństwem $\tfrac12$. \emph{Hipoteza H-W3: $C=\sqrt2$}, czyli średni przyrost dąży do $\tfrac12$,
+a ekstremalne kolorowania na przekątnej są asymptotycznie nie lepsze od losowych. Tylko jako analogia: przekątna $s=t$
+jest prostą stałą symetrii kolorów $\R(s,t)=\R(t,s)$, tak jak $\operatorname{Re}s=\tfrac12$ jest prostą stałą odwzorowania
+$s\mapsto1-s$ dla funkcji dzeta, i w obu przypadkach $\tfrac12$ to skala ,,tak losowa, jak to możliwe''. Sam Erdős
+sugerował, że granica może wynosić $2$, co przeczyłoby H-W3. Nie znaleźliśmy prac łączących przekątną Ramseya z linią
+krytyczną; pokrewne są hipoteza Sós, że kolorowania ekstremalne są quasilosowe \cite{cfw}, oraz liczenie liczb Ramseya
+w duchu Czebyszewa \cite{distr}. Nasze dane dla małych $n$ są daleko od asymptotyki i niczego tu nie rozstrzygają.
+
 \section{Formalizacja}
 
 Wszystkie wymienione niżej stwierdzenia są udowodnione w Lean~4 (rdzeń, bez Mathlib) w module \lean{RamseyCore}
@@ -401,6 +413,10 @@ Repozytorium \repo: źródła i sprawdzanie Lean na gałęzi \texttt{claude/lean
 \bibitem{erdos47} P.~Erdős, Some remarks on the theory of graphs, \emph{Bull. Amer. Math. Soc.} 53 (1947) 292--294.
 \bibitem{conlon} D.~Conlon, A new upper bound for diagonal Ramsey numbers, \emph{Ann. of Math.} 170 (2009) 941--960.
 \bibitem{cgms} M.~Campos, S.~Griffiths, R.~Morris, J.~Sahasrabudhe, An exponential improvement for diagonal Ramsey, arXiv:2303.09521 (2023).
+\bibitem{gnnw} V.~Gupta, N.~Ndiaye, S.~Norin, L.~Wei, Optimizing the CGMS upper bound on Ramsey numbers, arXiv:2407.19026 (2024).
+\bibitem{erdos77} Problem Erdősa nr 77, \url{https://www.erdosproblems.com/77}.
+\bibitem{cfw} D.~Conlon, J.~Fox, Y.~Wigderson, Ramsey numbers of books and quasirandomness, arXiv:2001.00407.
+\bibitem{distr} The distribution of Ramsey numbers, arXiv:1303.3793.
 \bibitem{dvorak} M.~Dvořák i in., General-valued CSP w Lean 4 / Mathlib (\lean{Mathlib.Combinatorics.Optimization.ValuedCSP}).
 \end{thebibliography}
 \end{document}

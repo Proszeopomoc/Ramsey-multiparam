@@ -305,6 +305,18 @@ $\R(3,t)$ the ratios are \emph{not} monotone, so the weaker \emph{H-W2} (a ``wav
 oscillating) is the cautious version. What is known: $\R(n,n)/\binom{2n-2}{n-1}\to0$ \cite{conlon,cgms}, while
 $\log_2 q_n$ cannot tend to $0$ on average, since $2^{n/2}<\R(n,n)<(4-\varepsilon)^n$ \cite{erdos47,cgms}.
 
+
+\paragraph{A third question: a ``critical line''.} Erdős's problem asks for $C=\lim\R(k,k)^{1/k}$, known only to lie in
+$[\sqrt2,\,3.7992\ldots]$ \cite{erdos47,cgms,gnnw,erdos77}; in our notation the average of $\log_2 q_n$ lies between
+$\tfrac12$ and about $1.93$. The value $\tfrac12$ is the random scale: a clique $K_k$ has about $k^2/2$ edges, each of
+a given colour with probability $\tfrac12$. \emph{Hypothesis H-W3: $C=\sqrt2$}, i.e.\ the average increment tends to
+$\tfrac12$ and extremal diagonal colourings are asymptotically no better than random ones. By analogy only: the diagonal
+$s=t$ is the fixed line of the colour symmetry $\R(s,t)=\R(t,s)$, as $\operatorname{Re}s=\tfrac12$ is the fixed line of
+$s\mapsto1-s$ for the zeta function, and in both cases $\tfrac12$ is the ``as random as possible'' scale. Erdős himself
+suggested the limit might be $2$, which would contradict H-W3. We found no work linking diagonal Ramsey numbers with the
+critical line; related are Sós's conjecture that extremal colourings are quasirandom \cite{cfw} and a Chebyshev-type
+count of Ramsey numbers \cite{distr}. Our small-$n$ data are far from the asymptotic regime and decide nothing here.
+
 \section{Formalization}
 
 All statements marked below are proved in Lean~4 (core, no Mathlib) in the module \lean{RamseyCore}, and checked on
@@ -399,6 +411,10 @@ Repository \repo: Lean sources and checks on branch \texttt{claude/lean-piecioka
 \bibitem{erdos47} P.~Erdős, Some remarks on the theory of graphs, \emph{Bull. Amer. Math. Soc.} 53 (1947) 292--294.
 \bibitem{conlon} D.~Conlon, A new upper bound for diagonal Ramsey numbers, \emph{Ann. of Math.} 170 (2009) 941--960.
 \bibitem{cgms} M.~Campos, S.~Griffiths, R.~Morris, J.~Sahasrabudhe, An exponential improvement for diagonal Ramsey, arXiv:2303.09521 (2023).
+\bibitem{gnnw} V.~Gupta, N.~Ndiaye, S.~Norin, L.~Wei, Optimizing the CGMS upper bound on Ramsey numbers, arXiv:2407.19026 (2024).
+\bibitem{erdos77} Erdős Problem \#77, \url{https://www.erdosproblems.com/77}.
+\bibitem{cfw} D.~Conlon, J.~Fox, Y.~Wigderson, Ramsey numbers of books and quasirandomness, arXiv:2001.00407.
+\bibitem{distr} The distribution of Ramsey numbers, arXiv:1303.3793.
 \bibitem{dvorak} M.~Dvořák et al., General-valued CSP in Lean 4 / Mathlib (\lean{Mathlib.Combinatorics.Optimization.ValuedCSP}).
 \end{thebibliography}
 \end{document}
