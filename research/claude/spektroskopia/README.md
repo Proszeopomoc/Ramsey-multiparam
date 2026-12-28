@@ -26,3 +26,33 @@ Zmierzone:
   i z nadmiarem pięciokątów.
 - (5,5,42): fale własne bardziej rozciągnięte niż w kontroli (IPR·n 2.17 vs 2.62); w innych szkłach różnica mała.
 - Sztywność λ2/d̄ wiersza (3,t) wyraźnie większa niż kontrola; dla (5,5) nieco mniejsza.
+
+## Ukryta symetria „jak w nadprzewodniku” (przełączanie Seidla), przebieg 52410070905, `ukryty.py`
+
+Symetria cechowania grafu = przełączanie Seidla (odwrócenie kolorów między zbiorem wierzchołków a resztą).
+Symetrie dwugrafu (klasy przełączeń) liczone jako |Aut(podwójnego nakrycia Seidla)|/2.
+
+| rodzina | log2 Aut G | log2 Aut dwugrafu | Seidel różne/n | G ≅ dopełnienie | dwugraf ≅ odbicie |
+|---|---|---|---|---|---|
+| (3,4) | 3.00 | 4.19 | 0.625 | 0% | 33% |
+| (3,5) | 5.70 | 5.70 | 0.308 | 0% | 0% |
+| (3,6) | 1.14 | 1.14 | 0.916 | 0% | 0% |
+| (3,7) | 0.34 | 0.34 | 0.974 | 0% | 0% |
+| (3,8) | 0.01 | 0.01 | 0.999 | 0% | 0% |
+| (3,9) | 7.71 | 7.71 | 0.229 | 0% | 0% |
+| (4,4) | 7.09 | 7.09 | 0.176 | 100% | 100% |
+| (4,5) | 0.04 | 0.04 | 0.999 | 0% | 0% |
+| (4,6)* | 0.46 | 0.46 | 1.000 | 0% | 0% |
+| (5,5)* | 0.35 | 0.35 | 1.000 | 0% | 0% |
+
+Wynik negatywny dla hipotezy cechowania: w żadnym szkle przełączanie nie odsłania dodatkowej symetrii (dwugraf ma dokładnie tę
+samą grupę), widmo Seidla jest ciągłe, a odbiciem samego siebie jest tylko kryształ P17 (4,4).
+Porządek (5,5) **nie jest ukrytą symetrią** ani w zwykłym, ani w „cechowanym” sensie.
+
+## Statystyka poziomów warstwa po warstwie, przebieg 52410260283, `warstwy.py`
+
+Niedobór chaosu ⟨r⟩_graf − ⟨r⟩_kontrola: (3,5) −0.004, −0.035, −0.048, −0.064, −0.114 (od 5 do 1 przed brzegiem);
+(3,6) −0.005, −0.001, −0.005, −0.031, −0.065, −0.111 (od 5 do brzegu); (4,4) −0.005 … −0.020 (słabo).
+Niedobór pojawia się 2–3 wierzchołki przed brzegiem i rośnie płynnie: to mierzalny parametr porządku „przejścia szklistego”.
+Na samym brzegu: (3,6) −0.111, (3,7) −0.089, (3,8) −0.038, (4,5) −0.060, (4,6)* −0.046, (5,5)* −0.067 — rozrzut zbyt duży,
+by z wartości dla (5,5) odczytać odległość od brzegu.
