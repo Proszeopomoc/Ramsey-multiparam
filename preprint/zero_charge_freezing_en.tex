@@ -394,6 +394,32 @@ and the unique boundary graphs of $(3,5)$, $(3,9)$, $(4,4)$ satisfy it; the irre
 further from the Riemann hypothesis (for $(5,5,42)$ in $97$ of $100$ pairs): at small $n$ extremal colourings are structured, not
 pseudorandom, in line with their $60\%$ excess of pentagons.
 
+
+\section{Two axes: where the boundary is and what it is}
+
+For every known boundary layer $n=\R(s,t)-1$ we computed $|\mathrm{Aut}|$ and the number of vertex orbits of each
+graph (GitHub Actions run 52388244422). The boundaries split into two phases. \emph{Crystals}: a unique,
+vertex-transitive graph with a large group ($(3,3)$, $(3,5)$, $(3,9)$, $(4,4)$; mean $\log_2|\mathrm{Aut}|=3.3$--$7.7$).
+\emph{Glasses}: many graphs, almost all asymmetric ($(3,7)$: $74\%$, $(3,8)$: $99.5\%$, $(4,5)$: $97\%$ with trivial group).
+In the public $(5,5,42)$ catalogue no graph has more than $2$ automorphisms and every graph has at least $21$ vertex
+orbits: it is the most glass-like of all known boundaries (the catalogue is not known to be complete). Along the row
+$(3,t)$, $t=3,\dots,9$, the phase is not monotone: crystal, intermediate, crystal, intermediate, glass, glass, crystal.
+
+The charge $c(s,t)$ and the distance to the boundary say \emph{where} the boundary is; symmetry says \emph{what} it is.
+Figure~\ref{fig:osie} shows the families in the plane (entropy, symmetry) and in space (entropy, symmetry, charge).
+All $c=0$ boundaries are crystals, but $(3,9)$ with $c=1$ is a crystal too, so the two axes are not the same.
+
+\paragraph{Kauzmann threshold (negative result).} In glasses the configurational entropy vanishes at the Kauzmann point.
+For the families with complete layers the zero of $s(n)$ lies $0.8$--$2.2$ vertices below $\R$
+($+1.38$ $(3,4)$, $+1.74$ $(3,5)$, $+0.82$ $(3,6)$, $+2.16$ $(4,4)$), and blind extrapolation from lower layers is unstable.
+The criterion locates the boundary to within $\pm1$--$2$ vertices only and does not separate $43$ from $44$.
+
+\begin{figure}[ht]\centering
+\includegraphics[width=.49\textwidth]{rys_osie2d_en.pdf}\hfill\includegraphics[width=.49\textwidth]{rys_osie3d_en.pdf}
+\caption{Boundary layers in the plane (configurational entropy, symmetry) and in space with the charge $c$ as third axis.
+For $(5,5)$ the charge is only known to lie in $[0,7]$ (vertical bar; $7$ iff $\R(5,5)=43$).}\label{fig:osie}
+\end{figure}
+
 \section{Formalization}
 
 All statements marked below are proved in Lean~4 (core, no Mathlib) in the module \lean{RamseyCore}, and checked on

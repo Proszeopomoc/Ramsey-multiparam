@@ -395,6 +395,32 @@ Paleya i jedyne grafy brzegowe $(3,5)$, $(3,9)$, $(4,4)$; nieregularne rodziny b
 $(5,5,42)$ w $97$ na $100$ par): przy małych $n$ kolorowania ekstremalne mają strukturę, a nie pseudolosowość, zgodnie
 z ich $60\%$ nadmiarem pięciokątów.
 
+
+\section{Dwie osie: gdzie jest brzeg i jaki jest}
+
+Dla każdej znanej warstwy brzegowej $n=\R(s,t)-1$ policzyliśmy $|\mathrm{Aut}|$ i liczbę orbit wierzchołków każdego grafu
+(przebieg GitHub Actions 52388244422). Brzegi dzielą się na dwie fazy. \emph{Kryształy}: jeden graf, przechodni
+wierzchołkowo, z dużą grupą ($(3,3)$, $(3,5)$, $(3,9)$, $(4,4)$; średnie $\log_2|\mathrm{Aut}|=3{,}3$--$7{,}7$).
+\emph{Szkła}: wiele grafów, prawie wszystkie bez symetrii ($(3,7)$: $74\%$, $(3,8)$: $99{,}5\%$, $(4,5)$: $97\%$ z trywialną
+grupą). W publicznym katalogu $(5,5,42)$ żaden graf nie ma więcej niż $2$ automorfizmy, a każdy ma co najmniej $21$ orbit:
+to najbardziej szklisty ze znanych brzegów (nie wiadomo, czy katalog jest pełny). Wzdłuż wiersza $(3,t)$, $t=3,\dots,9$,
+faza nie zmienia się monotonicznie: kryształ, pośredni, kryształ, pośredni, szkło, szkło, kryształ.
+
+Ładunek $c(s,t)$ i odległość od brzegu mówią, \emph{gdzie} jest brzeg; symetria mówi, \emph{jaki} on jest.
+Rysunek~\ref{fig:osie} pokazuje rodziny na płaszczyźnie (entropia, symetria) i w przestrzeni (entropia, symetria, ładunek).
+Wszystkie brzegi z $c=0$ są kryształami, ale kryształem jest też $(3,9)$ z $c=1$, więc to nie jest ta sama oś.
+
+\paragraph{Próg Kauzmanna (wynik negatywny).} W szkłach entropia konfiguracyjna znika w punkcie Kauzmanna. Dla rodzin
+z pełnymi warstwami zero $s(n)$ leży $0{,}8$--$2{,}2$ wierzchołka poniżej $\R$ ($+1{,}38$ $(3,4)$, $+1{,}74$ $(3,5)$,
+$+0{,}82$ $(3,6)$, $+2{,}16$ $(4,4)$), a ekstrapolacja na ślepo z niższych warstw jest niestabilna. Kryterium wskazuje
+brzeg tylko z dokładnością $\pm1$--$2$ wierzchołków i nie odróżnia $43$ od $44$.
+
+\begin{figure}[ht]\centering
+\includegraphics[width=.49\textwidth]{rys_osie2d_pl.pdf}\hfill\includegraphics[width=.49\textwidth]{rys_osie3d_pl.pdf}
+\caption{Warstwy brzegowe na płaszczyźnie (entropia konfiguracyjna, symetria) i w przestrzeni z ładunkiem $c$ jako trzecią
+osią. Dla $(5,5)$ wiadomo tylko, że $c\in[0,7]$ (pionowy pręt; $7$ wtedy i tylko wtedy, gdy $\R(5,5)=43$).}\label{fig:osie}
+\end{figure}
+
 \section{Formalizacja}
 
 Wszystkie wymienione niżej stwierdzenia są udowodnione w Lean~4 (rdzeń, bez Mathlib) w module \lean{RamseyCore}
