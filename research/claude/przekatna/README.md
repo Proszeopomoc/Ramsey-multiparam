@@ -60,3 +60,20 @@ krzywa zgodna z danymi, H-W2 to ostrożniejsza wersja.
 Wniosek: krzywa (lub fala) Δ_n zaczyna przy 1,585, przy n = 5 spada do 1,26–1,35 i asymptotycznie musi zostać
 w przedziale [½, 2] bity. Wszystkie te stwierdzenia o średniej są twierdzeniami; monotoniczność (H-W1) i falowanie
 (H-W2) są hipotezami.
+
+## H-W3: „linia krytyczna” Ramseya (skojarzenie z ½ i funkcją dzeta)
+
+Problem Erdősa nr 77 (otwarty): czy istnieje granica C = lim R(k,k)^{1/k} i ile wynosi. Wiadomo √2 ≤ C ≤ 3,7992…
+(Erdős 1947; Campos–Griffiths–Morris–Sahasrabudhe 2023; Gupta–Ndiaye–Norin–Wei 2024). W języku przyrostów:
+średnie Δ_n leży między ½ a ok. 1,93 bitu.
+
+* Liczba ½ w dolnej granicy pochodzi z losowego kolorowania: klika K_k ma ok. k²/2 krawędzi, każda w kolorze z
+  prawdopodobieństwem ½, więc losowe kolorowanie ma szansę uniknąć klik do n ≈ 2^{k/2}.
+* W funkcji dzeta ½ to prosta stała dla symetrii s ↔ 1 − s, a hipoteza Riemanna jest równoważna temu, że liczby pierwsze
+  są „tak losowe, jak to możliwe” (błąd rzędu √x).
+* Wspólna struktura (analogia, nie twierdzenie): przekątna s = t to prosta stała dla symetrii kolorów R(s,t) = R(t,s),
+  tak jak Re s = ½ dla s ↔ 1 − s; a wartość ½ odpowiada w obu przypadkach skali „losowej”.
+
+**H-W3.** Średni przyrost Δ_n dąży do ½, czyli C = √2: najlepsze kolorowania na przekątnej są asymptotycznie nie lepsze
+od losowych. Status: hipoteza; sam Erdős pisał, że nie wie, ile wynosi granica, i że może to 2 (Δ → 1 bit), co
+przeczyłoby H-W3. Nasze małe dane (Δ = 1,585; 1,585; 1,26–1,35) są daleko od asymptotyki i niczego tu nie rozstrzygają.
