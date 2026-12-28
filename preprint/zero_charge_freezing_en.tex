@@ -1,0 +1,347 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathrm{R}}
+\newcommand{\lean}[1]{\texttt{#1}}
+\newcommand{\repo}{\url{https://github.com/Proszeopomoc/Ramsey-multiparam}}
+
+\title{Zero charge forces freezing:\\ Ramsey boundary colourings as isolated solutions\\ of a constraint satisfaction problem}
+\author{Michał Machura\thanks{Independent researcher. The computations, the Lean~4 formalization and the drafting
+were done with the AI assistant Claude (Anthropic); parts of the Lean development on pentagon packings were written
+with GPT (OpenAI). All code, data and proofs are public in the repository \repo.}}
+\date{Preprint, 28 December 2026}
+
+\sloppy
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We connect two languages that have developed in parallel: the combinatorics of small Ramsey numbers and the
+statistical physics of constraint satisfaction problems (CSPs). In the physics of random CSPs a variable is
+\emph{frozen} if changing it destroys every solution nearby, and a solution is \emph{isolated} if all its variables
+are frozen (Zdeborová--Mézard). We define the \emph{charge} $c(s,t)=\R(s-1,t)+\R(s,t-1)-\R(s,t)\ge 0$, the amount by
+which the Erdős--Szekeres recursion overestimates $\R(s,t)$, and prove: \emph{if $c(s,t)=0$, then every $(s,t)$-good
+colouring of $K_{\R(s,t)-1}$ is an isolated solution}; no single edge can change colour without creating a forbidden
+monochromatic clique. The proof needs neither a catalogue of graphs nor isomorphism testing; it is formalized in
+Lean~4 without additional axioms, and transferred to the language of valued CSPs in Mathlib. As applications we
+obtain a restricted search space for proving $c(s,t)\ge 1$, a closure test for catalogues of Ramsey graphs, and an
+exact identity expressing every $\R(s,t)$ as a binomial coefficient minus path-weighted charges. Computations on
+complete public catalogues show the same phenomenon quantitatively: far below $\R$ the space of good colourings is
+one connected cluster under single-edge moves; close to $\R$ it shatters into clusters and frozen points, and families
+with larger charge keep more ``soft'' edges. We state precisely what is proved, what is measured and what is conjectured.
+\end{abstract}
+
+\section{Introduction}
+
+A $2$-colouring of the edges of $K_n$ is \emph{$(s,t)$-good} if it has no red $K_s$ and no blue $K_t$; the Ramsey
+number $\R(s,t)$ is the least $n$ for which no good colouring exists. Exact values are known only for small $s,t$
+\cite{radziszowski}, and the boundary colourings of $K_{\R(s,t)-1}$ are famously rigid: the Paley graph on $17$
+vertices is the unique $(4,4)$-good graph, the circulant $C_{13}(1,5)$ the unique $(3,5)$-good graph, and so on.
+
+Independently, statistical physics has developed a detailed picture of the solution spaces of random CSPs: as the
+density of constraints grows, solutions first form one connected cluster, then shatter into exponentially many clusters,
+some variables freeze, and in \emph{locked} problems every cluster is a single isolated point
+\cite{zm-locked,zm-isolated,kz-freezing}. Such problems are exceptionally hard for local algorithms.
+
+Finding a good colouring is itself a CSP whose variables are the $\binom n2$ edges. We are not aware of earlier work
+that analyses Ramsey boundary colourings in the vocabulary of frozen variables and clusters; the nearest works are
+\cite{wouters} (Ramsey lower bounds as ground-state search), \cite{wiesmann} (Lee--Yang zeros for edge-coloured
+graph counting, Ising-type weights) and \cite{pangaric} (single-edge switches inside the catalogue of $(5,5,42)$-graphs,
+without a physics interpretation). Our literature search was broad but not systematic.
+
+\paragraph{Contributions.}
+\begin{enumerate}
+\item Theorem~\ref{thm:main}: zero charge implies that all boundary colourings are isolated (formalized).
+\item Theorem~\ref{thm:charge}: an exact charge identity for all $\R(s,t)$ (formalized), with applications to $\R(5,5)$.
+\item Proposition~\ref{prop:Z}: $\R(s,t)$ is the first $n$ at which the zero-temperature point is a zero of the
+partition function (formalized), with a small Lee--Yang-type illustration.
+\item Measurements of clusters and frozen edges on complete catalogues (reproducible on GitHub Actions).
+\end{enumerate}
+
+\section{Definitions}
+
+Fix $s,t\ge 2$ and a finite vertex set $V$, $|V|=n$. A colouring $\chi$ assigns red or blue to each pair of $V$.
+For a pair $e=\{u,v\}$ let $\chi^{e}$ be $\chi$ with the colour of $e$ reversed.
+
+\begin{definition}[frozen edge, isolated solution]
+Let $\chi$ be $(s,t)$-good. An edge $e$ is \emph{frozen} in $\chi$ if $\chi^{e}$ is not $(s,t)$-good; otherwise it is
+\emph{soft}. The colouring $\chi$ is \emph{isolated} if every edge is frozen, i.e.\ $\chi$ has no neighbour at Hamming
+distance one in the set of good colourings.
+\end{definition}
+
+\begin{definition}[charge]
+$c(s,t)=\R(s-1,t)+\R(s,t-1)-\R(s,t)$, with $\R(1,t)=\R(s,1)=1$. By the Erdős--Szekeres inequality
+$\R(s,t)\le \R(s-1,t)+\R(s,t-1)$ \cite{es,gg} we have $c(s,t)\ge 0$.
+\end{definition}
+
+Known values: $c(2,t)=0$ for all $t$; $c(3,3)=c(3,5)=c(4,4)=0$; $c(3,4)=c(3,9)=1$; $c(3,6)=c(3,7)=2$; $c(3,8)=3$;
+$c(4,5)=7$; and $c(5,5)=50-\R(5,5)\in[4,7]$ from $43\le\R(5,5)\le 46$ \cite{exoo,am}.
+
+For a vertex $v$ write $N_r(v)$, $N_b(v)$ for its red and blue neighbourhoods and $d_r(v)=|N_r(v)|$.
+
+\section{Zero charge forces freezing}
+
+\begin{lemma}[degree window, Greenwood--Gleason]\label{lem:window}
+Let $\chi$ be $(s,t)$-good on $V$ and $v\in V$. Then $d_r(v)\le \R(s-1,t)-1$ and $|N_b(v)|\le \R(s,t-1)-1$.
+\end{lemma}
+\begin{proof}
+On $N_r(v)$ the colouring has no red $K_{s-1}$ (adding $v$ would give a red $K_s$) and no blue $K_t$, so
+$|N_r(v)|<\R(s-1,t)$. Symmetrically for $N_b(v)$.
+\end{proof}
+
+\begin{lemma}[one flip moves one degree]\label{lem:flip}
+For distinct $u,v$ and $e=\{u,v\}$: $d_r^{\chi^e}(u)=d_r^{\chi}(u)-1$ if $e$ is red in $\chi$ and
+$d_r^{\chi^e}(u)=d_r^{\chi}(u)+1$ if $e$ is blue in $\chi$.
+\end{lemma}
+\begin{proof}
+Only the pair $\{u,v\}$ changes colour, and it contributes to the red degree of $u$ exactly when it is red.
+\end{proof}
+
+\begin{theorem}[zero charge forces freezing]\label{thm:main}
+Let $s,t\ge 2$ and let $a,b\ge 1$ satisfy $\R(s-1,t)\le a$ and $\R(s,t-1)\le b$. If $|V|=a+b-1$, then every
+$(s,t)$-good colouring $\chi$ of $V$ is regular, with $d_r(v)=a-1$ and $|N_b(v)|=b-1$ for all $v$, and $\chi$ is
+an isolated solution.
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{lem:window}, $d_r(v)\le a-1$ and $|N_b(v)|\le b-1$, while $d_r(v)+|N_b(v)|=|V|-1=a+b-2$; hence both
+inequalities are equalities. Let $e=\{u,v\}$ and suppose $\chi^{e}$ were good. The same argument applied to
+$\chi^{e}$ gives $d_r^{\chi^{e}}(u)=a-1=d_r^{\chi}(u)$, contradicting Lemma~\ref{lem:flip}. So every edge is frozen.
+\end{proof}
+
+\begin{corollary}\label{cor:zero}
+If $c(s,t)=0$, every $(s,t)$-good colouring of $K_{\R(s,t)-1}$ is isolated. In particular this holds for all
+good colourings of $K_{t-1}$ for $(2,t)$, of $K_5$ for $(3,3)$, of $K_{13}$ for $(3,5)$ and of $K_{17}$ for $(4,4)$.
+\end{corollary}
+\begin{proof}
+Take $a=\R(s-1,t)$, $b=\R(s,t-1)$; then $a+b-1=\R(s,t)-1$.
+\end{proof}
+
+\begin{remark}
+(i) The argument uses only degree forcing, not uniqueness: it applies to \emph{every} good colouring, including
+unknown ones. (ii) The converse fails: $c(3,9)=1$, yet the unique $(3,9)$-good graph on $35$ vertices is isolated
+(computed, Section~\ref{sec:measure}). (iii) By the Greenwood--Gleason parity argument, $c(s,t)\ge 1$ whenever
+$\R(s-1,t)$ and $\R(s,t-1)$ are both even; zero charge requires at least one of them to be odd.
+\end{remark}
+
+\begin{corollary}[restricted search space for $c\ge 1$]\label{cor:search}
+Let $a=\R(s-1,t)$ and $b=\R(s,t-1)$. Then $c(s,t)=0$ if and only if there exists an $(s,t)$-good colouring of
+$K_{a+b-1}$, and every such colouring is $(a-1)$-regular in red and isolated. Hence, to prove $c(s,t)\ge 1$ it
+suffices to exclude red-regular, completely frozen colourings of $K_{a+b-1}$.
+\end{corollary}
+
+\paragraph{Dynamical meaning.} Under any single-edge (zero-temperature Glauber, Metropolis or WalkSAT-type) dynamics
+restricted to good colourings, a zero-charge boundary colouring cannot move at all. Local search must use moves of
+at least two edges, which matches the empirical difficulty of finding extremal Ramsey colourings and the hardness of
+isolated solutions in random CSPs \cite{zm-isolated}.
+
+\section{The charge identity}
+
+\begin{theorem}[charge identity]\label{thm:charge}
+For all $s,t\ge 2$,
+\[
+\R(s,t)=\binom{s+t-2}{s-1}-\sum_{\substack{3\le\sigma\le s\\ 3\le\tau\le t}} c(\sigma,\tau)\binom{(s-\sigma)+(t-\tau)}{s-\sigma}.
+\]
+\end{theorem}
+\begin{proof}
+Put $F(i,j)=\R(i+1,j+1)$ and $\gamma(i,j)=c(i+2,j+2)$. Then $F(0,j)=F(i,0)=1$ and
+$F(i+1,j+1)=F(i,j+1)+F(i+1,j)-\gamma(i,j)$ by definition of the charge. Let $W$ be the Pascal array ($W(0,j)=W(i,0)=1$,
+$W(i+1,j+1)=W(i,j+1)+W(i+1,j)$, so $W(i,j)=\binom{i+j}{i}$) and $Q$ the array with the same recursion, boundary $0$
+and source $\gamma$. By induction on $i+j$, $F=W-Q$, and unfolding the recursion of $Q$ along lattice paths gives
+$Q(i,j)=\sum_{p<i,\,q<j}\gamma(p,q)\binom{(i-1-p)+(j-1-q)}{i-1-p}$. Charges with $\sigma=2$ or $\tau=2$ vanish because
+$c(2,t)=0$.
+\end{proof}
+
+For $(5,5)$ all smaller charges are known and the identity reads $\R(5,5)=70-6-14-c(5,5)$: the term $6$ comes from
+$c(3,4)=c(4,3)=1$ (weight $3$ each) and $14$ from $c(4,5)=c(5,4)=7$ (weight $1$ each). Thus all uncertainty about
+$\R(5,5)$ sits in the single number $c(5,5)$.
+
+\begin{proposition}[charge window for $(5,5)$]\label{prop:55}
+Assume $\R(4,5)\le 25$ \cite{mr45,gb}. Then $0\le c(5,5)\le 7$. Moreover, for the exact value $r=\R(5,5)$:
+$c(5,5)=7 \iff$ every colouring of $K_{43}$ has a monochromatic $K_5$; and, assuming $\R(5,5)\le 46$ \cite{am},
+$c(5,5)=4\iff$ there is a $(5,5)$-good colouring of $K_{45}$.
+\end{proposition}
+\begin{proof}
+$\R(5,5)\le 25+25$ by Erdős--Szekeres and $\R(5,5)\ge 43$ by Exoo's colouring of $K_{42}$ \cite{exoo}; the
+equivalences follow from monotonicity in $n$.
+\end{proof}
+
+No formula in the charges alone can decide $c(5,5)$: by Proposition~\ref{prop:55} deciding it \emph{is} deciding $\R(5,5)$.
+
+\section{Partition function}
+
+Let $E(\chi)$ be the number of monochromatic forbidden cliques (red $K_s$ or blue $K_t$) and
+$Z_n(q)=\sum_{\chi}q^{E(\chi)}$, a polynomial with nonnegative integer coefficients; $q=e^{-\beta}$ plays the role of
+a Boltzmann factor and $q=0$ is zero temperature.
+
+\begin{proposition}\label{prop:Z}
+$Z_n(0)$ is the number of good colourings of $K_n$. Hence $Z_n(0)=0\iff n\ge \R(s,t)$, i.e.
+$\R(s,t)=\min\{n: Z_n(0)=0\}$.
+\end{proposition}
+
+So $\R(s,t)$ is the first size at which a zero of the partition function reaches the physical zero-temperature
+point, a Lee--Yang-type statement \cite{leeyang}. For $(3,3)$ we computed $Z_n$ exactly (labelled colourings):
+
+\begin{center}
+\begin{tabular}{lccccc}
+\toprule
+$n$ & 3 & 4 & 5 & 6 & 7\\
+\midrule
+good colourings $Z_n(0)$ & 6 & 18 & 12 & 0 & 0\\
+smallest nonzero $|q|$ with $Z_n(q)=0$ & 3.000 & 1.000 & 0.049 & 1.000 & 0.098\\
+multiplicity of the zero at $q=0$ & 0 & 0 & 0 & 2 & 4\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+The nearest zero approaches $q=0$ as $n\to 5$ and sits at $q=0$ from $n=6=\R(3,3)$ on, with multiplicity equal to the
+minimal number of monochromatic triangles (Goodman \cite{goodman}). This is an illustration on tiny $n$, not a theorem
+about limits.
+
+\section{Measurements on complete catalogues}\label{sec:measure}
+
+We used the complete public catalogues of McKay \cite{mckaydata} (and the known catalogues of $(3,8,27)$,
+$(4,5,24)$, $(5,5,42)$), computed all single-edge flips that keep a graph good, identified the results up to
+isomorphism with \texttt{nauty} \cite{nauty}, and took connected components (\emph{clusters}) of the resulting graph on
+isomorphism classes. In no family did a soft flip lead outside the catalogue (including the $656$ graphs of
+$(5,5,42)$, which are thus closed under single flips).
+
+\begin{center}
+\begin{tabular}{lrrrrrr}
+\toprule
+family, $n$ & $c$ & graphs & mean soft edges & clusters & largest & isolated\\
+\midrule
+$(3,4)$, 8   & 1 & 3       & 3.67 & 1     & 100\% & 0\\
+$(3,5)$, 13  & 0 & 1       & 0    & 1     & --    & 1\\
+$(3,6)$, 17  & 2 & 7       & 3.71 & 1     & 100\% & 0\\
+$(3,7)$, 22  & 2 & 191     & 6.43 & 9     & 75\%  & 4\\
+$(3,8)$, 27  & 3 & 477\,142 & 6.81 & 3\,237 & 81\% & 289\\
+$(3,9)$, 35  & 1 & 1       & 0    & 1     & --    & 1\\
+$(4,4)$, 17  & 0 & 1       & 0    & 1     & --    & 1\\
+$(4,5)$, 24  & 7 & 352\,366 & 8.90 & 1\,899 & 25\% & 104\\
+$(5,5)$, 42  & 4--7 & 328$^{*}$ & 6.22 & 6 & 39\% & 0\\
+\bottomrule
+\end{tabular}
+
+\smallskip
+{\footnotesize $^{*}$classes up to complement; the catalogue is believed but not known to be complete.}
+\end{center}
+
+For $(4,4)$ we followed the whole range of $n$: one cluster for $3\le n\le 11$; $2,3,2,8$ clusters for
+$n=12,13,14,15$ (first isolated point at $n=13$); only isolated points at $n=16,17$. The analogous picture for $(3,5)$
+is one cluster up to $n=12$ and an isolated point at $n=13$, while $(3,6)$ stays one cluster up to $n=17$.
+
+\begin{conjecture}[charge as slack]\label{conj:slack}
+The charge measures the slack at the boundary: families with larger $c(s,t)$ have more soft edges and more fragmented
+clusters at $n=\R(s,t)-1$.
+\end{conjecture}
+The data agree except for $(3,9)$ ($c=1$, isolated), so the conjecture can only be a tendency, not a monotone law.
+
+\section{Formalization}
+
+All statements marked below are proved in Lean~4 (core, no Mathlib) in the module \lean{RamseyCore}, and checked on
+every push by GitHub Actions; \lean{\#print axioms} reports only \lean{propext}, \lean{Classical.choice},
+\lean{Quot.sound} and no \lean{sorry}.
+
+\begin{center}
+\small
+\begin{tabular}{p{4.6cm}p{6.2cm}l}
+\toprule
+statement & Lean name & file\\
+\midrule
+Lemma~\ref{lem:window} & \lean{red\_degree\_window}, \lean{blue\_degree\_window} & \lean{Recursion}\\
+regularity in Thm.~\ref{thm:main} & \lean{forced\_regular} & \lean{Sklejanie}\\
+Lemma~\ref{lem:flip} & \lean{rdeg\_flip} & \lean{ZeroLadunek}\\
+Theorem~\ref{thm:main} & \lean{zero\_charge\_frozen} & \lean{ZeroLadunek}\\
+Corollary~\ref{cor:zero} & \lean{R33/R35/R44\_boundary\_isolated} & \lean{ZeroLadunek}\\
+$C_{13}(1,5)$, $P_{17}$ isolated (by computation) & \lean{c13\_isolated}, \lean{p17\_isolated} & \lean{Zamrozenie}\\
+Theorem~\ref{thm:charge} (recursive form) & \lean{charge\_identity}, \lean{R55\_one\_unknown} & \lean{Ladunki}\\
+Proposition~\ref{prop:55} & \lean{charge\_range}, \lean{charge\_seven\_iff}, \lean{charge\_four\_iff} & \lean{Calosc}\\
+$\R(4,5)\le 25$ reduced to degrees $8,10,12$ & \lean{R45\_of\_noGlue} & \lean{R45Stopnie}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+A second project, \lean{RamseyMathlib}, imports \lean{RamseyCore} and Mathlib and states the same objects in Mathlib's
+language: a good colouring is a zero-cost optimum of an instance of \lean{ValuedCSP} (Dvořák) whose terms are the
+cliques of $K_n$ (\lean{eval\_eq\_zero\_iff}, \lean{good\_isOptimum}); a frozen variable of a valued CSP instance is
+defined generally and specialised (\lean{frozen\_iff}); the partition function is a Mathlib \lean{Polynomial}
+(Proposition~\ref{prop:Z}: \lean{Z\_eval\_zero\_eq\_zero\_iff}); and Theorem~\ref{thm:main} is transported
+(\lean{zero\_charge\_isolated}, \lean{R35\_isolated}, \lean{R44\_isolated}).
+
+Hypotheses that are not formalized appear as explicit arguments, never as axioms: $\R(4,5)\le 25$ (proved by computer
+\cite{mr45}, formalized in HOL4 \cite{gb}; a Lean port is in progress, see \lean{lean/PLAN\_R45.md}) and
+$\R(5,5)\le 46$ \cite{am}. Theorem~\ref{thm:main} and Corollary~\ref{cor:zero} depend on neither.
+
+\section{What this gives}
+
+\paragraph{For mathematics.} Theorem~\ref{thm:main} is elementary, but it identifies one cause behind two familiar
+facts, the uniqueness and the rigidity of the extremal graphs $C_5$, $C_{13}(1,5)$ and $P_{17}$: degree forcing at the
+Erdős--Szekeres bound. It yields a certificate-free statement about \emph{all} good colourings, a restricted search
+space for proving $c(s,t)\ge 1$ (Corollary~\ref{cor:search}), a consistency test for catalogues (closure under single
+flips), and, through Theorem~\ref{thm:charge}, a bookkeeping in which every unknown Ramsey number is one unknown charge.
+
+\paragraph{For physics.} Ramsey problems are a deterministic family of CSPs sitting exactly at their
+satisfiable/unsatisfiable threshold $n=\R(s,t)-1$. Theorem~\ref{thm:main} gives rigorous examples where, at the
+threshold, every solution is completely frozen, and the charge is an exact, integer-valued order parameter for the
+slack. The measured sequence ``one cluster $\to$ shattering $\to$ frozen points'' as $n\to\R$ is qualitatively the
+sequence of clustering and freezing transitions of random CSPs \cite{zm-locked,kz-freezing}, now on structured,
+exactly enumerated instances.
+
+\paragraph{Where it applies.} (1) Validating catalogues of extremal graphs. (2) Designing search: at zero charge,
+single-flip moves are useless; moves must change at least two edges. (3) Formal verification: the Lean templates
+(\lean{Rval}, \lean{rval\_le}, \lean{rval\_gt}) turn any future computational result on a Ramsey number into a checked
+statement about its charge. (4) Any CSP with a degree-type counting constraint: whenever a local quantity is forced
+exactly and every single move changes it, all solutions are isolated.
+
+\section{Limitations}
+
+Theorem~\ref{thm:main} covers only zero-charge families, of which only $(2,t)$, $(3,3)$, $(3,5)$, $(4,4)$ are known.
+Clusters are computed on isomorphism classes, which is a coarse-grained picture of the space of labelled colourings.
+The measurements are for small $n$ and do not establish phase transitions in any limit. The catalogues of $(4,6,35)$
+and $(5,5,42)$ may be incomplete. The claims of novelty rest on a non-systematic literature search.
+
+\section*{Reproducibility}
+Repository \repo: Lean sources and checks on branch \texttt{claude/lean-pieciokaty} (\texttt{lean/},
+\texttt{lean-mathlib/}, workflows \texttt{lean.yml}, \texttt{lean-mathlib.yml}); data and measurements on branch
+\texttt{claude/krzywa-przezycia} (\texttt{data/}, \texttt{research/claude/skupiska/}, workflows \texttt{skupiska.yml},
+\texttt{odtworz.yml}). Every number in this preprint is printed in the logs of those workflows.
+
+\begin{thebibliography}{99}
+\bibitem{es} P.~Erdős, G.~Szekeres, A combinatorial problem in geometry, \emph{Compositio Math.} 2 (1935) 463--470.
+\bibitem{gg} R.~E.~Greenwood, A.~M.~Gleason, Combinatorial relations and chromatic graphs, \emph{Canad. J. Math.} 7 (1955) 1--7.
+\bibitem{goodman} A.~W.~Goodman, On sets of acquaintances and strangers at any party, \emph{Amer. Math. Monthly} 66 (1959) 778--783.
+\bibitem{exoo} G.~Exoo, A lower bound for $R(5,5)$, \emph{J. Graph Theory} 13 (1989) 97--98.
+\bibitem{mr45} B.~D.~McKay, S.~P.~Radziszowski, $R(4,5)=25$, \emph{J. Graph Theory} 19 (1995) 309--322.
+\bibitem{am} V.~Angeltveit, B.~D.~McKay, $R(5,5)\le 46$, arXiv:2409.15709 (2024).
+\bibitem{gb} T.~Gauthier, C.~E.~Brown, A formal proof of $R(4,5)=25$, ITP 2024, arXiv:2404.01761.
+\bibitem{radziszowski} S.~P.~Radziszowski, Small Ramsey numbers, \emph{Electron. J. Combin.}, Dynamic Survey DS1.
+\bibitem{mckaydata} B.~D.~McKay, Ramsey graphs, \url{https://users.cecs.anu.edu.au/~bdm/data/ramsey.html}.
+\bibitem{nauty} B.~D.~McKay, A.~Piperno, Practical graph isomorphism II, \emph{J. Symbolic Comput.} 60 (2014) 94--112.
+\bibitem{zm-locked} L.~Zdeborová, M.~Mézard, Locked constraint satisfaction problems, \emph{Phys. Rev. Lett.} 101 (2008) 078702, arXiv:0803.2955.
+\bibitem{zm-isolated} L.~Zdeborová, M.~Mézard, Constraint satisfaction problems with isolated solutions are hard, \emph{J. Stat. Mech.} (2008) P12004, arXiv:0810.1499.
+\bibitem{kz-freezing} L.~Zdeborová, F.~Krzakala, Phase transitions in the coloring of random graphs, \emph{Phys. Rev. E} 76 (2007) 031131.
+\bibitem{leeyang} T.~D.~Lee, C.~N.~Yang, Statistical theory of equations of state and phase transitions II, \emph{Phys. Rev.} 87 (1952) 410--419.
+\bibitem{wouters} J.~Wouters, A.~Giotis, R.~Kang, D.~Schuricht, L.~Fritz, Lower bounds for Ramsey numbers as a statistical physics problem, arXiv:2112.11426.
+\bibitem{wiesmann} M.~Wiesmann, Lee--Yang phenomena in edge-coloured graph counting, arXiv:2601.02525 (2026).
+\bibitem{pangaric} Z.~Pangarić, preprint, Preprints.org 202611.1095 (2026).
+\bibitem{dvorak} M.~Dvořák et al., General-valued CSP in Lean 4 / Mathlib (\lean{Mathlib.Combinatorics.Optimization.ValuedCSP}).
+\end{thebibliography}
+\end{document}

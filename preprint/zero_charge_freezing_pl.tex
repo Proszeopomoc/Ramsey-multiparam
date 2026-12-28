@@ -1,0 +1,349 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{babel}
+\babelprovide[import,main]{polish}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\newtheorem{theorem}{Twierdzenie}
+\newtheorem{lemma}[theorem]{Lemat}
+\newtheorem{corollary}[theorem]{Wniosek}
+\newtheorem{proposition}[theorem]{Stwierdzenie}
+\newtheorem{conjecture}[theorem]{Hipoteza}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definicja}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Uwaga}
+
+\newcommand{\R}{\mathrm{R}}
+\newcommand{\lean}[1]{\texttt{#1}}
+\newcommand{\repo}{\url{https://github.com/Proszeopomoc/Ramsey-multiparam}}
+
+\title{Zerowy ładunek wymusza zamarznięcie:\\ brzegowe kolorowania Ramseya jako izolowane rozwiązania\\ problemu spełnialności więzów}
+\author{Michał Machura\thanks{Niezależny badacz. Obliczenia, formalizację w Lean~4 i redakcję tekstu wykonano
+z asystentem AI Claude (Anthropic); część formalizacji dotyczącą upakowań pięciokątów napisano z GPT (OpenAI).
+Cały kod, dane i dowody są publicznie w repozytorium \repo.}}
+\date{Preprint, 28 grudnia 2026}
+
+\sloppy
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Łączymy dwa języki, które rozwijały się równolegle: kombinatorykę małych liczb Ramseya i fizykę statystyczną
+problemów spełnialności więzów (CSP). W fizyce losowych CSP zmienna jest \emph{zamrożona}, jeśli jej zmiana niszczy
+każde pobliskie rozwiązanie, a rozwiązanie jest \emph{izolowane}, jeśli zamrożone są wszystkie jego zmienne
+(Zdeborová--Mézard). Definiujemy \emph{ładunek} $c(s,t)=\R(s-1,t)+\R(s,t-1)-\R(s,t)\ge 0$, czyli o ile rekurencja
+Erdősa--Szekeresa przeszacowuje $\R(s,t)$, i dowodzimy: \emph{jeśli $c(s,t)=0$, to każde $(s,t)$-dobre kolorowanie
+$K_{\R(s,t)-1}$ jest rozwiązaniem izolowanym}; żadna krawędź nie może zmienić koloru bez utworzenia zakazanej
+jednokolorowej kliki. Dowód nie wymaga katalogu grafów ani sprawdzania izomorfizmów; jest sformalizowany w Lean~4 bez
+dodatkowych aksjomatów i przeniesiony do języka CSP z wartościami w Mathlib. Jako zastosowania otrzymujemy zawężoną
+przestrzeń poszukiwań do dowodzenia $c(s,t)\ge 1$, test domkniętości katalogów grafów Ramseya oraz dokładną tożsamość
+wyrażającą każde $\R(s,t)$ jako współczynnik dwumianowy minus ładunki ważone ścieżkami. Obliczenia na pełnych
+publicznych katalogach pokazują to samo zjawisko ilościowo: daleko od $\R$ przestrzeń dobrych kolorowań jest jednym
+spójnym skupiskiem względem zmian jednej krawędzi; blisko $\R$ rozpada się na skupiska i zamrożone punkty, a rodziny
+o większym ładunku zachowują więcej ,,miękkich'' krawędzi. Zaznaczamy dokładnie, co jest udowodnione, co zmierzone,
+a co jest hipotezą.
+\end{abstract}
+
+\section{Wstęp}
+
+Dwukolorowanie krawędzi $K_n$ jest \emph{$(s,t)$-dobre}, jeśli nie ma czerwonej $K_s$ ani niebieskiej $K_t$; liczba
+Ramseya $\R(s,t)$ to najmniejsze $n$, dla którego dobre kolorowanie nie istnieje. Dokładne wartości znamy tylko dla
+małych $s,t$ \cite{radziszowski}, a kolorowania brzegowe $K_{\R(s,t)-1}$ są znane ze swojej sztywności: graf Paleya na
+$17$ wierzchołkach jest jedynym $(4,4)$-dobrym grafem, cyrkulant $C_{13}(1,5)$ jedynym $(3,5)$-dobrym grafem itd.
+
+Niezależnie fizyka statystyczna opisała szczegółowo przestrzenie rozwiązań losowych CSP: gdy rośnie gęstość więzów,
+rozwiązania tworzą najpierw jedno spójne skupisko, potem rozpadają się na wykładniczo wiele skupisk, część zmiennych
+zamarza, a w problemach \emph{zablokowanych} każde skupisko to jeden izolowany punkt \cite{zm-locked,zm-isolated,kz-freezing}.
+Takie problemy są wyjątkowo trudne dla algorytmów lokalnych.
+
+Szukanie dobrego kolorowania samo jest CSP, w którym zmiennymi są $\binom n2$ krawędzie. Nie znamy wcześniejszych prac,
+które analizowałyby brzegowe kolorowania Ramseya w języku zamrożonych zmiennych i skupisk; najbliższe są
+\cite{wouters} (dolne granice Ramseya jako szukanie stanu podstawowego), \cite{wiesmann} (zera Lee--Yanga przy
+liczeniu grafów o kolorowanych krawędziach, wagi typu Isinga) i \cite{pangaric} (przełączenia jednej krawędzi
+w katalogu grafów $(5,5,42)$, bez interpretacji fizycznej). Przegląd literatury był szeroki, ale nie systematyczny.
+
+\paragraph{Wkład.}
+\begin{enumerate}
+\item Twierdzenie~\ref{thm:main}: zerowy ładunek oznacza, że wszystkie kolorowania brzegowe są izolowane (sformalizowane).
+\item Twierdzenie~\ref{thm:charge}: dokładna tożsamość ładunków dla wszystkich $\R(s,t)$ (sformalizowana), z zastosowaniem do $\R(5,5)$.
+\item Stwierdzenie~\ref{prop:Z}: $\R(s,t)$ to pierwsze $n$, przy którym punkt zerowej temperatury jest zerem funkcji
+podziału (sformalizowane), z małą ilustracją typu Lee--Yanga.
+\item Pomiary skupisk i zamrożonych krawędzi na pełnych katalogach (odtwarzalne na GitHub Actions).
+\end{enumerate}
+
+\section{Definicje}
+
+Ustalmy $s,t\ge 2$ i skończony zbiór wierzchołków $V$, $|V|=n$. Kolorowanie $\chi$ przypisuje każdej parze z $V$
+kolor czerwony albo niebieski. Dla pary $e=\{u,v\}$ niech $\chi^{e}$ oznacza $\chi$ z odwróconym kolorem $e$.
+
+\begin{definition}[krawędź zamrożona, rozwiązanie izolowane]
+Niech $\chi$ będzie $(s,t)$-dobre. Krawędź $e$ jest \emph{zamrożona} w $\chi$, jeśli $\chi^{e}$ nie jest $(s,t)$-dobre;
+w przeciwnym razie jest \emph{miękka}. Kolorowanie $\chi$ jest \emph{izolowane}, jeśli każda krawędź jest zamrożona,
+tzn.\ $\chi$ nie ma sąsiada w odległości Hamminga jeden w zbiorze dobrych kolorowań.
+\end{definition}
+
+\begin{definition}[ładunek]
+$c(s,t)=\R(s-1,t)+\R(s,t-1)-\R(s,t)$, przy czym $\R(1,t)=\R(s,1)=1$. Z nierówności Erdősa--Szekeresa
+$\R(s,t)\le \R(s-1,t)+\R(s,t-1)$ \cite{es,gg} mamy $c(s,t)\ge 0$.
+\end{definition}
+
+Znane wartości: $c(2,t)=0$ dla każdego $t$; $c(3,3)=c(3,5)=c(4,4)=0$; $c(3,4)=c(3,9)=1$; $c(3,6)=c(3,7)=2$;
+$c(3,8)=3$; $c(4,5)=7$; oraz $c(5,5)=50-\R(5,5)\in[4,7]$ z $43\le\R(5,5)\le 46$ \cite{exoo,am}.
+
+Dla wierzchołka $v$ piszemy $N_r(v)$, $N_b(v)$ dla czerwonego i niebieskiego sąsiedztwa oraz $d_r(v)=|N_r(v)|$.
+
+\section{Zerowy ładunek wymusza zamarznięcie}
+
+\begin{lemma}[okno stopni, Greenwood--Gleason]\label{lem:window}
+Niech $\chi$ będzie $(s,t)$-dobre na $V$ i $v\in V$. Wtedy $d_r(v)\le \R(s-1,t)-1$ oraz $|N_b(v)|\le \R(s,t-1)-1$.
+\end{lemma}
+\begin{proof}
+Na $N_r(v)$ kolorowanie nie ma czerwonej $K_{s-1}$ (dodanie $v$ dałoby czerwoną $K_s$) ani niebieskiej $K_t$, więc
+$|N_r(v)|<\R(s-1,t)$. Symetrycznie dla $N_b(v)$.
+\end{proof}
+
+\begin{lemma}[jedna zmiana przesuwa jeden stopień]\label{lem:flip}
+Dla różnych $u,v$ i $e=\{u,v\}$: $d_r^{\chi^e}(u)=d_r^{\chi}(u)-1$, gdy $e$ jest czerwona w $\chi$, oraz
+$d_r^{\chi^e}(u)=d_r^{\chi}(u)+1$, gdy $e$ jest niebieska w $\chi$.
+\end{lemma}
+\begin{proof}
+Kolor zmienia tylko para $\{u,v\}$, a liczy się do czerwonego stopnia $u$ dokładnie wtedy, gdy jest czerwona.
+\end{proof}
+
+\begin{theorem}[zerowy ładunek wymusza zamarznięcie]\label{thm:main}
+Niech $s,t\ge 2$ oraz $a,b\ge 1$ spełniają $\R(s-1,t)\le a$ i $\R(s,t-1)\le b$. Jeśli $|V|=a+b-1$, to każde
+$(s,t)$-dobre kolorowanie $\chi$ zbioru $V$ jest regularne, z $d_r(v)=a-1$ i $|N_b(v)|=b-1$ dla wszystkich $v$,
+oraz jest rozwiązaniem izolowanym.
+\end{theorem}
+\begin{proof}
+Z Lematu~\ref{lem:window} mamy $d_r(v)\le a-1$ i $|N_b(v)|\le b-1$, a $d_r(v)+|N_b(v)|=|V|-1=a+b-2$; zatem obie
+nierówności są równościami. Niech $e=\{u,v\}$ i przypuśćmy, że $\chi^{e}$ jest dobre. To samo rozumowanie dla
+$\chi^{e}$ daje $d_r^{\chi^{e}}(u)=a-1=d_r^{\chi}(u)$, wbrew Lematowi~\ref{lem:flip}. Każda krawędź jest więc zamrożona.
+\end{proof}
+
+\begin{corollary}\label{cor:zero}
+Jeśli $c(s,t)=0$, każde $(s,t)$-dobre kolorowanie $K_{\R(s,t)-1}$ jest izolowane. W szczególności dotyczy to
+wszystkich dobrych kolorowań $K_{t-1}$ dla $(2,t)$, $K_5$ dla $(3,3)$, $K_{13}$ dla $(3,5)$ i $K_{17}$ dla $(4,4)$.
+\end{corollary}
+\begin{proof}
+Bierzemy $a=\R(s-1,t)$, $b=\R(s,t-1)$; wtedy $a+b-1=\R(s,t)-1$.
+\end{proof}
+
+\begin{remark}
+(i) Rozumowanie używa tylko wymuszenia stopni, nie jednoznaczności: dotyczy \emph{każdego} dobrego kolorowania, także
+nieznanego. (ii) Odwrotność nie zachodzi: $c(3,9)=1$, a jedyny $(3,9)$-dobry graf na $35$ wierzchołkach jest
+izolowany (obliczenie, rozdział~\ref{sec:measure}). (iii) Z argumentu parzystości Greenwooda--Gleasona $c(s,t)\ge 1$,
+gdy $\R(s-1,t)$ i $\R(s,t-1)$ są obie parzyste; zerowy ładunek wymaga, by co najmniej jedna była nieparzysta.
+\end{remark}
+
+\begin{corollary}[zawężona przestrzeń poszukiwań dla $c\ge 1$]\label{cor:search}
+Niech $a=\R(s-1,t)$ i $b=\R(s,t-1)$. Wtedy $c(s,t)=0$ wtedy i tylko wtedy, gdy istnieje $(s,t)$-dobre kolorowanie
+$K_{a+b-1}$, a każde takie kolorowanie jest czerwono $(a-1)$-regularne i izolowane. Aby dowieść $c(s,t)\ge 1$,
+wystarczy więc wykluczyć czerwono-regularne, całkowicie zamrożone kolorowania $K_{a+b-1}$.
+\end{corollary}
+
+\paragraph{Znaczenie dynamiczne.} W każdej dynamice zmieniającej jedną krawędź naraz (Glauber w zerowej temperaturze,
+Metropolis, WalkSAT) ograniczonej do dobrych kolorowań kolorowanie brzegowe o zerowym ładunku nie może się w ogóle
+poruszyć. Szukanie lokalne musi zmieniać co najmniej dwie krawędzie naraz, co zgadza się z praktyczną trudnością
+znajdowania ekstremalnych kolorowań Ramseya i z trudnością rozwiązań izolowanych w losowych CSP \cite{zm-isolated}.
+
+\section{Tożsamość ładunków}
+
+\begin{theorem}[tożsamość ładunków]\label{thm:charge}
+Dla wszystkich $s,t\ge 2$
+\[
+\R(s,t)=\binom{s+t-2}{s-1}-\sum_{\substack{3\le\sigma\le s\\ 3\le\tau\le t}} c(\sigma,\tau)\binom{(s-\sigma)+(t-\tau)}{s-\sigma}.
+\]
+\end{theorem}
+\begin{proof}
+Niech $F(i,j)=\R(i+1,j+1)$ i $\gamma(i,j)=c(i+2,j+2)$. Wtedy $F(0,j)=F(i,0)=1$ oraz
+$F(i+1,j+1)=F(i,j+1)+F(i+1,j)-\gamma(i,j)$ z definicji ładunku. Niech $W$ będzie trójkątem Pascala ($W(0,j)=W(i,0)=1$,
+$W(i+1,j+1)=W(i,j+1)+W(i+1,j)$, więc $W(i,j)=\binom{i+j}{i}$), a $Q$ tablicą o tej samej rekurencji, brzegu $0$
+i źródle $\gamma$. Indukcja po $i+j$ daje $F=W-Q$, a rozwinięcie rekurencji $Q$ wzdłuż ścieżek kratowych daje
+$Q(i,j)=\sum_{p<i,\,q<j}\gamma(p,q)\binom{(i-1-p)+(j-1-q)}{i-1-p}$. Ładunki z $\sigma=2$ lub $\tau=2$ znikają, bo
+$c(2,t)=0$.
+\end{proof}
+
+Dla $(5,5)$ wszystkie mniejsze ładunki są znane i tożsamość ma postać $\R(5,5)=70-6-14-c(5,5)$: składnik $6$ pochodzi
+z $c(3,4)=c(4,3)=1$ (waga $3$ każdy), a $14$ z $c(4,5)=c(5,4)=7$ (waga $1$ każdy). Cała niepewność co do $\R(5,5)$
+siedzi więc w jednej liczbie $c(5,5)$.
+
+\begin{proposition}[okno ładunku dla $(5,5)$]\label{prop:55}
+Załóżmy $\R(4,5)\le 25$ \cite{mr45,gb}. Wtedy $0\le c(5,5)\le 7$. Ponadto: $c(5,5)=7 \iff$ każde kolorowanie $K_{43}$
+ma jednokolorową $K_5$; a przy założeniu $\R(5,5)\le 46$ \cite{am}: $c(5,5)=4\iff$ istnieje $(5,5)$-dobre kolorowanie $K_{45}$.
+\end{proposition}
+\begin{proof}
+$\R(5,5)\le 25+25$ z Erdősa--Szekeresa, a $\R(5,5)\ge 43$ z kolorowania $K_{42}$ Exoo \cite{exoo}; równoważności
+wynikają z monotoniczności względem $n$.
+\end{proof}
+
+Żaden wzór na samych ładunkach nie rozstrzygnie $c(5,5)$: na mocy Stwierdzenia~\ref{prop:55} rozstrzygnąć je
+\emph{to} rozstrzygnąć $\R(5,5)$.
+
+\section{Funkcja podziału}
+
+Niech $E(\chi)$ będzie liczbą jednokolorowych zakazanych klik (czerwonych $K_s$ lub niebieskich $K_t$) i
+$Z_n(q)=\sum_{\chi}q^{E(\chi)}$, wielomian o nieujemnych całkowitych współczynnikach; $q=e^{-\beta}$ gra rolę czynnika
+Boltzmanna, a $q=0$ to zerowa temperatura.
+
+\begin{proposition}\label{prop:Z}
+$Z_n(0)$ to liczba dobrych kolorowań $K_n$. Zatem $Z_n(0)=0\iff n\ge \R(s,t)$, czyli $\R(s,t)=\min\{n: Z_n(0)=0\}$.
+\end{proposition}
+
+$\R(s,t)$ to więc pierwszy rozmiar, przy którym zero funkcji podziału dociera do fizycznego punktu zerowej temperatury,
+co jest stwierdzeniem typu Lee--Yanga \cite{leeyang}. Dla $(3,3)$ policzyliśmy $Z_n$ dokładnie (kolorowania z etykietami):
+
+\begin{center}
+\begin{tabular}{lccccc}
+\toprule
+$n$ & 3 & 4 & 5 & 6 & 7\\
+\midrule
+dobre kolorowania $Z_n(0)$ & 6 & 18 & 12 & 0 & 0\\
+najmniejsze niezerowe $|q|$ z $Z_n(q)=0$ & 3,000 & 1,000 & 0,049 & 1,000 & 0,098\\
+krotność zera w $q=0$ & 0 & 0 & 0 & 2 & 4\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+Najbliższe zero zbliża się do $q=0$, gdy $n\to 5$, i od $n=6=\R(3,3)$ leży w $q=0$, z krotnością równą minimalnej
+liczbie jednokolorowych trójkątów (Goodman \cite{goodman}). To ilustracja na bardzo małych $n$, nie twierdzenie o granicy.
+
+\section{Pomiary na pełnych katalogach}\label{sec:measure}
+
+Użyliśmy pełnych publicznych katalogów McKaya \cite{mckaydata} (oraz znanych katalogów $(3,8,27)$, $(4,5,24)$,
+$(5,5,42)$), policzyliśmy wszystkie zmiany jednej krawędzi zachowujące dobroć, utożsamiliśmy wyniki z dokładnością do
+izomorfizmu programem \texttt{nauty} \cite{nauty} i wzięliśmy składowe spójne (\emph{skupiska}) powstałego grafu na
+klasach izomorfizmu. W żadnej rodzinie miękka zmiana nie wyprowadziła poza katalog (także dla $656$ grafów
+$(5,5,42)$, które są więc domknięte na zmiany jednej krawędzi).
+
+\begin{center}
+\begin{tabular}{lrrrrrr}
+\toprule
+rodzina, $n$ & $c$ & grafy & śr. miękkich krawędzi & skupiska & największe & izolowane\\
+\midrule
+$(3,4)$, 8   & 1 & 3       & 3,67 & 1     & 100\% & 0\\
+$(3,5)$, 13  & 0 & 1       & 0    & 1     & --    & 1\\
+$(3,6)$, 17  & 2 & 7       & 3,71 & 1     & 100\% & 0\\
+$(3,7)$, 22  & 2 & 191     & 6,43 & 9     & 75\%  & 4\\
+$(3,8)$, 27  & 3 & 477\,142 & 6,81 & 3\,237 & 81\% & 289\\
+$(3,9)$, 35  & 1 & 1       & 0    & 1     & --    & 1\\
+$(4,4)$, 17  & 0 & 1       & 0    & 1     & --    & 1\\
+$(4,5)$, 24  & 7 & 352\,366 & 8,90 & 1\,899 & 25\% & 104\\
+$(5,5)$, 42  & 4--7 & 328$^{*}$ & 6,22 & 6 & 39\% & 0\\
+\bottomrule
+\end{tabular}
+
+\smallskip
+{\footnotesize $^{*}$klasy z dokładnością do dopełnienia; uważa się, że katalog jest pełny, ale nie jest to udowodnione.}
+\end{center}
+
+Dla $(4,4)$ prześledziliśmy cały zakres $n$: jedno skupisko dla $3\le n\le 11$; $2,3,2,8$ skupisk dla
+$n=12,13,14,15$ (pierwszy punkt izolowany przy $n=13$); same punkty izolowane przy $n=16,17$. Dla $(3,5)$ obraz jest
+analogiczny: jedno skupisko do $n=12$ i punkt izolowany przy $n=13$, a $(3,6)$ pozostaje jednym skupiskiem aż do $n=17$.
+
+\begin{conjecture}[ładunek jako luz]\label{conj:slack}
+Ładunek mierzy luz na brzegu: rodziny o większym $c(s,t)$ mają przy $n=\R(s,t)-1$ więcej miękkich krawędzi
+i bardziej rozdrobnione skupiska.
+\end{conjecture}
+Dane się zgadzają z wyjątkiem $(3,9)$ ($c=1$, graf izolowany), więc hipoteza może opisywać tylko tendencję, nie prawo monotoniczne.
+
+\section{Formalizacja}
+
+Wszystkie wymienione niżej stwierdzenia są udowodnione w Lean~4 (rdzeń, bez Mathlib) w module \lean{RamseyCore}
+i sprawdzane przy każdym wypchnięciu przez GitHub Actions; \lean{\#print axioms} zgłasza tylko \lean{propext},
+\lean{Classical.choice}, \lean{Quot.sound} i żadnego \lean{sorry}.
+
+\begin{center}
+\small
+\begin{tabular}{p{4.6cm}p{6.2cm}l}
+\toprule
+stwierdzenie & nazwa w Lean & plik\\
+\midrule
+Lemat~\ref{lem:window} & \lean{red\_degree\_window}, \lean{blue\_degree\_window} & \lean{Recursion}\\
+regularność w Tw.~\ref{thm:main} & \lean{forced\_regular} & \lean{Sklejanie}\\
+Lemat~\ref{lem:flip} & \lean{rdeg\_flip} & \lean{ZeroLadunek}\\
+Twierdzenie~\ref{thm:main} & \lean{zero\_charge\_frozen} & \lean{ZeroLadunek}\\
+Wniosek~\ref{cor:zero} & \lean{R33/R35/R44\_boundary\_isolated} & \lean{ZeroLadunek}\\
+$C_{13}(1,5)$, $P_{17}$ izolowane (obliczeniowo) & \lean{c13\_isolated}, \lean{p17\_isolated} & \lean{Zamrozenie}\\
+Twierdzenie~\ref{thm:charge} (postać rekurencyjna) & \lean{charge\_identity}, \lean{R55\_one\_unknown} & \lean{Ladunki}\\
+Stwierdzenie~\ref{prop:55} & \lean{charge\_range}, \lean{charge\_seven\_iff}, \lean{charge\_four\_iff} & \lean{Calosc}\\
+$\R(4,5)\le 25$ sprowadzone do stopni $8,10,12$ & \lean{R45\_of\_noGlue} & \lean{R45Stopnie}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Drugi projekt, \lean{RamseyMathlib}, importuje \lean{RamseyCore} i Mathlib i wyraża te same obiekty w języku Mathlib:
+dobre kolorowanie to optimum o koszcie zero instancji \lean{ValuedCSP} (Dvořák), której składnikami są kliki $K_n$
+(\lean{eval\_eq\_zero\_iff}, \lean{good\_isOptimum}); zamrożona zmienna instancji CSP z wartościami jest zdefiniowana
+ogólnie i zawężona (\lean{frozen\_iff}); funkcja podziału to \lean{Polynomial} z Mathlib (Stwierdzenie~\ref{prop:Z}:
+\lean{Z\_eval\_zero\_eq\_zero\_iff}); Twierdzenie~\ref{thm:main} jest przeniesione (\lean{zero\_charge\_isolated},
+\lean{R35\_isolated}, \lean{R44\_isolated}).
+
+Hipotezy, które nie są sformalizowane, występują jako jawne argumenty, nigdy jako aksjomaty: $\R(4,5)\le 25$
+(udowodnione komputerowo \cite{mr45}, sformalizowane w HOL4 \cite{gb}; przenoszenie do Lean trwa, zob.
+\lean{lean/PLAN\_R45.md}) oraz $\R(5,5)\le 46$ \cite{am}. Twierdzenie~\ref{thm:main} i Wniosek~\ref{cor:zero} nie
+zależą od żadnej z nich.
+
+\section{Co to daje}
+
+\paragraph{Matematyce.} Twierdzenie~\ref{thm:main} jest elementarne, ale wskazuje jedną przyczynę dwóch znanych faktów,
+jednoznaczności i sztywności grafów ekstremalnych $C_5$, $C_{13}(1,5)$ i $P_{17}$: wymuszenie stopni na granicy
+Erdősa--Szekeresa. Daje stwierdzenie o \emph{wszystkich} dobrych kolorowaniach bez żadnych certyfikatów, zawężoną
+przestrzeń poszukiwań do dowodzenia $c(s,t)\ge 1$ (Wniosek~\ref{cor:search}), test spójności katalogów (domkniętość
+na zmiany jednej krawędzi) oraz, przez Twierdzenie~\ref{thm:charge}, rachunek, w którym każda nieznana liczba Ramseya
+to jeden nieznany ładunek.
+
+\paragraph{Fizyce.} Problemy Ramseya to deterministyczna rodzina CSP leżących dokładnie na progu
+spełnialności $n=\R(s,t)-1$. Twierdzenie~\ref{thm:main} daje ścisłe przykłady, w których na progu każde rozwiązanie
+jest całkowicie zamrożone, a ładunek jest dokładnym, całkowitym parametrem porządku mierzącym luz. Zmierzony ciąg
+,,jedno skupisko $\to$ rozpad $\to$ zamrożone punkty'' przy $n\to\R$ to jakościowo ciąg przejść skupiania i zamrażania
+z losowych CSP \cite{zm-locked,kz-freezing}, teraz na strukturalnych, dokładnie wyliczonych przypadkach.
+
+\paragraph{Gdzie stosować.} (1) Sprawdzanie katalogów grafów ekstremalnych. (2) Projektowanie przeszukiwania: przy
+zerowym ładunku ruchy zmieniające jedną krawędź są bezużyteczne; trzeba zmieniać co najmniej dwie. (3) Weryfikacja
+formalna: szablony w Lean (\lean{Rval}, \lean{rval\_le}, \lean{rval\_gt}) zamieniają każdy przyszły wynik obliczeniowy
+o liczbie Ramseya w sprawdzone stwierdzenie o jej ładunku. (4) Każdy CSP z więzem liczącym typu stopnia: gdy wielkość
+lokalna jest wymuszona dokładnie, a każdy pojedynczy ruch ją zmienia, wszystkie rozwiązania są izolowane.
+
+\section{Ograniczenia}
+
+Twierdzenie~\ref{thm:main} obejmuje tylko rodziny o zerowym ładunku, a znane są tylko $(2,t)$, $(3,3)$, $(3,5)$,
+$(4,4)$. Skupiska liczymy na klasach izomorfizmu, co jest zgrubnym obrazem przestrzeni kolorowań z etykietami. Pomiary
+dotyczą małych $n$ i nie dowodzą przejść fazowych w żadnej granicy. Katalogi $(4,6,35)$ i $(5,5,42)$ mogą być niepełne.
+Oceny nowości opierają się na niesystematycznym przeglądzie literatury.
+
+\section*{Odtwarzalność}
+Repozytorium \repo: źródła i sprawdzanie Lean na gałęzi \texttt{claude/lean-pieciokaty} (\texttt{lean/},
+\texttt{lean-mathlib/}, workflowy \texttt{lean.yml}, \texttt{lean-mathlib.yml}); dane i pomiary na gałęzi
+\texttt{claude/krzywa-przezycia} (\texttt{data/}, \texttt{research/claude/skupiska/}, workflowy \texttt{skupiska.yml},
+\texttt{odtworz.yml}). Każda liczba z tego preprintu jest wypisana w logach tych workflowów.
+
+\begin{thebibliography}{99}
+\bibitem{es} P.~Erdős, G.~Szekeres, A combinatorial problem in geometry, \emph{Compositio Math.} 2 (1935) 463--470.
+\bibitem{gg} R.~E.~Greenwood, A.~M.~Gleason, Combinatorial relations and chromatic graphs, \emph{Canad. J. Math.} 7 (1955) 1--7.
+\bibitem{goodman} A.~W.~Goodman, On sets of acquaintances and strangers at any party, \emph{Amer. Math. Monthly} 66 (1959) 778--783.
+\bibitem{exoo} G.~Exoo, A lower bound for $R(5,5)$, \emph{J. Graph Theory} 13 (1989) 97--98.
+\bibitem{mr45} B.~D.~McKay, S.~P.~Radziszowski, $R(4,5)=25$, \emph{J. Graph Theory} 19 (1995) 309--322.
+\bibitem{am} V.~Angeltveit, B.~D.~McKay, $R(5,5)\le 46$, arXiv:2409.15709 (2024).
+\bibitem{gb} T.~Gauthier, C.~E.~Brown, A formal proof of $R(4,5)=25$, ITP 2024, arXiv:2404.01761.
+\bibitem{radziszowski} S.~P.~Radziszowski, Small Ramsey numbers, \emph{Electron. J. Combin.}, Dynamic Survey DS1.
+\bibitem{mckaydata} B.~D.~McKay, Ramsey graphs, \url{https://users.cecs.anu.edu.au/~bdm/data/ramsey.html}.
+\bibitem{nauty} B.~D.~McKay, A.~Piperno, Practical graph isomorphism II, \emph{J. Symbolic Comput.} 60 (2014) 94--112.
+\bibitem{zm-locked} L.~Zdeborová, M.~Mézard, Locked constraint satisfaction problems, \emph{Phys. Rev. Lett.} 101 (2008) 078702, arXiv:0803.2955.
+\bibitem{zm-isolated} L.~Zdeborová, M.~Mézard, Constraint satisfaction problems with isolated solutions are hard, \emph{J. Stat. Mech.} (2008) P12004, arXiv:0810.1499.
+\bibitem{kz-freezing} L.~Zdeborová, F.~Krzakala, Phase transitions in the coloring of random graphs, \emph{Phys. Rev. E} 76 (2007) 031131.
+\bibitem{leeyang} T.~D.~Lee, C.~N.~Yang, Statistical theory of equations of state and phase transitions II, \emph{Phys. Rev.} 87 (1952) 410--419.
+\bibitem{wouters} J.~Wouters, A.~Giotis, R.~Kang, D.~Schuricht, L.~Fritz, Lower bounds for Ramsey numbers as a statistical physics problem, arXiv:2112.11426.
+\bibitem{wiesmann} M.~Wiesmann, Lee--Yang phenomena in edge-coloured graph counting, arXiv:2601.02525 (2026).
+\bibitem{pangaric} Z.~Pangarić, preprint, Preprints.org 202611.1095 (2026).
+\bibitem{dvorak} M.~Dvořák i in., General-valued CSP w Lean 4 / Mathlib (\lean{Mathlib.Combinatorics.Optimization.ValuedCSP}).
+\end{thebibliography}
+\end{document}

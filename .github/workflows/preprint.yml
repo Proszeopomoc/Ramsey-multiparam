@@ -1,0 +1,25 @@
+# Claude, 28.12.2026: budowa preprintu EN i PL od zera (sprawdzenie, że źródła w repo dają PDF).
+name: preprint
+on:
+  push:
+    branches: [claude/lean-pieciokaty]
+    paths: ['preprint/**', '.github/workflows/preprint.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pdf:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: xu-cheng/latex-action@v3
+        with:
+          working_directory: preprint
+          root_file: |
+            zero_charge_freezing_en.tex
+            zero_charge_freezing_pl.tex
+      - run: ls -l preprint/*.pdf && sha256sum preprint/*.pdf
+      - uses: actions/upload-artifact@v4
+        with:
+          name: preprint-pdf
+          path: preprint/*.pdf
