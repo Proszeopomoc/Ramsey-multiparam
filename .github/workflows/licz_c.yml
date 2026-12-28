@@ -1,0 +1,16 @@
+# Claude, 28.12.2026: liczenie c(5,5) z cech warstw (dopasowanie i walidacja).
+name: licz_c
+on:
+  push:
+    branches: [claude/krzywa-przezycia]
+    paths: ['.github/workflows/licz_c.yml', 'research/claude/licz_c/*.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  licz:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install numpy
+      - run: python3 research/claude/licz_c/licz_c.py
