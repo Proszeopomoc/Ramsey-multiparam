@@ -3,12 +3,23 @@ name: cykliczne
 on:
   push:
     branches: [claude/krzywa-przezycia]
-    paths: ['.github/workflows/cykliczne.yml', 'research/claude/cykliczne/*.c']
+    paths: ['.github/workflows/cykliczne.yml', 'research/claude/cykliczne/*.py']
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
+  defekt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pynauty==2.8.8.1
+      - run: python research/claude/cykliczne/defekt.py data
   cyk:
+    if: false
     runs-on: ubuntu-latest
     timeout-minutes: 300
     strategy:
