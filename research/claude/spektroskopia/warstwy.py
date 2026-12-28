@@ -1,7 +1,20 @@
 # Claude, 29.12.2026: statystyka poziomów <r> (Poisson 0.386, GOE 0.531) warstwa po warstwie, od brzegu R-1 w dół,
 # z kontrolą: losowe grafy o tych samych stopniach. Pełne warstwy McKaya (data/mckay), próbka do 1500 na warstwę.
 import sys, gzip, glob, os, random, numpy as np, networkx as nx
-sys.path.insert(0, os.path.dirname(__file__)); from spektr import g6, losowy
+def g6(line):
+    n = ord(line[0]) - 63; bits = []
+    for ch in line[1:]: v = ord(ch) - 63; bits += [(v >> q) & 1 for q in range(5, -1, -1)]
+    A = np.zeros((n, n)); k = 0
+    for j in range(1, n):
+        for i in range(j):
+            if bits[k]: A[i, j] = A[j, i] = 1
+            k += 1
+    return A
+def losowy(A, rng):
+    G = nx.from_numpy_array(A); m = G.number_of_edges()
+    try: nx.double_edge_swap(G, nswap=4 * m, max_tries=100 * m, seed=rng.randrange(10**9))
+    except Exception: pass
+    return nx.to_numpy_array(G, nodelist=range(len(A)))
 def r(A):
     w = np.sort(np.linalg.eigvalsh(A))[:-1]; sp = np.diff(w); sp = sp[sp > 1e-6]
     return np.mean([min(a, b) / max(a, b) for a, b in zip(sp, sp[1:])]) if len(sp) > 2 else np.nan
