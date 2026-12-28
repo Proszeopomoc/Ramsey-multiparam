@@ -1,0 +1,15 @@
+# Claude, 28.12.2026: przekątna R(n,n), wklęsłość i zamrożenie P101.
+name: przekatna
+on:
+  push:
+    branches: [claude/krzywa-przezycia]
+    paths: ['.github/workflows/przekatna.yml', 'research/claude/przekatna/*.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  przekatna:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 research/claude/przekatna/przekatna.py
