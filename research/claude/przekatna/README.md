@@ -77,3 +77,13 @@ Problem Erdősa nr 77 (otwarty): czy istnieje granica C = lim R(k,k)^{1/k} i ile
 **H-W3.** Średni przyrost Δ_n dąży do ½, czyli C = √2: najlepsze kolorowania na przekątnej są asymptotycznie nie lepsze
 od losowych. Status: hipoteza; sam Erdős pisał, że nie wie, ile wynosi granica, i że może to 2 (Δ → 1 bit), co
 przeczyłoby H-W3. Nasze małe dane (Δ = 1,585; 1,585; 1,26–1,35) są daleko od asymptotyki i niczego tu nie rozstrzygają.
+
+**Przegląd literatury do H-W3 (28.12.2026, kilka wyszukiwań, nie systematyczny).** Nie znaleźliśmy prac, które
+łączyłyby przekątną Ramseya z linią krytyczną funkcji dzeta. Najbliższe:
+* *The Distribution of Ramsey Numbers*, arXiv:1303.3793: liczba nietrywialnych liczb Ramseya ≤ x to Θ(√(x ln x)),
+  analogia z twierdzeniem Czebyszewa o liczbach pierwszych (inna analogia z teorią liczb, nie o ½ w wykładniku).
+* Hipoteza Sós (opisana np. w D. Conlon, J. Fox, Y. Wigderson, *Ramsey numbers of books and quasirandomness*,
+  arXiv:2001.00407): kolorowania ekstremalne są quasilosowe. To jest bliskie duchowi H-W3 („nie lepsze od losowych”),
+  ale formalnie nie daje C = √2.
+* Najlepsza znana dolna granica (Spencer 1975) poprawia granicę Erdősa tylko o czynnik 2, a wykładnik ½ nie zmienił się
+  od 1947 roku.
