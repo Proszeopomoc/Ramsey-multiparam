@@ -6,6 +6,7 @@ import RamseyCore.Exact
 import RamseyCore.Calosc
 import RamseyCore.R45Stopnie
 import RamseyCore.Zamrozenie
+import RamseyCore.ZeroLadunek
 #print axioms RamseyCore.ramsey_step
 #print axioms RamseyCore.ramsey_step_parity
 #print axioms RamseyCore.R34_eq_9
@@ -31,3 +32,7 @@ import RamseyCore.Zamrozenie
 #print axioms RamseyCore.R45_of_noGlue
 #print axioms RamseyCore.c13_isolated
 #print axioms RamseyCore.p17_isolated
+#print axioms RamseyCore.zero_charge_frozen
+#print axioms RamseyCore.R33_boundary_isolated
+#print axioms RamseyCore.R35_boundary_isolated
+#print axioms RamseyCore.R44_boundary_isolated
