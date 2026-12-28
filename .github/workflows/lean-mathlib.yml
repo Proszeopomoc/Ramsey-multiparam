@@ -22,9 +22,12 @@ jobs:
         run: lake exe cache get
       - name: lake build
         working-directory: lean-mathlib
-        run: lake build 2>&1 | grep -v "^✔" | tail -80
+        shell: bash
+        run: set -o pipefail; lake build 2>&1 | grep -v "^✔" | tail -80
       - name: aksjomaty
         working-directory: lean-mathlib
+        shell: bash
         run: |
+          set -o pipefail
           lake env lean Sprawdz.lean | tee aksjomaty.txt
           if grep -q sorryAx aksjomaty.txt; then echo "BŁĄD: sorry"; exit 1; fi

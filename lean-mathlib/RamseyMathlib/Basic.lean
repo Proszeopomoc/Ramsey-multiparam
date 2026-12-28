@@ -30,8 +30,8 @@ abbrev Colouring (n : ℕ) := Sym2 (Fin n) → Bool
 /-- graf krawędzi koloru c -/
 def colourGraph (x : Colouring n) (c : Bool) : SimpleGraph (Fin n) where
   Adj a b := a ≠ b ∧ x s(a, b) = c
-  symm := fun a b h => ⟨h.1.symm, by rw [Sym2.eq_swap]; exact h.2⟩
-  loopless := fun _ h => h.1 rfl
+  symm := ⟨fun a b h => ⟨h.1.symm, by rw [Sym2.eq_swap]; exact h.2⟩⟩
+  loopless := ⟨fun _ h => h.1 rfl⟩
 
 /-- dobre (s,t)-kolorowanie: czerwony graf bez K_s, niebieski bez K_t -/
 def Good (s t : ℕ) (x : Colouring n) : Prop :=
@@ -106,13 +106,17 @@ def term (s t : ℕ) {k : ℕ} (c : Bool)
   app := fun p => s(S (finProdFinEquiv.symm p).1, S (finProdFinEquiv.symm p).2)
 
 /-- instancja Ramseya na K_n: wszystkie kopie K_s (czerwone) i K_t (niebieskie) -/
-def inst (n s t : ℕ) : (template s t).Instance (Sym2 (Fin n)) :=
+noncomputable def inst (n s t : ℕ) : (template s t).Instance (Sym2 (Fin n)) :=
   (univ : Finset (Fin s ↪ Fin n)).val.map (term s t true (red_mem s t)) +
   (univ : Finset (Fin t ↪ Fin n)).val.map (term s t false (blue_mem s t))
 
+instance (x : Colouring n) (c : Bool) {k : ℕ} (S : Fin k ↪ Fin n) : Decidable (MonoAt x c S) := by
+  unfold MonoAt; infer_instance
+
 theorem term_eval (s t : ℕ) {k : ℕ} (c : Bool) (hk) (S : Fin k ↪ Fin n) (x : Colouring n) :
     (term s t c hk S).evalSolution x = if MonoAt x c S then 1 else 0 := by
-  simp only [ValuedCSP.Term.evalSolution, term, cost, Function.comp_apply, Equiv.symm_apply_apply, MonoAt]
+  simp only [ValuedCSP.Term.evalSolution, term, cost, Function.comp_apply, Equiv.symm_apply_apply]
+  rfl
 
 /-- energia zero ⇔ dobre kolorowanie -/
 theorem eval_eq_zero_iff (s t : ℕ) (x : Colouring n) :
@@ -166,7 +170,7 @@ noncomputable def Z (n s t : ℕ) : Polynomial ℕ :=
 /-- Z(0) = liczba kolorowań o energii 0 -/
 theorem Z_eval_zero (n s t : ℕ) :
     (Z n s t).eval 0 = (univ.filter (fun x : Colouring n => (inst n s t).evalSolution x = 0)).card := by
-  simp only [Z, Polynomial.eval_finset_sum, Polynomial.eval_pow, Polynomial.eval_X, zero_pow_ite]
+  simp only [Z, Polynomial.eval_finsetSum, Polynomial.eval_pow, Polynomial.eval_X, zero_pow_eq]
   rw [Finset.sum_boole]
   simp
 
