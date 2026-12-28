@@ -1,0 +1,36 @@
+# Claude, 28.12.2026: skupiska rozwiązań (w duchu Zdeborovej–Mézarda) na katalogach Ramseya.
+# Krok 1 pobiera pełne warstwy z danych McKaya i zapisuje je w repo (data/mckay/, z sumami SHA-256).
+name: skupiska
+on:
+  push:
+    branches: [claude/krzywa-przezycia]
+    paths: ['.github/workflows/skupiska.yml', 'research/claude/skupiska/*.c', 'research/claude/skupiska/*.py', 'research/claude/skupiska/*.sh']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  skupiska:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - name: Dane McKaya do repo
+        run: |
+          mkdir -p data/mckay; cd data/mckay
+          B=https://users.cecs.anu.edu.au/~bdm/data
+          for n in $(seq 3 8); do echo r34_$n.g6; done > lista
+          for n in $(seq 3 13); do echo r35_$n.g6; done >> lista
+          for n in $(seq 3 10); do echo r36_$n.g6; done >> lista; for n in $(seq 11 16); do echo r36_$n.g6.gz; done >> lista; echo r36_17.g6 >> lista
+          for n in $(seq 3 9); do echo r44_$n.g6; done >> lista; for n in $(seq 10 14); do echo r44_$n.g6.gz; done >> lista
+          for n in 15 16 17; do echo r44_$n.g6; done >> lista
+          for f in $(cat lista); do [ -f $f ] || curl -sSfL -o $f $B/$f; done
+          rm lista; sha256sum *.g6 *.gz > SHA256SUMS.txt; cat SHA256SUMS.txt
+          printf '# Dane McKaya\nPełne katalogi grafów Ramseya (3,4), (3,5), (3,6), (4,4) dla każdego n, pobrane przez workflow skupiska.yml\nze strony %s/ramsey.html (B. D. McKay). Sumy kontrolne: SHA256SUMS.txt.\n' "$B" > SOURCE.md
+          cd ../..
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/mckay
+          if ! git diff --cached --quiet; then git commit -q -m "dane: pelne warstwy McKaya (3,4) (3,5) (3,6) (4,4) [skip ci]"; git push -q; fi
+      - name: nauty
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq nauty
+      - name: Skupiska
+        run: bash research/claude/skupiska/run.sh 2>&1 | tee skupiska.log
