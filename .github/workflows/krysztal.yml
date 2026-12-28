@@ -1,0 +1,21 @@
+# Claude, 28.12.2026: kryształ czy szkło (symetria brzegów) + test progu Kauzmanna.
+name: krysztal
+on:
+  push:
+    branches: [claude/krzywa-przezycia]
+    paths: ['.github/workflows/krysztal.yml', 'research/claude/krysztal/*.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  krysztal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pynauty==2.8.8.1
+      - run: python research/claude/krysztal/kauzmann.py research/claude/entropia/wyniki_52335859189.txt
+      - run: python research/claude/krysztal/porzadek.py data
