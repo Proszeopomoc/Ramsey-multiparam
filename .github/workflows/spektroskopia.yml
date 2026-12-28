@@ -16,5 +16,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install numpy networkx
-      - run: python research/claude/spektroskopia/spektr.py data
+      - run: pip install numpy networkx pynauty==2.8.8.1
+      - run: python research/claude/spektroskopia/ukryty.py data
+      - run: python research/claude/spektroskopia/warstwy.py data/mckay
