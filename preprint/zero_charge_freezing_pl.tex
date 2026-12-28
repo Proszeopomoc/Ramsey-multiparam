@@ -47,7 +47,8 @@ przestrzeń poszukiwań do dowodzenia $c(s,t)\ge 1$, test domkniętości katalog
 wyrażającą każde $\R(s,t)$ jako współczynnik dwumianowy minus ładunki ważone ścieżkami. Obliczenia na publicznych
 katalogach (pełnych dla większości rodzin) pokazują to samo zjawisko ilościowo: daleko od $\R$ przestrzeń dobrych kolorowań jest jednym
 spójnym skupiskiem względem zmian jednej krawędzi; blisko $\R$ rozpada się na skupiska i zamrożone punkty, a rodziny
-o większym ładunku zachowują więcej ,,miękkich'' krawędzi. Zaznaczamy dokładnie, co jest udowodnione, co zmierzone,
+o większym ładunku zachowują więcej ,,miękkich'' krawędzi. Stawiamy też pytanie otwarte: według tej samej miary entropii znane grafy $(5,5,42)$ wyglądają jak ostatnia warstwa,
+zgodnie z $\R(5,5)=43$, o ile ich katalog jest pełny. Zaznaczamy dokładnie, co jest udowodnione, co zmierzone,
 a co jest hipotezą.
 \end{abstract}
 
@@ -267,6 +268,35 @@ i bardziej rozdrobnione skupiska.
 \end{conjecture}
 Dane się zgadzają z wyjątkiem $(3,9)$ ($c=1$, graf izolowany), więc hipoteza może opisywać tylko tendencję, nie prawo monotoniczne.
 
+
+\section{Pytanie otwarte: czy $(5,5)$ zgadza się z pozostałymi rodzinami?}
+
+Twierdzenie~\ref{thm:main} nic nie mówi o $(5,5)$, bo jej ładunek wynosi $4$--$7$. Można jednak zapytać, czy $(5,5)$
+\emph{zachowuje się jak} rodziny o znanym $\R$ według jednej, jednakowo liczonej wielkości: entropii konfiguracyjnej na
+krawędź $s_k(n)=\log_2\!\big(\sum_G 1/|\mathrm{Aut}(G)|\big)/\binom n2$ po katalogu warstwy $n$ (liczba dobrych kolorowań
+podzielona przez $n!$ przenumerowań).
+
+\begin{center}
+\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lccccccccc}
+\toprule
+rodzina & $(3,4)$ & $(3,5)$ & $(3,6)$ & $(3,7)$ & $(3,8)$ & $(3,9)$ & $(4,4)$ & $(4,5)$ & $(5,5)$, $n=42$\\
+\midrule
+$s_k(\R-1)$ & $-0{,}043$ & $-0{,}073$ & $+0{,}014$ & $+0{,}032$ & $+0{,}054$ & $-0{,}013$ & $-0{,}052$ & $+0{,}067$ & $+0{,}0105$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent Dla czterech rodzin z pełnymi danymi na każdej warstwie: $s_k\in[-0{,}017;+0{,}093]$ przy $n=\R-2$ oraz
+$s_k\ge +0{,}087$ przy $n=\R-3$ i $\R-4$.
+
+\paragraph{Pytanie.} \emph{Czy $(5,5)$ podlega temu samemu wzorcowi?} Jeśli $656$ grafów to wszystkie $(5,5)$-dobre
+kolorowania $K_{42}$, to warstwa $42$ ma entropię typową dla $n=\R-1$ lub $\R-2$, a nietypową dla $\R-3$, $\R-4$. Jest to
+zgodne z $\R(5,5)=43$, wartością przypuszczaną przez większość \cite{mr97}, oraz z $44$, a słabo zgodne z $45$ i $46$.
+To przesłanka, nie dowód: jeśli katalog jest niepełny, prawdziwa entropia jest większa i rozumowanie upada; pełne dane
+mają tylko cztery rodziny; a entropia brzegowa rośnie wzdłuż $(3,7)$, $(3,8)$, $(4,5)$, podczas gdy $(5,5)$ leży niżej,
+co może też wskazywać na niepełny katalog albo bardziej sztywną rodzinę.
+
 \section{Formalizacja}
 
 Wszystkie wymienione niżej stwierdzenia są udowodnione w Lean~4 (rdzeń, bez Mathlib) w module \lean{RamseyCore}
@@ -288,6 +318,8 @@ $C_{13}(1,5)$, $P_{17}$ izolowane (obliczeniowo) & \lean{c13\_isolated}, \lean{p
 Twierdzenie~\ref{thm:charge} (postać rekurencyjna) & \lean{charge\_identity}, \lean{R55\_one\_unknown} & \lean{Ladunki}\\
 Stwierdzenie~\ref{prop:55} & \lean{charge\_range}, \lean{charge\_seven\_iff}, \lean{charge\_four\_iff} & \lean{Calosc}\\
 $\R(4,5)\le 25$ sprowadzone do stopni $8,10,12$ & \lean{R45\_of\_noGlue} & \lean{R45Stopnie}\\
+$\R(3,3,3)=17$; każde dobre $3$-kolorowanie $K_{16}$ jest $5$-regularne w każdym kolorze i izolowane & \lean{R333\_eq\_17}, \lean{K16\_frozen} & \lean{Trojkolor}\\
+pełność $656$ grafów $\Rightarrow$ $\R(5,5)\le 43$ ($656$ dowodów LRAT, sprawdzacz przez \lean{native\_decide}) & \lean{R55\_of\_complete}, \lean{cat\_good} & \lean{Ext656}\\
 \bottomrule
 \end{tabular}
 \end{center}

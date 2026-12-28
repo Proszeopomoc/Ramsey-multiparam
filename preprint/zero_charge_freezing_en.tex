@@ -45,7 +45,8 @@ obtain a restricted search space for proving $c(s,t)\ge 1$, a closure test for c
 exact identity expressing every $\R(s,t)$ as a binomial coefficient minus path-weighted charges. Computations on
 complete public catalogues show the same phenomenon quantitatively: far below $\R$ the space of good colourings is
 one connected cluster under single-edge moves; close to $\R$ it shatters into clusters and frozen points, and families
-with larger charge keep more ``soft'' edges. We state precisely what is proved, what is measured and what is conjectured.
+with larger charge keep more ``soft'' edges. We also pose an open question: under the same entropy measure, the known $(5,5,42)$ graphs look like a last layer,
+consistently with $\R(5,5)=43$ if their catalogue is complete. We state precisely what is proved, what is measured and what is conjectured.
 \end{abstract}
 
 \section{Introduction}
@@ -266,6 +267,35 @@ clusters at $n=\R(s,t)-1$.
 \end{conjecture}
 The data agree except for $(3,9)$ ($c=1$, isolated), so the conjecture can only be a tendency, not a monotone law.
 
+
+\section{An open question: is $(5,5)$ consistent with the other families?}
+
+Theorem~\ref{thm:main} says nothing about $(5,5)$, whose charge is $4$--$7$. We can nevertheless ask whether $(5,5)$
+\emph{behaves like} the families with known $\R$ under one uniformly computable quantity, the configurational entropy
+per edge $s_k(n)=\log_2\!\big(\sum_G 1/|\mathrm{Aut}(G)|\big)/\binom n2$ over the catalogue of layer $n$ (the number of good
+colourings divided by the $n!$ relabellings).
+
+\begin{center}
+\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lccccccccc}
+\toprule
+family & $(3,4)$ & $(3,5)$ & $(3,6)$ & $(3,7)$ & $(3,8)$ & $(3,9)$ & $(4,4)$ & $(4,5)$ & $(5,5)$, $n=42$\\
+\midrule
+$s_k(\R-1)$ & $-0.043$ & $-0.073$ & $+0.014$ & $+0.032$ & $+0.054$ & $-0.013$ & $-0.052$ & $+0.067$ & $+0.0105$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent For the four families with complete data on every layer, $s_k\in[-0.017,+0.093]$ at $n=\R-2$ and
+$s_k\ge +0.087$ at $n=\R-3$ and $\R-4$.
+
+\paragraph{Question.} \emph{Does $(5,5)$ follow the same pattern?} If the $656$ graphs are all $(5,5)$-good colourings
+of $K_{42}$, then layer $42$ has the entropy typical of $n=\R-1$ or $\R-2$ and atypical of $\R-3$, $\R-4$. This is
+consistent with $\R(5,5)=43$, the value conjectured by most \cite{mr97}, and with $44$, and hardly with $45$ or $46$.
+It is evidence, not proof: if the catalogue is incomplete the true entropy is larger and the argument fails; only four
+families have complete data; and the boundary entropy grows along $(3,7)$, $(3,8)$, $(4,5)$, while $(5,5)$ lies below
+them, which may also indicate an incomplete catalogue or a more rigid family.
+
 \section{Formalization}
 
 All statements marked below are proved in Lean~4 (core, no Mathlib) in the module \lean{RamseyCore}, and checked on
@@ -287,6 +317,8 @@ $C_{13}(1,5)$, $P_{17}$ isolated (by computation) & \lean{c13\_isolated}, \lean{
 Theorem~\ref{thm:charge} (recursive form) & \lean{charge\_identity}, \lean{R55\_one\_unknown} & \lean{Ladunki}\\
 Proposition~\ref{prop:55} & \lean{charge\_range}, \lean{charge\_seven\_iff}, \lean{charge\_four\_iff} & \lean{Calosc}\\
 $\R(4,5)\le 25$ reduced to degrees $8,10,12$ & \lean{R45\_of\_noGlue} & \lean{R45Stopnie}\\
+$\R(3,3,3)=17$; every good $3$-colouring of $K_{16}$ is $5$-regular in each colour and isolated & \lean{R333\_eq\_17}, \lean{K16\_frozen} & \lean{Trojkolor}\\
+completeness of the $656$ graphs $\Rightarrow$ $\R(5,5)\le 43$ ($656$ LRAT proofs, checker run via \lean{native\_decide}) & \lean{R55\_of\_complete}, \lean{cat\_good} & \lean{Ext656}\\
 \bottomrule
 \end{tabular}
 \end{center}
