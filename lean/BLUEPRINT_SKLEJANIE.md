@@ -33,16 +33,22 @@ Konwencja indeksów: twierdzenia mówią o (s+1, t+1), żeby uniknąć odejmowan
 | L5 | **„ładunek 0 = idealne sklejenie”** (kierunek konieczny): na granicy sumy każde sąsiedztwo ma rozmiar dokładnie a−1 / b−1 i jest świadkiem R(s,t+1) > a−1 oraz R(s+1,t) > b−1 | `perfect_gluing` | `Sklejanie.lean` | ✔ nowe |
 | L5-ex | przykład (3,5): każde dobre kolorowanie 13 wierzchołków ma stopnie 4 / 8, a sąsiedztwa są świadkami R(2,5) > 4 i R(3,4) > 8 | `R35_crystal` | `Sklejanie.lean` | ✔ nowe |
 | L7 | Goodman (liczba jednokolorowych trójkątów ze stopni) | `Goodman.lean` | `Goodman.lean` | ✔ (wcześniej) |
+| L6 | **tożsamość ładunków**: F = W − Q c, gdzie W to wagi Pascala (pierwszy człon), a Q c to ładunki rozprowadzone tą samą rekurencją (drugi człon) | `charge_identity` | `Ladunki.lean` | ✔ nowe |
+| L6a | pierwszy człon dla (5,5): W 4 4 = 70 | `W44` | `Ladunki.lean` | ✔ nowe |
+| L6b | (5,5) w pełnej postaci: 70 − Σ_{i,j<4} C((3−i)+(3−j), 3−i) · c i j | `R55_charge_form` | `Ladunki.lean` | ✔ nowe |
+| L6c | **„70 − 6 − 14 − c”**: przy ładunkach mniejszych liczb (1 dla R(3,4), 7 dla R(4,5), pozostałe 0) zostaje jedna niewiadoma c 3 3 = ładunek R(5,5) | `R55_one_unknown` | `Ladunki.lean` | ✔ nowe |
 
 Zależności: L5a ← L2 + `red_blue_split` + `len_others`; L5 ← L5a + L5b + L5c; L4 ← L5a + L3.
 Uwaga: L5a był wcześniej ukryty w dowodzie L4. Teraz jest osobnym lematem.
 
 ## 2. Następne kroki (kolejność od najprostszego)
-**L6. Tożsamość ładunków (czysta algebra).** Dla dowolnej funkcji F : ℕ → ℕ → ℤ z F 0 b = F a 0 = 1 definiujemy
+**L6 (zrobione 28.12.2026: `Ladunki.lean`, aksjomaty tylko `propext`, `Quot.sound`). Tożsamość ładunków.** Zamiast sumy podwójnej Lean używa rekurencyjnej postaci drugiego członu Q c (ta sama rekurencja co W, ze źródłem c), dzięki czemu dowód to krótka indukcja. Postać jawną z sumą sprawdzono dla (5,5) w `R55_charge_form`. Oryginalny opis: Dla dowolnej funkcji F : ℕ → ℕ → ℤ z F 0 b = F a 0 = 1 definiujemy
 c a b = F a (b+1) + F (a+1) b − F (a+1) (b+1) oraz wagi Pascala W 0 b = W a 0 = 1, W (a+1)(b+1) = W a (b+1) + W (a+1) b. Teza:
 F a b = W a b − Σ_{i<a} Σ_{j<b} c i j · W (a−1−i) (b−1−j).
 Szkic: indukcja po a+b; krok (a+1,b+1) rozkłada się na sumę tez dla (a,b+1) i (a+1,b) minus c a b. Wymaga lematów o przesuwaniu sum skończonych (własne, bo bez Mathlib).
 Sens: R(s,t) = F(s−1,t−1). Dla (5,5): 70 − 6 − 14 − c(5,5), czyli cała niewiadoma to jeden ładunek. Trudność: średnia (sumy po prostokącie).
+
+**Uwaga do L6c:** ładunki w hipotezach są poprawnymi wartościami dla prawdziwych R (sprawdzone numerycznie: c(1,2) = c(2,1) = 1, c(2,3) = c(3,2) = 7, pozostałe 0). Lean nie zna jeszcze dokładnych wartości R jako funkcji. Powiązanie F a b = R(a+1, b+1) wymagałoby udowodnienia w Lean obu granic dla R(3,4), R(3,5), R(4,4) i R(4,5); trzy pierwsze są w `Exact.lean`.
 
 **L8. Wniosek z L5 dla dokładnych wartości.** Jeśli R(s,t+1) = a i R(s+1,t) = b dokładnie, a R(s+1,t+1) = a+b (ładunek 0), to istnieje kolorowanie a+b−1 wierzchołków, w którym każde sąsiedztwo jest **ekstremalne**: ma a−1 = R(s,t+1)−1 wierzchołków.
 Formalnie wynika z L5 po zdefiniowaniu `IsR s t r := Ramsey s t r ∧ ¬ Ramsey s t (r−1)`. Trudność: mała.
