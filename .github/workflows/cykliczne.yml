@@ -1,0 +1,22 @@
+# Claude, 28.12.2026: linia kryształu: cykliczne liczby Ramseya R_cyc(s,t) pełnym przeglądem, porównanie z R(s,t).
+name: cykliczne
+on:
+  push:
+    branches: [claude/krzywa-przezycia]
+    paths: ['.github/workflows/cykliczne.yml', 'research/claude/cykliczne/*.c']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  cyk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        para: ['3 3 6', '3 4 9', '3 5 14', '3 6 18', '3 7 23', '3 8 28', '3 9 36', '3 10 42', '3 11 47',
+               '4 4 18', '4 5 25', '4 6 41', '5 5 46']
+    steps:
+      - uses: actions/checkout@v4
+      - run: gcc -O3 -march=native -o cyk research/claude/cykliczne/cyk.c
+      - run: ./cyk ${{ matrix.para }}
