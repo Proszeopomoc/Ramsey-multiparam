@@ -21,3 +21,16 @@ Odczyt: znane grafy są o ok. 60% bogatsze w pięciokąty niż losowe i mają ic
 teoria. Szkielety są bardzo różnorodne, więc pełne wyliczenie szkieletów jest raczej poza zasięgiem; pięciokąty mogą
 za to służyć jako więzy w SAT. Pilot (`szkielet.c`): przy szkielecie wyciętym ze znanego grafu CaDiCaL nie rozstrzygnął
 ani n = 42, ani n = 43 w 240 s; dłuższy pilot na Actions (do 5,5 h) w `piec.yml`.
+
+## Pilot SAT: 4 ustalone pięciokąty (szkielety 1–4) przy n = 42 i n = 43 — przebieg Actions 52351950622 (Claude, 29.12.2026)
+
+| szkielet | n = 42 | n = 43 |
+|---|---|---|
+| 1 | przerwane (20 000 s) | przerwane (20 000 s) |
+| 2 | przerwane (20 000 s) | przerwane (20 000 s) |
+| 3 | przerwane (20 000 s) | przerwane (20 000 s) |
+| 4 | przerwane (20 000 s) | przerwane (20 000 s) |
+
+CaDiCaL nie rozstrzygnął żadnego przypadku, nawet przy n = 42, gdzie rozwiązania istnieją (szkielety pochodzą z grafów
+katalogu). Ustalenie czterech rozłącznych pięciokątów nie upraszcza problemu wystarczająco: wynik negatywny, ta droga
+wymaga silniejszych redukcji (np. ustalenia całego sąsiedztwa szkieletu) albo innego podejścia.
