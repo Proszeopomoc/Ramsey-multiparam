@@ -129,8 +129,9 @@ theorem zero_charge_isolated (s t a b : ℕ) (ha1 : 1 ≤ a) (hb1 : 1 ≤ b)
     Isolated (s + 1) (t + 1) x := by
   have hc := (good_iff_core _ _ x).1 h
   refine ⟨h, fun e => ?_⟩
-  refine Sym2.ind (f := fun e => ¬ e.IsDiag → FrozenVar (inst n (s + 1) (t + 1)) x e) (fun p q => ?_) e
-  · intro he
+  induction e using Sym2.ind with
+  | mk p q =>
+    intro he
     have hpq : p ≠ q := fun h' => he (Sym2.mk_isDiag_iff.mpr h')
     apply (frozen_iff h _).2
     rw [good_iff_core, toFun_update]
