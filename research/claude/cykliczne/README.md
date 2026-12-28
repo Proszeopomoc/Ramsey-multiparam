@@ -33,3 +33,30 @@ Hipoteza: brzeg szkła na R−1 to kryształ na R−2 z dołożonym jednym wierz
 i każdego wierzchołka v, czy G−v jest przechodni wierzchołkowo. Wynik: **0 trafień we wszystkich rodzinach**, także
 w (3,8) (477142 grafy), (4,5) (352366) i (5,5,42) (328 klas). Poprawka Δ = 1 nie bierze się z prostego dołożenia
 wierzchołka do kryształu; szkło na R−1 ma inną budowę.
+
+## Kryształy na wszystkich grupach (grafy Cayleya), przebieg Actions 52405918911, `cayley.c` + `grupy.g` (GAP SmallGroups)
+
+Pełny przegląd DFS z odcięciem po klikach i oknie stopni, tablice grup sprawdzane (kwadrat łaciński, jedynka, łączność).
+(Pierwszy przebieg 52405344783 miał zepsute tablice z GAP-a przez łamanie wierszy; jego wyniki Cayleya są nieważne.)
+
+- (5,5): **żadnego** dobrego grafu Cayleya dla n = 42 (6 grup), 43, 44 (4 grupy), 45 (2 grupy).
+- (4,6): żadnego dla n = 34 (2), 35, 36 (14), 37.
+- (3,10): żadnego dla n = 39 (2), 40 (14), 41.
+Δ nie bierze się więc z „wyboru złej grupy”. Zastrzeżenie: istnieją grafy przechodnie wierzchołkowo, które nie są grafami
+Cayleya; tych nie sprawdzaliśmy. Nie sprawdzaliśmy też, czy te wykluczenia są już w literaturze.
+
+## Dalsze pary, cyklicznie (przebieg 52405344783, wyniki ważne — bez GAP-a)
+
+| (s,t) | przegląd n | największe n z kryształem | R_cyc | R | Δ |
+|---|---|---|---|---|---|
+| (3,10) | 36–42 | 38 | 39 | 40–41 | 1–2 |
+| (3,11) | 42–50 | 45 | 46 | 47–50 | 1–4 |
+| (3,12) | 48–58 | 48 | 49 | 53–59 | 4–10 |
+| (4,6) | 32–39 | 33 | 34 | 36–40 | 2–6 |
+| (4,7) | 44–57 | 46 | 47 | 49–58 | 2–11 |
+| (4,8) | 54–64 | brak | ? | 59–79 | ? |
+| (5,5) | 40–46 | 41 | 42 | 43–46 | 1–4 |
+| (5,6) | 54–64 | 56 | ≥57 (przegląd tylko do 64) | 59–85 | ≥2 jeśli R_cyc=57 |
+
+Zmierzone: tam, gdzie R nie jest znane, dolna granica Δ rośnie z rozmiarem: 1, 1, 2, 2, 4. Szkło wygrywa z kryształem
+coraz wyraźniej. (5,5) ma najmniejsze możliwe Δ = 1 spośród par nieznanych (tak jak (3,10) i (3,11)).
