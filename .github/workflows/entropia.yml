@@ -1,0 +1,20 @@
+# Claude, 28.12.2026: dokładna entropia resztkowa dobrych kolorowań (N(n) = Σ n!/|Aut|), z kontrolą przeglądem.
+name: entropia
+on:
+  push:
+    branches: [claude/krzywa-przezycia]
+    paths: ['.github/workflows/entropia.yml', 'research/claude/entropia/*.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  entropia:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pynauty==2.8.8.1
+      - run: python research/claude/entropia/entropia.py data/mckay
