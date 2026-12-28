@@ -26,3 +26,23 @@ Dwie hipotezy:
 | s = 6, t = 6…10 | 16, 67, 82, 84, 128 | 10, 23, 40, 54, 88 |
 Przy pierwszej hipotezie ładunki rosną wzdłuż wierszy prawie równo. Przy drugiej skaczą, np. (5,6) = 1 obok (5,5) = 4 i (4,6) = 3.
 To słaba poszlaka za dolnymi granicami. Dokładne dane też mają skoki: (3,9) = 1 obok (3,8) = 3. Jest to więc wskazówka, nie dowód.
+
+## Rozbicie na dwa człony (28.12.2026)
+R(s,t) = **pierwszy człon** C(s+t−2, s−1) − **drugi człon**, gdzie drugi człon = część odziedziczona (znane ładunki poniżej × liczba ścieżek, liczona dokładnie) + własny ładunek c(s,t).
+| (s,t) | pierwszy | odziedziczony | własny ładunek | R | ładunek względny c / (suma sąsiadów) |
+|---|---|---|---|---|---|
+| (3,4) | 10 | 0 | 1 | 9 | 0,100 |
+| (3,5) | 15 | 1 | 0 | 14 | 0 |
+| (3,6) | 21 | 1 | 2 | 18 | 0,100 |
+| (3,7) | 28 | 3 | 2 | 23 | 0,080 |
+| (3,8) | 36 | 5 | 3 | 28 | 0,097 |
+| (3,9) | 45 | 8 | 1 | 36 | 0,027 |
+| (3,10) | 55 | 9 | 5–6 | 40–41 | 0,109–0,130 |
+| (4,4) | 20 | 2 | 0 | 18 | 0 |
+| (4,5) | 35 | 3 | 7 | 25 | 0,219 |
+| (4,6) | 56 | 13 | 3–7 | 36–40 | 0,070–0,163 |
+| (5,5) | 70 | 20 | 4–7 | 43–46 | 0,080–0,140 |
+W wierszu s = 3 część odziedziczona to suma wcześniejszych ładunków w wierszu (0, 0, 1, 1, 3, 5, 8, 9).
+Dla (5,5) drugi człon wynosi 24–27, z czego 20 jest znane dokładnie. Niewiadoma to tylko własny ładunek 4–7.
+**Test hipotezy „stały ładunek względny”** (średnio 0,089): błąd „ukryj jedną” 1,41 ładunku. Dla (4,5) przewiduje 2,8 zamiast 7.
+Daje R(3,10) ≈ 41,9, a udowodniono R(3,10) ≤ 41, więc hipoteza jest **obalona**. Przewidywania dla (5,5) ≈ 45,6 i (4,6) ≈ 39,2 są zatem niewiarygodne.
