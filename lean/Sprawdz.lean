@@ -8,6 +8,7 @@ import RamseyCore.R45Stopnie
 import RamseyCore.Zamrozenie
 import RamseyCore.ZeroLadunek
 import RamseyCore.Trojkolor
+import RamseyCore.Ext656
 #print axioms RamseyCore.ramsey_step
 #print axioms RamseyCore.ramsey_step_parity
 #print axioms RamseyCore.R34_eq_9
@@ -40,3 +41,5 @@ import RamseyCore.Trojkolor
 #print axioms RamseyCore.R333_eq_17
 #print axioms RamseyCore.K16_frozen
 #print axioms RamseyCore.gf16_isolated
+#print axioms RamseyCore.Ext656.R55_of_complete
+#print axioms RamseyCore.Ext656.cat_good
