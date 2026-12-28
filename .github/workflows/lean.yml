@@ -1,0 +1,28 @@
+# Claude, 28.12.2026: publiczne sprawdzenie dowodów Lean (Lean 4 core, toolchain z lean/lean-toolchain).
+name: lean
+on:
+  push:
+    branches: [claude/lean-pieciokaty]
+    paths: ['lean/**', '.github/workflows/lean.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+      - name: lake build
+        working-directory: lean
+        run: lake build
+      - name: aksjomaty
+        working-directory: lean
+        run: |
+          lake env lean Sprawdz.lean | tee aksjomaty.txt
+          if grep -q sorryAx aksjomaty.txt; then echo "BŁĄD: dowód zawiera sorry"; exit 1; fi
+          echo "OK: brak sorry"
