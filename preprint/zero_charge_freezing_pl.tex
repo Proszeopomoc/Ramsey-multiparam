@@ -297,6 +297,15 @@ To przesłanka, nie dowód: jeśli katalog jest niepełny, prawdziwa entropia je
 mają tylko cztery rodziny; a entropia brzegowa rośnie wzdłuż $(3,7)$, $(3,8)$, $(4,5)$, podczas gdy $(5,5)$ leży niżej,
 co może też wskazywać na niepełny katalog albo bardziej sztywną rodzinę.
 
+
+\paragraph{Drugie pytanie: krzywa przekątnej.} Niech $q_n=\R(n,n)/\R(n-1,n-1)$. Dokładnie $q_3=q_4=3$ oraz
+$q_5\in[2{,}39;2{,}56]$. \emph{Hipoteza H-W1: $q_n$ nie rośnie dla $n\ge3$} ($\log\R(n,n)$ jest wklęsły). Wtedy
+$\R(6,6)\le\R(5,5)^2/18$; przy $\R(5,5)=43$ wymusza to $\R(6,6)=102$, dolną granicę znaną od 1965 roku, i odwrotnie:
+$\R(6,6)\ge102$ wymusza $\R(5,5)\ge 42{,}85$, czyli granicę Exoo $43$. To opiera się na trzech dokładnych punktach,
+a wzdłuż wiersza $\R(3,t)$ ilorazy \emph{nie} są monotoniczne, więc ostrożniejszą wersją jest \emph{H-W2} (,,fala'':
+średnio malejąca, lokalnie falująca). Wiadomo: $\R(n,n)/\binom{2n-2}{n-1}\to0$ \cite{conlon,cgms}, natomiast
+$\log_2 q_n$ nie może średnio dążyć do $0$, bo $2^{n/2}<\R(n,n)<(4-\varepsilon)^n$ \cite{erdos47,cgms}.
+
 \section{Formalizacja}
 
 Wszystkie wymienione niżej stwierdzenia są udowodnione w Lean~4 (rdzeń, bez Mathlib) w module \lean{RamseyCore}
@@ -389,6 +398,9 @@ Repozytorium \repo: źródła i sprawdzanie Lean na gałęzi \texttt{claude/lean
 \bibitem{wouters} J.~Wouters, A.~Giotis, R.~Kang, D.~Schuricht, L.~Fritz, Lower bounds for Ramsey numbers as a statistical physics problem, arXiv:2112.11426.
 \bibitem{wiesmann} M.~Wiesmann, Lee--Yang phenomena in edge-coloured graph counting, arXiv:2601.02525 (2026).
 \bibitem{pangaric} Z.~Pangarić, preprint, Preprints.org 202611.1095 (2026).
+\bibitem{erdos47} P.~Erdős, Some remarks on the theory of graphs, \emph{Bull. Amer. Math. Soc.} 53 (1947) 292--294.
+\bibitem{conlon} D.~Conlon, A new upper bound for diagonal Ramsey numbers, \emph{Ann. of Math.} 170 (2009) 941--960.
+\bibitem{cgms} M.~Campos, S.~Griffiths, R.~Morris, J.~Sahasrabudhe, An exponential improvement for diagonal Ramsey, arXiv:2303.09521 (2023).
 \bibitem{dvorak} M.~Dvořák i in., General-valued CSP w Lean 4 / Mathlib (\lean{Mathlib.Combinatorics.Optimization.ValuedCSP}).
 \end{thebibliography}
 \end{document}

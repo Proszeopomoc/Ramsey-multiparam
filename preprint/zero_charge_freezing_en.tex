@@ -296,6 +296,15 @@ It is evidence, not proof: if the catalogue is incomplete the true entropy is la
 families have complete data; and the boundary entropy grows along $(3,7)$, $(3,8)$, $(4,5)$, while $(5,5)$ lies below
 them, which may also indicate an incomplete catalogue or a more rigid family.
 
+
+\paragraph{A second question: the diagonal curve.} Let $q_n=\R(n,n)/\R(n-1,n-1)$. Exactly $q_3=q_4=3$ and
+$q_5\in[2.39,2.56]$. \emph{Hypothesis H-W1: $q_n$ is non-increasing for $n\ge3$} ($\log\R(n,n)$ concave). Then
+$\R(6,6)\le\R(5,5)^2/18$; with $\R(5,5)=43$ this forces $\R(6,6)=102$, the lower bound known since 1965, and conversely
+$\R(6,6)\ge102$ forces $\R(5,5)\ge 42.85$, i.e.\ Exoo's bound $43$. This rests on three exact points, and along the row
+$\R(3,t)$ the ratios are \emph{not} monotone, so the weaker \emph{H-W2} (a ``wave'': decreasing on average, locally
+oscillating) is the cautious version. What is known: $\R(n,n)/\binom{2n-2}{n-1}\to0$ \cite{conlon,cgms}, while
+$\log_2 q_n$ cannot tend to $0$ on average, since $2^{n/2}<\R(n,n)<(4-\varepsilon)^n$ \cite{erdos47,cgms}.
+
 \section{Formalization}
 
 All statements marked below are proved in Lean~4 (core, no Mathlib) in the module \lean{RamseyCore}, and checked on
@@ -387,6 +396,9 @@ Repository \repo: Lean sources and checks on branch \texttt{claude/lean-piecioka
 \bibitem{wouters} J.~Wouters, A.~Giotis, R.~Kang, D.~Schuricht, L.~Fritz, Lower bounds for Ramsey numbers as a statistical physics problem, arXiv:2112.11426.
 \bibitem{wiesmann} M.~Wiesmann, Lee--Yang phenomena in edge-coloured graph counting, arXiv:2601.02525 (2026).
 \bibitem{pangaric} Z.~Pangarić, preprint, Preprints.org 202611.1095 (2026).
+\bibitem{erdos47} P.~Erdős, Some remarks on the theory of graphs, \emph{Bull. Amer. Math. Soc.} 53 (1947) 292--294.
+\bibitem{conlon} D.~Conlon, A new upper bound for diagonal Ramsey numbers, \emph{Ann. of Math.} 170 (2009) 941--960.
+\bibitem{cgms} M.~Campos, S.~Griffiths, R.~Morris, J.~Sahasrabudhe, An exponential improvement for diagonal Ramsey, arXiv:2303.09521 (2023).
 \bibitem{dvorak} M.~Dvořák et al., General-valued CSP in Lean 4 / Mathlib (\lean{Mathlib.Combinatorics.Optimization.ValuedCSP}).
 \end{thebibliography}
 \end{document}
