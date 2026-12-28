@@ -1,0 +1,4 @@
+kontrola sprawdzarki: tabela jest spójna z twierdzeniami (dolne granice tabeli ≥ Erdős tam, gdzie liczymy)
+wzór 1: C(s+t−2, s−1) (ładunki zero): odpada na 3684 parach, pierwsze: [(3, 4, 'tabela [9,9], wzór 10'), (3, 5, 'tabela [14,14], wzór 15'), (3, 6, 'tabela [18,18], wzór 21')]
+wzór 2: C(s+t−2, s−1)^0,9: odpada na 16 parach, pierwsze: [(3, 4, 'tabela [9,9], wzór 8'), (3, 5, 'tabela [14,14], wzór 12'), (3, 6, 'tabela [18,18], wzór 16')]
+wzór 3 (pusty, kontrola): odpada na 4851 parach, pierwsze: [(3, 3, 'tabela [6,6], wzór 0'), (3, 4, 'tabela [9,9], wzór 0'), (3, 5, 'tabela [14,14], wzór 0')]
