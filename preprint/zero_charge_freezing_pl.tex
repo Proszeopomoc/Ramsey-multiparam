@@ -44,8 +44,8 @@ $K_{\R(s,t)-1}$ jest rozwiązaniem izolowanym}; żadna krawędź nie może zmien
 jednokolorowej kliki. Dowód nie wymaga katalogu grafów ani sprawdzania izomorfizmów; jest sformalizowany w Lean~4 bez
 dodatkowych aksjomatów i przeniesiony do języka CSP z wartościami w Mathlib. Jako zastosowania otrzymujemy zawężoną
 przestrzeń poszukiwań do dowodzenia $c(s,t)\ge 1$, test domkniętości katalogów grafów Ramseya oraz dokładną tożsamość
-wyrażającą każde $\R(s,t)$ jako współczynnik dwumianowy minus ładunki ważone ścieżkami. Obliczenia na pełnych
-publicznych katalogach pokazują to samo zjawisko ilościowo: daleko od $\R$ przestrzeń dobrych kolorowań jest jednym
+wyrażającą każde $\R(s,t)$ jako współczynnik dwumianowy minus ładunki ważone ścieżkami. Obliczenia na publicznych
+katalogach (pełnych dla większości rodzin) pokazują to samo zjawisko ilościowo: daleko od $\R$ przestrzeń dobrych kolorowań jest jednym
 spójnym skupiskiem względem zmian jednej krawędzi; blisko $\R$ rozpada się na skupiska i zamrożone punkty, a rodziny
 o większym ładunku zachowują więcej ,,miękkich'' krawędzi. Zaznaczamy dokładnie, co jest udowodnione, co zmierzone,
 a co jest hipotezą.
@@ -75,7 +75,7 @@ w katalogu grafów $(5,5,42)$, bez interpretacji fizycznej). Przegląd literatur
 \item Twierdzenie~\ref{thm:charge}: dokładna tożsamość ładunków dla wszystkich $\R(s,t)$ (sformalizowana), z zastosowaniem do $\R(5,5)$.
 \item Stwierdzenie~\ref{prop:Z}: $\R(s,t)$ to pierwsze $n$, przy którym punkt zerowej temperatury jest zerem funkcji
 podziału (sformalizowane), z małą ilustracją typu Lee--Yanga.
-\item Pomiary skupisk i zamrożonych krawędzi na pełnych katalogach (odtwarzalne na GitHub Actions).
+\item Pomiary skupisk i zamrożonych krawędzi na publicznych katalogach (odtwarzalne na GitHub Actions).
 \end{enumerate}
 
 \section{Definicje}
@@ -226,13 +226,15 @@ krotność zera w $q=0$ & 0 & 0 & 0 & 2 & 4\\
 Najbliższe zero zbliża się do $q=0$, gdy $n\to 5$, i od $n=6=\R(3,3)$ leży w $q=0$, z krotnością równą minimalnej
 liczbie jednokolorowych trójkątów (Goodman \cite{goodman}). To ilustracja na bardzo małych $n$, nie twierdzenie o granicy.
 
-\section{Pomiary na pełnych katalogach}\label{sec:measure}
+\section{Pomiary na publicznych katalogach}\label{sec:measure}
 
 Użyliśmy pełnych publicznych katalogów McKaya \cite{mckaydata} (oraz znanych katalogów $(3,8,27)$, $(4,5,24)$,
 $(5,5,42)$), policzyliśmy wszystkie zmiany jednej krawędzi zachowujące dobroć, utożsamiliśmy wyniki z dokładnością do
 izomorfizmu programem \texttt{nauty} \cite{nauty} i wzięliśmy składowe spójne (\emph{skupiska}) powstałego grafu na
 klasach izomorfizmu. W żadnej rodzinie miękka zmiana nie wyprowadziła poza katalog (także dla $656$ grafów
-$(5,5,42)$, które są więc domknięte na zmiany jednej krawędzi).
+$(5,5,42)$, które są więc domknięte na zmiany jednej krawędzi). Domkniętość \emph{nie} oznacza pełności: pokazuje tylko,
+że każde $(5,5)$-dobre kolorowanie $K_{42}$ spoza katalogu różniłoby się od każdego skatalogowanego (przy każdym
+oznakowaniu) na co najmniej dwóch krawędziach. Pełność zbioru $656$ grafów pozostaje hipotezą \cite{mr97}.
 
 \begin{center}
 \begin{tabular}{lrrrrrr}
@@ -342,6 +344,7 @@ Repozytorium \repo: źródła i sprawdzanie Lean na gałęzi \texttt{claude/lean
 \bibitem{goodman} A.~W.~Goodman, On sets of acquaintances and strangers at any party, \emph{Amer. Math. Monthly} 66 (1959) 778--783.
 \bibitem{exoo} G.~Exoo, A lower bound for $R(5,5)$, \emph{J. Graph Theory} 13 (1989) 97--98.
 \bibitem{mr45} B.~D.~McKay, S.~P.~Radziszowski, $R(4,5)=25$, \emph{J. Graph Theory} 19 (1995) 309--322.
+\bibitem{mr97} B.~D.~McKay, S.~P.~Radziszowski, Subgraph counting identities and Ramsey numbers, \emph{J. Combin. Theory Ser. B} 69 (1997) 193--209.
 \bibitem{am} V.~Angeltveit, B.~D.~McKay, $R(5,5)\le 46$, arXiv:2409.15709 (2024).
 \bibitem{gb} T.~Gauthier, C.~E.~Brown, A formal proof of $R(4,5)=25$, ITP 2024, arXiv:2404.01761.
 \bibitem{radziszowski} S.~P.~Radziszowski, Small Ramsey numbers, \emph{Electron. J. Combin.}, Dynamic Survey DS1.

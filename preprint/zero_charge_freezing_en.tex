@@ -72,7 +72,7 @@ without a physics interpretation). Our literature search was broad but not syste
 \item Theorem~\ref{thm:charge}: an exact charge identity for all $\R(s,t)$ (formalized), with applications to $\R(5,5)$.
 \item Proposition~\ref{prop:Z}: $\R(s,t)$ is the first $n$ at which the zero-temperature point is a zero of the
 partition function (formalized), with a small Lee--Yang-type illustration.
-\item Measurements of clusters and frozen edges on complete catalogues (reproducible on GitHub Actions).
+\item Measurements of clusters and frozen edges on public catalogues (reproducible on GitHub Actions).
 \end{enumerate}
 
 \section{Definitions}
@@ -225,13 +225,15 @@ The nearest zero approaches $q=0$ as $n\to 5$ and sits at $q=0$ from $n=6=\R(3,3
 minimal number of monochromatic triangles (Goodman \cite{goodman}). This is an illustration on tiny $n$, not a theorem
 about limits.
 
-\section{Measurements on complete catalogues}\label{sec:measure}
+\section{Measurements on public catalogues}\label{sec:measure}
 
 We used the complete public catalogues of McKay \cite{mckaydata} (and the known catalogues of $(3,8,27)$,
 $(4,5,24)$, $(5,5,42)$), computed all single-edge flips that keep a graph good, identified the results up to
 isomorphism with \texttt{nauty} \cite{nauty}, and took connected components (\emph{clusters}) of the resulting graph on
 isomorphism classes. In no family did a soft flip lead outside the catalogue (including the $656$ graphs of
-$(5,5,42)$, which are thus closed under single flips).
+$(5,5,42)$, which are thus closed under single flips). Closure is \emph{not} completeness: it only shows that any
+$(5,5)$-good colouring of $K_{42}$ missing from the catalogue would differ from every catalogued colouring (in every
+labelling) in at least two edges. Completeness of the $656$ graphs remains a conjecture \cite{mr97}.
 
 \begin{center}
 \begin{tabular}{lrrrrrr}
@@ -340,6 +342,7 @@ Repository \repo: Lean sources and checks on branch \texttt{claude/lean-piecioka
 \bibitem{goodman} A.~W.~Goodman, On sets of acquaintances and strangers at any party, \emph{Amer. Math. Monthly} 66 (1959) 778--783.
 \bibitem{exoo} G.~Exoo, A lower bound for $R(5,5)$, \emph{J. Graph Theory} 13 (1989) 97--98.
 \bibitem{mr45} B.~D.~McKay, S.~P.~Radziszowski, $R(4,5)=25$, \emph{J. Graph Theory} 19 (1995) 309--322.
+\bibitem{mr97} B.~D.~McKay, S.~P.~Radziszowski, Subgraph counting identities and Ramsey numbers, \emph{J. Combin. Theory Ser. B} 69 (1997) 193--209.
 \bibitem{am} V.~Angeltveit, B.~D.~McKay, $R(5,5)\le 46$, arXiv:2409.15709 (2024).
 \bibitem{gb} T.~Gauthier, C.~E.~Brown, A formal proof of $R(4,5)=25$, ITP 2024, arXiv:2404.01761.
 \bibitem{radziszowski} S.~P.~Radziszowski, Small Ramsey numbers, \emph{Electron. J. Combin.}, Dynamic Survey DS1.
