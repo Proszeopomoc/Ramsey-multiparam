@@ -44,14 +44,16 @@ theorem list_clique_iff (x : Colouring n) (c : Bool) (k : ℕ) :
       List.mem_range.mp (hsub _ (List.getElem_mem _))
     refine ⟨⟨fun i => ⟨S[i.val]'(hk i), hlt i⟩, ?_⟩, ?_⟩
     · intro i j hij
-      have h2 : S[i.val]'(hk i) = S[j.val]'(hk j) := congrArg Fin.val hij
+      have h2 := congrArg Fin.val hij
+      simp only at h2
       exact Fin.ext ((List.Nodup.getElem_inj_iff hnd).mp h2)
     · intro i j hij
       have hne : S[i.val]'(hk i) ≠ S[j.val]'(hk j) := by
         intro h
         exact hij (Fin.ext ((List.Nodup.getElem_inj_iff hnd).mp h))
       have := hcl _ (List.getElem_mem _) _ (List.getElem_mem _) hne
-      rw [← toFun_fin]
+      show x s(⟨S[i.val]'(hk i), hlt i⟩, ⟨S[j.val]'(hk j), hlt j⟩) = c
+      rw [← toFun_fin x]
       exact this
   · rintro ⟨S, hS⟩
     refine ⟨List.ofFn (fun i => (S i).val), ?_, by simp, ?_, ?_⟩
@@ -127,9 +129,8 @@ theorem zero_charge_isolated (s t a b : ℕ) (ha1 : 1 ≤ a) (hb1 : 1 ≤ b)
     Isolated (s + 1) (t + 1) x := by
   have hc := (good_iff_core _ _ x).1 h
   refine ⟨h, fun e => ?_⟩
-  induction e using Sym2.ind with
-  | h p q =>
-    intro he
+  refine Sym2.ind (f := fun e => ¬ e.IsDiag → FrozenVar (inst n (s + 1) (t + 1)) x e) (fun p q => ?_) e
+  · intro he
     have hpq : p ≠ q := fun h' => he (Sym2.mk_isDiag_iff.mpr h')
     apply (frozen_iff h _).2
     rw [good_iff_core, toFun_update]
