@@ -22,7 +22,7 @@ jobs:
           git clone --depth 1 --branch rel-2.1.3 https://github.com/arminbiere/cadical /tmp/cadical
           (cd /tmp/cadical && ./configure && make -j4)
           git clone --depth 1 https://github.com/marijnheule/drat-trim /tmp/drat-trim
-          (cd /tmp/drat-trim && make)
+          (cd /tmp/drat-trim && gcc drat-trim.c -std=gnu99 -O2 -o drat-trim)
       - name: Odtworzenie
         run: bash research/claude/odtworz/odtworz.sh 2>&1 | tee odtworz.log
       - uses: actions/upload-artifact@v4
