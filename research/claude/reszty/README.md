@@ -46,3 +46,11 @@ W wierszu s = 3 część odziedziczona to suma wcześniejszych ładunków w wier
 Dla (5,5) drugi człon wynosi 24–27, z czego 20 jest znane dokładnie. Niewiadoma to tylko własny ładunek 4–7.
 **Test hipotezy „stały ładunek względny”** (średnio 0,089): błąd „ukryj jedną” 1,41 ładunku. Dla (4,5) przewiduje 2,8 zamiast 7.
 Daje R(3,10) ≈ 41,9, a udowodniono R(3,10) ≤ 41, więc hipoteza jest **obalona**. Przewidywania dla (5,5) ≈ 45,6 i (4,6) ≈ 39,2 są zatem niewiarygodne.
+
+## Przeniesienie ciągu ładunków z wiersza 3 do wiersza 4 (28.12.2026)
+Reguły c4(t) = a·c3(t+δ1) + b·c3(t+δ2) + e, gdzie a, b ∈ −3…7, e ∈ −3…7, przesunięcia −2…1.
+Muszą spełniać c(4,4) = 0, c(4,5) = 7 oraz przedziały z oficjalnych granic: c(4,6) ∈ 3…7, c(4,7) ∈ 1…14, c(4,8) ∈ 0…27.
+Przeżywa 7 różnych reguł, np. 3…6·c3(t−2) + 7·c3(t−1), 1·c3(t−1) + 3·c3(t+1), 3·c3(t−1) + 2·c3(t+1) oraz −c3(t) + 3·c3(t+1) + 1.
+Przewidywania dla (4,6): ładunek 3, 4, 5 lub 6, czyli R(4,6) = 40, 39, 38 albo 37. Reguły się nie zgadzają, bo dopasowują w praktyce tylko 2 dokładne punkty.
+**Ta sama reguła przeniesiona wyżej (wiersz 4 → 5)** daje dla (5,5) ładunek 0 we wszystkich 8 przypadkach, w których da się ją policzyć. To oznacza R(5,5) = 50, a udowodniono ≤ 46.
+**Hipoteza „ten sam mechanizm przejścia między wierszami” jest obalona.** Ładunki kolejnych wierszy nie powstają z poprzednich jedną prostą regułą.
