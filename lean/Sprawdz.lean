@@ -4,6 +4,7 @@ import RamseyCore.Sklejanie
 import RamseyCore.Ladunki
 import RamseyCore.Exact
 import RamseyCore.Calosc
+import RamseyCore.R45Stopnie
 #print axioms RamseyCore.ramsey_step
 #print axioms RamseyCore.ramsey_step_parity
 #print axioms RamseyCore.R34_eq_9
@@ -24,3 +25,6 @@ import RamseyCore.Calosc
 #print axioms RamseyCore.charge_four_iff
 #print axioms RamseyCore.charge_seven_iff_pentagons
 #print axioms RamseyCore.charge_form_gives_R55
+#print axioms RamseyCore.R45_degree_window
+#print axioms RamseyCore.R45_even_vertex
+#print axioms RamseyCore.R45_of_noGlue

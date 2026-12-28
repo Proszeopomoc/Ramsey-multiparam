@@ -1,0 +1,32 @@
+# Claude, 28.12.2026 (najpierw bez zapisu dowodu, żeby zmierzyć wykonalność): czy NoGlue d (d = 8, 10, 12) rozstrzyga sam SAT, bez katalogów? Krok 2 planu lean/PLAN_R45.md.
+name: r45sat
+on:
+  push:
+    branches: [claude/lean-pieciokaty]
+    paths: ['lean/r45/**', '.github/workflows/r45sat.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  sat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        d: [8, 10, 12]
+    steps:
+      - uses: actions/checkout@v4
+      - name: CaDiCaL
+        run: |
+          git clone --depth 1 --branch rel-2.1.3 https://github.com/arminbiere/cadical /tmp/cadical
+          (cd /tmp/cadical && ./configure && make -j4)
+      - name: SAT d=${{ matrix.d }}
+        run: |
+          python3 lean/r45/gen.py ${{ matrix.d }} > g.cnf
+          head -1 g.cnf
+          set +e
+          timeout 20400 /tmp/cadical/build/cadical -q g.cnf > wynik.txt
+          echo "kod wyjscia: $?"
+          grep '^s ' wynik.txt || echo "s PRZERWANE (limit czasu)"
+          echo "czas: $SECONDS s"
