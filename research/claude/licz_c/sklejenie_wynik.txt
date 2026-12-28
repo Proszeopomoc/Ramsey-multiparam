@@ -1,0 +1,7 @@
+cecha | zmienna: d | x = d/(R-1) | u = d/w   (średni błąd przewidywania cechy dla nowej rodziny)
+soft  | 0.1274 | 0.0718 | 0.1780
+sk    | 0.0665 | 0.0740 | 0.1035
+x, soft: (5,5,42) ma 0.0072; R=43: krzywa 0.0211; R=44: krzywa 0.0468; R=45: krzywa 0.0724; R=46: krzywa 0.0977
+x, sk: (5,5,42) ma 0.0105; R=43: krzywa -0.0431; R=44: krzywa -0.0098; R=45: krzywa 0.0201; R=46: krzywa 0.0469
+u, soft: (5,5,42) ma 0.0072; R=43: krzywa 0.0449; R=44: krzywa -0.1119; R=45: krzywa -0.0620; R=46: krzywa 0.1142
+u, sk: (5,5,42) ma 0.0105; R=43: krzywa -0.0381; R=44: krzywa 0.0005; R=45: krzywa 0.0522; R=46: krzywa 0.1091

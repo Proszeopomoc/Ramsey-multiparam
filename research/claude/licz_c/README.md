@@ -26,3 +26,22 @@ krawędzi (soft), udziału grafów izolowanych (izol) i udziału największego s
 (2) Ekstrapolacja: nauka na n ≤ 17, test do n = 35, zastosowanie przy n = 42. (3) Tylko 8 rodzin, a sprawdziliśmy
 15 modeli; wybór najlepszych po teście to ryzyko dopasowania. (4) Błąd „zostaw rodzinę” (ok. 1,4 warstwy) jest większy
 niż błąd na nowych brzegach; uczciwy przedział to d ∈ [0, 1,5], czyli R(5,5) ∈ {43, 44}. To przewidywanie, nie dowód.
+
+## Sklejenie danych: jedna krzywa dla wszystkich rodzin (`sklejenie.py`, wynik `sklejenie_wynik.txt`)
+
+Zamiast osobnego dopasowania dla każdej rodziny szukamy zmiennej, przy której cechy wszystkich rodzin leżą na jednej
+krzywej (jak w skalowaniu skończonego rozmiaru przy przejściach fazowych). Średni błąd przewidywania cechy nowej rodziny:
+
+| cecha | d | x = d/(R−1) | u = d/w |
+|---|---|---|---|
+| udział miękkich krawędzi | 0,127 | **0,072** | 0,178 |
+| entropia konfiguracyjna | **0,067** | 0,074 | 0,104 |
+
+* **Miękkie krawędzie sklejają się w zmiennej x = d/(R−1)** (ułamek drogi do progu): błąd spada o połowę. Blisko brzegu
+  udział miękkich krawędzi rośnie w przybliżeniu liniowo z x (np. (3,5): 0,097 / 0,189 / 0,316 przy x = 0,077 / 0,154 /
+  0,231). To jest prawo typu parametru porządku, który znika na progu.
+  Dla (5,5,42) zmierzone 0,0072 leży poniżej wartości krzywej przy x = 0 (0,021); przy R = 44 krzywa daje 0,047,
+  przy 45: 0,072, przy 46: 0,098. Wniosek z tej cechy: R(5,5) = 43.
+* **Entropia się nie skleja** (błąd się nie poprawia): jej wartość na brzegu rośnie z rozmiarem rodziny
+  ((3,4) −0,043 … (4,5) +0,067). Z tej cechy (5,5,42) wyglądałby na R = 44–45, ale ta cecha nie jest uniwersalna,
+  więc słabo nadaje się do przewidywania.
