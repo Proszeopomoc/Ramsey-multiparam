@@ -63,3 +63,7 @@ Ich rola to wskazywać, które zdania warto udowadniać. Na przykład hipoteza H
 1. `lake build` bez błędów.
 2. `#print axioms RamseyCore.perfect_gluing` daje tylko trzy standardowe aksjomaty.
 3. Obliczeniowa zgodność z L5 na prawdziwych grafach: dla C13(1,5) i Paley 17 każdy wierzchołek ma sąsiedztwa o rozmiarach 4 / 8 i 8 / 8, a sąsiedztwa są dobre (skrypt w `research/claude/KATALOG_FIZYKA_I_WZORY.md`, punkt A4).
+
+
+## Całość
+Połączenie wszystkich części, z podziałem na klocki / GPT / nasze i z odpowiedzią o c(5,5): [CALOSC.md](CALOSC.md), plik `RamseyCore/Calosc.lean`.

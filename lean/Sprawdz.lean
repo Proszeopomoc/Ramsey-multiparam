@@ -3,6 +3,7 @@
 import RamseyCore.Sklejanie
 import RamseyCore.Ladunki
 import RamseyCore.Exact
+import RamseyCore.Calosc
 #print axioms RamseyCore.ramsey_step
 #print axioms RamseyCore.ramsey_step_parity
 #print axioms RamseyCore.R34_eq_9
@@ -14,3 +15,12 @@ import RamseyCore.Exact
 #print axioms RamseyCore.charge_identity
 #print axioms RamseyCore.R55_charge_form
 #print axioms RamseyCore.R55_one_unknown
+#print axioms RamseyCore.R45_le_32
+#print axioms RamseyCore.R55_le_50
+#print axioms RamseyCore.R55_window
+#print axioms RamseyCore.charge_range
+#print axioms RamseyCore.charge_range_AM
+#print axioms RamseyCore.charge_seven_iff
+#print axioms RamseyCore.charge_four_iff
+#print axioms RamseyCore.charge_seven_iff_pentagons
+#print axioms RamseyCore.charge_form_gives_R55
