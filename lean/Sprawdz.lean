@@ -5,6 +5,7 @@ import RamseyCore.Ladunki
 import RamseyCore.Exact
 import RamseyCore.Calosc
 import RamseyCore.R45Stopnie
+import RamseyCore.Zamrozenie
 #print axioms RamseyCore.ramsey_step
 #print axioms RamseyCore.ramsey_step_parity
 #print axioms RamseyCore.R34_eq_9
@@ -28,3 +29,5 @@ import RamseyCore.R45Stopnie
 #print axioms RamseyCore.R45_degree_window
 #print axioms RamseyCore.R45_even_vertex
 #print axioms RamseyCore.R45_of_noGlue
+#print axioms RamseyCore.c13_isolated
+#print axioms RamseyCore.p17_isolated
