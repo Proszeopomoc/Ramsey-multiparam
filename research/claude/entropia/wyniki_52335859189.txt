@@ -1,0 +1,55 @@
+(node:2832) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+== (3,4), R = 9
+(3,4) n=3: klas 3, kolorowań z etykietami N = 7, entropia na krawędź 0.9358 bit, konfiguracyjna +0.074 bit, do brzegu R-1-n = 5, przegląd wszystkich: 7 (zgodne)
+(3,4) n=4: klas 6, kolorowań z etykietami N = 40, entropia na krawędź 0.8870 bit, konfiguracyjna +0.123 bit, do brzegu R-1-n = 4, przegląd wszystkich: 40 (zgodne)
+(3,4) n=5: klas 9, kolorowań z etykietami N = 322, entropia na krawędź 0.8331 bit, konfiguracyjna +0.142 bit, do brzegu R-1-n = 3, przegląd wszystkich: 322 (zgodne)
+(3,4) n=6: klas 15, kolorowań z etykietami N = 2812, entropia na krawędź 0.7638 bit, konfiguracyjna +0.131 bit, do brzegu R-1-n = 2, przegląd wszystkich: 2812 (zgodne)
+(3,4) n=7: klas 9, kolorowań z etykietami N = 13842, entropia na krawędź 0.6551 bit, konfiguracyjna +0.069 bit, do brzegu R-1-n = 1, przegląd wszystkich: 13842 (zgodne)
+(3,4) n=8: klas 3, kolorowań z etykietami N = 17640, entropia na krawędź 0.5038 bit, konfiguracyjna -0.043 bit, do brzegu R-1-n = 0
+== (3,5), R = 14
+(3,5) n=3: klas 3, kolorowań z etykietami N = 7, entropia na krawędź 0.9358 bit, konfiguracyjna +0.074 bit, do brzegu R-1-n = 10, przegląd wszystkich: 7 (zgodne)
+(3,5) n=4: klas 7, kolorowań z etykietami N = 41, entropia na krawędź 0.8929 bit, konfiguracyjna +0.129 bit, do brzegu R-1-n = 9, przegląd wszystkich: 41 (zgodne)
+(3,5) n=5: klas 13, kolorowań z etykietami N = 387, entropia na krawędź 0.8596 bit, konfiguracyjna +0.169 bit, do brzegu R-1-n = 8, przegląd wszystkich: 387 (zgodne)
+(3,5) n=6: klas 32, kolorowań z etykietami N = 5617, entropia na krawędź 0.8304 bit, konfiguracyjna +0.198 bit, do brzegu R-1-n = 7, przegląd wszystkich: 5617 (zgodne)
+(3,5) n=7: klas 71, kolorowań z etykietami N = 113949, entropia na krawędź 0.7999 bit, konfiguracyjna +0.214 bit, do brzegu R-1-n = 6, przegląd wszystkich: 113949 (zgodne)
+(3,5) n=8: klas 179, kolorowań z etykietami N = 2728617, entropia na krawędź 0.7636 bit, konfiguracyjna +0.217 bit, do brzegu R-1-n = 5
+(3,5) n=9: klas 290, kolorowań z etykietami N = 55650276, entropia na krawędź 0.7147 bit, konfiguracyjna +0.202 bit, do brzegu R-1-n = 4
+(3,5) n=10: klas 313, kolorowań z etykietami N = 661665564, entropia na krawędź 0.6511 bit, konfiguracyjna +0.167 bit, do brzegu R-1-n = 3
+(3,5) n=11: klas 105, kolorowań z etykietami N = 2475824400, entropia na krawędź 0.5674 bit, konfiguracyjna +0.108 bit, do brzegu R-1-n = 2
+(3,5) n=12: klas 12, kolorowań z etykietami N = 1476921600, entropia na krawędź 0.4615 bit, konfiguracyjna +0.025 bit, do brzegu R-1-n = 1
+(3,5) n=13: klas 1, kolorowań z etykietami N = 119750400, entropia na krawędź 0.3440 bit, konfiguracyjna -0.073 bit, do brzegu R-1-n = 0
+== (3,6), R = 18
+(3,6) n=3: klas 3, kolorowań z etykietami N = 7, entropia na krawędź 0.9358 bit, konfiguracyjna +0.074 bit, do brzegu R-1-n = 14, przegląd wszystkich: 7 (zgodne)
+(3,6) n=4: klas 7, kolorowań z etykietami N = 41, entropia na krawędź 0.8929 bit, konfiguracyjna +0.129 bit, do brzegu R-1-n = 13, przegląd wszystkich: 41 (zgodne)
+(3,6) n=5: klas 14, kolorowań z etykietami N = 388, entropia na krawędź 0.8600 bit, konfiguracyjna +0.169 bit, do brzegu R-1-n = 12, przegląd wszystkich: 388 (zgodne)
+(3,6) n=6: klas 37, kolorowań z etykietami N = 5788, entropia na krawędź 0.8333 bit, konfiguracyjna +0.200 bit, do brzegu R-1-n = 11, przegląd wszystkich: 5788 (zgodne)
+(3,6) n=7: klas 100, kolorowań z etykietami N = 133080, entropia na krawędź 0.8106 bit, konfiguracyjna +0.225 bit, do brzegu R-1-n = 10, przegląd wszystkich: 133080 (zgodne)
+(3,6) n=8: klas 356, kolorowań z etykietami N = 4569085, entropia na krawędź 0.7901 bit, konfiguracyjna +0.244 bit, do brzegu R-1-n = 9
+(3,6) n=9: klas 1407, kolorowań z etykietami N = 220280031, entropia na krawędź 0.7699 bit, konfiguracyjna +0.257 bit, do brzegu R-1-n = 8
+(3,6) n=10: klas 6657, kolorowań z etykietami N = 13387721085, entropia na krawędź 0.7476 bit, konfiguracyjna +0.263 bit, do brzegu R-1-n = 7
+(3,6) n=11: klas 30395, kolorowań z etykietami N = 855547682274, entropia na krawędź 0.7207 bit, konfiguracyjna +0.262 bit, do brzegu R-1-n = 6
+(3,6) n=12: klas 116792, kolorowań z etykietami N = 46066077207144, entropia na krawędź 0.6877 bit, konfiguracyjna +0.251 bit, do brzegu R-1-n = 5
+(3,6) n=13: klas 275086, kolorowań z etykietami N = 1559818561495320, entropia na krawędź 0.6471 bit, konfiguracyjna +0.230 bit, do brzegu R-1-n = 4
+(3,6) n=14: klas 263520, kolorowań z etykietami N = 21898146437798400, entropia na krawędź 0.5965 bit, konfiguracyjna +0.197 bit, do brzegu R-1-n = 3
+(3,6) n=15: klas 64732, kolorowań z etykietami N = 82000587092054400, entropia na krawędź 0.5351 bit, konfiguracyjna +0.152 bit, do brzegu R-1-n = 2
+(3,6) n=16: klas 2576, kolorowań z etykietami N = 47275926432134400, entropia na krawędź 0.4616 bit, konfiguracyjna +0.093 bit, do brzegu R-1-n = 1
+(3,6) n=17: klas 7, kolorowań z etykietami N = 1289366926848000, entropia na krawędź 0.3691 bit, konfiguracyjna +0.014 bit, do brzegu R-1-n = 0
+== (4,4), R = 18
+(4,4) n=3: klas 4, kolorowań z etykietami N = 8, entropia na krawędź 1.0000 bit, konfiguracyjna +0.138 bit, do brzegu R-1-n = 14, przegląd wszystkich: 8 (zgodne)
+(4,4) n=4: klas 9, kolorowań z etykietami N = 62, entropia na krawędź 0.9924 bit, konfiguracyjna +0.228 bit, do brzegu R-1-n = 13, przegląd wszystkich: 62 (zgodne)
+(4,4) n=5: klas 24, kolorowań z etykietami N = 892, entropia na krawędź 0.9801 bit, konfiguracyjna +0.289 bit, do brzegu R-1-n = 12, przegląd wszystkich: 892 (zgodne)
+(4,4) n=6: klas 84, kolorowań z etykietami N = 22484, entropia na krawędź 0.9638 bit, konfiguracyjna +0.331 bit, do brzegu R-1-n = 11, przegląd wszystkich: 22484 (zgodne)
+(4,4) n=7: klas 362, kolorowań z etykietami N = 923012, entropia na krawędź 0.9436 bit, konfiguracyjna +0.358 bit, do brzegu R-1-n = 10, przegląd wszystkich: 923012 (zgodne)
+(4,4) n=8: klas 2079, kolorowań z etykietami N = 55881692, entropia na krawędź 0.9191 bit, konfiguracyjna +0.373 bit, do brzegu R-1-n = 9
+(4,4) n=9: klas 14701, kolorowań z etykietami N = 4319387624, entropia na krawędź 0.8891 bit, konfiguracyjna +0.376 bit, do brzegu R-1-n = 8
+(4,4) n=10: klas 103706, kolorowań z etykietami N = 342749817360, entropia na krawędź 0.8515 bit, konfiguracyjna +0.367 bit, do brzegu R-1-n = 7
+(4,4) n=11: klas 546356, kolorowań z etykietami N = 20992955608800, entropia na krawędź 0.8046 bit, konfiguracyjna +0.346 bit, do brzegu R-1-n = 6
+(4,4) n=12: klas 1449166, kolorowań z etykietami N = 684374112797760, entropia na krawędź 0.7467 bit, konfiguracyjna +0.310 bit, do brzegu R-1-n = 5
+(4,4) n=13: klas 1184231, kolorowań z etykietami N = 7318319228035200, entropia na krawędź 0.6756 bit, konfiguracyjna +0.259 bit, do brzegu R-1-n = 4
+(4,4) n=14: klas 130816, kolorowań z etykietami N = 11300915661235200, entropia na krawędź 0.5860 bit, konfiguracyjna +0.187 bit, do brzegu R-1-n = 3
+(4,4) n=15: klas 640, kolorowań z etykietami N = 740252665152000, entropia na krawędź 0.4704 bit, konfiguracyjna +0.087 bit, do brzegu R-1-n = 2
+(4,4) n=16: klas 2, kolorowań z etykietami N = 5230697472000, entropia na krawędź 0.3521 bit, konfiguracyjna -0.017 bit, do brzegu R-1-n = 1
+(4,4) n=17: klas 1, kolorowań z etykietami N = 2615348736000, entropia na krawędź 0.3033 bit, konfiguracyjna -0.052 bit, do brzegu R-1-n = 0
+(node:2955) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
