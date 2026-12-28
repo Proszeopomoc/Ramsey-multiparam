@@ -6,6 +6,7 @@
 \usepackage{lmodern}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{booktabs}
+\usepackage{graphicx}
 \usepackage[margin=2.5cm]{geometry}
 \usepackage[hidelinks]{hyperref}
 \usepackage{url}
@@ -227,6 +228,12 @@ krotność zera w $q=0$ & 0 & 0 & 0 & 2 & 4\\
 Najbliższe zero zbliża się do $q=0$, gdy $n\to 5$, i od $n=6=\R(3,3)$ leży w $q=0$, z krotnością równą minimalnej
 liczbie jednokolorowych trójkątów (Goodman \cite{goodman}). To ilustracja na bardzo małych $n$, nie twierdzenie o granicy.
 
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.82\linewidth]{rys_zera33_pl.pdf}
+\caption{Dokładne zera $Z_n(q)$ dla $(3,3)$: najbliższe niezerowe zero zbliża się do $q=0$, a od $n=\R(3,3)$ zero leży w $q=0$ (z definicji $Z_n(0)$).}
+\end{figure}
+
 \section{Pomiary na publicznych katalogach}\label{sec:measure}
 
 Użyliśmy pełnych publicznych katalogów McKaya \cite{mckaydata} (oraz znanych katalogów $(3,8,27)$, $(4,5,24)$,
@@ -262,6 +269,20 @@ Dla $(4,4)$ prześledziliśmy cały zakres $n$: jedno skupisko dla $3\le n\le 11
 $n=12,13,14,15$ (pierwszy punkt izolowany przy $n=13$); same punkty izolowane przy $n=16,17$. Dla $(3,5)$ obraz jest
 analogiczny: jedno skupisko do $n=12$ i punkt izolowany przy $n=13$, a $(3,6)$ pozostaje jednym skupiskiem aż do $n=17$.
 
+\paragraph{Dwa mechanizmy zamarzania.} Zamrożona krawędź jest zamrożona albo przez \emph{nasycenie} (któryś koniec nie ma już wolnego stopnia w oknie z Lematu~\ref{lem:window}), albo przez \emph{frustrację} (okno pozwala na zmianę, ale powstaje zakazana klika). Przy zerowym ładunku zamarzanie to w $100\%$ nasycenie (Twierdzenie~\ref{thm:main}); rodziny $(3,t)$ to w około dwóch trzecich nasycenie; $(4,5)$, $(4,6)$ i $(5,5)$ to w około $99\%$ frustracja: w $(5,5,42)$ każdy wierzchołek ma co najmniej dwa wolne stopnie w każdym kolorze, a mimo to $99{,}3\%$ krawędzi jest zamrożonych. Samo liczenie stopni nie rozstrzygnie więc $(5,5)$.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.82\linewidth]{rys_skupiska44_pl.pdf}
+\caption{Skupiska grafów $(4,4)$-dobrych względem zmian jednej krawędzi: jedno skupisko do $n=11$, rozpad blisko $\R-1=17$, przy $n=16,17$ same punkty izolowane.}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.82\linewidth]{rys_mechanizmy_pl.pdf}
+\caption{Udział krawędzi miękkich oraz zamrożonych przez nasycenie i przez frustrację, po wszystkich krawędziach wszystkich grafów brzegowych.}
+\end{figure}
+
 \begin{conjecture}[ładunek jako luz]\label{conj:slack}
 Ładunek mierzy luz na brzegu: rodziny o większym $c(s,t)$ mają przy $n=\R(s,t)-1$ więcej miękkich krawędzi
 i bardziej rozdrobnione skupiska.
@@ -290,6 +311,13 @@ $s_k(\R-1)$ & $-0{,}043$ & $-0{,}073$ & $+0{,}014$ & $+0{,}032$ & $+0{,}054$ & $
 \noindent Dla czterech rodzin z pełnymi danymi na każdej warstwie: $s_k\in[-0{,}017;+0{,}093]$ przy $n=\R-2$ oraz
 $s_k\ge +0{,}087$ przy $n=\R-3$ i $\R-4$.
 
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.82\linewidth]{rys_entropia_pl.pdf}
+\caption{Entropia konfiguracyjna na krawędź w zależności od odległości od warstwy brzegowej, dla czterech rodzin z pełnymi danymi; romb to katalog $(5,5,42)$ umieszczony na brzegu (czyli przy założeniu $\R(5,5)=43$).}
+\end{figure}
+
 \paragraph{Pytanie.} \emph{Czy $(5,5)$ podlega temu samemu wzorcowi?} Jeśli $656$ grafów to wszystkie $(5,5)$-dobre
 kolorowania $K_{42}$, to warstwa $42$ ma entropię typową dla $n=\R-1$ lub $\R-2$, a nietypową dla $\R-3$, $\R-4$. Jest to
 zgodne z $\R(5,5)=43$, wartością przypuszczaną przez większość \cite{mr97}, oraz z $44$, a słabo zgodne z $45$ i $46$.
@@ -306,6 +334,19 @@ a wzdłuż wiersza $\R(3,t)$ ilorazy \emph{nie} są monotoniczne, więc ostrożn
 średnio malejąca, lokalnie falująca). Wiadomo: $\R(n,n)/\binom{2n-2}{n-1}\to0$ \cite{conlon,cgms}, natomiast
 $\log_2 q_n$ nie może średnio dążyć do $0$, bo $2^{n/2}<\R(n,n)<(4-\varepsilon)^n$ \cite{erdos47,cgms}.
 
+
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.82\linewidth]{rys_przekatna_pl.pdf}
+\caption{Przekątne liczby Ramseya: wartości dokładne (kropki) i znane przedziały (odcinki) na tle granicy Erdősa--Szekeresa i losowej dolnej granicy Erdősa.}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.82\linewidth]{rys_przyrosty_pl.pdf}
+\caption{Przyrosty $\log_2 q_n$ wzdłuż przekątnej; linie kropkowana i przerywana to udowodnione granice średniego przyrostu.}
+\end{figure}
 
 \paragraph{Trzecie pytanie: ,,linia krytyczna''.} Problem Erdősa pyta o $C=\lim\R(k,k)^{1/k}$; wiadomo tylko, że
 $C\in[\sqrt2;\,3{,}7992\ldots]$ \cite{erdos47,cgms,gnnw,erdos77}, czyli w naszym zapisie średnia $\log_2 q_n$ leży między

@@ -4,6 +4,7 @@
 \usepackage{lmodern}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{booktabs}
+\usepackage{graphicx}
 \usepackage[margin=2.5cm]{geometry}
 \usepackage[hidelinks]{hyperref}
 \usepackage{url}
@@ -226,6 +227,12 @@ The nearest zero approaches $q=0$ as $n\to 5$ and sits at $q=0$ from $n=6=\R(3,3
 minimal number of monochromatic triangles (Goodman \cite{goodman}). This is an illustration on tiny $n$, not a theorem
 about limits.
 
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.82\linewidth]{rys_zera33_en.pdf}
+\caption{Exact zeros of $Z_n(q)$ for $(3,3)$: the nearest non-zero zero approaches $q=0$ and from $n=\R(3,3)$ on a zero sits at $q=0$ (by definition of $Z_n(0)$).}
+\end{figure}
+
 \section{Measurements on public catalogues}\label{sec:measure}
 
 We used the complete public catalogues of McKay \cite{mckaydata} (and the known catalogues of $(3,8,27)$,
@@ -261,6 +268,20 @@ For $(4,4)$ we followed the whole range of $n$: one cluster for $3\le n\le 11$; 
 $n=12,13,14,15$ (first isolated point at $n=13$); only isolated points at $n=16,17$. The analogous picture for $(3,5)$
 is one cluster up to $n=12$ and an isolated point at $n=13$, while $(3,6)$ stays one cluster up to $n=17$.
 
+\paragraph{Two mechanisms of freezing.} A frozen edge is frozen either by \emph{saturation} (an endpoint has no free degree left in the window of Lemma~\ref{lem:window}) or by \emph{frustration} (the window allows the flip, but a forbidden clique appears). At zero charge freezing is $100\%$ saturation (Theorem~\ref{thm:main}); $(3,t)$ families are about two thirds saturation; $(4,5)$, $(4,6)$ and $(5,5)$ are about $99\%$ frustration: in $(5,5,42)$ every vertex has at least two free degrees in each colour, yet $99.3\%$ of the edges are frozen. Degree counting alone therefore cannot decide $(5,5)$.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.82\linewidth]{rys_skupiska44_en.pdf}
+\caption{Clusters of $(4,4)$-good graphs under single-edge moves: one cluster up to $n=11$, shattering near $\R-1=17$, only isolated points at $n=16,17$.}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.82\linewidth]{rys_mechanizmy_en.pdf}
+\caption{Share of soft edges and of edges frozen by saturation or by frustration, over all edges of all boundary graphs.}
+\end{figure}
+
 \begin{conjecture}[charge as slack]\label{conj:slack}
 The charge measures the slack at the boundary: families with larger $c(s,t)$ have more soft edges and more fragmented
 clusters at $n=\R(s,t)-1$.
@@ -289,6 +310,13 @@ $s_k(\R-1)$ & $-0.043$ & $-0.073$ & $+0.014$ & $+0.032$ & $+0.054$ & $-0.013$ & 
 \noindent For the four families with complete data on every layer, $s_k\in[-0.017,+0.093]$ at $n=\R-2$ and
 $s_k\ge +0.087$ at $n=\R-3$ and $\R-4$.
 
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.82\linewidth]{rys_entropia_en.pdf}
+\caption{Configurational entropy per edge against the distance to the boundary layer, for the four families with complete data; the diamond is the $(5,5,42)$ catalogue placed at the boundary (i.e.\ assuming $\R(5,5)=43$).}
+\end{figure}
+
 \paragraph{Question.} \emph{Does $(5,5)$ follow the same pattern?} If the $656$ graphs are all $(5,5)$-good colourings
 of $K_{42}$, then layer $42$ has the entropy typical of $n=\R-1$ or $\R-2$ and atypical of $\R-3$, $\R-4$. This is
 consistent with $\R(5,5)=43$, the value conjectured by most \cite{mr97}, and with $44$, and hardly with $45$ or $46$.
@@ -305,6 +333,19 @@ $\R(3,t)$ the ratios are \emph{not} monotone, so the weaker \emph{H-W2} (a ``wav
 oscillating) is the cautious version. What is known: $\R(n,n)/\binom{2n-2}{n-1}\to0$ \cite{conlon,cgms}, while
 $\log_2 q_n$ cannot tend to $0$ on average, since $2^{n/2}<\R(n,n)<(4-\varepsilon)^n$ \cite{erdos47,cgms}.
 
+
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.82\linewidth]{rys_przekatna_en.pdf}
+\caption{Diagonal Ramsey numbers: exact values (dots) and known intervals (bars) against the Erdős--Szekeres bound and Erdős's random lower bound.}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.82\linewidth]{rys_przyrosty_en.pdf}
+\caption{Increments $\log_2 q_n$ along the diagonal; dotted and dashed lines show the proved limits of the average increment.}
+\end{figure}
 
 \paragraph{A third question: a ``critical line''.} Erdős's problem asks for $C=\lim\R(k,k)^{1/k}$, known only to lie in
 $[\sqrt2,\,3.7992\ldots]$ \cite{erdos47,cgms,gnnw,erdos77}; in our notation the average of $\log_2 q_n$ lies between
