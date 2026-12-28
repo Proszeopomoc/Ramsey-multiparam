@@ -1,0 +1,35 @@
+# Claude, 29.12.2026: kryształy na wszystkich grupach (grafy Cayleya) i linia kryształu R_cyc dla dalszych par.
+name: krysztaly
+on:
+  push:
+    branches: [claude/krzywa-przezycia]
+    paths: ['.github/workflows/krysztaly.yml', 'research/claude/cykliczne/cayley.c', 'research/claude/cykliczne/grupy.g']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  cayley:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        z: [{st: '5 5 24 24', rz: '42,43,44,45'}, {st: '4 6 17 24', rz: '34,35,36,37'}, {st: '3 10 9 35', rz: '39,40,41'}]
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -q && sudo apt-get install -y -q gap
+      - run: gcc -O3 -march=native -o cay research/claude/cykliczne/cayley.c
+      - run: gap -q -c 'RZEDY:=[${{ matrix.z.rz }}];' research/claude/cykliczne/grupy.g && grep -c SG grupy.txt
+      - run: ./cay ${{ matrix.z.st }} grupy.txt 1800
+  cyk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        z: ['3 10 9 35 cyc:36-42', '3 11 10 40 cyc:42-50', '3 12 11 49 cyc:48-58', '4 6 17 24 cyc:32-39',
+            '4 7 22 39 cyc:44-57', '4 8 27 57 cyc:54-64', '5 5 24 24 cyc:40-46', '5 6 39 45 cyc:54-64']
+    steps:
+      - uses: actions/checkout@v4
+      - run: gcc -O3 -march=native -o cay research/claude/cykliczne/cayley.c
+      - run: ./cay ${{ matrix.z }} 1500
