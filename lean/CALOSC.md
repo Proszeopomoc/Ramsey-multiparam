@@ -103,7 +103,7 @@ Wszystkie te przesłanki wskazują na c = 7, ale żadna nie wyklucza c = 4, 5, 6
 | Pomiar | Wynik | Pochodzenie |
 |---|---|---|
 | Miękkie krawędzie (zmiana koloru jednej krawędzi zachowuje graf) | (3,8): 289 z 477 142 grafów bez żadnej; (4,5): 104 z 352 366; (5,5): każdy z 328 ma 2–8 | [nasze] |
-| Tolerancja na losowe zmiany („Lindemann”) | 97–100% grafów brzegowych pęka przy pierwszej zmianie | [nasze] |
+| Tolerancja na losowe zmiany („Lindemann”) | 97–100% grafów brzegowych pęka przy pierwszej zmianie | [nasze] pomiar; pojęcie to znane w fizyce CSP „zamrożenie” / rozwiązania izolowane (Zdeborová–Mézard 2008), zob. `research/claude/LITERATURA_FIZYKA.md` na gałęzi `claude/krzywa-przezycia` |
 | Funkcja podziału R(3,3) | najbliższe zero: 3 → 1 → 0,049 → 0 przy n = 6 | [nasze] analogia Lee–Yanga; ilustracja, nie twierdzenie |
 | Prawo widma (statystyka r odstępów wartości własnych) | grafy brzegowe bardziej uporządkowane niż losowe | [nasze] |
 | Cyrkulanty (5,5) | istnieją dla 40, 41; brak dla 42–48 (DRAT) | [klocek] przeliczony |
