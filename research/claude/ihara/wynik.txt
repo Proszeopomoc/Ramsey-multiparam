@@ -1,0 +1,16 @@
+Paley P5, P13, P17, P29, P37, P41, P101: grafów 7 (czerwone i niebieskie), δ min 0.000 średnio 0.857 maks 1.000, spełnia RH (δ ≤ 1): 100%
+(3,5) n=13: grafów 1 (czerwone i niebieskie), δ min 1.000 średnio 1.000 maks 1.000, spełnia RH (δ ≤ 1): 100%
+(4,4) n=17: grafów 1 (czerwone i niebieskie), δ min 1.000 średnio 1.000 maks 1.000, spełnia RH (δ ≤ 1): 100%
+(3,6) n=17: grafów 7 (czerwone i niebieskie), δ min 1.006 średnio 1.017 maks 1.032, spełnia RH (δ ≤ 1): 0%
+(3,7) n=22: grafów 191 (czerwone i niebieskie), δ min 1.000 średnio 1.015 maks 1.045, spełnia RH (δ ≤ 1): 5%
+(3,8) n=27 (próbka 300): grafów 300 (czerwone i niebieskie), δ min 1.003 średnio 1.012 maks 1.038, spełnia RH (δ ≤ 1): 0%
+(3,9) n=35: grafów 1 (czerwone i niebieskie), δ min 1.000 średnio 1.000 maks 1.000, spełnia RH (δ ≤ 1): 100%
+(4,5) n=24 (próbka 300): grafów 300 (czerwone i niebieskie), δ min 1.005 średnio 1.020 maks 1.059, spełnia RH (δ ≤ 1): 0%
+(4,6) n=35: grafów 37 (czerwone i niebieskie), δ min 1.016 średnio 1.024 maks 1.035, spełnia RH (δ ≤ 1): 0%
+(5,5) n=42 (328 klas): grafów 328 (czerwone i niebieskie), δ min 1.008 średnio 1.014 maks 1.025, spełnia RH (δ ≤ 1): 0%
+losowe G(17,1/2), 100 sztuk: grafów 100 (czerwone i niebieskie), δ min 1.012 średnio 1.064 maks 1.213, spełnia RH (δ ≤ 1): 0%
+losowe G(24,1/2), 100 sztuk: grafów 100 (czerwone i niebieskie), δ min 1.015 średnio 1.056 maks 1.200, spełnia RH (δ ≤ 1): 0%
+losowe G(42,1/2), 100 sztuk: grafów 100 (czerwone i niebieskie), δ min 1.017 średnio 1.039 maks 1.071, spełnia RH (δ ≤ 1): 0%
+(5,5) n=42: δ grafu brzegowego średnio 1.0150, losowego o tych samych stopniach 1.0099; graf brzegowy bliżej RH w 3/100 parach
+(4,5) n=24: δ grafu brzegowego średnio 1.0215, losowego o tych samych stopniach 1.0158; graf brzegowy bliżej RH w 23/100 parach
+(3,8) n=27: δ grafu brzegowego średnio 1.0168, losowego o tych samych stopniach 1.0138; graf brzegowy bliżej RH w 24/100 parach
