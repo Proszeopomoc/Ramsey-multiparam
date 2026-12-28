@@ -54,7 +54,12 @@ int main(int argc, char **argv) {
         return 0; }
     FILE *f = fopen(argv[5], "r"); char nazwa[64];
     while (fscanf(f, "%d %d %63s", &n, &id, nazwa) == 3) {
-        for (int g = 0; g < n; g++) for (int h = 0; h < n; h++) fscanf(f, "%d", &M[g][h]);
+        for (int g = 0; g < n; g++) for (int h = 0; h < n; h++) if (fscanf(f, "%d", &M[g][h]) != 1) { printf("BŁĄD wczytywania %s\n", nazwa); return 1; }
+        // kontrola: kwadrat łaciński, jedynka, łączność
+        for (int g = 0; g < n; g++) { u64 r = 0, k = 0; for (int h = 0; h < n; h++) { r |= 1ULL << M[g][h]; k |= 1ULL << M[h][g]; }
+            if (__builtin_popcountll(r) != n || __builtin_popcountll(k) != n || M[id][g] != g || M[g][id] != g) { printf("BŁĄD: %s nie jest grupą\n", nazwa); return 1; } }
+        for (int a = 0; a < n; a++) for (int b = 0; b < n; b++) for (int d = 0; d < n; d++)
+            if (M[M[a][b]][d] != M[a][M[b][d]]) { printf("BŁĄD: %s nie jest łączne\n", nazwa); return 1; }
         jedna(nazwa); }
     return 0;
 }
