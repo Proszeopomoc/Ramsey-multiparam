@@ -1,0 +1,26 @@
+# Claude, 29.12.2026: luz (rekonfiguracja) wszystkich rodzin z katalogami: L1, pary cz+nb, wymiany w pętli C4, usuwanie wierzchołków.
+name: luz
+on:
+  push:
+    branches: [claude/krzywa-przezycia]
+    paths: ['.github/workflows/luz.yml', 'research/claude/luz/luz.c']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  luz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        z: ['3 4 data/r34_8.g6 99 1', '3 5 data/r35_13.g6 99 1', '3 6 data/r36_16.g6 99999 1', '3 6 data/r36_17.g6 99 1',
+            '3 7 data/r37_22.g6 999 1', '3 8 data/r38_27.g6 20000 1', '3 9 data/r39_35.g6 99 1', '4 4 data/r44_16.g6 99 1',
+            '4 4 data/r44_17.g6 99 1', '4 5 data/r45_24.g6 20000 1', '4 6 data/r46_35some.g6 99 1', '5 5 data/r55_42some.g6 999 2']
+    steps:
+      - uses: actions/checkout@v4
+      - run: gcc -O3 -march=native -o luz research/claude/luz/luz.c -lm
+      - run: |
+          set -- ${{ matrix.z }}
+          f=$3; [ -f "$f" ] || { zcat "$f.gz" > "$f"; }
+          ./luz $1 $2 $f $4 $5
