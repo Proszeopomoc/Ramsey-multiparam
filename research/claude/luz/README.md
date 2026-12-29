@@ -31,4 +31,7 @@ Na poziomie rodzin (n = R−1): kryształy ⇔ L1 = 0 w 10/10 rodzin. Na poziomi
   (≈0,01% przy |Aut| = 1, kilka–kilkadziesiąt % przy |Aut| ≥ 3);
 - przeciwny trend też istnieje: najbardziej symetryczne grafy (3,6,16) i (4,5,24) mają największy luz (L1 = 20–24);
 - (5,5,42): brak grafów z L1 = 0; Spearman(L1, log|Aut|) = −0,35 (słaby).
-Wniosek: symetria zwiększa szansę zamrożenia, ale luz nie jest funkcją samej symetrii. (3,8) w toku.
+- (3,8,27), cały katalog 477 142: 289 grafów z L1 = 0; udział L1 = 0 przy |Aut| = 2 to 1,2%, przy |Aut| = 1 tylko 0,1%
+  (12× więcej), ale ok. 90% grafów z L1 = 0 nie ma żadnej symetrii.
+Wniosek: symetria zwiększa szansę zamrożenia (3,7: silnie; 4,5 i 3,8: kilka–kilkanaście razy), ale luz nie jest funkcją
+samej symetrii.

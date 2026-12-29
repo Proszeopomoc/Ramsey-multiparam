@@ -62,3 +62,10 @@
 (5,5) n=42: Spearman(L1, log|Aut|) = -0.350, Spearman(L1, liczba orbit) = +0.012, grafów 328
    |Aut| = 2^0.00: grafów 212, L1 średnio 6.26, udział L1=0 0.000
    |Aut| = 2^1.00: grafów 116, L1 średnio 6.14, udział L1=0 0.000
+(3,8) n=27 L1 = 0: grafów 289, log2|Aut| średnio 0.10 (mediana 0.00, max 1.00), orbit średnio 25.66, wierzchołkowo-przechodnich 0
+(3,8) n=27 L1 > 0: grafów 476853, log2|Aut| średnio 0.01 (mediana 0.00, max 3.00), orbit średnio 26.93, wierzchołkowo-przechodnich 0
+(3,8) n=27: Spearman(L1, log|Aut|) = +0.129, Spearman(L1, liczba orbit) = -0.209, grafów 477142
+   |Aut| = 2^0.00: grafów 474597, L1 średnio 6.81, udział L1=0 0.001
+   |Aut| = 2^1.00: grafów 2536, L1 średnio 6.75, udział L1=0 0.012
+   |Aut| = 2^2.00: grafów 7, L1 średnio 5.71, udział L1=0 0.000
+   |Aut| = 2^3.00: grafów 2, L1 średnio 6.00, udział L1=0 0.000
