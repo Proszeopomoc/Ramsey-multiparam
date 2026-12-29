@@ -627,6 +627,20 @@ gaps $2$, $1.035$, $2$, $1.474$, $\sqrt2$, $2$ (run 52513751586). The identities
 Lean (\texttt{Slownik.lean}: switching preserves every triangle parity and, conversely, equal odd triangles through a vertex force
 switching equivalence; regularity $\Leftrightarrow AJ=JA$; local charges differ as degrees).
 
+\paragraph{Sublattice (chiral) symmetry and the infinite-temperature limit (suggested by GPT, checked by us).} Every soft flip
+changes the number of red edges by one, so the flip graph is bipartite (even/odd red-edge count), exactly like the two sublattices
+of graphene in the nearest-neighbour tight-binding model. Hence the spectrum of every block is symmetric, $E\leftrightarrow-E$
+(a standard fact for bipartite graphs); we confirmed that the top levels are $+7$, $+6.4495$, $+6$, $+5.1358$, $2+\sqrt2$, $+2$.
+Since $\binom{42}{2}=861$ is odd, colour exchange swaps the two sublattices. The predicted lower bound $\lvert N_{\rm even}-N_{\rm odd}\rvert$
+on the number of zero modes is, however, zero: every block is exactly balanced, both in isomorphism classes ($64/64$, $48/48$,
+$24/24$, $20/20$, $6/6$, $2/2$) and in labelled colourings (weighted difference $0$). The quotient nevertheless has zero
+eigenvalues ($0$, $12$, $14$, $0$, $2$, $2$ per block); they are not forced by sublattice imbalance, and the origin of the exact
+balance (a hidden parity-changing involution?) is open. Second, at $T=\infty$ the energy (number of monochromatic $K_5$) has
+exactly $\langle E\rangle=\binom n5 p$ and $\operatorname{Var}E=\binom n5\bigl[p(1-p)+p^2\bigl(30\binom{n-5}2+155(n-5)\bigr)\bigr]$,
+$p=1/512$ (two $5$-sets sharing one edge are independent; a shared triple contributes $3p^2$, a shared quadruple $31p^2$). Our
+counter reproduces $1880.33\pm0.50$ (exact $1880.07$) and variance $100\,635$ (exact $100\,947$) at $n=43$ from $4\cdot10^5$ samples,
+and similarly at $n=42,44$: a correctness check of the code, saying nothing about the low-temperature peak.
+
 \paragraph{Overlap distribution.} With the best relabelling, overlaps of $(5,5,42)$ colourings are $0.525$ within a cluster
 (up to $0.998$), $0.442$ between clusters and $0.425$ between mirror clusters, against $0.389$ for two random $G(42,\tfrac12)$:
 a two-level distribution, both levels above the control (exploratory at this size).

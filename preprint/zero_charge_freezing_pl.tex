@@ -634,6 +634,21 @@ tabeli~\ref{tab:slownik} użyte tutaj są udowodnione w Lean (\texttt{Slownik.le
 trójkąta i odwrotnie, równe trójkąty nieparzyste przez wierzchołek wymuszają równoważność przełączeniową; regularność
 $\Leftrightarrow AJ=JA$; ładunki lokalne różnią się jak stopnie).
 
+\paragraph{Symetria podkratowa (chiralna) i granica temperatury nieskończonej (zaproponowane przez GPT, sprawdzone przez nas).}
+Każde miękkie przełożenie zmienia liczbę czerwonych krawędzi o jeden, więc graf przełożeń jest dwudzielny (parzysta/nieparzysta
+liczba czerwonych krawędzi), dokładnie jak dwie podkraty grafenu w modelu ciasnego wiązania z najbliższymi sąsiadami. Stąd widmo
+każdego bloku jest symetryczne, $E\leftrightarrow-E$ (standardowy fakt o grafach dwudzielnych); potwierdziliśmy, że najwyższe
+poziomy to $+7$, $+6{,}4495$, $+6$, $+5{,}1358$, $2+\sqrt2$, $+2$. Ponieważ $\binom{42}{2}=861$ jest nieparzyste, zamiana kolorów
+zamienia podkraty. Przewidywana dolna granica $\lvert N_{\rm parz}-N_{\rm nieparz}\rvert$ liczby stanów zerowych wynosi jednak zero:
+każdy blok jest dokładnie zrównoważony, zarówno w klasach izomorfizmu ($64/64$, $48/48$, $24/24$, $20/20$, $6/6$, $2/2$), jak
+i w kolorowaniach etykietowanych (różnica ważona $0$). Iloraz ma mimo to wartości własne zero ($0$, $12$, $14$, $0$, $2$, $2$
+w kolejnych blokach); nie są one wymuszone nierównowagą podkrat, a źródło dokładnej równowagi (ukryta inwolucja zmieniająca
+parzystość?) pozostaje otwarte. Po drugie, przy $T=\infty$ energia (liczba jednobarwnych $K_5$) ma dokładnie
+$\langle E\rangle=\binom n5 p$ i $\operatorname{Var}E=\binom n5\bigl[p(1-p)+p^2\bigl(30\binom{n-5}2+155(n-5)\bigr)\bigr]$, $p=1/512$
+(dwie piątki ze wspólną jedną krawędzią są niezależne; wspólna trójka daje $3p^2$, wspólna czwórka $31p^2$). Nasz licznik daje
+przy $n=43$ z $4\cdot10^5$ losowań $1880{,}33\pm0{,}50$ (dokładnie $1880{,}07$) i wariancję $100\,635$ (dokładnie $100\,947$),
+podobnie przy $n=42,44$: to test poprawności kodu, nic nie mówi o piku niskotemperaturowym.
+
 \paragraph{Rozkład nakładania.} Przy najlepszym przenumerowaniu nakładania kolorowań $(5,5,42)$ wynoszą $0{,}525$ w obrębie
 skupiska (do $0{,}998$), $0{,}442$ między skupiskami i $0{,}425$ między skupiskami-lustrami, wobec $0{,}389$ dla dwóch losowych
 $G(42,\tfrac12)$: rozkład dwupoziomowy, oba poziomy powyżej kontroli (przy tym rozmiarze wstępnie).
