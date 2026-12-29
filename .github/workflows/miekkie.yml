@@ -1,4 +1,4 @@
-# Claude, 29.12.2026: krawędzie miękkie i wypełnienie wewnętrzne (twierdzenie Miekkie.lean, pomiar i sprawdzenie).
+# Claude, 29.12.2026: krawędzie miękkie: wypełnienie wewnętrzne, krzywe σ_I(k) i prawo pola średniego.
 name: miekkie
 on:
   push:
@@ -8,7 +8,7 @@ on:
 permissions:
   contents: read
 jobs:
-  miekkie:
+  krzywa:
     runs-on: ubuntu-latest
     timeout-minutes: 300
     steps:
@@ -16,5 +16,5 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install numpy
-      - run: python research/claude/miekkie/miekkie.py data
+      - run: pip install numpy pynauty==2.8.8.1
+      - run: python research/claude/miekkie/krzywa.py data
