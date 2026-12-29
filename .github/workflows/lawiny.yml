@@ -1,0 +1,16 @@
+# Claude, 29.12.2026: lawiny pod naciskiem (dynamika w temperaturze zero).
+name: lawiny
+on:
+  push:
+    branches: [claude/krzywa-przezycia]
+    paths: ['.github/workflows/lawiny.yml', 'research/claude/lawiny/*']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lawiny:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash research/claude/lawiny/run.sh
