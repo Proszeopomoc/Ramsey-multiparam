@@ -647,6 +647,18 @@ is predicted by the complete catalogue of $(3,5)$ and the codegree distribution 
 correlated neighbourhoods) and in crystals (symmetry excludes the predicted soft edges). It explains the size of $\varphi$ but does
 not by itself fix the threshold.
 
+\paragraph{Exact distance from zero (conditional theorem).} With a cardinality-constrained SAT encoding (CaDiCaL; models checked
+directly, UNSAT answers not yet formally verified), the least number of monochromatic $K_5$ through a vertex added to a graph of
+the $(5,5,42)$ catalogue is $2$ for two classes, $4$ for one and $>4$ for the remaining $325$ (complements give the same values);
+no class has $0$, $1$ or $3$ (run 52533044512). Hence: \emph{if the catalogue is complete, every $2$-colouring of $K_{43}$ has at
+least two monochromatic $K_5$}; indeed either some $42$ vertices form a good colouring, which then lies in the catalogue, or each of
+the $43$ vertex-deleted subgraphs contains a monochromatic $K_5$ and each $K_5$ lies in $38$ of them, giving $\lceil43/38\rceil=2$.
+Unconditionally we know (Lean, \texttt{Ext656}) only that no catalogue graph extends. The exact minima for families with known
+$\R$ are $2$ for $(3,7)$, $3$ for $(3,6)$, $(3,8)$, $(4,5)$ (samples for the last two), and $4$, $8$, $12$ for the crystals
+$(3,5)$, $(3,9)$, $(4,4)$: $(5,5,42)$ misses $43$ like a glass. A first-moment (annealed) estimate of the threshold, with
+independent cliques and optimal red density, is exact only for $(4,4)$ and $(4,5)$ and errs in opposite directions along $(3,t)$
+and for $(5,5)$; a calibrated cavity estimate would therefore be a fit, not a derivation.
+
 \paragraph{Hysteresis.} Adding a field $-h(\#\mathrm{red}-\#\mathrm{blue})$ with zero-temperature relaxation, $P_{17}$ does not move
 for $|h|\le1$ and breaks for $|h|\ge2$, whereas $(5,5,42)$ responds from $|h|\approx0.05$--$0.55$ while staying a good colouring,
 with a hysteresis of the remanent magnetisation; the $18$ distinct good colourings reached all lie in the catalogue (independent

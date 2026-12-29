@@ -654,6 +654,19 @@ w szkłach z $s\ge4$ wspólne sąsiedztwa są względem rodziny wewnętrznej pra
 przewiduje sam pełny katalog $(3,5)$ i rozkład stopni wspólnych. Prawo zawodzi w wierszu $(3,t)$ (sąsiedztwa silnie skorelowane)
 i w kryształach (symetria wyklucza przewidziane krawędzie miękkie). Wyjaśnia wielkość $\varphi$, ale sam nie wyznacza progu.
 
+\paragraph{Dokładna odległość od zera (twierdzenie warunkowe).} Kodowaniem SAT z ograniczeniem kardynalności (CaDiCaL; modele
+sprawdzane bezpośrednio, odpowiedzi UNSAT jeszcze nie sprawdzone formalnie) najmniejsza liczba jednobarwnych $K_5$ przez
+wierzchołek dołożony do grafu z katalogu $(5,5,42)$ wynosi $2$ dla dwóch klas, $4$ dla jednej i $>4$ dla pozostałych $325$
+(dopełnienia dają te same wartości); żadna klasa nie ma $0$, $1$ ani $3$ (przebieg 52533044512). Stąd: \emph{jeśli katalog jest
+pełny, każde $2$-kolorowanie $K_{43}$ ma co najmniej dwie jednobarwne $K_5$}; albo bowiem pewne $42$ wierzchołki tworzą dobre
+kolorowanie, które leży wtedy w katalogu, albo każdy z $43$ podgrafów bez jednego wierzchołka zawiera jednobarwną $K_5$, a każda
+$K_5$ leży w $38$ z nich, co daje $\lceil43/38\rceil=2$. Bez warunku wiemy (Lean, \texttt{Ext656}) tylko, że żaden graf katalogu
+się nie rozszerza. Dokładne minima dla rodzin o znanym $\R$ to $2$ dla $(3,7)$, $3$ dla $(3,6)$, $(3,8)$, $(4,5)$ (dla dwóch
+ostatnich próbki) oraz $4$, $8$, $12$ dla kryształów $(3,5)$, $(3,9)$, $(4,4)$: $(5,5,42)$ chybia $43$ jak szkło. Oszacowanie
+progu pierwszym momentem (wyżarzone: kliki niezależne, optymalna gęstość czerwieni) jest dokładne tylko dla $(4,4)$ i $(4,5)$,
+a myli się w przeciwnych kierunkach w wierszu $(3,t)$ i dla $(5,5)$; skalibrowane oszacowanie wnękowe byłoby więc dopasowaniem,
+a nie wyprowadzeniem.
+
 \paragraph{Histereza.} Po dodaniu pola $-h(\#\mathrm{cz}-\#\mathrm{nb})$ i relaksacji w temperaturze zero $P_{17}$ nie zmienia się
 dla $|h|\le1$ i pęka dla $|h|\ge2$, a $(5,5,42)$ reaguje już od $|h|\approx0{,}05$--$0{,}55$, pozostając dobrym kolorowaniem,
 z histerezą namagnesowania szczątkowego; $18$ osiągniętych różnych dobrych kolorowań leży w katalogu (sprawdzenie niezależne).
