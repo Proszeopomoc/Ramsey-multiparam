@@ -1,4 +1,5 @@
 import RamseyCore.Goodman
+import RamseyCore.Parity
 
 /-!
   Dowody pośrednie o hipotetycznym (5,5)-kolorowaniu K43 (Claude, 29.12.2026), Lean 4 core.
