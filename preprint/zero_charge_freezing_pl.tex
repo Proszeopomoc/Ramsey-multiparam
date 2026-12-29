@@ -524,6 +524,30 @@ wierzchołków szczytowych (bloki cykliczne, metoda rekordu $\R(4,8)\ge59$), spr
 na $42$ wierzchołkach jako $2\times21$, $1\times41+1$, $2\times20+2$ ani na $43$ jako $1\times42+1$, $2\times21+1$, $3\times14+1$
 (przebieg 52472667287; kodowanie odtwarza wszystkie znane małe przypadki). Te wykluczenia są dokładne i niezależne od katalogu.
 
+
+\section{Które sondy mierzą to samo}
+
+Sondy z poprzednich rozdziałów nie są niezależne. \emph{Tożsamości dokładne:} rozrzut ładunków lokalnych równa się rozrzutowi
+stopni czerwonych ($q_v=\deg_{\mathrm{cz}}(v)-\mathrm{stała}$); namagnesowanie to liczba czerwonych krawędzi z dokładnością do
+zmiany afinicznej; dokładne krzyżowania poziomów przy obrocie kolorów zachodzą wtedy i tylko wtedy, gdy $A_{\mathrm{cz}}$
+i $A_{\mathrm{nb}}$ komutują, czyli gdy graf jest regularny; graf izomorficzny z dopełnieniem ma $d=0$; zerowy ładunek wymusza
+regularność (Lean), więc $q_v=0$ i dokładne krzyżowania; przechodniość wierzchołkowa daje regularność, więc kryształy z konieczności
+przyjmują ,,krystaliczne'' wartości wszystkich tych sond.
+
+\emph{Struktura zmierzona} (\texttt{rownowaznosci.py}; wartości na brzegach $8$ rodzin, korelacje Spearmana, rysunek~\ref{fig:rown};
+osiem punktów to mało, więc to analiza wstępna). Rozkład na składowe główne $12$ sond z pełnymi danymi daje jedną dominującą oś,
+$67\%$ wariancji, i jest to oś kryształ--szkło ($(4,4)$ $+4{,}30$, $(3,5)$ $+3{,}45$, $(3,9)$ $+2{,}80$; $(3,6)$ $-0{,}95$,
+$(3,8)$ $-1{,}57$, $(3,7)$ $-1{,}66$, $(5,5)$ $-3{,}02$, $(4,5)$ $-3{,}35$). Druga oś ($13\%$: lokalizacja i krawędzie miękkie)
+wyróżnia $(5,5)$ ($-2{,}36$: najmniej krawędzi miękkich i najbardziej rozciągnięte wektory własne wśród szkieł); trzecia ($10\%$:
+sztywność i energia atomu) oddziela rodziny z $s\ge4$ od wiersza $(3,t)$. Grupy (średnie wiązanie, średnie $|\rho|\ge0{,}8$):
+\emph{nieregularność} (różne wartości własne, lawiny, rozrzut stopni, sztywność atomów), \emph{degeneracja i symetria}
+($\log|\mathrm{Aut}|$, krawędzie miękkie, entropia), \emph{odporność na rozszerzenie} (energia dołożonego wierzchołka, przeniesienie
+sygnału). Liczne sondy to więc w większości jeden parametr porządku widziany różnymi przyrządami, z trzema niezależnymi kierunkami;
+podział kryształ--szkło liczymy raz, a nie raz na sondę.
+
+\begin{figure}[ht]\centering\includegraphics[width=.8\textwidth]{rys_rownowaznosci_pl.pdf}
+\caption{Korelacje Spearmana między sondami na warstwach brzegowych ośmiu rodzin.}\label{fig:rown}\end{figure}
+
 \section{Formalizacja}
 
 Wszystkie wymienione niżej stwierdzenia są udowodnione w Lean~4 (rdzeń, bez Mathlib) w module \lean{RamseyCore}
