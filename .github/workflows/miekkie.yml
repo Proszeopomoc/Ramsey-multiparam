@@ -1,0 +1,20 @@
+# Claude, 29.12.2026: krawędzie miękkie i wypełnienie wewnętrzne (twierdzenie Miekkie.lean, pomiar i sprawdzenie).
+name: miekkie
+on:
+  push:
+    branches: [claude/krzywa-przezycia]
+    paths: ['.github/workflows/miekkie.yml', 'research/claude/miekkie/*.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  miekkie:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy
+      - run: python research/claude/miekkie/miekkie.py data
