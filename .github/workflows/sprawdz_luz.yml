@@ -1,0 +1,18 @@
+# Claude, 29.12.2026: niezależne sprawdzenie (Python, siłowo) kontrprzykładu „zerowy luz nie blokuje rozszerzenia”.
+name: sprawdz_luz
+on:
+  push:
+    branches: [claude/krzywa-przezycia]
+    paths: ['.github/workflows/sprawdz_luz.yml', 'research/claude/luz/sprawdz_niezalezny.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  sprawdz:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 research/claude/luz/sprawdz_niezalezny.py 4 4 data/r44_16.g6 9 r
+      - run: python3 research/claude/luz/sprawdz_niezalezny.py 4 4 data/r44_17.g6 9 r
+      - run: python3 research/claude/luz/sprawdz_niezalezny.py 3 5 data/r35_13.g6 9 r
+      - run: python3 research/claude/luz/sprawdz_niezalezny.py 5 5 data/r55_42some.g6 20
