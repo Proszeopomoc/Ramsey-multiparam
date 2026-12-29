@@ -70,3 +70,40 @@ Test na ślepo:
 Wniosek: sztywność atomów skleja rodziny (3,t) i (4,4) znakomicie, ale wartość na brzegu zależy od fazy (szkło (4,5) ma
 miększe atomy), tak jak przy entropii. Bez krzywej dla szkieł odczyt dla (5,5) jest niewiarygodny. Ani poszlaka za 43,
 ani przeciw.
+
+## 5. Krzywa atomów dla szkieł (warstwy z usuwania wierzchołków), `usun.py`, przebieg 52472667287
+
+Usuwanie k = 0..3 losowych wierzchołków z grafów brzegowych (próbka obciążona: tylko grafy rozszerzalne, jednakowo dla
+wszystkich rodzin). Sztywność atomów:
+(3,7) 0.846, 0.803, 0.756, 0.706; (3,8) 0.857, 0.824, 0.788, 0.750; (4,5) 0.734, 0.693, 0.652, 0.610;
+(5,5)* 0.810, 0.791, 0.770, 0.749 (n = 42, 41, 40, 39).
+
+Test zostaw-szkło (prawdziwe D0 = 0): (3,7) → 0 trafione, (3,8) → 0 trafione, **(4,5) → 3 (źle)**.
+(5,5): błąd dopasowania R=43: 0.00001, 44: 0.00053, 45: 0.00203, 46: 0.00449 → **najlepsze R = 43**, wyraźnie.
+Poszlaka umiarkowana: walidacja 2/3, a jedyny chybiony test to (4,5), najbliższy krewny (5,5) (atomy dwóch rodzajów).
+
+## 6. Energia wiązania (wzór typu Weizsäckera), `wiazania.py`
+
+c = defekt masy rekurencji: (3,3) 0, (3,4) 1, (3,5) 0, (3,6) 2, (3,7) 2, (3,8) 3, (3,9) 1, (4,4) 0, (4,5) 7.
+Człon parzystości jest twierdzeniem (oba atomy parzyste ⇒ c ≥ 1: (3,4), (3,6), (4,5)). Żaden model (objętość,
+powierzchnia, asymetria, parzystość, kombinacje) nie przewiduje lepiej niż średnia (błąd zostaw-jeden 1.54–2.41 wobec 1.53);
+przewidywania c(5,5) rozrzucone od 0.4 do 13.7. **Wynik negatywny**: dziewięć znanych wartości to za mało i są zbyt
+nieregularne (dominuje (4,5) z c = 7).
+
+## 7. Kolorowania warstwowe („grafen”) dla (5,5) przez SAT, `warstwy_sat.py` (CaDiCaL), przebieg 52472667287
+
+b warstw po m wierzchołków (Z_m obraca wszystkie warstwy naraz) + a wierzchołków szczytowych. Sprawdzone na znanych
+przypadkach ((3,5) 13 jest / 14 brak; P17 jako 1×17 i 2×8+1; (5,5) 41 cykliczny jest).
+
+| n | budowa | wynik |
+|---|---|---|
+| 42 | 2×21 | BRAK (UNSAT) |
+| 42 | 1×41 + 1 | BRAK (UNSAT) |
+| 42 | 2×20 + 2 | BRAK (UNSAT) |
+| 43 | 1×42 + 1 | BRAK (UNSAT) |
+| 43 | 2×21 + 1 | BRAK (UNSAT) |
+| 43 | 3×14 + 1 | BRAK (UNSAT) |
+| 42: 3×14, 6×7, 7×6, 21×2; 43: 6×7+1, 7×6+1 | liczą się | — |
+
+Zgodne z katalogiem (wszystkie znane grafy 42 mają |Aut| ≤ 2): żadna struktura warstwowa z symetrią rzędu ≥ 14 nie istnieje
+ani na 42, ani na 43 wierzchołkach. To niezależne od katalogu wykluczenia (dokładne, przez SAT).
