@@ -26,3 +26,12 @@ musi być każdy nowy lemat pośredni. Zapas maleje z n niemal liniowo i zeruje 
 
 **Weryfikacja granic na Actions** (`krawedzie45.py`, workflow `zapas`): SAT liczy e(4,5,r), E(4,5,r) dla r = 13..24;
 lokalnie r = 10, 12 dokładne, r = 14 zgodne z literaturą (22, 60). Wyniki dopiszemy po zakończeniu.
+
+## Hipoteza 15 (M. Machura, 29.12.2026) — kalibracja na (5,5,42), `hipoteza15.py`
+δ(v) = [E(4,5,d)+E(4,5,n−1−d)] − [e_R(N_R(v)) + e_B(N_B(v))] (E = dolne granice maksimum, jak w tabeli pesymistycznej).
+Przy 43 tożsamość dopuszcza średnie δ co najwyżej 14.5. Znane (5,5,42): średnie δ grafów 15.48–16.43 (wszystkie 328),
+pojedyncze wierzchołki δ od 11 do 22 (najmniejsze δ w grafie: 11–14).
+**Uwaga uczciwa:** średnie δ nie jest swobodną obserwablą — tożsamość wyznacza je z ciągu stopni; „średnie δ ≥ 15 przy 43”
+jest więc równoważne nieistnieniu (przeformułowanie). Wersja lokalna „każdy wierzchołek δ ≥ 15” jest fałszywa już przy 42
+(min 11). Treść miałby dopiero lemat lokalny, prawdziwy przy 42 i dający średnio > 14.5 przy 43 — np. dolna granica δ
+wynikająca z tego, że sąsiedztwo musi siedzieć w większym dobrym grafie. Otwarte.
