@@ -1,0 +1,19 @@
+# Claude, 29.12.2026: hipoteza 15 — sam przypadek (5,5,42) (poprawka zakresu R).
+name: delta55
+on:
+  push:
+    branches: [claude/krzywa-przezycia]
+    paths: ['.github/workflows/delta55.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  delta55:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy python-sat
+      - run: python research/claude/zapas/delta.py 5 5 data/r55_42some.g6 400

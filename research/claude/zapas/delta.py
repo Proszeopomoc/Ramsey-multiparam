@@ -10,7 +10,7 @@ from math import comb
 from functools import lru_cache
 from pysat.card import CardEnc, EncType
 from pysat.solvers import Cadical153
-RR = {(2, k): k for k in range(2, 12)}; RR.update({(3, 3): 6, (3, 4): 9, (3, 5): 14, (3, 6): 18, (3, 7): 23, (3, 8): 28, (3, 9): 36, (4, 4): 18, (4, 5): 25})
+RR = {(2, k): k for k in range(2, 12)}; RR.update({(3, 3): 6, (3, 4): 9, (3, 5): 14, (3, 6): 18, (3, 7): 23, (3, 8): 28, (3, 9): 36, (4, 4): 18, (4, 5): 25, (5, 5): 43})   # (5,5): 43 tylko jako zakres wydruku zapasu (hipotetycznie)
 def R(a, b): return RR[(min(a, b), max(a, b))]
 TAB = {}   # (4,5): dolne granice maksimum (jak w granice_pesymistyczne.txt), używane dla (5,5)
 for l in open('research/claude/zapas/granice_pesymistyczne.txt'):
@@ -59,5 +59,5 @@ for l in L:
         ds.append(Emax(s - 1, t, d) + Emax(t - 1, s, n - 1 - d) - int(A[np.ix_(Rn, Rn)].sum() // 2) - int(B[np.ix_(Bn, Bn)].sum() // 2))
     mins.append(min(ds)); srd.append(float(np.mean(ds)))
 Rst = R(s, t); out = {'s': s, 't': t, 'n': n, 'R': Rst, 'grafow': len(L), 'min_delta': min(mins), 'max_min_delta': max(mins),
-       'srednie_min': min(srd), 'srednie_max': max(srd), 'zapas': {m: zapas(s, t, m) for m in range(max(n - 3, 3), Rst + 2)}}
+       'srednie_min': min(srd), 'srednie_max': max(srd), 'zapas': {m: zapas(s, t, m) for m in range(max(n - 3, 3), Rst + 4)}}
 print("WYNIK " + json.dumps(out))
