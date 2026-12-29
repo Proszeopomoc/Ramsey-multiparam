@@ -1,0 +1,36 @@
+(3,4) n=8 grafów 3: L1 średnio 3.667 (13.095% krawędzi), rozkład L1: 3:1 4:2
+   L2 (cz+nb) średnio 3.67, w tym twarda+twarda 0 łącznie, twarda+miękka 9 łącznie; C4 (wymiana w pętli) średnio 6.00, grafów bez C4: 0
+   usunięcie 1 wierzchołka: L1 średnio 5.833 (24 przypadków)
+(4,4) n=16 grafów 2: L1 średnio 0.000 (0.000% krawędzi), rozkład L1: 0:2
+   L2 (cz+nb) średnio 0.00, w tym twarda+twarda 0 łącznie, twarda+miękka 0 łącznie; C4 (wymiana w pętli) średnio 0.00, grafów bez C4: 2
+   usunięcie 1 wierzchołka: L1 średnio 4.000 (32 przypadków)
+(3,7) n=22 grafów 191: L1 średnio 6.435 (2.786% krawędzi), rozkład L1: 0:4 1:2 2:7 3:10 4:8 5:9 6:62 7:21 8:45 9:8 10:12 11:1 12:2
+   L2 (cz+nb) średnio 12.52, w tym twarda+twarda 0 łącznie, twarda+miękka 726 łącznie; C4 (wymiana w pętli) średnio 0.88, grafów bez C4: 89
+   usunięcie 1 wierzchołka: L1 średnio 11.686 (4202 przypadków)
+(4,5) n=24 grafów 20000: L1 średnio 9.084 (3.291% krawędzi), rozkład L1: 0:8 1:32 2:232 3:595 4:1350 5:2032 6:2323 7:2154 8:1794 9:1336 10:1144 11:935 12:1246 13:893 14:1317 15:1025 16:955 17:455 18:61 19:48 20:40 21:25
+   L2 (cz+nb) średnio 26.79, w tym twarda+twarda 0 łącznie, twarda+miękka 108332 łącznie; C4 (wymiana w pętli) średnio 0.37, grafów bez C4: 14268
+   usunięcie 1 wierzchołka: L1 średnio 13.490 (480000 przypadków)
+(4,6) n=35 grafów 37: L1 średnio 4.162 (0.700% krawędzi), rozkład L1: 1:1 2:3 3:8 4:13 5:6 6:3 7:2 9:1
+   L2 (cz+nb) średnio 5.89, w tym twarda+twarda 0 łącznie, twarda+miękka 115 łącznie; C4 (wymiana w pętli) średnio 0.00, grafów bez C4: 37
+   usunięcie 1 wierzchołka: L1 średnio 9.449 (1295 przypadków)
+(5,5) n=42 grafów 328: L1 średnio 6.220 (0.722% krawędzi), rozkład L1: 2:4 3:8 4:12 5:24 6:136 7:128 8:16
+   L2 (cz+nb) średnio 8.65, w tym twarda+twarda 0 łącznie, twarda+miękka 136 łącznie; C4 (wymiana w pętli) średnio 0.10, grafów bez C4: 296
+   usunięcie 1 wierzchołka: L1 średnio 11.432 (13776 przypadków); usunięcie 2: L1 średnio 16.910 (282408 przypadków)
+(3,8) n=27 grafów 20000: L1 średnio 7.587 (2.162% krawędzi), rozkład L1: 0:6 1:36 2:146 3:420 4:1026 5:1804 6:2701 7:3265 8:3622 9:3110 10:2197 11:1130 12:403 13:112 14:20 15:2
+   L2 (cz+nb) średnio 16.78, w tym twarda+twarda 0 łącznie, twarda+miękka 112566 łącznie; C4 (wymiana w pętli) średnio 0.32, grafów bez C4: 14766
+   usunięcie 1 wierzchołka: L1 średnio 14.159 (540000 przypadków)
+(3,6) n=17 grafów 7: L1 średnio 3.714 (2.731% krawędzi), rozkład L1: 3:2 4:5
+   L2 (cz+nb) średnio 4.57, w tym twarda+twarda 0 łącznie, twarda+miękka 24 łącznie; C4 (wymiana w pętli) średnio 0.71, grafów bez C4: 5
+   usunięcie 1 wierzchołka: L1 średnio 9.185 (119 przypadków)
+(3,5) n=13 grafów 1: L1 średnio 0.000 (0.000% krawędzi), rozkład L1: 0:1
+   L2 (cz+nb) średnio 0.00, w tym twarda+twarda 0 łącznie, twarda+miękka 0 łącznie; C4 (wymiana w pętli) średnio 0.00, grafów bez C4: 1
+   usunięcie 1 wierzchołka: L1 średnio 4.000 (13 przypadków)
+(3,9) n=35 grafów 1: L1 średnio 0.000 (0.000% krawędzi), rozkład L1: 0:1
+   L2 (cz+nb) średnio 0.00, w tym twarda+twarda 0 łącznie, twarda+miękka 0 łącznie; C4 (wymiana w pętli) średnio 0.00, grafów bez C4: 1
+   usunięcie 1 wierzchołka: L1 średnio 7.000 (35 przypadków)
+(3,6) n=16 grafów 2576: L1 średnio 10.456 (8.713% krawędzi), rozkład L1: 4:4 5:12 6:56 7:131 8:274 9:396 10:509 11:446 12:344 13:187 14:110 15:50 16:33 17:12 18:2 19:1 20:3 21:1 22:2 24:1 29:1 40:1
+   L2 (cz+nb) średnio 34.50, w tym twarda+twarda 0 łącznie, twarda+miękka 32208 łącznie; C4 (wymiana w pętli) średnio 3.66, grafów bez C4: 340
+   usunięcie 1 wierzchołka: L1 średnio 15.310 (41216 przypadków)
+(4,4) n=17 grafów 1: L1 średnio 0.000 (0.000% krawędzi), rozkład L1: 0:1
+   L2 (cz+nb) średnio 0.00, w tym twarda+twarda 0 łącznie, twarda+miękka 0 łącznie; C4 (wymiana w pętli) średnio 0.00, grafów bez C4: 1
+   usunięcie 1 wierzchołka: L1 średnio 0.000 (17 przypadków)
