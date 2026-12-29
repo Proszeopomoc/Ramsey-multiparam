@@ -592,6 +592,35 @@ different instruments, with three independent directions; we count the crystal--
 \begin{figure}[ht]\centering\includegraphics[width=.8\textwidth]{rys_rownowaznosci_en.pdf}
 \caption{Spearman correlations between probes on the boundary layers of eight families.}\label{fig:rown}\end{figure}
 
+
+\section{Quantum, thermal and magnetic probes}
+
+\paragraph{Quantum states on the flip graph (exact).} Let the Hilbert space be spanned by the labelled good colourings of $K_n$
+and let $H=-\sum_e X_e$ act by single-edge flips restricted to good colourings, i.e.\ $H$ is minus the adjacency matrix of the flip
+graph. Then (i) $H$ is block diagonal, the blocks being the single-flip clusters: clusters are superselection sectors, and no local
+term creates coherence between them; (ii) colour exchange commutes with $H$ and maps each block onto its mirror block, so
+$\lvert S\rangle\pm\lvert\bar S\rangle$ are exactly degenerate; (iii) an isolated crystal such as $P_{17}$ has $H=0$ on its space
+(no tunnelling). For the $(5,5,42)$ catalogue the quotient by relabellings (an equitable partition, so its spectrum is contained in
+that of $H$) gives ground energies $-7$, $-6.4495$, $-6$, $-5.1358$, $-2-\sqrt2$, $-2$, each exactly twice (block and mirror), with
+gaps $2$, $1.035$, $2$, $1.474$, $\sqrt2$, $2$ (run 52513751586). The identities of Table~\ref{tab:slownik} used here are proved in
+Lean (\texttt{Slownik.lean}: switching preserves every triangle parity and, conversely, equal odd triangles through a vertex force
+switching equivalence; regularity $\Leftrightarrow AJ=JA$; local charges differ as degrees).
+
+\paragraph{Overlap distribution.} With the best relabelling, overlaps of $(5,5,42)$ colourings are $0.525$ within a cluster
+(up to $0.998$), $0.442$ between clusters and $0.425$ between mirror clusters, against $0.389$ for two random $G(42,\tfrac12)$:
+a two-level distribution, both levels above the control (exploratory at this size).
+
+\paragraph{Hysteresis.} Adding a field $-h(\#\mathrm{red}-\#\mathrm{blue})$ with zero-temperature relaxation, $P_{17}$ does not move
+for $|h|\le1$ and breaks for $|h|\ge2$, whereas $(5,5,42)$ responds from $|h|\approx0.05$--$0.55$ while staying a good colouring,
+with a hysteresis of the remanent magnetisation; the $18$ distinct good colourings reached all lie in the catalogue (independent
+check).
+
+\paragraph{Specific heat and multiplicity.} Metropolis cooling (one run per $n$) puts the maximum of the specific-heat peak at
+$n=13=\R-1$ for $(3,5)$, $17=\R-1$ for $(3,6)$ and $18=\R$ for $(4,4)$; for $(5,5)$ at $43$, but the cooling was too fast to
+equilibrate, so this is weak and only consistent with $\R(5,5)\in\{43,44\}$. The least number of monochromatic cliques found at
+$n=\R$ (an upper bound for the Ramsey multiplicity) is $2$ for $(3,3)$ (Goodman's exact value), $1$ for $(3,4)$, $2$ for $(3,6)$,
+$(3,7)$, $(3,8)$, $(4,5)$, and $4$, $9$ for the crystals $(3,5)$, $(4,4)$: glasses miss by one or two cliques, crystals by more.
+
 \section{Formalization}
 
 All statements marked below are proved in Lean~4 (core, no Mathlib) in the module \lean{RamseyCore}, and checked on

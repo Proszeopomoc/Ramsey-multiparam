@@ -598,6 +598,35 @@ podział kryształ--szkło liczymy raz, a nie raz na sondę.
 \begin{figure}[ht]\centering\includegraphics[width=.8\textwidth]{rys_rownowaznosci_pl.pdf}
 \caption{Korelacje Spearmana między sondami na warstwach brzegowych ośmiu rodzin.}\label{fig:rown}\end{figure}
 
+
+\section{Sondy kwantowe, termiczne i magnetyczne}
+
+\paragraph{Stany kwantowe na grafie przełożeń (ściśle).} Niech przestrzeń Hilberta rozpinają etykietowane dobre kolorowania $K_n$,
+a $H=-\sum_e X_e$ działa przełożeniami jednej krawędzi ograniczonymi do dobrych kolorowań, czyli $H$ to minus macierz sąsiedztwa
+grafu przełożeń. Wtedy (i) $H$ jest blokowo-diagonalny, a blokami są skupiska pojedynczych przełożeń: skupiska to sektory
+superselekcji i żaden człon lokalny nie tworzy spójności między nimi; (ii) zamiana kolorów komutuje z $H$ i przeprowadza każdy
+blok na blok-lustro, więc $\lvert S\rangle\pm\lvert\bar S\rangle$ są dokładnie zdegenerowane; (iii) izolowany kryształ, jak $P_{17}$,
+ma $H=0$ na swojej przestrzeni (brak tunelowania). Dla katalogu $(5,5,42)$ iloraz po przenumerowaniach (podział równomierny, więc
+jego widmo zawiera się w widmie $H$) daje energie podstawowe $-7$, $-6{,}4495$, $-6$, $-5{,}1358$, $-2-\sqrt2$, $-2$, każdą dokładnie
+dwa razy (blok i lustro), z przerwami $2$, $1{,}035$, $2$, $1{,}474$, $\sqrt2$, $2$ (przebieg 52513751586). Tożsamości z
+tabeli~\ref{tab:slownik} użyte tutaj są udowodnione w Lean (\texttt{Slownik.lean}: przełączanie zachowuje parzystość każdego
+trójkąta i odwrotnie, równe trójkąty nieparzyste przez wierzchołek wymuszają równoważność przełączeniową; regularność
+$\Leftrightarrow AJ=JA$; ładunki lokalne różnią się jak stopnie).
+
+\paragraph{Rozkład nakładania.} Przy najlepszym przenumerowaniu nakładania kolorowań $(5,5,42)$ wynoszą $0{,}525$ w obrębie
+skupiska (do $0{,}998$), $0{,}442$ między skupiskami i $0{,}425$ między skupiskami-lustrami, wobec $0{,}389$ dla dwóch losowych
+$G(42,\tfrac12)$: rozkład dwupoziomowy, oba poziomy powyżej kontroli (przy tym rozmiarze wstępnie).
+
+\paragraph{Histereza.} Po dodaniu pola $-h(\#\mathrm{cz}-\#\mathrm{nb})$ i relaksacji w temperaturze zero $P_{17}$ nie zmienia się
+dla $|h|\le1$ i pęka dla $|h|\ge2$, a $(5,5,42)$ reaguje już od $|h|\approx0{,}05$--$0{,}55$, pozostając dobrym kolorowaniem,
+z histerezą namagnesowania szczątkowego; $18$ osiągniętych różnych dobrych kolorowań leży w katalogu (sprawdzenie niezależne).
+
+\paragraph{Ciepło właściwe i krotność.} Chłodzenie Metropolisa (jeden przebieg na $n$) daje maksimum piku ciepła właściwego przy
+$n=13=\R-1$ dla $(3,5)$, $17=\R-1$ dla $(3,6)$ i $18=\R$ dla $(4,4)$; dla $(5,5)$ przy $43$, ale chłodzenie było za szybkie na
+równowagę, więc to słabe i jedynie zgodne z $\R(5,5)\in\{43,44\}$. Najmniejsza znaleziona liczba jednobarwnych klik przy $n=\R$
+(górne oszacowanie krotności Ramseya) wynosi $2$ dla $(3,3)$ (dokładna wartość z wzoru Goodmana), $1$ dla $(3,4)$, $2$ dla $(3,6)$,
+$(3,7)$, $(3,8)$, $(4,5)$ oraz $4$ i $9$ dla kryształów $(3,5)$, $(4,4)$: szkła chybiają o jedną lub dwie kliki, kryształy o więcej.
+
 \section{Formalizacja}
 
 Wszystkie wymienione niżej stwierdzenia są udowodnione w Lean~4 (rdzeń, bez Mathlib) w module \lean{RamseyCore}
