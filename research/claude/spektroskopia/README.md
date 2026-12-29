@@ -80,3 +80,30 @@ Zmierzone:
   Na brzegu przesuwają się: w wierszu (3,t) ku niskim wartościom własnym (wzór naprzemienny), a w (5,5) **w środek widma**
   (skraje 0.25 zamiast 0.51): lokalna gęstość trójkątów nie układa się ani w bloki, ani we wzór naprzemienny, jest „lokalna”.
   Zgodne z obrazem porządku krótkozasięgowego więzów.
+
+## „Kwarc”: efekt piezo i pryzmat K4, przebieg 52413211928, `kwarc.py`
+
+Piezoelektryczność istnieje tylko bez symetrii odbicia przez środek. Odpowiednik: dla (k,k) odbicie = zamiana kolorów.
+Współczynnik d = asymetria zmiany polaryzacji (trójkąty czerwone − niebieskie) przy „nacisku” (przełożeniu) krawędzi
+czerwonych i niebieskich; d = 0 dla grafu izomorficznego z dopełnieniem.
+
+| warstwa | grafów | \|d\| trójkąty | \|d\| K4 | d = 0 || kontrola \|d\|3 | \|d\|4 |
+|---|---|---|---|---|---|---|
+| (4,4) n=12 | 600 | 0.087 | 0.463 | 6% || 0.118 | 0.348 |
+| (4,4) n=13 | 600 | 0.069 | 0.343 | 6% || 0.101 | 0.282 |
+| (4,4) n=14 | 600 | 0.050 | 0.273 | 0% || 0.108 | 0.234 |
+| (4,4) n=15 | 600 | 0.033 | 0.193 | 0% || 0.090 | 0.199 |
+| (4,4) n=16 | 2 | 0 | 0 | 100% || 0.092 | 0.148 |
+| (4,4) n=17 (P17) | 1 | 0 | 0 | 100% || 0.177 | 0.311 |
+| (5,5) n=42* | 328 | **0.037** | **0.046** | 0% || 0.017 | 0.034 |
+
+Zmierzone:
+- (4,4): polarność maleje płynnie ku brzegowi i znika dokładnie na dwóch ostatnich warstwach: kryształ zamarza
+  „centrosymetrycznie”.
+- **(5,5,42): każdy graf jest polarny, a |d| jest 2,2 razy (trójkąty) i 1,3 razy (K4) większe niż w kontroli.**
+  Brzeg (5,5) to „szkło piezoelektryczne”: porządek łamie symetrię odbicia, czego brzeg kryształowy (4,4) nie robi.
+
+Pryzmat K4 (udział skrajnych ćwiartek; mniej = wzór lokalny): (3,6) 0.560/0.634, (3,7) 0.386/0.551, (3,8) 0.444/0.455,
+(4,5) 0.358/0.595, (4,6)* 0.205/0.529, (5,5)* 0.498/0.790 (brzeg/kontrola). Na klikach K4 (4,5) i (4,6) zachowują się jak
+(5,5): wzór lokalny. Podział na „dwa typy szkła” z pryzmatu trójkątów częściowo wynikał z tego, że w (3,t) trójkąty są tylko
+niebieskie; nie traktujemy go jako ustalonego.
