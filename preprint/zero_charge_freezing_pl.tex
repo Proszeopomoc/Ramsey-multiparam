@@ -766,6 +766,13 @@ Stwierdzenie~\ref{prop:55} & \lean{charge\_range}, \lean{charge\_seven\_iff}, \l
 $\R(4,5)\le 25$ sprowadzone do stopni $8,10,12$ & \lean{R45\_of\_noGlue} & \lean{R45Stopnie}\\
 $\R(3,3,3)=17$; każde dobre $3$-kolorowanie $K_{16}$ jest $5$-regularne w każdym kolorze i izolowane & \lean{R333\_eq\_17}, \lean{K16\_frozen} & \lean{Trojkolor}\\
 pełność $656$ grafów $\Rightarrow$ $\R(5,5)\le 43$ ($656$ dowodów LRAT, sprawdzacz przez \lean{native\_decide}) & \lean{R55\_of\_complete}, \lean{cat\_good} & \lean{Ext656}\\
+przełączanie Seidela zachowuje parzystość trójkątów; regularny $\Leftrightarrow AJ=JA$ & \lean{Slownik} (kilka) & \lean{Slownik}\\
+krawędź miękka $\Leftrightarrow$ wspólne sąsiedztwo dobre dla rodziny wewnętrznej & \lean{miekka\_iff}, \lean{twarda\_z\_ramseya} & \lean{Miekkie}\\
+hipotetyczny $(5,5,43)$: stopnie czerwone w $[18,24]$; $2860$--$3053$ jednobarwnych trójkątów (przy $\R(4,5)\le25$) & \lean{stopnie43}, \lean{trojki43} & \lean{Warstwy43}\\
+dokładanie wierzchołków nie odmraża krawędzi; $L_1(G_{n+1})\le L_1(G_n)+n$ & \lean{miekka\_zawezenie}, \lean{licz\_luz\_wierzcholek} & \lean{Luz}\\
+dwie twarde krawędzie przeciwnych kolorów nie dają dobrego przełożenia podwójnego & \lean{dwie\_twarde} & \lean{DwieTwarde}\\
+równe stopnie $\Rightarrow$ parzysta odległość Hamminga & \lean{odleglosc\_parzysta} & \lean{Parzystosc}\\
+zerowy ładunek: brak dobrego przełożenia podwójnego; tylko parzyste odległości & \lean{zero\_charge\_L2}, \lean{zero\_charge\_parzysta} & \lean{Odleglosc4}\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -802,6 +809,23 @@ zerowym ładunku ruchy zmieniające jedną krawędź są bezużyteczne; trzeba z
 formalna: szablony w Lean (\lean{Rval}, \lean{rval\_le}, \lean{rval\_gt}) zamieniają każdy przyszły wynik obliczeniowy
 o liczbie Ramseya w sprawdzone stwierdzenie o jej ładunku. (4) Każdy CSP z więzem liczącym typu stopnia: gdy wielkość
 lokalna jest wymuszona dokładnie, a każdy pojedynczy ruch ją zmienia, wszystkie rozwiązania są izolowane.
+
+\section{Czego nadal brakuje do wyznaczenia $\R(5,5)$}
+
+Dolna granica $\R(5,5)\ge43$ jest w Lean (\lean{R55\_not\_42}, kolorowanie Exoo). Dla górnej granicy stan jest taki:
+bezwarunkowo $\R(5,5)\le57$ (\lean{R55\_le\_57}); $\le50$ przy $\R(4,5)\le25$; $\le46$ przy granicy Angeltveita--McKaya;
+oraz $\R(5,5)=43$ przy pełności katalogu $656$ grafów (\lean{R55\_of\_complete}; to twierdzenie używa też
+\lean{Lean.ofReduceBool} przy uruchomieniu sprawdzacza LRAT). Równoważnie (\lean{charge\_seven\_iff\_pentagons}) $\R(5,5)=43$
+wtedy i tylko wtedy, gdy każde kolorowanie $K_{43}$ z czterema rozłącznymi pięciokątami ma jednobarwną $K_5$. Brakujące
+elementy, od najtrudniejszego: (i) pełność katalogu $(5,5,42)$ albo bezpośredni dowód, że nie ma dobrego kolorowania $K_{43}$;
+to problem otwarty na świecie, a nasze próby (SAT warstwami dla stopnia czerwonego $24$; SAT z czterema pięciokątami) nie
+zakończyły się w limitach GitHub Actions; (ii) dowód $\R(4,5)\le25$ w Lean (jest plan i redukcja stopni; dowód w HOL4
+wymagał około $950$ dni CPU); (iii) dowód $\R(5,5)\le46$ w Lean. Udowodniliśmy też, że kilka naturalnych skrótów nie działa:
+tożsamość zliczająca krawędzie w sąsiedztwach zostawia przy $n=43$ zapas co najmniej $14{,}5$ na wierzchołek i nie wyklucza
+żadnego $n\le48$; wierzchołek „dołączony do połowy” nic nie daje (kopia istniejącego wierzchołka zawsze dołącza się do $n-1$
+wierzchołków); zerowy luz nie blokuje rozszerzenia. Najbardziej realnym krokiem obliczeniowym w naszych zasobach jest
+\emph{pełność w otoczeniu} w duchu Lieby'ego--McKaya (każde dobre $K_{42}$ mające duży wspólny podgraf indukowany z grafem
+katalogu należy do katalogu), z każdym certyfikatem sprawdzonym w Lean jak w \lean{Ext656}.
 
 \section{Ograniczenia}
 

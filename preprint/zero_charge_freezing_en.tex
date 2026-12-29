@@ -755,6 +755,13 @@ Proposition~\ref{prop:55} & \lean{charge\_range}, \lean{charge\_seven\_iff}, \le
 $\R(4,5)\le 25$ reduced to degrees $8,10,12$ & \lean{R45\_of\_noGlue} & \lean{R45Stopnie}\\
 $\R(3,3,3)=17$; every good $3$-colouring of $K_{16}$ is $5$-regular in each colour and isolated & \lean{R333\_eq\_17}, \lean{K16\_frozen} & \lean{Trojkolor}\\
 completeness of the $656$ graphs $\Rightarrow$ $\R(5,5)\le 43$ ($656$ LRAT proofs, checker run via \lean{native\_decide}) & \lean{R55\_of\_complete}, \lean{cat\_good} & \lean{Ext656}\\
+Seidel switching preserves triangle parity; regular $\Leftrightarrow AJ=JA$ & \lean{Slownik} (several) & \lean{Slownik}\\
+soft edge $\Leftrightarrow$ common neighbourhood good for the inner family & \lean{miekka\_iff}, \lean{twarda\_z\_ramseya} & \lean{Miekkie}\\
+hypothetical $(5,5,43)$: red degrees in $[18,24]$; $2860$--$3053$ monochromatic triangles (given $\R(4,5)\le25$) & \lean{stopnie43}, \lean{trojki43} & \lean{Warstwy43}\\
+adding vertices never unfreezes an edge; $L_1(G_{n+1})\le L_1(G_n)+n$ & \lean{miekka\_zawezenie}, \lean{licz\_luz\_wierzcholek} & \lean{Luz}\\
+two hard edges of opposite colours never form a good double flip & \lean{dwie\_twarde} & \lean{DwieTwarde}\\
+equal degrees $\Rightarrow$ even Hamming distance & \lean{odleglosc\_parzysta} & \lean{Parzystosc}\\
+zero charge: no good double flip; even distances only & \lean{zero\_charge\_L2}, \lean{zero\_charge\_parzysta} & \lean{Odleglosc4}\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -790,6 +797,23 @@ single-flip moves are useless; moves must change at least four edges along an al
 (\lean{Rval}, \lean{rval\_le}, \lean{rval\_gt}) turn any future computational result on a Ramsey number into a checked
 statement about its charge. (4) Any CSP with a degree-type counting constraint: whenever a local quantity is forced
 exactly and every single move changes it, all solutions are isolated.
+
+\section{What is still missing to determine $\R(5,5)$}
+
+The lower bound $\R(5,5)\ge43$ is in Lean (\lean{R55\_not\_42}, Exoo's colouring). For the upper bound the state is:
+unconditionally $\R(5,5)\le57$ (\lean{R55\_le\_57}); $\le50$ given $\R(4,5)\le25$; $\le46$ given the Angeltveit--McKay bound;
+and $\R(5,5)=43$ given completeness of the $656$-graph catalogue (\lean{R55\_of\_complete}; this one also uses
+\lean{Lean.ofReduceBool} for the LRAT checker run). Equivalently (\lean{charge\_seven\_iff\_pentagons}), $\R(5,5)=43$ iff every
+colouring of $K_{43}$ with four disjoint pentagons has a monochromatic $K_5$. The missing pieces, in decreasing difficulty:
+(i) completeness of the $(5,5,42)$ catalogue, or a direct proof that no good colouring of $K_{43}$ exists; this is open
+worldwide, and our pilots (layered SAT for red degree $24$; four-pentagon SAT) did not finish within the limits of GitHub
+Actions; (ii) a Lean proof of $\R(4,5)\le25$ (plan and degree reduction exist; the HOL4 proof needed about $950$ CPU days);
+(iii) a Lean proof of $\R(5,5)\le46$. We also proved that several natural shortcuts cannot work: the counting identity of
+neighbourhoods leaves at least $14.5$ per vertex of slack at $n=43$ and cannot exclude any $n\le48$;
+a ``half-attached'' vertex never helps (a copy of an existing vertex always attaches to $n-1$ vertices); and zero slack does
+not prevent extension. The most realistic computational step within our resources is a \emph{neighbourhood completeness}
+statement in the spirit of Lieby--McKay (any good $K_{42}$ sharing a large induced subgraph with a catalogue graph lies in the
+catalogue), with every certificate checked in Lean as in \lean{Ext656}.
 
 \section{Limitations}
 

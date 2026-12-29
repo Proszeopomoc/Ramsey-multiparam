@@ -1,0 +1,43 @@
+# Czego brakuje do wyznaczenia R(5,5) (Claude, 30.12.2026, na prośbę M. Machury)
+
+Cel: udowodnić R(5,5) = 43 (hipoteza McKaya–Radziszowskiego), czyli `Ramsey 5 5 43` i `¬ Ramsey 5 5 42`.
+
+## Co jest w Lean (CI zielone, bez `sorry`)
+
+| część | stan | twierdzenie / plik |
+|---|---|---|
+| dolna granica 43 | **bezwarunkowo** | `R55_not_42` (kolorowanie Exoo), R55Lower |
+| górna ≤ 57 | **bezwarunkowo** | `R55_le_57`, Sieve57 |
+| górna ≤ 50 | warunkowo: R(4,5) ≤ 25 | `R55_le_50`, Calosc |
+| górna ≤ 46 | warunkowo: Angeltveit–McKay | `R55_window`, Calosc |
+| **R(5,5) = 43** | warunkowo: pełność 656 (+ `Lean.ofReduceBool`) | `R55_of_complete`, Ext656 |
+| R ≤ 43 ⇔ cztery pięciokąty | warunkowo: PentFree45_16 (DRAT) | `charge_seven_iff_pentagons`, Calosc |
+| hipotetyczny K43: stopnie 18–24, trójkąty 2860–3053 | warunkowo: R(4,5) ≤ 25 | `stopnie43`, `trojki43`, Warstwy43 |
+| teoria luzu i izolacji | bezwarunkowo, ogólnie | Miekkie, Luz, DwieTwarde, Parzystosc, Odleglosc4 |
+| zerowy ładunek ⇒ zamrożenie, odległość ≥ 4 | bezwarunkowo (nie dotyczy (5,5): ładunek 4–7) | ZeroLadunek, Odleglosc4 |
+
+## Brakujące ogniwa (od najtrudniejszego)
+
+1. **Pełność katalogu (5,5,42)** albo bezpośredni dowód, że nie ma dobrego K43. Problem otwarty na świecie.
+   Nasze próby: SAT warstwami (stopień 24) — za ciężki; SAT z czterema pięciokątami — 8/8 przypadków > 20 000 s.
+2. **R(4,5) ≤ 25 w Lean** — plan `PLAN_R45.md`, zrobiona redukcja stopni; HOL4 potrzebował ok. 950 dni CPU.
+3. **R(5,5) ≤ 46 w Lean** — obliczenie Angeltveita–McKaya, bardzo duże.
+4. Drobne (wykonalne od ręki): lemat Astry „≥ 114 krawędzi z x ≥ 10”; twierdzenie o zapasie (tożsamość nie wyklucza
+   n ≤ 48); certyfikaty UNSAT twierdzenia „energia ≥ 2”; utożsamienie „odległość 2 = podwójne przełożenie”.
+
+## Udowodnione ślepe uliczki (nie da się nimi dojść do 43)
+
+- tożsamość zliczająca (Goodman + krawędzie sąsiedztw): zapas ≥ 14,5 na wierzchołek przy 43, nie wyklucza n ≤ 48;
+- „hipoteza 15” w wersji średniej = przeformułowanie nieistnienia; w wersji lokalnej fałszywa (min δ = 11 przy 42);
+- wierzchołek „dołączony do połowy”: zawsze brak ≤ 1 (kopia wierzchołka);
+- „rozszerzenie wymaga luzu”: fałsz, (4,4,16) ma L1 = 0 i rozszerza się do P17 (2 niezależne programy);
+- wymiany w pętli nie niosą luzu szkła ((5,5,42): średnio 0,10);
+- oszacowanie wyżarzone (pierwszy moment): daje 30 dla (5,5), kalibracja byłaby dopasowaniem.
+
+## Najbardziej realny następny krok
+
+**Pełność w otoczeniu** (w duchu niepublikowanego wyniku Lieby'ego–McKaya, cytowanego w arXiv:1703.08768): każde dobre
+K42 mające duży wspólny podgraf indukowany z grafem katalogu należy do katalogu. Mamy już: 1 002 454 rozszerzenia „40+2” bez
+nowego grafu. Kolejne poziomy (39, 38, 37 wspólnych wierzchołków) to dobrze zdefiniowane zadania SAT, które da się dzielić na
+zadania Actions, a każdy certyfikat UNSAT sprawdzić w Lean tak jak w Ext656. To nie dowodzi R(5,5) = 43, ale zawęża, gdzie
+mógłby się kryć brakujący graf.
