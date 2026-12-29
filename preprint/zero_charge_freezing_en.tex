@@ -455,6 +455,18 @@ asymmetry of the change of polarisation (red minus blue triangles, or $K_4$'s) w
 graph isomorphic to its complement. Along $(4,4)$, $|d|$ decreases towards the boundary and vanishes on the last two layers,
 whereas every $(5,5,42)$ graph is polar, with $|d|$ $2.2$ (triangles) and $1.3$ ($K_4$) times its control (run 52413211928).
 
+\paragraph{Polar domains and chirality.} In the public $(5,5,42)$ catalogue ($328$ classes and their complements, all distinct)
+the single-flip clusters come in $6$ mirror pairs (sizes $128,96,48,40,12,4$). Every cluster is a pure domain: all its classes
+have the same sign of $d$, and the complement $\bar G$ of a graph $G$ always lies in the mirror cluster of opposite sign, never in
+the cluster of $G$ (run 52468522713). Within the catalogue the polarity is conserved by local moves, as left- and right-handed
+quartz cannot be converted into each other without melting. $|d|$ grows as the clusters shrink ($0.036$ to $0.047$).
+
+\paragraph{Entropy audit.} The configurational-entropy curve used in Open Question~1 was fitted on $(3,4),(3,5),(3,6),(4,4)$,
+whose boundaries are crystals or intermediate. Applied blindly to boundaries with known $\R$, it overestimates $\R$ every time:
+$(3,7)$ by $1$, $(3,8)$ by $2$, $(3,9)$ by $1$, $(4,5)$ by $2$, whereas the soft-edge curve is exact in all four cases. For $(5,5)$
+it gives $45$, i.e.\ $43.3$ after subtracting the mean bias measured on glasses; an incomplete catalogue would only raise $s_k$.
+The entropy signal against $\R(5,5)=43$ is therefore a measured bias of the method, not information about $(5,5)$.
+
 \begin{figure}[ht]\centering
 \includegraphics[width=.62\textwidth]{rys_wszystkie_en.pdf}
 \caption{All pairs with a computed crystal line on the axes $(\R_{cyc},\Delta)$; bars are the intervals allowed by known bounds.}
