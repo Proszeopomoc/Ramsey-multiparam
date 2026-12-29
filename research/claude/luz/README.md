@@ -47,6 +47,7 @@ sprzeczność co w DwieTwarde). Pomiar siłowy (lokalnie; workflow `rho` powtarz
 Eskalacja krawędzi = najmniejsza liczba DODATKOWYCH zmian po wymuszonej zmianie tej krawędzi (dokładne przeszukiwanie naprawy).
 - kryształy: (3,3,5) wszystkie 3 (łącznie 4 zmiany); (3,5,13) wszystkie 7 (łącznie 8, czyli ρ = 8 dokładnie); P17 > 9 (ρ ≥ 11);
   (4,4,16) 3 / 7 / > 9 (łącznie 4 / 8). **Wszystkie znalezione łączne zmiany w kryształach są parzyste.**
+- (5,5,42), wszystkie 328: 0:2040 1:136 2:72 3:640 4:1120 5:800 >5:277600 (98,3%); parzystych 1576, nieparzystych 3232.
 - szkła: (3,4) 0–4, (3,6,17) 0–6 i >6, (3,7) 0–5 i >5 (90,6% > 5), (4,5) próbka 2000: 88,6% > 5, (4,6) 97,3% > 5;
   parzystość mieszana (np. (4,5): 27 233 parzystych, 35 820 nieparzystych).
 **Wyjaśnienie parzystości (twierdzenie, dowód prosty):** w rodzinie o zerowym ładunku każde dobre kolorowanie na R−1
@@ -54,3 +55,6 @@ wierzchołkach jest regularne o tym samym stopniu (Lean: zerowy ładunek wymusza
 w każdym wierzchołku tyle samo krawędzi zmienionych z czerwonej na niebieską, co z niebieskiej na czerwoną ⇒ różnica jest sumą
 cykli naprzemiennych ⇒ odległość jest parzysta i ≥ 4. To drugi, niezależny dowód luki GPT (brak odległości 2 i 3) w przypadku
 zerowego ładunku, i wyjaśnienie, dlaczego kryształy zmieniają się tylko „parami”.
+**Lean:** `Parzystosc.lean` (`odleglosc_parzysta`, CI zielone): kolorowania o tych samych stopniach czerwonych różnią się na
+parzystej liczbie krawędzi. Łańcuch do „odległość ≥ 4 przy zerowym ładunku” (regularność z okna stopni + `ZeroLadunek` +
+`DwieTwarde` + parzystość) jest opisany w komentarzu modułu; jego złożenie w jedno twierdzenie Lean jest jeszcze do zrobienia.
