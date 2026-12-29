@@ -1,0 +1,38 @@
+# Claude, 29.12.2026: wyżarzanie (trudność znalezienia), energia dołożonego atomu, okno krawędzi, kwantowe błądzenie.
+name: symulacje
+on:
+  push:
+    branches: [claude/krzywa-przezycia]
+    paths: ['.github/workflows/symulacje.yml', 'research/claude/symulacje/*']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  wyzarzanie:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        z: ['3 5 8 13 20 200000', '3 6 12 17 20 500000', '4 4 12 17 20 500000', '3 7 17 22 20 2000000', '3 8 22 27 10 3000000',
+            '4 5 19 24 10 3000000', '5 5 37 38 8 4000000', '5 5 39 39 8 4000000', '5 5 40 40 8 4000000', '5 5 41 41 8 4000000', '5 5 42 42 8 4000000']
+    steps:
+      - uses: actions/checkout@v4
+      - run: gcc -O3 -march=native -o wyz research/claude/symulacje/wyzarzanie.c && ./wyz ${{ matrix.z }}
+  atom:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash research/claude/symulacje/atom_run.sh
+  okno_kwant:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy networkx
+      - run: python research/claude/symulacje/okno.py data
+      - run: python research/claude/symulacje/kwantowy.py data
