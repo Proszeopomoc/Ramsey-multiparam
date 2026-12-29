@@ -1,0 +1,24 @@
+# Claude, 29.12.2026: testy z uwag GPT — symetria chiralna grafu przełożeń (5,5,42) i dokładna granica T=∞ licznika energii.
+name: chiralna
+on:
+  push:
+    branches: [claude/krzywa-przezycia]
+    paths: ['.github/workflows/chiralna.yml', 'research/claude/kwant/chiralna.py', 'research/claude/kwant/test_goraca.c']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  chiralna:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy pynauty
+      - run: python research/claude/kwant/chiralna.py data/r55_42some.g6
+  goraca:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: gcc -O2 -o tg research/claude/kwant/test_goraca.c -lm && for n in 42 43 44; do ./tg $n 2000000; done

@@ -33,3 +33,16 @@ Najmniejsza znaleziona liczba jednobarwnych klik dla n = R: (3,3) 2 (= wartość
 (3,8) 2. (5,5): przy n = 43 najlepsze znalezione 122, przy 44: 164 (10 i 6 prób, limit 2·10⁶ kroków). Przeszukiwanie
 nie znajduje nawet kolorowań bez złych klik przy 42 (symulacje/README), więc te liczby są dalekie od minimum i nic nie mówią;
 ścisłe ograniczenie z dołu daje tylko twierdzenie warunkowe w energia/README.md (≥ 2 przy pełnym katalogu).
+
+## Uwagi GPT (29.12.2026) — sprawdzone
+**1. Symetria chiralna (podkratowa, jak w grafenie)** — teza GPT, sprawdzona `chiralna.py`. Każde przełożenie zmienia liczbę
+czerwonych krawędzi o ±1, więc graf przełożeń jest dwudzielny i widmo H = −A każdego bloku jest symetryczne E ↔ −E
+(standardowy fakt o grafach dwudzielnych). Potwierdzone: najwyższe poziomy bloków to +7, +6.4495, +6, +5.1358, 2+√2, +2.
+Przewidywane wymuszone stany zerowe (≥ |N_parz − N_nieparz|): **negatywne** — każdy blok jest dokładnie zrównoważony,
+zarówno w klasach (64/64, 48/48, 24/24, 20/20, 6/6, 2/2), jak i w kolorowaniach etykietowanych (różnica 0). Iloraz ma
+jednak zera (0, 12, 14, 0, 2, 2 w kolejnych blokach) — nie są one wymuszone parzystością; ich źródło otwarte.
+Dokładna równowaga parzystości w każdym bloku sama jest ciekawa (ukryta inwolucja zmieniająca parzystość?) — otwarte.
+**2. Granica T = ∞** — wzór GPT na ⟨E⟩ i Var(E) (p = 1/512; kowariancja zero dla piątek ze wspólną jedną krawędzią,
+wkłady od wspólnej trójki 3p² i czwórki 31p²) sprawdzony ręcznie i liczbowo; nasz licznik `wspolne.h` przy 4·10⁵ losowań
+daje 1880.33 ± 0.50 (dokł. 1880.07) i wariancję 100635 (dokł. 100947, −0.3%, w granicy błędu); n = 42, 44 podobnie.
+Licznik jest poprawny; to nie mówi nic o piku niskotemperaturowym.
