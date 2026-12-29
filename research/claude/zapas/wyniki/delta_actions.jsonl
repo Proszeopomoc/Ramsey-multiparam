@@ -1,0 +1,4 @@
+{"s": 3, "t": 5, "n": 13, "R": 14, "grafow": 1, "min_delta": 0, "max_min_delta": 0, "srednie_min": 0.0, "srednie_max": 0.0, "zapas": {"10": 3.0, "11": 3.0, "12": 2.0, "13": 0.0, "14": null, "15": null, "16": null, "17": null}}
+{"s": 4, "t": 4, "n": 16, "R": 18, "grafow": 2, "min_delta": 1, "max_min_delta": 1, "srednie_min": 1.0, "srednie_max": 1.0, "zapas": {"13": 6.0, "14": 4.0, "15": 2.5, "16": 1.0, "17": 0.0, "18": null, "19": null, "20": null, "21": null}}
+{"s": 5, "t": 5, "n": 42, "R": 43, "grafow": 328, "min_delta": 11, "max_min_delta": 14, "srednie_min": 15.476190476190476, "srednie_max": 16.428571428571427, "zapas": {"39": 22.5, "40": 21.0, "41": 20.0, "42": 17.0, "43": 14.5, "44": 11.0, "45": 8.0, "46": 5.0}}
+{"s": 4, "t": 4, "n": 17, "R": 18, "grafow": 1, "min_delta": 0, "max_min_delta": 0, "srednie_min": 0.0, "srednie_max": 0.0, "zapas": {"14": 4.0, "15": 2.5, "16": 1.0, "17": 0.0, "18": null, "19": null, "20": null, "21": null}}
