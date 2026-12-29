@@ -30,3 +30,22 @@ Skupiska (połączenia pojedynczymi przełożeniami): **12 = 6 par lustrzanych**
 
 Polaryzacja jest więc zachowana przez lokalną dynamikę: „skrętności” nie da się odwrócić drobnymi krokami, jak kwarcu
 lewoskrętnego nie da się zamienić w prawoskrętny bez stopienia. (Skupiska liczone w obrębie znanego katalogu.)
+
+## 3. „Kwarc w zegarku”: czy częstotliwość własna grafu wyznacza odległość od brzegu? (`rezonans.py`, przebieg 52470258251)
+
+Cztery częstotliwości bezwymiarowe, kalibracja na 35 pełnych warstwach (3,4),(3,5),(3,6),(4,4), zmienna x = d/(R−1).
+
+| częstotliwość | błąd zostaw-rodzinę / rozrzut | na ślepo: (3,7) | (3,8) | (3,9) | (4,5) | (5,5)* |
+|---|---|---|---|---|---|---|
+| sztywność λ2(L)/d̄ | 0.90 | +1 | +1 | trafione | trafione° | 43° |
+| przerwa 1−λ2/λ1 | 1.06 | +2 | +2 | +3 | trafione° | 43° |
+| Ramanujan | 1.22 | +1 | +1 | trafione | trafione° | 43° |
+| rezonans piezo | 1.13 | trafione | trafione | brak | +6 | 43 |
+
+° wartość poza zakresem krzywej kalibracji; odwrócenie wybiera wtedy najbliższy punkt, czyli sam brzeg — to „trafienie”
+jest artefaktem, nie pomiarem.
+
+Wynik negatywny: **żadna częstotliwość nie skleja rodzin** (błąd przewidywania dla nowej rodziny prawie równy całemu
+rozrzutowi cechy), a testy na ślepo są niespójne. Wskazanie „43” dla (5,5) w trzech pierwszych wierszach wynika z wyjścia
+poza zakres krzywej i nie jest poszlaką. Przyczyna: w kwarcu częstotliwość = stała materiałowa / grubość, a stała jest znana;
+tu każda rodzina to inny „materiał” (inna gęstość krawędzi i stopnie), a stałej materiałowej nie umiemy wyznaczyć niezależnie.
