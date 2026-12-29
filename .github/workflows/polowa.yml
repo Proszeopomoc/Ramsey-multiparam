@@ -1,0 +1,25 @@
+# Claude, 29.12.2026: „przełącznik wciśnięty do połowy” — największe k krawędzi nowego wierzchołka bez złej kliki.
+name: polowa
+on:
+  push:
+    branches: [claude/krzywa-przezycia]
+    paths: ['.github/workflows/polowa.yml', 'research/claude/polowa/*.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  polowa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        z: ['data/r44_16.g6 4 4 10', 'data/r44_17.g6 4 4 10', 'data/r36_16.g6.gz 3 6 3000', 'data/r36_17.g6 3 6 10',
+            'data/r37_22.g6 3 7 300', 'data/r38_27.g6.gz 3 8 3000', 'data/r45_24.g6.gz 4 5 3000', 'data/r55_42some.g6 5 5 400']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy python-sat
+      - run: python research/claude/polowa/polowa.py ${{ matrix.z }}
