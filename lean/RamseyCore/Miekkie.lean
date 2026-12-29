@@ -24,7 +24,7 @@ def wspNieb (c : Nat → Nat → Bool) (V : List Nat) (u v : Nat) : List Nat :=
 
 theorem mem_wspNieb {c : Nat → Nat → Bool} {V : List Nat} {u v x : Nat} :
     x ∈ wspNieb c V u v ↔ x ∈ V ∧ x ≠ u ∧ x ≠ v ∧ c u x = false ∧ c v x = false := by
-  unfold wspNieb; simp [List.mem_filter]; tauto
+  unfold wspNieb; simp [List.mem_filter, and_assoc]
 
 theorem flip_other {c : Nat → Nat → Bool} {u v x y : Nat} (h : ¬ ((x = u ∧ y = v) ∨ (x = v ∧ y = u))) :
     flip c u v x y = c x y := by unfold flip; rw [if_neg h]
