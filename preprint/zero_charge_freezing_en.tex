@@ -590,6 +590,27 @@ zero charge $\Rightarrow$ crystal-like freezing & observed & proved (this paper,
 \bottomrule\end{tabular}
 \caption{The same statement as a fact in physics and as a theorem or conjecture in mathematics.}\label{tab:fakty}\end{table}
 
+\begin{table}[ht]\centering\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{p{.40\textwidth}p{.56\textwidth}}
+\toprule
+\textbf{our term} & \textbf{standard term (combinatorial reconfiguration, CSP)}\\\midrule
+slack (\emph{luz}) $L_1$ = number of soft edges & degree of the solution in the single-flip reconfiguration graph\\
+soft / hard edge & flippable / locally frozen edge (frozen variable)\\
+frozen colouring ($L_1=0$) & isolated solution; equivalently the red graph is $K_s$-saturated \emph{and} the blue graph is $K_t$-saturated (saturation in both colours, not in one)\\
+flip graph; islands (clusters) & reconfiguration graph; its connected components (solution clusters)\\
+distance between colourings; $L_k$ & Hamming distance; local distance (weight) distribution around a solution\\
+barrier between islands & energy (reconfiguration) barrier: least maximal energy along a path\\
+exchange along an alternating 4-cycle & 2-switch (degree-preserving); a simultaneous flip of one red and one blue edge is \emph{not} a 2-switch in general\\
+\bottomrule\end{tabular}
+\caption{Our terms and the standard names (pointed out to us by GPT; the refinements in the third and seventh rows are ours).}\label{tab:rekonf}\end{table}
+
+Two facts in this language are proved in Lean. \texttt{Luz.lean}: adding vertices never unfreezes an edge (a soft edge of a larger
+colouring is soft in every induced sub-colouring containing it), hence $L_1(G_{n+1})\le L_1(G_n)+n$. \texttt{DwieTwarde.lean}: two hard
+edges of opposite colours never form a good double flip (two hard edges of the same colour trivially never do); with the zero-charge
+freezing theorem this gives $L_2=0$ for zero-charge families. On all twelve catalogued families there is no such pair (run 52602132993).
+Zero slack does not prevent extension: one of the two $(4,4,16)$ colourings has $L_1=0$ and extends to $P_{17}$ (checked by two
+independent programs), so a proof of $\R(5,5)\le43$ cannot rest on ``an extension needs slack''.
+
 
 \section{Which probes measure the same thing}
 

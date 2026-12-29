@@ -595,6 +595,28 @@ $\lim\R(k,k)^{1/k}=\sqrt2$ (wygrywa nieporządek) & heurystyka entropii & tylko 
 \bottomrule\end{tabular}
 \caption{To samo stwierdzenie jako fakt w fizyce i jako twierdzenie lub hipoteza w matematyce.}\label{tab:fakty}\end{table}
 
+\begin{table}[ht]\centering\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{p{.40\textwidth}p{.56\textwidth}}
+\toprule
+\textbf{nasz termin} & \textbf{termin standardowy (rekonfiguracja kombinatoryczna, CSP)}\\\midrule
+luz $L_1$ = liczba krawędzi miękkich & stopień rozwiązania w grafie rekonfiguracji pojedynczych przełożeń\\
+krawędź miękka / twarda & krawędź przełączalna / lokalnie zamrożona (zmienna zamrożona)\\
+kolorowanie zamrożone ($L_1=0$) & rozwiązanie izolowane; równoważnie graf czerwony jest $K_s$-nasycony \emph{i} graf niebieski $K_t$-nasycony (nasycenie w obu kolorach, nie w jednym)\\
+graf przełożeń; wyspy (skupiska) & graf rekonfiguracji; jego składowe spójne (skupiska rozwiązań)\\
+odległość kolorowań; $L_k$ & odległość Hamminga; lokalny rozkład odległości (wag) wokół rozwiązania\\
+bariera między wyspami & bariera energetyczna (rekonfiguracji): najmniejsza maksymalna energia na ścieżce\\
+wymiana w pętli naprzemiennej długości 4 & 2-zamiana (zachowuje stopnie); jednoczesne przełożenie jednej czerwonej i jednej niebieskiej krawędzi na ogół \emph{nie} jest 2-zamianą\\
+\bottomrule\end{tabular}
+\caption{Nasze terminy i nazwy standardowe (wskazane przez GPT; doprecyzowania w wierszu trzecim i siódmym są nasze).}\label{tab:rekonf}\end{table}
+
+Dwa fakty w tym języku są udowodnione w Lean. \texttt{Luz.lean}: dokładanie wierzchołków nigdy nie odmraża krawędzi (krawędź
+miękka większego kolorowania jest miękka w każdym indukowanym podkolorowaniu, które ją zawiera), stąd $L_1(G_{n+1})\le L_1(G_n)+n$.
+\texttt{DwieTwarde.lean}: dwie twarde krawędzie przeciwnych kolorów nigdy nie dają dobrego przełożenia podwójnego (dwie twarde tego
+samego koloru trywialnie też nie); razem z twierdzeniem o zamrożeniu przy zerowym ładunku daje to $L_2=0$ dla rodzin o zerowym
+ładunku. We wszystkich dwunastu rodzinach z katalogami nie ma takiej pary (przebieg 52602132993). Zerowy luz nie blokuje
+rozszerzenia: jedno z dwóch kolorowań $(4,4,16)$ ma $L_1=0$ i rozszerza się do $P_{17}$ (sprawdzone dwoma niezależnymi
+programami), więc dowód $\R(5,5)\le43$ nie może opierać się na tezie „rozszerzenie wymaga luzu”.
+
 
 \section{Które sondy mierzą to samo}
 
