@@ -17,4 +17,4 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install numpy pynauty==2.8.8.1
-      - run: python research/claude/audyt/rezonans.py data
+      - run: python research/claude/audyt/atomy.py data
