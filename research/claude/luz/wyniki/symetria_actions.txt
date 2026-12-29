@@ -1,0 +1,64 @@
+(3,6) n=17 L1 = 0: brak grafów
+(3,6) n=17 L1 > 0: grafów 7, log2|Aut| średnio 1.14 (mediana 1.00, max 3.00), orbit średnio 9.57, wierzchołkowo-przechodnich 0
+(3,6) n=17: Spearman(L1, log|Aut|) = +0.964, Spearman(L1, liczba orbit) = -0.321, grafów 7
+   |Aut| = 2^0.00: grafów 1, L1 średnio 3.00, udział L1=0 0.000
+   |Aut| = 2^1.00: grafów 5, L1 średnio 3.80, udział L1=0 0.000
+   |Aut| = 2^3.00: grafów 1, L1 średnio 4.00, udział L1=0 0.000
+(3,6) n=16 L1 = 0: brak grafów
+(3,6) n=16 L1 > 0: grafów 2576, log2|Aut| średnio 0.29 (mediana 0.00, max 10.91), orbit średnio 14.20, wierzchołkowo-przechodnich 3
+(3,6) n=16: Spearman(L1, log|Aut|) = +0.131, Spearman(L1, liczba orbit) = -0.134, grafów 2576
+   |Aut| = 2^0.00: grafów 2012, L1 średnio 10.13, udział L1=0 0.000
+   |Aut| = 2^1.00: grafów 449, L1 średnio 11.27, udział L1=0 0.000
+   |Aut| = 2^1.58: grafów 2, L1 średnio 11.00, udział L1=0 0.000
+   |Aut| = 2^2.00: grafów 74, L1 średnio 12.20, udział L1=0 0.000
+   |Aut| = 2^2.32: grafów 1, L1 średnio 10.00, udział L1=0 0.000
+   |Aut| = 2^2.58: grafów 7, L1 średnio 12.86, udział L1=0 0.000
+   |Aut| = 2^3.00: grafów 12, L1 średnio 11.17, udział L1=0 0.000
+   |Aut| = 2^3.58: grafów 6, L1 średnio 15.83, udział L1=0 0.000
+   |Aut| = 2^4.00: grafów 4, L1 średnio 11.00, udział L1=0 0.000
+   |Aut| = 2^4.32: grafów 1, L1 średnio 5.00, udział L1=0 0.000
+   |Aut| = 2^4.58: grafów 3, L1 średnio 20.00, udział L1=0 0.000
+   |Aut| = 2^5.00: grafów 1, L1 średnio 24.00, udział L1=0 0.000
+(4,5) n=24 L1 = 0: grafów 104, log2|Aut| średnio 0.55 (mediana 0.00, max 5.17), orbit średnio 19.40, wierzchołkowo-przechodnich 1
+(4,5) n=24 L1 > 0: grafów 352262, log2|Aut| średnio 0.03 (mediana 0.00, max 5.58), orbit średnio 23.63, wierzchołkowo-przechodnich 5
+(4,5) n=24: Spearman(L1, log|Aut|) = +0.073, Spearman(L1, liczba orbit) = -0.096, grafów 352366
+   |Aut| = 2^0.00: grafów 341171, L1 średnio 8.86, udział L1=0 0.000
+   |Aut| = 2^1.00: grafów 10566, L1 średnio 10.27, udział L1=0 0.002
+   |Aut| = 2^1.58: grafów 35, L1 średnio 6.00, udział L1=0 0.114
+   |Aut| = 2^2.00: grafów 508, L1 średnio 11.23, udział L1=0 0.008
+   |Aut| = 2^2.58: grafów 19, L1 średnio 15.95, udział L1=0 0.053
+   |Aut| = 2^3.00: grafów 49, L1 średnio 12.78, udział L1=0 0.041
+   |Aut| = 2^3.58: grafów 8, L1 średnio 14.25, udział L1=0 0.250
+   |Aut| = 2^4.00: grafów 3, L1 średnio 16.00, udział L1=0 0.000
+   |Aut| = 2^4.58: grafów 3, L1 średnio 12.00, udział L1=0 0.333
+   |Aut| = 2^5.17: grafów 1, L1 średnio 0.00, udział L1=0 1.000
+   |Aut| = 2^5.58: grafów 3, L1 średnio 24.00, udział L1=0 0.000
+(4,6) n=35 L1 = 0: brak grafów
+(4,6) n=35 L1 > 0: grafów 37, log2|Aut| średnio 0.46 (mediana 0.00, max 2.00), orbit średnio 28.70, wierzchołkowo-przechodnich 0
+(4,6) n=35: Spearman(L1, log|Aut|) = +0.043, Spearman(L1, liczba orbit) = -0.132, grafów 37
+   |Aut| = 2^0.00: grafów 21, L1 średnio 3.95, udział L1=0 0.000
+   |Aut| = 2^1.00: grafów 15, L1 średnio 4.60, udział L1=0 0.000
+   |Aut| = 2^2.00: grafów 1, L1 średnio 2.00, udział L1=0 0.000
+(3,4) n=8 L1 = 0: brak grafów
+(3,4) n=8 L1 > 0: grafów 3, log2|Aut| średnio 3.00 (mediana 3.00, max 4.00), orbit średnio 2.00, wierzchołkowo-przechodnich 1
+(3,4) n=8: Spearman(L1, log|Aut|) = +1.000, Spearman(L1, liczba orbit) = -1.000, grafów 3
+   |Aut| = 2^2.00: grafów 1, L1 średnio 3.00, udział L1=0 0.000
+   |Aut| = 2^3.00: grafów 1, L1 średnio 4.00, udział L1=0 0.000
+   |Aut| = 2^4.00: grafów 1, L1 średnio 4.00, udział L1=0 0.000
+(3,7) n=22 L1 = 0: grafów 4, log2|Aut| średnio 2.70 (mediana 2.16, max 4.46), orbit średnio 5.25, wierzchołkowo-przechodnich 0
+(3,7) n=22 L1 > 0: grafów 187, log2|Aut| średnio 0.29 (mediana 0.00, max 3.32), orbit średnio 19.22, wierzchołkowo-przechodnich 0
+(3,7) n=22: Spearman(L1, log|Aut|) = -0.024, Spearman(L1, liczba orbit) = -0.197, grafów 191
+   |Aut| = 2^0.00: grafów 141, L1 średnio 6.48, udział L1=0 0.000
+   |Aut| = 2^1.00: grafów 41, L1 średnio 7.07, udział L1=0 0.000
+   |Aut| = 2^2.00: grafów 4, L1 średnio 3.00, udział L1=0 0.500
+   |Aut| = 2^2.32: grafów 1, L1 średnio 0.00, udział L1=0 1.000
+   |Aut| = 2^3.00: grafów 1, L1 średnio 12.00, udział L1=0 0.000
+   |Aut| = 2^3.32: grafów 2, L1 średnio 1.00, udział L1=0 0.000
+   |Aut| = 2^4.46: grafów 1, L1 średnio 0.00, udział L1=0 1.000
+(4,4) n=16 L1 = 0: grafów 2, log2|Aut| średnio 3.00 (mediana 3.00, max 3.00), orbit średnio 3.00, wierzchołkowo-przechodnich 0
+(4,4) n=16 L1 > 0: brak grafów
+(5,5) n=42 L1 = 0: brak grafów
+(5,5) n=42 L1 > 0: grafów 328, log2|Aut| średnio 0.35 (mediana 0.00, max 1.00), orbit średnio 34.57, wierzchołkowo-przechodnich 0
+(5,5) n=42: Spearman(L1, log|Aut|) = -0.350, Spearman(L1, liczba orbit) = +0.012, grafów 328
+   |Aut| = 2^0.00: grafów 212, L1 średnio 6.26, udział L1=0 0.000
+   |Aut| = 2^1.00: grafów 116, L1 średnio 6.14, udział L1=0 0.000

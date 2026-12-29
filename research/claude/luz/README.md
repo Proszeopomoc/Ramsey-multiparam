@@ -22,3 +22,13 @@ głównie z pojedynczych krawędzi miękkich, nie z pętli długości 4. Hipotez
 **Utrata luzu (5,5):** 40 → 41 → 42: 16,91 → 11,43 → 6,22 (warstwy 40, 41 to podgrafy znanych 42 — populacja
 obciążona; ekstrapolacja ≈ 1 przy 43 nie jest dowodem). Uwaga: (4,4,16) ma L1 = 0, a jednak rozszerza się do 17 —
 zerowy luz nie wyklucza rozszerzenia.
+
+## Czy zerowy luz = „kryształek”? (pomysł M. Machury), `symetria.py`, przebieg Actions 52609183365
+Na poziomie rodzin (n = R−1): kryształy ⇔ L1 = 0 w 10/10 rodzin. Na poziomie pojedynczych grafów w rodzinach szklanych:
+- (3,7,22): 4 grafy z L1 = 0 mają średnio log2|Aut| = 2,70 i 5,25 orbit; pozostałe 187: 0,29 i 19,22 — silnie za hipotezą;
+- (4,5,24), cały katalog 352 366: 104 grafy z L1 = 0: log2|Aut| 0,55, orbit 19,40 vs 23,63 — w tę samą
+  stronę, ale ok. 2/3 grafów z L1 = 0 ma trywialną grupę automorfizmów; prawdopodobieństwo L1 = 0 rośnie z |Aut|
+  (≈0,01% przy |Aut| = 1, kilka–kilkadziesiąt % przy |Aut| ≥ 3);
+- przeciwny trend też istnieje: najbardziej symetryczne grafy (3,6,16) i (4,5,24) mają największy luz (L1 = 20–24);
+- (5,5,42): brak grafów z L1 = 0; Spearman(L1, log|Aut|) = −0,35 (słaby).
+Wniosek: symetria zwiększa szansę zamrożenia, ale luz nie jest funkcją samej symetrii. (3,8) w toku.
