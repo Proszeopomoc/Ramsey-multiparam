@@ -1,0 +1,24 @@
+# Claude, 29.12.2026: granice liczby krawędzi grafów (4,5) na r wierzchołkach (SAT) i zapas układu nierówności dla K43.
+name: zapas
+on:
+  push:
+    branches: [claude/krzywa-przezycia]
+    paths: ['.github/workflows/zapas.yml', 'research/claude/zapas/*.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  krawedzie:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        r: [13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install python-sat
+      - run: timeout 20700 python research/claude/zapas/krawedzie45.py 30000000 ${{ matrix.r }}
