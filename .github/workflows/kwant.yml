@@ -1,0 +1,54 @@
+# Claude, 29.12.2026: krotność Ramseya na progu, histereza, ciepło właściwe, stany kwantowe na grafie przełożeń, nakładanie Parisiego.
+name: kwant
+on:
+  push:
+    branches: [claude/krzywa-przezycia]
+    paths: ['.github/workflows/kwant.yml', 'research/claude/kwant/*']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  krotnosc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        z: ['3 3 6 50 5000', '3 4 9 50 20000', '3 5 14 40 50000', '3 6 18 40 100000', '3 7 23 30 300000', '4 4 18 40 100000',
+            '4 5 25 20 500000', '3 8 28 20 500000', '5 5 43 10 2000000', '5 5 44 6 2000000']
+    steps:
+      - uses: actions/checkout@v4
+      - run: gcc -O3 -march=native -o krot research/claude/kwant/krotnosc.c -lm && ./krot ${{ matrix.z }}
+  histereza:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pynauty==2.8.8.1
+      - run: |
+          gcc -O3 -march=native -o hist research/claude/kwant/histereza.c -lm
+          for H in 1 2 4; do echo "== H=$H"; ./hist 4 4 data/r44_17.g6 $H 0.05 1; ./hist 5 5 data/r55_42some.g6 $H 0.05 328 osiagniete.g6 | awk '{print}' | tail -5; done
+          python research/claude/kwant/w_kat.py data/r55_42some.g6 osiagniete.g6
+  cieplo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        z: ['3 5 10 16 40', '4 4 13 19 40', '3 6 13 19 40', '5 5 38 45 10']
+    steps:
+      - uses: actions/checkout@v4
+      - run: gcc -O3 -march=native -o ciep research/claude/kwant/cieplo.c -lm && ./ciep ${{ matrix.z }}
+  kwant_parisi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy pynauty==2.8.8.1
+      - run: python research/claude/kwant/kwant_parisi.py data/r55_42some.g6
