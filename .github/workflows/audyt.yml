@@ -1,0 +1,21 @@
+# Claude, 29.12.2026: audyt entropii i domeny/chiralność (5,5,42).
+name: audyt
+on:
+  push:
+    branches: [claude/krzywa-przezycia]
+    paths: ['.github/workflows/audyt.yml', 'research/claude/audyt/*.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audyt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy pynauty==2.8.8.1
+      - run: python research/claude/audyt/entropia_audyt.py
+      - run: python research/claude/audyt/ferro.py data/r55_42some.g6
