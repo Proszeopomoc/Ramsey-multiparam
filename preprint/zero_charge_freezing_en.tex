@@ -611,6 +611,24 @@ freezing theorem this gives $L_2=0$ for zero-charge families. On all twelve cata
 Zero slack does not prevent extension: one of the two $(4,4,16)$ colourings has $L_1=0$ and extends to $P_{17}$ (checked by two
 independent programs), so a proof of $\R(5,5)\le43$ cannot rest on ``an extension needs slack''.
 
+\paragraph{Isolation distance, parity and escalation.} For a good colouring let $\rho$ be the least Hamming distance to another
+good colouring of the same labelled vertex set, and let the \emph{escalation} of an edge be the least number of further changes
+needed after a forced change of its colour (exact repair search; every bad clique must lose one of its edges). Lean
+(\texttt{Parzystosc.lean}, \texttt{Odleglosc4.lean}): two colourings with the same red degree at every vertex differ on an even number
+of edges; with zero charge all good boundary colourings have the forced degrees, so any two differ on an even number of edges
+(\texttt{zero\_charge\_parzysta}); a double flip of two distinct edges always creates a forbidden clique (\texttt{zero\_charge\_L2});
+together with the freezing theorem, a zero-charge boundary colouring has no good neighbour at distance $1$, $2$ or any odd distance,
+hence $\rho\ge4$ (the identification of a colouring at distance~$2$ with a double flip is evident but not a separate Lean theorem).
+The gap $\rho\notin\{2,3\}$ for every frozen colouring was pointed out by GPT; the parity explanation (changes in crystals come in
+pairs along alternating cycles) follows an observation of M.~Machura. Measured (runs 52631254663 and \texttt{rho}): the pentagon
+$(3,3,5)$ has $\rho=4$ (every edge escalates by $3$); $(3,5,13)$ has $\rho=8$ exactly (every edge escalates by $7$); $P_{17}$ has
+$\rho\ge11$; $(4,4,16)$: escalations $3$, $7$ or $>9$. All repairs found in crystals change an even number of edges; in glasses the
+parity is mixed. In $(5,5,42)$ (all $328$ classes) escalations are $0$ for $2040$ edges, $1$ for $136$, $2$ for $72$, $3$--$5$
+for $2560$, and $>5$ for $98.3\%$ of all edges. Zero slack and symmetry: at the family level, crystals $\Leftrightarrow L_1=0$ in all
+ten catalogued boundary families; within glass families graphs with $L_1=0$ are enriched in symmetry ($(3,7)$: mean
+$\log_2|\mathrm{Aut}|$ $2.70$ vs $0.29$; $(4,5)$ and $(3,8)$: a several- to twelvefold higher rate of $L_1=0$ when $|\mathrm{Aut}|>1$),
+but most of them are asymmetric and the most symmetric glasses can have the largest slack, so slack is not a function of symmetry.
+
 
 \section{Which probes measure the same thing}
 

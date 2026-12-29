@@ -617,6 +617,26 @@ samego koloru trywialnie też nie); razem z twierdzeniem o zamrożeniu przy zero
 rozszerzenia: jedno z dwóch kolorowań $(4,4,16)$ ma $L_1=0$ i rozszerza się do $P_{17}$ (sprawdzone dwoma niezależnymi
 programami), więc dowód $\R(5,5)\le43$ nie może opierać się na tezie „rozszerzenie wymaga luzu”.
 
+\paragraph{Odległość izolacji, parzystość i eskalacja.} Dla dobrego kolorowania niech $\rho$ będzie najmniejszą odległością
+Hamminga do innego dobrego kolorowania tego samego zbioru oznakowanych wierzchołków, a \emph{eskalacja} krawędzi --- najmniejszą
+liczbą dalszych zmian potrzebnych po wymuszonej zmianie jej koloru (dokładne przeszukiwanie naprawy: każda zła klika musi stracić
+jedną ze swoich krawędzi). Lean (\texttt{Parzystosc.lean}, \texttt{Odleglosc4.lean}): dwa kolorowania o tym samym stopniu czerwonym
+w każdym wierzchołku różnią się na parzystej liczbie krawędzi; przy zerowym ładunku wszystkie dobre kolorowania brzegowe mają
+wymuszone stopnie, więc każde dwa różnią się na parzystej liczbie krawędzi (\texttt{zero\_charge\_parzysta}); podwójne przełożenie
+dwóch różnych krawędzi zawsze tworzy zakazaną klikę (\texttt{zero\_charge\_L2}); razem z twierdzeniem o zamrożeniu kolorowanie
+brzegowe o zerowym ładunku nie ma dobrego sąsiada w odległości $1$, $2$ ani w żadnej nieparzystej, zatem $\rho\ge4$ (utożsamienie
+kolorowania w odległości~$2$ z podwójnym przełożeniem jest oczywiste, ale nie jest osobnym twierdzeniem Lean). Lukę
+$\rho\notin\{2,3\}$ dla każdego kolorowania zamrożonego wskazał GPT; wyjaśnienie przez parzystość (zmiany w kryształach idą parami,
+wzdłuż cykli naprzemiennych) wynika z obserwacji M.~Machury. Pomiar (przebiegi 52631254663 i \texttt{rho}): pięciokąt $(3,3,5)$ ma
+$\rho=4$ (każda krawędź eskaluje o $3$); $(3,5,13)$ ma dokładnie $\rho=8$ (każda krawędź eskaluje o $7$); $P_{17}$ ma $\rho\ge11$;
+$(4,4,16)$: eskalacje $3$, $7$ lub $>9$. Wszystkie naprawy znalezione w kryształach zmieniają parzystą liczbę krawędzi; w szkłach
+parzystość jest mieszana. W $(5,5,42)$ (wszystkie $328$ klas) eskalacja wynosi $0$ dla $2040$ krawędzi, $1$ dla $136$, $2$ dla
+$72$, $3$--$5$ dla $2560$, a $>5$ dla $98{,}3\%$ wszystkich krawędzi. Zerowy luz a symetria: na poziomie rodzin kryształ
+$\Leftrightarrow L_1=0$ we wszystkich dziesięciu rodzinach brzegowych z katalogami; w rodzinach szklanych grafy z $L_1=0$ są bogatsze
+w symetrię ($(3,7)$: średnio $\log_2|\mathrm{Aut}|$ $2{,}70$ wobec $0{,}29$; $(4,5)$ i $(3,8)$: kilka do dwunastu razy częstsze
+$L_1=0$ przy $|\mathrm{Aut}|>1$), ale większość z nich nie ma symetrii, a najbardziej symetryczne szkła mogą mieć największy luz,
+więc luz nie jest funkcją samej symetrii.
+
 
 \section{Które sondy mierzą to samo}
 
