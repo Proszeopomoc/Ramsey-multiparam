@@ -103,10 +103,12 @@ przypadkach ((3,5) 13 jest / 14 brak; P17 jako 1×17 i 2×8+1; (5,5) 41 cykliczn
 | 43 | 1×42 + 1 | BRAK (UNSAT) |
 | 43 | 2×21 + 1 | BRAK (UNSAT) |
 | 43 | 3×14 + 1 | BRAK (UNSAT) |
-| 42: 3×14, 6×7, 7×6, 21×2; 43: 6×7+1, 7×6+1 | liczą się | — |
+| 42 | 3×14 | BRAK (UNSAT) |
+| 42: 6×7, 7×6, 21×2; 43: 6×7+1, 7×6+1 | — | przerwane po limicie 340 min (nierozstrzygnięte) |
 
 Zgodne z katalogiem (wszystkie znane grafy 42 mają |Aut| ≤ 2): żadna struktura warstwowa z symetrią rzędu ≥ 14 nie istnieje
-ani na 42, ani na 43 wierzchołkach. To niezależne od katalogu wykluczenia (dokładne, przez SAT).
+ani na 42, ani na 43 wierzchołkach (dodatkowo 42 = 3×14 wykluczone). To niezależne od katalogu wykluczenia (dokładne, przez SAT).
+Żaden przebieg nie dał grafu spoza katalogu. Struktury z warstwami po 2, 6 i 7 wierzchołków nie zmieściły się w limicie.
 
 ## 8. Ładunki lokalne i namagnesowanie (`magnes.py`, przebieg 52477217496)
 
