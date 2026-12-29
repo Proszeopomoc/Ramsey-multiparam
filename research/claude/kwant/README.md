@@ -30,4 +30,6 @@ więc to pomiar nierównowagowy i pojedynczy przebieg na n: słaba poszlaka, zgo
 ## E. Krotność Ramseya na progu (`krotnosc.c`)
 Najmniejsza znaleziona liczba jednobarwnych klik dla n = R: (3,3) 2 (= wartość dokładna z wzoru Goodmana), (3,4) 1, (3,8) 2,
 (3,5) 4, (3,6) 2, (3,7) 2, (4,4) 9, (4,5) 2. Szkła „chybiają” o 1–2 kliki, kryształy o więcej (4, 9).
-(3,8) 2. (5,5) 43 i 44: liczą się.
+(3,8) 2. (5,5): przy n = 43 najlepsze znalezione 122, przy 44: 164 (10 i 6 prób, limit 2·10⁶ kroków). Przeszukiwanie
+nie znajduje nawet kolorowań bez złych klik przy 42 (symulacje/README), więc te liczby są dalekie od minimum i nic nie mówią;
+ścisłe ograniczenie z dołu daje tylko twierdzenie warunkowe w energia/README.md (≥ 2 przy pełnym katalogu).
