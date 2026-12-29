@@ -1,0 +1,39 @@
+n=43: dozwolone stopnie 18..24, 3C(n,3)=37023, srednio na wierzcholek 861.00
+   d=18: przedzial na wierzcholek [814.0, 865.0]
+   d=19: przedzial na wierzcholek [814.5, 869.5]
+   d=20: przedzial na wierzcholek [816.0, 874.0]
+   d=21: przedzial na wierzcholek [815.5, 875.5]
+   d=22: przedzial na wierzcholek [816.0, 874.0]
+   d=23: przedzial na wierzcholek [814.5, 869.5]
+   d=24: przedzial na wierzcholek [814.0, 865.0]
+   zapas dolny 2021.0, zapas gorny 623.5  (ujemny = sprzecznosc)
+n=44: dozwolone stopnie 19..24, 3C(n,3)=39732, srednio na wierzcholek 903.00
+   d=19: przedzial na wierzcholek [857.0, 908.0]
+   d=20: przedzial na wierzcholek [860.0, 912.0]
+   d=21: przedzial na wierzcholek [858.0, 914.0]
+   d=22: przedzial na wierzcholek [858.0, 914.0]
+   d=23: przedzial na wierzcholek [860.0, 912.0]
+   d=24: przedzial na wierzcholek [857.0, 908.0]
+   zapas dolny 2024.0, zapas gorny 484.0  (ujemny = sprzecznosc)
+n=45: dozwolone stopnie 20..24, 3C(n,3)=42570, srednio na wierzcholek 946.00
+   d=20: przedzial na wierzcholek [904.0, 952.0]
+   d=21: przedzial na wierzcholek [903.5, 953.5]
+   d=22: przedzial na wierzcholek [902.0, 954.0]
+   d=23: przedzial na wierzcholek [903.5, 953.5]
+   d=24: przedzial na wierzcholek [904.0, 952.0]
+   zapas dolny 1980.0, zapas gorny 360.0  (ujemny = sprzecznosc)
+n=46: dozwolone stopnie 21..24, 3C(n,3)=45540, srednio na wierzcholek 990.00
+   d=21: przedzial na wierzcholek [949.0, 995.0]
+   d=22: przedzial na wierzcholek [949.0, 995.0]
+   d=23: przedzial na wierzcholek [949.0, 995.0]
+   d=24: przedzial na wierzcholek [949.0, 995.0]
+   zapas dolny 1886.0, zapas gorny 230.0  (ujemny = sprzecznosc)
+n=47: dozwolone stopnie 22..24, 3C(n,3)=48645, srednio na wierzcholek 1035.00
+   d=22: przedzial na wierzcholek [996.0, 1038.0]
+   d=23: przedzial na wierzcholek [997.5, 1037.5]
+   d=24: przedzial na wierzcholek [996.0, 1038.0]
+   zapas dolny 1833.0, zapas gorny 141.0  (ujemny = sprzecznosc)
+n=48: dozwolone stopnie 23..24, 3C(n,3)=51888, srednio na wierzcholek 1081.00
+   d=23: przedzial na wierzcholek [1046.0, 1082.0]
+   d=24: przedzial na wierzcholek [1046.0, 1082.0]
+   zapas dolny 1680.0, zapas gorny 48.0  (ujemny = sprzecznosc)

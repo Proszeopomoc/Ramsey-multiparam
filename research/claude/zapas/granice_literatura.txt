@@ -1,0 +1,14 @@
+# r  e_min(dolna granica)  E_max(gorna granica) -- McKay-Radziszowski 1995, Tabela 3; r=24 z pelnego katalogu (116..132);
+# E(4,5,22)=114, E(4,5,23)=122 z Angeltveit-McKay 2024 (arXiv:2409.15709).
+13 17 53
+14 22 60
+15 27 66
+16 32 72
+17 41 79
+18 48 88
+19 56 97
+20 66 105
+21 75 114
+22 86 114
+23 98 122
+24 116 132

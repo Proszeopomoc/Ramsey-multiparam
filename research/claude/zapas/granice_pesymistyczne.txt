@@ -1,0 +1,14 @@
+# r  e_min(GORNA granica)  E_max(DOLNA granica) -- najwezsze mozliwe przedzialy wg McKay-Radziszowski 1995 Tab. 3 (+ katalog 24,
+# + AM 2024 dla 22,23). Jesli zapas dodatni nawet tutaj, ta tozsamosc NIGDY nie da sprzecznosci przy danym n.
+13 17 53
+14 22 60
+15 27 66
+16 32 72
+17 41 79
+18 50 85
+19 57 92
+20 68 100
+21 77 107
+22 88 114
+23 102 122
+24 116 132
