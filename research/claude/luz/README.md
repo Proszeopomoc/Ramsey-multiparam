@@ -42,3 +42,15 @@ i jednej C drugiego świadek K_A musi zawierać C, a świadek K_C musi zawierać
 sprzeczność co w DwieTwarde). Pomiar siłowy (lokalnie; workflow `rho` powtarza na Actions):
 (3,3,5) pięciokąt: L1 = L2 = L3 = 0, L4 = 5 (ρ = 4, przykład GPT); (3,5,13): L1..L7 = 0 (ρ ≥ 8); P17 (4,4,17): L1..L6 = 0
 (ρ ≥ 7). Granica 4 jest więc osiągana tylko w najmniejszym krysztale; większe kryształy są dalej od sąsiadów.
+
+## Eskalacja (pomysł M. Machury), `eskalacja.c`, przebieg Actions 52631254663
+Eskalacja krawędzi = najmniejsza liczba DODATKOWYCH zmian po wymuszonej zmianie tej krawędzi (dokładne przeszukiwanie naprawy).
+- kryształy: (3,3,5) wszystkie 3 (łącznie 4 zmiany); (3,5,13) wszystkie 7 (łącznie 8, czyli ρ = 8 dokładnie); P17 > 9 (ρ ≥ 11);
+  (4,4,16) 3 / 7 / > 9 (łącznie 4 / 8). **Wszystkie znalezione łączne zmiany w kryształach są parzyste.**
+- szkła: (3,4) 0–4, (3,6,17) 0–6 i >6, (3,7) 0–5 i >5 (90,6% > 5), (4,5) próbka 2000: 88,6% > 5, (4,6) 97,3% > 5;
+  parzystość mieszana (np. (4,5): 27 233 parzystych, 35 820 nieparzystych).
+**Wyjaśnienie parzystości (twierdzenie, dowód prosty):** w rodzinie o zerowym ładunku każde dobre kolorowanie na R−1
+wierzchołkach jest regularne o tym samym stopniu (Lean: zerowy ładunek wymusza regularność). Dwa dobre kolorowania mają więc
+w każdym wierzchołku tyle samo krawędzi zmienionych z czerwonej na niebieską, co z niebieskiej na czerwoną ⇒ różnica jest sumą
+cykli naprzemiennych ⇒ odległość jest parzysta i ≥ 4. To drugi, niezależny dowód luki GPT (brak odległości 2 i 3) w przypadku
+zerowego ładunku, i wyjaśnienie, dlaczego kryształy zmieniają się tylko „parami”.
