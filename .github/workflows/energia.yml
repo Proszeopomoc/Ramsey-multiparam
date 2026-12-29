@@ -1,0 +1,30 @@
+# Claude, 29.12.2026: dokładna energia dołożonego wierzchołka (SAT z licznikiem kardynalności) i oszacowanie wyżarzone.
+name: energia
+on:
+  push:
+    branches: [claude/krzywa-przezycia]
+    paths: ['.github/workflows/energia.yml', 'research/claude/energia/*.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  progi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        z: ['data/r55_42some.g6 5 5 328 4', 'data/r45_24.g6.gz 4 5 3000 3', 'data/r37_22.g6 3 7 191 3', 'data/r38_27.g6.gz 3 8 3000 3',
+            'data/r46_35some.g6 4 6 37 4', 'data/r35_13.g6 3 5 1 5', 'data/r36_17.g6 3 6 7 4', 'data/r39_35.g6 3 9 1 9', 'data/r44_17.g6 4 4 1 12']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy python-sat
+      - run: python research/claude/energia/progi.py ${{ matrix.z }}
+  wyzarzony:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 research/claude/energia/wyzarzony.py
