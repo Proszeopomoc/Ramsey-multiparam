@@ -107,3 +107,28 @@ przypadkach ((3,5) 13 jest / 14 brak; P17 jako 1×17 i 2×8+1; (5,5) 41 cykliczn
 
 Zgodne z katalogiem (wszystkie znane grafy 42 mają |Aut| ≤ 2): żadna struktura warstwowa z symetrią rzędu ≥ 14 nie istnieje
 ani na 42, ani na 43 wierzchołkach. To niezależne od katalogu wykluczenia (dokładne, przez SAT).
+
+## 8. Ładunki lokalne i namagnesowanie (`magnes.py`, przebieg 52477217496)
+
+Ładunek/spin wierzchołka q_v = (luz niebieski − luz czerwony)/2, luz = maksymalny dozwolony stopień − stopień
+(R(s−1,t)−1 dla czerwieni, R(s,t−1)−1 dla niebieskiego). Namagnesowanie M = średnie q_v. Dla (k,k) liczone też dopełnienie.
+
+| rodzina | faza | M | udział M>0 / M=0 / M<0 | rozrzut lokalnych q | zakres q |
+|---|---|---|---|---|---|
+| (3,5) | kryształ | 0 | 0 / 100 / 0 % | 0 | 0 |
+| (4,4) | kryształ | 0 | 0 / 100 / 0 % | 0 | 0 |
+| (3,6) | pośredni | +0.82 | 100 / 0 / 0 % | 0.36 | 0..+1 |
+| (3,7) | szkło | +0.77 | 100 / 0 / 0 % | 0.39 | −1..+1 |
+| (3,8) | szkło | +1.22 | 100 / 0 / 0 % | 0.46 | −1.5..+1.5 |
+| (4,5) | szkło | +0.74 | 100 / 0 / 0 % | 0.66 | −3.5..+3.5 |
+| (5,5)* | szkło | ±0.16 | 50 / 0 / 50 % | **0.88** | −1.5..+1.5 |
+
+Zmierzone:
+- Kryształy są niemagnetyczne: każdy wierzchołek ma q = 0 (zamrożenie przy zerowym ładunku wymusza regularność).
+- Szkła poza przekątną są „ferromagnesami”: każdy graf ma ten sam znak M (przechył ku nasyceniu koloru zakazującego
+  mniejszej kliki; asymetria s ≠ t działa jak pole zewnętrzne).
+- (5,5,42) ma najsłabsze namagnesowanie netto i największe lokalne momenty: **obraz szkła spinowego** (zamrożone momenty,
+  prawie zerowa suma). Dwa znaki po 50% wynikają z symetrii lustrzanej; M ≠ 0 jest wymuszone parzystością
+  (C(42,2) = 861 nieparzyste, więc czerwonych krawędzi nie może być dokładnie połowa).
+- **Polaryzacja piezo to w praktyce namagnesowanie**: korelacja 0.961, zgodność znaków 99.4%. Domeny z ferro.py są więc
+  domenami magnetycznymi; liczba czerwonych krawędzi w katalogu: 423–438.
