@@ -17,4 +17,4 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install numpy networkx pynauty==2.8.8.1
-      - run: python research/claude/spektroskopia/bloki.py data
+      - run: python research/claude/spektroskopia/kwarc.py data
