@@ -520,6 +520,56 @@ $2\times21$, $1\times41+1$, $2\times20+2$, or on $43$ vertices as $1\times42+1$,
 the encoding reproduces all known small cases). These exclusions are exact and independent of the catalogue.
 
 
+
+\section{Dictionary: the same object under two names}
+
+Write a colouring as edge spins $\sigma_{xy}=+1$ (red) and $-1$ (blue), with energy $E=$ number of monochromatic $K_s$ (red) and
+$K_t$ (blue). Table~\ref{tab:slownik} lists objects that are \emph{identical}, not merely analogous; Table~\ref{tab:analogie}
+lists the analogies used in this paper, which are not identities.
+
+\begin{table}[ht]\centering\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{p{.46\textwidth}p{.5\textwidth}}
+\toprule
+\textbf{combinatorics} & \textbf{physics}\\\midrule
+good colouring of $K_n$ & zero-energy ground state of a $k$-body hard-core spin model\\
+$\R(s,t)-1$ & largest size with a zero-energy state (satisfiability threshold)\\
+number $N(n)$ of good colourings; $\log_2 N$ & ground-state degeneracy; residual entropy (Pauling)\\
+relabelling of vertices; $n!/|\mathrm{Aut}|$ & permutation symmetry; size of the orbit of a ground state\\
+isomorphism class & ground state up to symmetry\\
+automorphism group & symmetry group of the configuration\\
+vertex-transitive graph & homogeneous lattice (all sites equivalent)\\
+circulant / Cayley graph on $G$ & ring / lattice with translation group $G$\\
+complement (colour exchange) & global spin flip $\sigma\to-\sigma$\\
+red degree $-\tfrac{n-1}{2}$ at $v$ & local magnetisation $\tfrac12\sum_{y}\sigma_{vy}$\\
+number of red edges & total magnetisation $\sum\sigma$ (affine)\\
+regular graph & uniform local magnetisation\\
+adjacency matrix $A$, spectrum & tight-binding Hamiltonian, energy levels\\
+Laplacian $D-A$ & dynamical matrix of a unit spring network (phonons)\\
+Seidel matrix $J-I-2A$ & coupling matrix $J_{xy}=-\sigma_{xy}$ of an Ising spin glass\\
+Seidel switching & $\mathbb Z_2$ gauge transformation $\sigma_{xy}\to\tau_x\sigma_{xy}\tau_y$ (Toulouse)\\
+two-graph (triangles with an odd number of edges) & frustrated plaquettes (gauge-invariant frustration)\\
+multiplicities forced by $\mathrm{Aut}$ & symmetry-protected degeneracies (Wigner)\\
+single-edge flip keeping the colouring good & zero-energy single spin flip\\
+isolated colouring; single-flip clusters & locally frozen state; components of the ground-state manifold\\
+neighbourhood (link) of a vertex & first coordination shell (local environment)\\
+$e^{-iAt}$ & continuous-time quantum walk (Schrödinger evolution)\\
+Ihara zeta; Ramanujan graph & zeta of non-backtracking walks (Ruelle type); optimal spectral gap\\
+\bottomrule\end{tabular}
+\caption{Exact correspondences.}\label{tab:slownik}\end{table}
+
+\begin{table}[ht]\centering\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{p{.46\textwidth}p{.5\textwidth}}
+\toprule
+\textbf{in this paper} & \textbf{physical image (analogy only)}\\\midrule
+vertex-transitive unique boundary / many asymmetric ones & crystal / glass\\
+charge $c=\R(s-1,t)+\R(s,t-1)-\R(s,t)$ & binding energy (mass defect)\\
+entropy reaching $0$ near $\R$ & Kauzmann point\\
+asymmetry $d$ of the response to flips; $\mathbb Z_2$ mirror pairs & piezoelectricity; enantiomorphs (left/right quartz)\\
+large local moments, small total magnetisation in $(5,5,42)$ & spin glass\\
+zero-temperature relaxation after a pinned flip & avalanches (random-field Ising model)\\
+\bottomrule\end{tabular}
+\caption{Analogies used in this paper.}\label{tab:analogie}\end{table}
+
 \section{Which probes measure the same thing}
 
 The probes of the previous sections are not independent. \emph{Exact identities:} the spread of local charges equals the spread of

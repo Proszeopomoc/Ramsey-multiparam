@@ -525,6 +525,56 @@ na $42$ wierzchołkach jako $2\times21$, $1\times41+1$, $2\times20+2$ ani na $43
 (przebieg 52472667287; kodowanie odtwarza wszystkie znane małe przypadki). Te wykluczenia są dokładne i niezależne od katalogu.
 
 
+
+\section{Słownik: ten sam obiekt pod dwiema nazwami}
+
+Zapiszmy kolorowanie jako spiny krawędzi $\sigma_{xy}=+1$ (czerwona) i $-1$ (niebieska), z energią $E=$ liczba jednobarwnych
+$K_s$ (czerwonych) i $K_t$ (niebieskich). Tabela~\ref{tab:slownik} zawiera obiekty \emph{identyczne}, a nie tylko podobne;
+tabela~\ref{tab:analogie} zawiera analogie używane w tej pracy, które tożsamościami nie są.
+
+\begin{table}[ht]\centering\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{p{.46\textwidth}p{.5\textwidth}}
+\toprule
+\textbf{kombinatoryka} & \textbf{fizyka}\\\midrule
+dobre kolorowanie $K_n$ & stan podstawowy o zerowej energii modelu spinowego z $k$-ciałowym twardym rdzeniem\\
+$\R(s,t)-1$ & największy rozmiar ze stanem o zerowej energii (próg spełnialności)\\
+liczba $N(n)$ dobrych kolorowań; $\log_2 N$ & degeneracja stanu podstawowego; entropia resztkowa (Pauling)\\
+przenumerowanie wierzchołków; $n!/|\mathrm{Aut}|$ & symetria permutacyjna; rozmiar orbity stanu podstawowego\\
+klasa izomorfizmu & stan podstawowy z dokładnością do symetrii\\
+grupa automorfizmów & grupa symetrii konfiguracji\\
+graf przechodni wierzchołkowo & sieć jednorodna (wszystkie węzły równoważne)\\
+graf cykliczny / Cayleya na $G$ & pierścień / sieć z grupą translacji $G$\\
+dopełnienie (zamiana kolorów) & globalne odwrócenie spinów $\sigma\to-\sigma$\\
+stopień czerwony $-\tfrac{n-1}{2}$ w $v$ & lokalne namagnesowanie $\tfrac12\sum_{y}\sigma_{vy}$\\
+liczba czerwonych krawędzi & namagnesowanie całkowite $\sum\sigma$ (afinicznie)\\
+graf regularny & jednorodne namagnesowanie lokalne\\
+macierz sąsiedztwa $A$, widmo & hamiltonian ciasnego wiązania, poziomy energii\\
+laplasjan $D-A$ & macierz dynamiczna sieci jednostkowych sprężyn (fonony)\\
+macierz Seidla $J-I-2A$ & macierz sprzężeń $J_{xy}=-\sigma_{xy}$ szkła spinowego Isinga\\
+przełączanie Seidla & transformacja cechowania $\mathbb Z_2$: $\sigma_{xy}\to\tau_x\sigma_{xy}\tau_y$ (Toulouse)\\
+dwugraf (trójkąty o nieparzystej liczbie krawędzi) & plakietki sfrustrowane (frustracja niezmiennicza względem cechowania)\\
+krotności wymuszone przez $\mathrm{Aut}$ & degeneracje chronione symetrią (Wigner)\\
+przełożenie jednej krawędzi zachowujące dobroć & odwrócenie jednego spinu bez kosztu energii\\
+kolorowanie izolowane; skupiska pojedynczych przełożeń & stan lokalnie zamrożony; składowe rozmaitości stanów podstawowych\\
+sąsiedztwo wierzchołka & pierwsza sfera koordynacyjna (otoczenie lokalne)\\
+$e^{-iAt}$ & kwantowe błądzenie w czasie ciągłym (ewolucja Schrödingera)\\
+dzeta Ihary; graf ramanujanowski & dzeta dróg bez cofania (typu Ruelle'a); optymalna przerwa widmowa\\
+\bottomrule\end{tabular}
+\caption{Odpowiedniości dokładne.}\label{tab:slownik}\end{table}
+
+\begin{table}[ht]\centering\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{p{.46\textwidth}p{.5\textwidth}}
+\toprule
+\textbf{w tej pracy} & \textbf{obraz fizyczny (tylko analogia)}\\\midrule
+jedyny przechodni brzeg / wiele asymetrycznych & kryształ / szkło\\
+ładunek $c=\R(s-1,t)+\R(s,t-1)-\R(s,t)$ & energia wiązania (defekt masy)\\
+entropia dochodząca do $0$ blisko $\R$ & punkt Kauzmanna\\
+asymetria $d$ odpowiedzi na przełożenia; pary lustrzane $\mathbb Z_2$ & piezoelektryczność; enancjomorfy (kwarc lewo- i prawoskrętny)\\
+duże momenty lokalne, małe namagnesowanie całkowite w $(5,5,42)$ & szkło spinowe\\
+relaksacja w temperaturze zero po przytrzymanym przełożeniu & lawiny (model Isinga z polem losowym)\\
+\bottomrule\end{tabular}
+\caption{Analogie użyte w tej pracy.}\label{tab:analogie}\end{table}
+
 \section{Które sondy mierzą to samo}
 
 Sondy z poprzednich rozdziałów nie są niezależne. \emph{Tożsamości dokładne:} rozrzut ładunków lokalnych równa się rozrzutowi
