@@ -12,7 +12,7 @@ Mediana kroków do dobrego kolorowania (wszystkie próby udane):
 | (3,7) | 30, 38, 52, 75, 106, 335 | ×3.2 |
 | (3,8) | 64, 103, 131, 131, 265, 810 | ×3.1 |
 | (4,5) | 32, 50, 48, 96, 283, 14675 | ×52 |
-| (5,5) | n=37: 244 685; n=38: 960 921 | (39–42 liczą się) |
+| (5,5) | n=37: 244 685 (8/8); 38: 960 921 (8/8); 39: 1 230 425 (5/8); 40: 2 840 437 (2/8); 41: 2 778 267 (1/8); **42: 0/8** | ściana przed brzegiem |
 
 ## 2. Energia dołożonego atomu, `atom43.c` + `atom_run.sh`
 
@@ -38,3 +38,11 @@ Najlepsze przeniesienie sygnału F (kontrola: losowe o tych samych stopniach): (
 (3,9) 0.287 (0.281), (3,6) 0.523 (0.456), (3,7) 0.501 (0.415), (3,8) 0.352 (0.343), (4,5) 0.409 (0.379), (5,5)* 0.310 (0.264).
 Kryształy (3,5) i (4,4) **blokują** przeniesienie (interferencja niszcząca: 3–6 razy słabiej niż kontrola); szkła przenoszą
 nieco lepiej niż kontrola. (3,9) jak kontrola. Brak idealnego przeniesienia stanu nigdzie.
+
+### Wyżarzanie (5,5) n = 39–42 (limit 4·10⁶ kroków, 8 prób na n)
+Sukcesy 5/8, 2/8, 1/8, **0/8 przy n = 42**, choć przy 42 dobre kolorowania istnieją (katalog). We wszystkich rodzinach o znanym
+R metoda znajdowała rozwiązania także na ostatniej warstwie R−1 (100% prób). Dla (5,5) ściana algorytmiczna wypada więc co najmniej
+o jedną warstwę przed brzegiem: to obraz „przejścia dynamicznego przed statycznym” z fizyki problemów losowych (rozwiązania
+istnieją, ale lokalne szukanie ich nie widzi). Wniosek: ta sonda nie mówi nic o 43, a minimum złych klik znalezione przez to samo
+przeszukiwanie przy n = 43 (`kwant/krotnosc.c`) też nie może być traktowane jako krotność Ramseya; ścisłe ≥ 2 daje tylko
+twierdzenie warunkowe w `energia/README.md`.
