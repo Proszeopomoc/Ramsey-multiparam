@@ -35,3 +35,10 @@ Na poziomie rodzin (n = R−1): kryształy ⇔ L1 = 0 w 10/10 rodzin. Na poziomi
   (12× więcej), ale ok. 90% grafów z L1 = 0 nie ma żadnej symetrii.
 Wniosek: symetria zwiększa szansę zamrożenia (3,7: silnie; 4,5 i 3,8: kilka–kilkanaście razy), ale luz nie jest funkcją
 samej symetrii.
+
+## Odległość do innego dobrego kolorowania ρ (teza GPT: L1 = 0 ⇒ L2 = L3 = 0, więc ρ ∈ {1, 4, 5, …}), `rho.c`
+Dowód GPT dla L2 i L3 sprawdzony: poprawny (L2: nasze `DwieTwarde.lean`; L3: przy dwóch krawędziach jednego koloru A, B
+i jednej C drugiego świadek K_A musi zawierać C, a świadek K_C musi zawierać A lub B — wtedy para A, C daje tę samą
+sprzeczność co w DwieTwarde). Pomiar siłowy (lokalnie; workflow `rho` powtarza na Actions):
+(3,3,5) pięciokąt: L1 = L2 = L3 = 0, L4 = 5 (ρ = 4, przykład GPT); (3,5,13): L1..L7 = 0 (ρ ≥ 8); P17 (4,4,17): L1..L6 = 0
+(ρ ≥ 7). Granica 4 jest więc osiągana tylko w najmniejszym krysztale; większe kryształy są dalej od sąsiadów.

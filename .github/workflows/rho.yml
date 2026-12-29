@@ -1,0 +1,19 @@
+# Claude, 29.12.2026: najmniejsza odległość Hamminga do innego dobrego kolorowania dla kryształów (test tezy GPT ρ ≥ 4).
+name: rho
+on:
+  push:
+    branches: [claude/krzywa-przezycia]
+    paths: ['.github/workflows/rho.yml', 'research/claude/luz/rho.c']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  rho:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - run: gcc -O3 -march=native -o rho research/claude/luz/rho.c -lm
+      - run: ./rho 3 3 research/claude/luz/c5.g6 4
+      - run: ./rho 3 5 data/r35_13.g6 8
+      - run: ./rho 4 4 data/r44_17.g6 7
