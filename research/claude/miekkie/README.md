@@ -19,3 +19,28 @@ miękka ⇔ jej wspólne niebieskie sąsiedztwo nie ma niebieskiego trójkąta; 
   Wynik negatywny dla tej normalizacji.
 - (5,5,42): φ = 0.0072, κ średnie 0.731, tylko 4.1% krawędzi twardych „z samego rozmiaru”: twardość (5,5) pochodzi z trójkątów
   w małych wspólnych sąsiedztwach, nie z ich rozmiaru.
+
+## Prawo pola średniego dla krawędzi miękkich (`krzywa.py`, przebieg 52529319431, wynik `krzywa_52529319431.txt`)
+
+Z twierdzenia: krawędź jest miękka ⇔ jej wspólne sąsiedztwo W jest dobre dla rodziny wewnętrznej I. Gdyby W było losowe,
+szansa wynosiłaby g_I(k) = (liczba dobrych kolorowań K_k w rodzinie I) / 2^C(k,2), liczone dokładnie z pełnych katalogów
+McKaya (Σ k!/|Aut|) lub przeglądem dla k ≤ 6. **Przewidywanie pola średniego: φ ≈ Σ_k N_k · g_I(k) / Σ_k N_k**, N_k = liczba
+krawędzi ze wspólnym sąsiedztwem rozmiaru k.
+
+| warstwa | φ zmierzone | φ przewidziane | stosunek |
+|---|---|---|---|
+| (4,5) n=24 (szkło) | 0.0367 | 0.0418 | 0.88 |
+| (4,6)* n=35 | 0.0089 | 0.0057 | 1.57 |
+| **(5,5)* n=42** | **0.0072** | **0.0063** | **1.14** |
+| (3,5) n=11 | 0.2879 | 0.3279 | 0.88 |
+| (3,6) n=15 / 17 | 0.266 / 0.049 | 0.092 / 0.005 | 2.9 / 10 |
+| (3,7), (3,8) brzegi | 0.051 / 0.038 | ≈ 0 | — |
+| (3,5) n=13 (kryształ) | 0 | 0.0117 | 0 |
+
+Zmierzone:
+- W szkłach z s ≥ 4 ((4,5), (4,6), (5,5)) wspólne sąsiedztwa zachowują się względem rodziny wewnętrznej **prawie jak losowe**:
+  prawo pola średniego trafia w czynnik 0.9–1.6. Frakcję krawędzi miękkich (5,5) przewiduje więc pełny katalog **mniejszej**
+  rodziny (3,5) i rozkład rozmiarów wspólnych sąsiedztw, bez znajomości reszty struktury.
+- W wierszu (3,t) prawo zawodzi: sąsiedztwa są silnie skorelowane (do 10⁷ razy częściej dobre niż losowe na brzegach).
+- W krysztale prawo zawodzi w drugą stronę (przewiduje miękkie krawędzie, których nie ma): symetria wyklucza przypadek.
+- Ograniczenie: prawo wyjaśnia wielkość φ, ale samo nie wyznacza progu R (szkła mają φ > 0 na brzegu).
