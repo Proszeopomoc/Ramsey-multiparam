@@ -638,6 +638,16 @@ $\Leftrightarrow AJ=JA$; ładunki lokalne różnią się jak stopnie).
 skupiska (do $0{,}998$), $0{,}442$ między skupiskami i $0{,}425$ między skupiskami-lustrami, wobec $0{,}389$ dla dwóch losowych
 $G(42,\tfrac12)$: rozkład dwupoziomowy, oba poziomy powyżej kontroli (przy tym rozmiarze wstępnie).
 
+\paragraph{Krawędzie miękkie: kryterium dokładne.} Udowodnione w Lean (\texttt{Miekkie.lean}): czerwona krawędź $uv$ dobrego
+$(S,T)$-kolorowania jest miękka wtedy i tylko wtedy, gdy wspólne niebieskie sąsiedztwo $W$ wierzchołków $u,v$ nie zawiera
+niebieskiej $K_{T-2}$, czyli gdy $W$ jest dobrym kolorowaniem \emph{rodziny wewnętrznej} $(S,T-2)$; w szczególności
+$|W|\ge\R(S,T-2)$ wymusza twardość (krawędzie niebieskie symetrycznie, rodzina wewnętrzna $(S-2,T)$). Kryterium zgadza się
+z bezpośrednim przełożeniem na każdej sprawdzonej krawędzi każdej warstwy ($5287/5287$ dla $(5,5,42)$; przebieg 52523677975).
+Dla $(5,5)$ czerwona krawędź jest miękka wtedy i tylko wtedy, gdy jej wspólne niebieskie sąsiedztwo (wtedy o rozmiarze $\le13$)
+nie ma niebieskiego trójkąta; tylko $4{,}1\%$ krawędzi $(5,5,42)$ jest twardych z samego rozmiaru, więc sztywność bierze się
+z trójkątów w małych wspólnych sąsiedztwach. Średnie wypełnienie wewnętrzne $|W|/\R_{\mathrm{wewn}}$ jest monotoniczne w każdej
+rodzinie, ale nie skleja rodzin (wynik negatywny dla tej normalizacji).
+
 \paragraph{Histereza.} Po dodaniu pola $-h(\#\mathrm{cz}-\#\mathrm{nb})$ i relaksacji w temperaturze zero $P_{17}$ nie zmienia się
 dla $|h|\le1$ i pęka dla $|h|\ge2$, a $(5,5,42)$ reaguje już od $|h|\approx0{,}05$--$0{,}55$, pozostając dobrym kolorowaniem,
 z histerezą namagnesowania szczątkowego; $18$ osiągniętych różnych dobrych kolorowań leży w katalogu (sprawdzenie niezależne).

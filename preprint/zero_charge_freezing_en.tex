@@ -631,6 +631,15 @@ switching equivalence; regularity $\Leftrightarrow AJ=JA$; local charges differ 
 (up to $0.998$), $0.442$ between clusters and $0.425$ between mirror clusters, against $0.389$ for two random $G(42,\tfrac12)$:
 a two-level distribution, both levels above the control (exploratory at this size).
 
+\paragraph{Soft edges: an exact criterion.} Proved in Lean (\texttt{Miekkie.lean}): a red edge $uv$ of a good $(S,T)$-colouring
+is soft iff the common blue neighbourhood $W$ of $u,v$ contains no blue $K_{T-2}$, i.e.\ iff $W$ is a good colouring of the
+\emph{inner family} $(S,T-2)$; in particular $|W|\ge\R(S,T-2)$ forces the edge to be hard (blue edges symmetrically, inner family
+$(S-2,T)$). The criterion agrees with direct flipping on every sampled edge of every layer ($5287/5287$ for $(5,5,42)$; run
+52523677975). For $(5,5)$ a red edge is soft iff its common blue neighbourhood (then of size $\le13$) has no blue triangle; only
+$4.1\%$ of the edges of $(5,5,42)$ are hard by size alone, so its rigidity comes from triangles in small common neighbourhoods.
+The mean inner filling $|W|/\R_{\mathrm{inner}}$ is monotone in every family but does not collapse across families (a negative
+result for this normalisation).
+
 \paragraph{Hysteresis.} Adding a field $-h(\#\mathrm{red}-\#\mathrm{blue})$ with zero-temperature relaxation, $P_{17}$ does not move
 for $|h|\le1$ and breaks for $|h|\ge2$, whereas $(5,5,42)$ responds from $|h|\approx0.05$--$0.55$ while staying a good colouring,
 with a hysteresis of the remanent magnetisation; the $18$ distinct good colourings reached all lie in the catalogue (independent
