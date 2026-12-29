@@ -659,6 +659,15 @@ $(3,5)$, $(3,9)$, $(4,4)$: $(5,5,42)$ misses $43$ like a glass. A first-moment (
 independent cliques and optimal red density, is exact only for $(4,4)$ and $(4,5)$ and errs in opposite directions along $(3,t)$
 and for $(5,5)$; a calibrated cavity estimate would therefore be a fit, not a derivation.
 
+\paragraph{Intermediate lemmas for $K_{43}$ (Lean, \texttt{Warstwy43.lean}).} As in our work on the Skolem problem, we build a
+chain of small checked lemmas about a hypothetical $(5,5)$-good colouring of $K_{43}$, assuming $\R(4,5)\le25$: every vertex has red
+degree in $[18,24]$ (\texttt{stopnie43}); hence $432\le r_a b_a\le441$ at every vertex and, by Goodman's identity, the number of
+non-monochromatic ordered triples lies in $[3\cdot43\cdot432,\,3\cdot43\cdot441]$, i.e.\ there are between $2860$ and $3053$
+monochromatic triangles (\texttt{trojki43}). These facts are classical; their role is to be the first links of a formal chain.
+A layer-by-layer exclusion of red degree $24$ (red neighbourhood from the complete $(4,5,24)$ catalogue) was piloted: one of the
+$352\,366$ instances (585 variables, $465\,588$ clauses) was not decided by CaDiCaL within $2\cdot10^6$ conflicts, so this route
+needs reductions beyond our resources.
+
 \paragraph{Hysteresis.} Adding a field $-h(\#\mathrm{red}-\#\mathrm{blue})$ with zero-temperature relaxation, $P_{17}$ does not move
 for $|h|\le1$ and breaks for $|h|\ge2$, whereas $(5,5,42)$ responds from $|h|\approx0.05$--$0.55$ while staying a good colouring,
 with a hysteresis of the remanent magnetisation; the $18$ distinct good colourings reached all lie in the catalogue (independent

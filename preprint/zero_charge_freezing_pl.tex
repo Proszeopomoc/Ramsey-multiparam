@@ -667,6 +667,15 @@ progu pierwszym momentem (wyżarzone: kliki niezależne, optymalna gęstość cz
 a myli się w przeciwnych kierunkach w wierszu $(3,t)$ i dla $(5,5)$; skalibrowane oszacowanie wnękowe byłoby więc dopasowaniem,
 a nie wyprowadzeniem.
 
+\paragraph{Lematy pośrednie dla $K_{43}$ (Lean, \texttt{Warstwy43.lean}).} Jak w naszej pracy nad problemem Skolema budujemy
+łańcuch małych, sprawdzonych lematów o hipotetycznym $(5,5)$-dobrym kolorowaniu $K_{43}$, przy założeniu $\R(4,5)\le25$: każdy
+wierzchołek ma stopień czerwony w $[18,24]$ (\texttt{stopnie43}); stąd $432\le r_a b_a\le441$ w każdym wierzchołku i z tożsamości
+Goodmana liczba niejednobarwnych trójek uporządkowanych leży w $[3\cdot43\cdot432,\,3\cdot43\cdot441]$, czyli jednobarwnych
+trójkątów jest od $2860$ do $3053$ (\texttt{trojki43}). Te fakty są klasyczne; ich rola to pierwsze ogniwa łańcucha formalnego.
+Wykluczanie warstwami stopnia czerwonego $24$ (czerwone sąsiedztwo z pełnego katalogu $(4,5,24)$) sprawdziliśmy pilotażowo:
+jedna z $352\,366$ instancji (585 zmiennych, $465\,588$ klauzul) nie została rozstrzygnięta przez CaDiCaL w $2\cdot10^6$
+konfliktów, więc ta droga wymaga redukcji ponad nasze zasoby.
+
 \paragraph{Histereza.} Po dodaniu pola $-h(\#\mathrm{cz}-\#\mathrm{nb})$ i relaksacji w temperaturze zero $P_{17}$ nie zmienia się
 dla $|h|\le1$ i pęka dla $|h|\ge2$, a $(5,5,42)$ reaguje już od $|h|\approx0{,}05$--$0{,}55$, pozostając dobrym kolorowaniem,
 z histerezą namagnesowania szczątkowego; $18$ osiągniętych różnych dobrych kolorowań leży w katalogu (sprawdzenie niezależne).
