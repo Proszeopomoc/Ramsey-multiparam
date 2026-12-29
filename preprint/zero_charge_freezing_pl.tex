@@ -482,6 +482,34 @@ granice.}\label{fig:wszystkie}
 do brzegu (z lewej) i na brzegu (z prawej).}\label{fig:poziomy}
 \end{figure}
 
+
+\section{Atomy, magnetyzm i kolorowania warstwowe}
+
+\paragraph{Atomy.} Czerwone (niebieskie) sąsiedztwo wierzchołka jest dobrym kolorowaniem niższej rodziny $(s-1,t)$
+($(s,t-1)$), jak atom z tablicy okresowej, którego własny brzeg znamy ($\R(4,5)=25$ dla atomów $(5,5)$). Sztywność atomu to
+udział par, których przełożenie łamie reguły niższej rodziny. Na pełnych warstwach $(3,5),(3,6),(4,4)$ rośnie monotonicznie do
+brzegu i skleja się w $x=d/(\R-1)$ z błędem zostaw-rodzinę $0{,}024$ przy rozrzucie $0{,}234$ (przebieg 52471114378), najlepiej
+ze wszystkich cech; ale szkło $(4,5)$ ma na brzegu miększe atomy ($0{,}734$ wobec $0{,}815$--$0{,}857$). Odtworzenie warstw pod
+brzegiem szkieł $(3,7),(3,8),(4,5)$ i $(5,5)$ przez usunięcie $1$--$3$ wierzchołków (próbka obciążona, ale jednakowo) daje
+krzywą szkieł, na której punkty $(5,5)$ pasują najlepiej przy $\R(5,5)=43$ (błąd $1\cdot10^{-5}$ wobec $5\cdot10^{-4}$ dla $44$);
+ten sam test odtwarza $(3,7)$ i $(3,8)$, ale myli $(4,5)$ o $3$ (przebieg 52472667287). Wzór typu Weizsäckera dla ładunku
+(,,defektu masy'' rekurencji, z członem parzystości, który jest twierdzeniem: dwa parzyste atomy wymuszają $c\ge1$) nie jest
+lepszy od średniej na dziewięciu znanych wartościach.
+
+\paragraph{Magnetyzm.} Niech ładunek lokalny wierzchołka to $q_v=(\text{luz niebieski}-\text{luz czerwony})/2$, z luzami
+liczonymi od maksymalnych stopni $\R(s-1,t)-1$ i $\R(s,t-1)-1$, a $M$ jego średnia (przebieg 52477217496). Kryształy są
+niemagnetyczne ($q_v=0$ w każdym wierzchołku, jak wymusza zamrożenie przy zerowym ładunku). Szkła poza przekątną to ferromagnesy:
+$M=+0{,}74$ do $+1{,}22$, w każdym grafie tego samego znaku; asymetria $s\ne t$ działa jak pole zewnętrzne. Katalog $(5,5,42)$
+to szkło spinowe: największe momenty lokalne ze wszystkich rodzin (rozrzut $0{,}88$) i prawie zerowe namagnesowanie netto
+($|M|=0{,}16$, po połowie klas każdego znaku; $M\ne0$ wymusza parzystość, bo $\binom{42}{2}$ jest nieparzyste). Polaryzacja piezo
+$d$ z poprzedniego rozdziału to w praktyce $M$ (korelacja $0{,}96$, znaki zgodne w $99{,}4\%$), więc domeny polarne są domenami
+magnetycznymi: jedno zjawisko widziane dwiema sondami.
+
+\paragraph{Kolorowania warstwowe.} Kolorowania z $b$ warstw po $m$ wierzchołków obracanych razem przez $\mathbb Z_m$ i $a$
+wierzchołków szczytowych (bloki cykliczne, metoda rekordu $\R(4,8)\ge59$), sprawdzane przez SAT: dla $(5,5)$ nie istnieje żadne
+na $42$ wierzchołkach jako $2\times21$, $1\times41+1$, $2\times20+2$ ani na $43$ jako $1\times42+1$, $2\times21+1$, $3\times14+1$
+(przebieg 52472667287; kodowanie odtwarza wszystkie znane małe przypadki). Te wykluczenia są dokładne i niezależne od katalogu.
+
 \section{Formalizacja}
 
 Wszystkie wymienione niżej stwierdzenia są udowodnione w Lean~4 (rdzeń, bez Mathlib) w module \lean{RamseyCore}

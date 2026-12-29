@@ -478,6 +478,33 @@ The entropy signal against $\R(5,5)=43$ is therefore a measured bias of the meth
 (left) and at the boundary (right).}\label{fig:poziomy}
 \end{figure}
 
+
+\section{Atoms, magnetism and layered colourings}
+
+\paragraph{Atoms.} The red (blue) neighbourhood of a vertex is a good colouring of the lower family $(s-1,t)$ ($(s,t-1)$),
+like an atom from a periodic table whose own boundary is known ($\R(4,5)=25$ for the atoms of $(5,5)$). Let the stiffness of an
+atom be the fraction of its pairs whose flip breaks the rules of the lower family. On the complete layers of $(3,5),(3,6),(4,4)$
+it grows monotonically to the boundary and collapses in $x=d/(\R-1)$ with leave-one-family-out error $0.024$ against a spread of
+$0.234$ (run 52471114378), the best collapse we have; but the glass $(4,5)$ has softer atoms at its boundary ($0.734$ against
+$0.815$--$0.857$). Rebuilding layers below the boundary of the glasses $(3,7),(3,8),(4,5)$ and of $(5,5)$ by deleting $1$--$3$
+vertices (a biased but common sample) gives a glass curve on which the $(5,5)$ points fit best for $\R(5,5)=43$
+(error $1\cdot10^{-5}$ against $5\cdot10^{-4}$ for $44$); the same test recovers $(3,7)$ and $(3,8)$ but misplaces $(4,5)$ by $3$
+(run 52472667287). A Weizs\"acker-type formula for the charge (the ``mass defect'' of the recursion, with a pairing term that is a
+theorem: two even atoms force $c\ge1$) does not beat the mean on the nine known values.
+
+\paragraph{Magnetism.} Let the local charge of a vertex be $q_v=(\text{blue slack}-\text{red slack})/2$, slacks measured from the
+maximal degrees $\R(s-1,t)-1$ and $\R(s,t-1)-1$, and $M$ its mean (run 52477217496). Crystals are non-magnetic ($q_v=0$ at every
+vertex, as zero-charge freezing forces). Off-diagonal glasses are ferromagnets: $M=+0.74$ to $+1.22$ with the same sign in every
+graph, the asymmetry $s\ne t$ acting as an external field. The $(5,5,42)$ catalogue is a spin glass: the largest local moments of
+all families (spread $0.88$) and nearly zero net magnetisation ($|M|=0.16$, half of the classes of each sign, $M\ne0$ forced by
+parity since $\binom{42}{2}$ is odd). The piezo polarisation $d$ of the previous section is essentially $M$ (correlation $0.96$,
+signs agree in $99.4\%$), so the polar domains are magnetic domains, one phenomenon seen by two probes.
+
+\paragraph{Layered colourings.} Colourings made of $b$ layers of $m$ vertices rotated together by $\mathbb Z_m$, plus $a$ apex
+vertices (block-circulant, the method behind $\R(4,8)\ge59$), checked by SAT: none exists for $(5,5)$ on $42$ vertices as
+$2\times21$, $1\times41+1$, $2\times20+2$, or on $43$ vertices as $1\times42+1$, $2\times21+1$, $3\times14+1$ (run 52472667287;
+the encoding reproduces all known small cases). These exclusions are exact and independent of the catalogue.
+
 \section{Formalization}
 
 All statements marked below are proved in Lean~4 (core, no Mathlib) in the module \lean{RamseyCore}, and checked on
