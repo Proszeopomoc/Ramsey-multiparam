@@ -1,0 +1,46 @@
+rozrzut stopni (śr. odch. std): {'(3,5)': 0.0, '(3,6)': 0.361, '(3,7)': 0.393, '(3,8)': 0.498, '(3,9)': 0.0, '(4,4)': 0.0, '(4,5)': 0.623, '(5,5)': 0.875}
+tożsamość: rozrzut ładunków q = rozrzut stopni czerwonych (q_v = deg_cz(v) − stała): ['0:0.0', '0.361:0.361', '0.393:0.393', '0.461:0.498', 'nan:0.0', '0:0.0', '0.657:0.623', '0.875:0.875']
+
+korelacje Spearmana |ρ| ≥ 0.8 (para: ρ, liczba rodzin):
+  symetria log2|Aut| ~ różne wartości własne/n: -0.83 (8)
+  symetria log2|Aut| ~ niedobór chaosu <r>: -0.83 (6)
+  symetria log2|Aut| ~ krawędzie miękkie: -0.83 (8)
+  symetria log2|Aut| ~ entropia s_k: -0.86 (8)
+  różne wartości własne/n ~ rozrzut ładunków q: +0.93 (7)
+  różne wartości własne/n ~ lawina (średnia): +0.93 (8)
+  różne wartości własne/n ~ energia atomu (min): -0.81 (8)
+  różne wartości własne/n ~ rozrzut stopni: +0.88 (8)
+  krzyżowania przy obrocie ~ namagnesowanie |M|: -0.86 (7)
+  krzyżowania przy obrocie ~ energia atomu (min): +0.81 (8)
+  sztywność λ2/kontrola ~ rozrzut stopni: -0.81 (8)
+  pryzmat K4/kontrola ~ namagnesowanie |M|: +0.90 (5)
+  pryzmat K4/kontrola ~ sztywność atomów: +0.90 (5)
+  rozrzut ładunków q ~ lawina (średnia): +0.93 (7)
+  rozrzut ładunków q ~ rozrzut stopni: +1.00 (7)
+  lawina (średnia) ~ energia atomu (min): -0.81 (8)
+  lawina (średnia) ~ sztywność atomów: -0.88 (8)
+  lawina (średnia) ~ przeniesienie F/kontrola: +0.81 (8)
+  lawina (średnia) ~ rozrzut stopni: +0.88 (8)
+  krawędzie miękkie ~ entropia s_k: +0.95 (8)
+  energia atomu (min) ~ przeniesienie F/kontrola: -0.90 (8)
+  sztywność atomów ~ rozrzut stopni: -0.81 (8)
+
+grupy sond (|ρ| ≥ 0.8, eksploracyjnie, 8 rodzin):
+  • symetria log2|Aut| | różne wartości własne/n | krzyżowania przy obrocie | niedobór chaosu <r> | sztywność λ2/kontrola | pryzmat K4/kontrola | namagnesowanie |M| | rozrzut ładunków q | lawina (średnia) | krawędzie miękkie | energia atomu (min) | sztywność atomów | entropia s_k | przeniesienie F/kontrola | rozrzut stopni
+  • lokalizacja IPR/kontrola
+
+składowe główne (12 sond pełnych): udział wariancji PC1 0.67, PC2 0.13, PC3 0.10
+  PC1: różne wartości własne/n -0.34, krzyżowania przy obrocie +0.34, symetria log2|Aut| +0.33, rozrzut stopni -0.33, entropia s_k -0.31, przeniesienie F/kontrola -0.29
+        wartości rodzin: (3,5) +3.45, (3,6) -0.95, (3,7) -1.66, (3,8) -1.57, (3,9) +2.80, (4,4) +4.30, (4,5) -3.35, (5,5) -3.02
+  PC2: lokalizacja IPR/kontrola +0.72, krawędzie miękkie +0.43, lawina (średnia) -0.29, sztywność atomów -0.27, przeniesienie F/kontrola -0.21, entropia s_k +0.16
+        wartości rodzin: (3,5) -0.12, (3,6) +0.32, (3,7) +0.71, (3,8) +0.40, (3,9) -1.64, (4,4) +1.17, (4,5) +1.52, (5,5) -2.36
+  PC3: sztywność λ2/kontrola -0.65, energia atomu (min) +0.43, sztywność atomów -0.38, lawina (średnia) +0.28, przeniesienie F/kontrola -0.25, rozrzut stopni +0.20
+        wartości rodzin: (3,5) -0.93, (3,6) -0.94, (3,7) -1.09, (3,8) -0.86, (3,9) -0.17, (4,4) +1.66, (4,5) +1.19, (5,5) +1.15
+
+grupy (średnie |ρ| w grupie ≥ 0.8):
+  • różne wartości własne/n | lawina (średnia) | rozrzut stopni | sztywność atomów
+  • symetria log2|Aut| | krawędzie miękkie | entropia s_k
+  • energia atomu (min) | przeniesienie F/kontrola
+  • krzyżowania przy obrocie
+  • lokalizacja IPR/kontrola
+  • sztywność λ2/kontrola
