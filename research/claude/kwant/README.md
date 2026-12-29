@@ -1,0 +1,33 @@
+# Kwantowo, termicznie, magnetycznie (Claude, 29.12.2026), przebieg Actions 52513751586
+
+## A. Stany kwantowe na grafie przełożeń (`kwant_parisi.py`) — ścisłe
+Przestrzeń stanów: dobre kolorowania z etykietami; H = −Σ_e X_e ograniczony do dobrych kolorowań, czyli minus macierz
+sąsiedztwa grafu przełożeń. Fakty (twierdzenia, nie analogie):
+1. H jest blokowo-diagonalny; bloki = skupiska pojedynczych przełożeń. Żaden lokalny człon nie łączy dwóch skupisk:
+   to sektory superselekcji. Superpozycja dwóch skupisk ewoluuje bez interferencji między nimi.
+2. Dopełnienie (lustro) komutuje z H i przeprowadza blok na blok-lustro, więc stany |S⟩ ± |S̄⟩ mają tę samą energię:
+   dokładna degeneracja, której żaden lokalny człon zgodny z symetrią lustra nie rozszczepia.
+3. Kryształ izolowany (np. P17): każda krawędź twarda, H = 0 na jego przestrzeni, brak tunelowania.
+Zmierzone dla (5,5,42) (iloraz po przenumerowaniach, podział równomierny): energie podstawowe bloków −7, −6.4495, −6,
+−5.1358, −2−√2, −2 (każda dwukrotnie: blok i lustro, różnica 0), przerwy 2, 1.035, 2, 1.474, √2, 2.
+
+## B. Nakładanie Parisiego
+Najlepsze dopasowanie etykiet, 60 par każdego rodzaju: to samo skupisko q = 0.525 (do 0.998), skupisko-lustro 0.425,
+inne skupiska 0.442; kontrola (dwa losowe G(42,1/2)) 0.389. Rozkład dwupoziomowy (stany w skupisku vs między skupiskami),
+oba powyżej kontroli. Mała liczba wierzchołków: obraz wstępny.
+
+## C. Histereza (`histereza.c`)
+P17 (kryształ): przy |h| ≤ 1 nic się nie zmienia (sztywny); przy |h| ≥ 2 pękają kliki (8–25 złych po zdjęciu pola).
+(5,5,42) (szkło): już przy |h| ≈ 0.05–0.55 namagnesowanie się zmienia, a układ zostaje dobrym kolorowaniem (miękki magnes
+z histerezą: pozostałość +0.5 / −1.5 przy schodzeniu, −5.5 / −6.5 przy wchodzeniu). Osiągnięto 18 różnych dobrych kolorowań,
+**wszystkie w katalogu** (sprawdzone niezależnie: brak K5 w obu kolorach, certyfikat nauty).
+
+## D. Ciepło właściwe (`cieplo.c`, Metropolis, jedno chłodzenie na n)
+Maksimum piku C(n): (3,5) przy n = 13 = R−1; (3,6) przy 17 = R−1; (4,4) przy 18 = R. Pik ciepła właściwego wypada na
+progu. (5,5): maksimum przy n = 43 (0.594; 42: 0.462; 44: 0.379), ale chłodzenie było za szybkie (⟨E⟩ > 0 już przy 38),
+więc to pomiar nierównowagowy i pojedynczy przebieg na n: słaba poszlaka, zgodna z R ∈ {43, 44}.
+
+## E. Krotność Ramseya na progu (`krotnosc.c`)
+Najmniejsza znaleziona liczba jednobarwnych klik dla n = R: (3,3) 2 (= wartość dokładna z wzoru Goodmana), (3,4) 1, (3,8) 2,
+(3,5) 4, (3,6) 2, (3,7) 2, (4,4) 9, (4,5) 2. Szkła „chybiają” o 1–2 kliki, kryształy o więcej (4, 9).
+(3,8) 2. (5,5) 43 i 44: liczą się.
