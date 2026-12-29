@@ -1,0 +1,26 @@
+# Claude, 29.12.2026: czy grafy z zerowym luzem w rodzinach szklanych są „kryształkami” (|Aut|, orbity) — pomysł M. Machury.
+name: symetria
+on:
+  push:
+    branches: [claude/krzywa-przezycia]
+    paths: ['.github/workflows/symetria.yml', 'research/claude/luz/symetria.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  symetria:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        z: ['3 4 data/r34_8.g6 99', '3 6 data/r36_16.g6.gz 99999', '3 6 data/r36_17.g6 99', '3 7 data/r37_22.g6 999',
+            '3 8 data/r38_27.g6.gz 477142', '4 4 data/r44_16.g6 99', '4 5 data/r45_24.g6.gz 352366', '4 6 data/r46_35some.g6 99',
+            '5 5 data/r55_42some.g6 999']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy pynauty
+      - run: timeout 20000 python research/claude/luz/symetria.py ${{ matrix.z }}
