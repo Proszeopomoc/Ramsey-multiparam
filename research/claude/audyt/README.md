@@ -49,3 +49,24 @@ Wynik negatywny: **żadna częstotliwość nie skleja rodzin** (błąd przewidyw
 rozrzutowi cechy), a testy na ślepo są niespójne. Wskazanie „43” dla (5,5) w trzech pierwszych wierszach wynika z wyjścia
 poza zakres krzywej i nie jest poszlaką. Przyczyna: w kwarcu częstotliwość = stała materiałowa / grubość, a stała jest znana;
 tu każda rodzina to inny „materiał” (inna gęstość krawędzi i stopnie), a stałej materiałowej nie umiemy wyznaczyć niezależnie.
+
+## 4. „Tablica okresowa”: sztywność atomów (`atomy.py`, przebieg 52471114378)
+
+Atom = sąsiedztwo wierzchołka w jednym kolorze; jest dobrym kolorowaniem niższej rodziny ((5,5) → atomy z (4,5)).
+Sztywność atomu = udział par w sąsiedztwie, których przełożenie łamie reguły niższej rodziny (tylko wewnątrz atomu).
+
+Kalibracja (300 grafów na warstwę): sztywność rośnie płynnie i monotonicznie do brzegu, np. (4,4): 0.118 (d=11) …
+0.680 (d=2), 0.771 (d=1), 0.857 (brzeg). **Najlepsze sklejenie, jakie mamy: błąd zostaw-rodzinę 0.024 przy rozrzucie
+0.234 (stosunek 0.10).** Brzegi uczące: (3,5) 0.857, (3,6) 0.815, (4,4) 0.857.
+
+Test na ślepo:
+- (3,7) 0.845, (3,8) 0.857, (3,9) 0.889: zgodne z wartościami brzegowymi, ale powyżej zakresu krzywej, więc odwrócenie
+  nic nie mierzy (wybiera brzeg automatycznie).
+- **(4,5) 0.734 → R = 27 zamiast 25 (błąd +2).** Jedyny pouczający test wypadł źle: atomy szkła (4,5) są na brzegu
+  wyraźnie miększe niż atomy kryształów i rodzin (3,t).
+- (5,5,42)* 0.810 → R = 44 według krzywej; wartość leży jednak między brzegiem (4,5) (0.734) a brzegami uczącymi
+  (0.815–0.857), więc przy zmierzonym rozrzucie jest zgodna i z 43, i z 44.
+
+Wniosek: sztywność atomów skleja rodziny (3,t) i (4,4) znakomicie, ale wartość na brzegu zależy od fazy (szkło (4,5) ma
+miększe atomy), tak jak przy entropii. Bez krzywej dla szkieł odczyt dla (5,5) jest niewiarygodny. Ani poszlaka za 43,
+ani przeciw.
