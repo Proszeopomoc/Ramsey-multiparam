@@ -646,7 +646,13 @@ z bezpośrednim przełożeniem na każdej sprawdzonej krawędzi każdej warstwy 
 Dla $(5,5)$ czerwona krawędź jest miękka wtedy i tylko wtedy, gdy jej wspólne niebieskie sąsiedztwo (wtedy o rozmiarze $\le13$)
 nie ma niebieskiego trójkąta; tylko $4{,}1\%$ krawędzi $(5,5,42)$ jest twardych z samego rozmiaru, więc sztywność bierze się
 z trójkątów w małych wspólnych sąsiedztwach. Średnie wypełnienie wewnętrzne $|W|/\R_{\mathrm{wewn}}$ jest monotoniczne w każdej
-rodzinie, ale nie skleja rodzin (wynik negatywny dla tej normalizacji).
+rodzinie, ale nie skleja rodzin (wynik negatywny dla tej normalizacji). \emph{Prawo pola średniego.} Gdyby $W$ było losowe, byłoby dobre dla rodziny wewnętrznej $I$ z prawdopodobieństwem
+$g_I(k)=N_I(k)/2^{\binom k2}$, liczonym dokładnie z pełnych katalogów \emph{mniejszej} rodziny. Przewidywanie
+$\varphi\approx\sum_k N_k\,g_I(k)/\sum_k N_k$ ($N_k$ = liczba krawędzi z $|W|=k$) daje $0{,}0418$ wobec zmierzonych $0{,}0367$ dla
+$(4,5,24)$, $0{,}0057$ wobec $0{,}0089$ dla $(4,6,35)$ oraz $0{,}0063$ wobec $0{,}0072$ dla $(5,5,42)$ (przebieg 52529319431):
+w szkłach z $s\ge4$ wspólne sąsiedztwa są względem rodziny wewnętrznej prawie losowe, więc frakcję krawędzi miękkich $(5,5)$
+przewiduje sam pełny katalog $(3,5)$ i rozkład stopni wspólnych. Prawo zawodzi w wierszu $(3,t)$ (sąsiedztwa silnie skorelowane)
+i w kryształach (symetria wyklucza przewidziane krawędzie miękkie). Wyjaśnia wielkość $\varphi$, ale sam nie wyznacza progu.
 
 \paragraph{Histereza.} Po dodaniu pola $-h(\#\mathrm{cz}-\#\mathrm{nb})$ i relaksacji w temperaturze zero $P_{17}$ nie zmienia się
 dla $|h|\le1$ i pęka dla $|h|\ge2$, a $(5,5,42)$ reaguje już od $|h|\approx0{,}05$--$0{,}55$, pozostając dobrym kolorowaniem,

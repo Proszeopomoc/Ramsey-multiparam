@@ -638,7 +638,14 @@ $(S-2,T)$). The criterion agrees with direct flipping on every sampled edge of e
 52523677975). For $(5,5)$ a red edge is soft iff its common blue neighbourhood (then of size $\le13$) has no blue triangle; only
 $4.1\%$ of the edges of $(5,5,42)$ are hard by size alone, so its rigidity comes from triangles in small common neighbourhoods.
 The mean inner filling $|W|/\R_{\mathrm{inner}}$ is monotone in every family but does not collapse across families (a negative
-result for this normalisation).
+result for this normalisation). \emph{Mean-field law.} If $W$ were random, it would be good for the inner family $I$ with probability
+$g_I(k)=N_I(k)/2^{\binom k2}$, computed exactly from the complete catalogues of the \emph{smaller} family. The prediction
+$\varphi\approx\sum_k N_k\,g_I(k)/\sum_k N_k$ ($N_k$ = number of edges with $|W|=k$) gives $0.0418$ against the measured $0.0367$
+for $(4,5,24)$, $0.0057$ against $0.0089$ for $(4,6,35)$ and $0.0063$ against $0.0072$ for $(5,5,42)$ (run 52529319431): in the
+glasses with $s\ge4$ the common neighbourhoods are nearly random with respect to the inner family, so the soft fraction of $(5,5)$
+is predicted by the complete catalogue of $(3,5)$ and the codegree distribution alone. The law fails along $(3,t)$ (strongly
+correlated neighbourhoods) and in crystals (symmetry excludes the predicted soft edges). It explains the size of $\varphi$ but does
+not by itself fix the threshold.
 
 \paragraph{Hysteresis.} Adding a field $-h(\#\mathrm{red}-\#\mathrm{blue})$ with zero-temperature relaxation, $P_{17}$ does not move
 for $|h|\le1$ and breaks for $|h|\ge2$, whereas $(5,5,42)$ responds from $|h|\approx0.05$--$0.55$ while staying a good colouring,
