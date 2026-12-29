@@ -60,3 +60,18 @@ Cayleya; tych nie sprawdzaliśmy. Nie sprawdzaliśmy też, czy te wykluczenia s�
 
 Zmierzone: tam, gdzie R nie jest znane, dolna granica Δ rośnie z rozmiarem: 1, 1, 2, 2, 4. Szkło wygrywa z kryształem
 coraz wyraźniej. (5,5) ma najmniejsze możliwe Δ = 1 spośród par nieznanych (tak jak (3,10) i (3,11)).
+
+## Nocny przebieg do n = 128 (`cyk128.c`, Actions 52414920677, limit 1200 s na n)
+
+| (s,t) | przegląd n | wynik | R_cyc | R (literatura) | Δ |
+|---|---|---|---|---|---|
+| (3,13) | 54–67 | kryształy do 57, brak 58–67 | 58 | 61–68 | 3–10 |
+| (4,8) | 54–78 | brak w całym zakresie | ≤ 54 (poniżej 54 nie sprawdzano) | 59–79 | ≥ 5 |
+| (4,9) | 66–80 | kryształy do 68, brak 69–80 | 69, jeśli brak też dla 81–104 | 73–105 | ≥ 4 (przy tym zastrzeżeniu) |
+| (5,6) | 54–84 | kryształy do 56, brak 57–84 | 57 (dokładnie) | 59–85 | 2–28 |
+| (5,7) | 74–86 | kryształy 74, 75, **79**; 76–78 i 80–86 PRZEKROCZONY CZAS | ≥ 80 | 80–133 | ≥ 0 |
+
+Uwagi: dolna granica R(3,13) ≥ 61 pochodzi z arXiv:2603.09172 (2026), górna 68 z Goedgebeur–Radziszowski (2013);
+tabela `sprawdzarka.py` nie zawiera (3,13) i może nie mieć najnowszych dolnych granic. Rekord R(4,8) ≥ 59 Exoo–Tatarevic
+uzyskali „blokami cyklicznymi”, nie czystym grafem cyklicznym, co zgadza się z brakiem kryształu 54–78.
+(5,7): kryształ cykliczny na 79 wierzchołkach dorównuje znanej dolnej granicy 80.
