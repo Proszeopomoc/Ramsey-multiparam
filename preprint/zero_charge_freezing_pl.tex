@@ -530,7 +530,7 @@ na $42$ wierzchołkach jako $2\times21$, $1\times41+1$, $2\times20+2$ ani na $43
 
 Zapiszmy kolorowanie jako spiny krawędzi $\sigma_{xy}=+1$ (czerwona) i $-1$ (niebieska), z energią $E=$ liczba jednobarwnych
 $K_s$ (czerwonych) i $K_t$ (niebieskich). Tabela~\ref{tab:slownik} zawiera obiekty \emph{identyczne}, a nie tylko podobne;
-tabela~\ref{tab:analogie} zawiera analogie używane w tej pracy, które tożsamościami nie są.
+tabela~\ref{tab:analogie} zawiera analogie używane w tej pracy, które tożsamościami nie są. Tabela~\ref{tab:fakty} zawiera stwierdzenia, które w fizyce są faktami, a w matematyce twierdzeniami udowodnionymi później, problemami otwartymi albo hipotezami.
 
 \begin{table}[ht]\centering\small\setlength{\tabcolsep}{3pt}
 \begin{tabular}{p{.46\textwidth}p{.5\textwidth}}
@@ -574,6 +574,27 @@ duże momenty lokalne, małe namagnesowanie całkowite w $(5,5,42)$ & szkło spi
 relaksacja w temperaturze zero po przytrzymanym przełożeniu & lawiny (model Isinga z polem losowym)\\
 \bottomrule\end{tabular}
 \caption{Analogie użyte w tej pracy.}\label{tab:analogie}\end{table}
+
+\begin{table}[ht]\centering\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{p{.38\textwidth}p{.27\textwidth}p{.29\textwidth}}
+\toprule
+\textbf{stwierdzenie} & \textbf{fizyka} & \textbf{matematyka}\\\midrule
+\multicolumn{3}{l}{\emph{w fizyce używane jak fakt, udowodnione później}}\\
+wzór Parisiego na energię swobodną modelu SK & 1979 & Talagrand 2006 \cite{talagrand}\\
+ultrametryczna organizacja stanów & lata 80. & Panchenko 2013 \cite{panchenko}\\
+prawie optymalna przerwa widmowa losowych grafów regularnych & heurystyki macierzy losowych & Friedman 2008 (hipoteza Alona) \cite{friedman}\\
+\multicolumn{3}{l}{\emph{w fizyce używane jak fakt, w matematyce otwarte}}\\
+dokładne progi spełnialności losowych problemów więzów & metoda wnęk 2002 \cite{mpz} & udowodnione tylko dla dużych $k$ \cite{dss}\\
+idealne przejście szkliste (punkt Kauzmanna) & sporne & brak ścisłej definicji\\
+\multicolumn{3}{l}{\emph{w tej pracy}}\\
+$\R(5,5)=43$ & trzy niezależne przesłanki, brak sygnału przeciw & hipoteza (McKay--Radziszowski)\\
+fazy kryształ/szkło warstw brzegowych & jeden parametr porządku, wiele sond & brak definicji\\
+pik ciepła właściwego na progu; sklejanie krawędzi miękkich & zmierzone na znanych rodzinach & brak twierdzenia wiążącego je z $\R$\\
+$\lim\R(k,k)^{1/k}=\sqrt2$ (wygrywa nieporządek) & heurystyka entropii & tylko $\sqrt2\le\liminf$, $\limsup<4$ \cite{cgms}\\
+ładunek zero $\Rightarrow$ zamarzanie jak kryształ & obserwowane & udowodnione (ta praca, Lean)\\
+\bottomrule\end{tabular}
+\caption{To samo stwierdzenie jako fakt w fizyce i jako twierdzenie lub hipoteza w matematyce.}\label{tab:fakty}\end{table}
+
 
 \section{Które sondy mierzą to samo}
 
@@ -731,6 +752,12 @@ Repozytorium \repo: źródła i sprawdzanie Lean na gałęzi \texttt{claude/lean
 \bibitem{mathon} R.~Mathon, Lower bounds for Ramsey numbers and association schemes, \emph{J. Combin. Theory Ser. B} 42 (1987) 122--127.
 \bibitem{ihara} Y.~Ihara, On discrete subgroups of the two by two projective linear group over $p$-adic fields, \emph{J. Math. Soc. Japan} 18 (1966) 219--235.
 \bibitem{ks} M.~Kotani, T.~Sunada, Zeta functions of finite graphs, \emph{J. Math. Sci. Univ. Tokyo} 7 (2000) 7--25.
+\bibitem{talagrand} M.~Talagrand, The Parisi formula, \emph{Ann. of Math.} 163 (2006) 221--263.
+\bibitem{panchenko} D.~Panchenko, The Parisi ultrametricity conjecture, \emph{Ann. of Math.} 177 (2013) 383--393.
+\bibitem{friedman} J.~Friedman, A proof of Alon's second eigenvalue conjecture and related problems, \emph{Mem. Amer. Math. Soc.} 195 (2008).
+\bibitem{mpz} M.~M\'ezard, G.~Parisi, R.~Zecchina, Analytic and algorithmic solution of random satisfiability problems, \emph{Science} 297 (2002) 812--815.
+\bibitem{dss} J.~Ding, A.~Sly, N.~Sun, Proof of the satisfiability conjecture for large $k$, \emph{Ann. of Math.} 196 (2022) 1--388.
+\bibitem{cgms} M.~Campos, S.~Griffiths, R.~Morris, J.~Sahasrabudhe, An exponential improvement for diagonal Ramsey, arXiv:2303.09521 (2023).
 \bibitem{dvorak} M.~Dvořák i in., General-valued CSP w Lean 4 / Mathlib (\lean{Mathlib.Combinatorics.Optimization.ValuedCSP}).
 \end{thebibliography}
 \end{document}

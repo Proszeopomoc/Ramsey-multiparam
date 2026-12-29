@@ -525,7 +525,7 @@ the encoding reproduces all known small cases). These exclusions are exact and i
 
 Write a colouring as edge spins $\sigma_{xy}=+1$ (red) and $-1$ (blue), with energy $E=$ number of monochromatic $K_s$ (red) and
 $K_t$ (blue). Table~\ref{tab:slownik} lists objects that are \emph{identical}, not merely analogous; Table~\ref{tab:analogie}
-lists the analogies used in this paper, which are not identities.
+lists the analogies used in this paper, which are not identities. Table~\ref{tab:fakty} lists statements that are facts in physics but theorems proved later, open problems, or conjectures in mathematics.
 
 \begin{table}[ht]\centering\small\setlength{\tabcolsep}{3pt}
 \begin{tabular}{p{.46\textwidth}p{.5\textwidth}}
@@ -569,6 +569,27 @@ large local moments, small total magnetisation in $(5,5,42)$ & spin glass\\
 zero-temperature relaxation after a pinned flip & avalanches (random-field Ising model)\\
 \bottomrule\end{tabular}
 \caption{Analogies used in this paper.}\label{tab:analogie}\end{table}
+
+\begin{table}[ht]\centering\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{p{.38\textwidth}p{.27\textwidth}p{.29\textwidth}}
+\toprule
+\textbf{statement} & \textbf{physics} & \textbf{mathematics}\\\midrule
+\multicolumn{3}{l}{\emph{used as a fact in physics, proved later}}\\
+Parisi formula for the SK free energy & 1979 & Talagrand 2006 \cite{talagrand}\\
+ultrametric organisation of states & 1980s & Panchenko 2013 \cite{panchenko}\\
+near-optimal spectral gap of random regular graphs & random-matrix heuristics & Friedman 2008 (Alon's conjecture) \cite{friedman}\\
+\multicolumn{3}{l}{\emph{used as a fact in physics, open in mathematics}}\\
+exact satisfiability thresholds of random constraint problems & cavity method 2002 \cite{mpz} & proved for large $k$ only \cite{dss}\\
+ideal glass transition (Kauzmann point) & debated & no rigorous definition\\
+\multicolumn{3}{l}{\emph{in this paper}}\\
+$\R(5,5)=43$ & three independent indications, no counter-signal left & conjecture (McKay--Radziszowski)\\
+crystal/glass phases of boundary layers & one order parameter, many probes & no definition\\
+specific-heat peak at the threshold; data collapse of soft edges & measured on known families & no theorem linking them to $\R$\\
+$\lim\R(k,k)^{1/k}=\sqrt2$ (disorder wins) & entropy heuristics & only $\sqrt2\le\liminf$, $\limsup<4$ \cite{cgms}\\
+zero charge $\Rightarrow$ crystal-like freezing & observed & proved (this paper, Lean)\\
+\bottomrule\end{tabular}
+\caption{The same statement as a fact in physics and as a theorem or conjecture in mathematics.}\label{tab:fakty}\end{table}
+
 
 \section{Which probes measure the same thing}
 
@@ -724,6 +745,12 @@ Repository \repo: Lean sources and checks on branch \texttt{claude/lean-piecioka
 \bibitem{mathon} R.~Mathon, Lower bounds for Ramsey numbers and association schemes, \emph{J. Combin. Theory Ser. B} 42 (1987) 122--127.
 \bibitem{ihara} Y.~Ihara, On discrete subgroups of the two by two projective linear group over $p$-adic fields, \emph{J. Math. Soc. Japan} 18 (1966) 219--235.
 \bibitem{ks} M.~Kotani, T.~Sunada, Zeta functions of finite graphs, \emph{J. Math. Sci. Univ. Tokyo} 7 (2000) 7--25.
+\bibitem{talagrand} M.~Talagrand, The Parisi formula, \emph{Ann. of Math.} 163 (2006) 221--263.
+\bibitem{panchenko} D.~Panchenko, The Parisi ultrametricity conjecture, \emph{Ann. of Math.} 177 (2013) 383--393.
+\bibitem{friedman} J.~Friedman, A proof of Alon's second eigenvalue conjecture and related problems, \emph{Mem. Amer. Math. Soc.} 195 (2008).
+\bibitem{mpz} M.~M\'ezard, G.~Parisi, R.~Zecchina, Analytic and algorithmic solution of random satisfiability problems, \emph{Science} 297 (2002) 812--815.
+\bibitem{dss} J.~Ding, A.~Sly, N.~Sun, Proof of the satisfiability conjecture for large $k$, \emph{Ann. of Math.} 196 (2022) 1--388.
+\bibitem{cgms} M.~Campos, S.~Griffiths, R.~Morris, J.~Sahasrabudhe, An exponential improvement for diagonal Ramsey, arXiv:2303.09521 (2023).
 \bibitem{dvorak} M.~Dvořák et al., General-valued CSP in Lean 4 / Mathlib (\lean{Mathlib.Combinatorics.Optimization.ValuedCSP}).
 \end{thebibliography}
 \end{document}
