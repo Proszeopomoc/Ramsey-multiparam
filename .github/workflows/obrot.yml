@@ -1,0 +1,20 @@
+# Claude, 29.12.2026: obrót o 1° do 360° (metoda obracanego kryształu i obrót w przestrzeni kolorów).
+name: obrot
+on:
+  push:
+    branches: [claude/krzywa-przezycia]
+    paths: ['.github/workflows/obrot.yml', 'research/claude/obrot/*.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  obrot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy
+      - run: python research/claude/obrot/obrot.py data
