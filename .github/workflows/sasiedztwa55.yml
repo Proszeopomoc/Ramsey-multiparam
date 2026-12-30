@@ -1,0 +1,26 @@
+# Claude, 30.12.2026: sąsiedztwa znanego (5,5,42) jako grafy (4,5,d) — fazy, rdzenie, zarodki.
+name: sasiedztwa55
+on:
+  push:
+    branches: [claude/krzywa-przezycia]
+    paths: ['.github/workflows/sasiedztwa55.yml', 'research/claude/zbiory/sasiedztwa55.py', 'research/claude/zbiory/podsumuj_sasiedztwa55.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pynauty
+      - run: gcc -O3 -march=native -o wyb research/claude/luz/wybielanie.c
+      - run: |
+          python research/claude/zbiory/sasiedztwa55.py data/r55_42some.g6 klasy.g6 liczniki.txt
+          ./wyb 4 5 klasy.g6 -g -s > rd.txt
+          grep -E "^rodzina|^rdzeń|^średni|^rozkład" rd.txt
+          python research/claude/zbiory/podsumuj_sasiedztwa55.py liczniki.txt rd.txt
+          python research/claude/zbiory/skladowe_zarodki.py 4 5 klasy.g6 rd.txt
