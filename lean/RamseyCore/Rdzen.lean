@@ -251,6 +251,6 @@ theorem krytyczny_iff {C : Wiez E → Prop} {omija : Wiez E → Prop} {c : E →
 omit [DecidableEq E] in
 theorem lod_43_z_lodu_42 {C : Wiez E → Prop} {omija : Wiez E → Prop} {c : E → Bool} {e : E}
     (hz : Zamrozona (Zawez C omija) c e) : Zamrozona C c e :=
-  zamrozona_mono (fun w hw => hw.1) hz
+  zamrozona_mono (fun _ hw => hw.1) hz
 
 end Rdzen
