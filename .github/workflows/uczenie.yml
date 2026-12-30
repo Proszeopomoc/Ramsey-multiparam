@@ -1,0 +1,54 @@
+# Claude, 30.12.2026: niezależna weryfikacja faz (inny algorytm rdzenia, fazy sąsiedztw bez katalogu) + krok 1 nauki ładunku.
+name: uczenie
+on:
+  push:
+    branches: [claude/krzywa-przezycia]
+    paths: ['.github/workflows/uczenie.yml', 'research/claude/zbiory/uczenie.py', 'research/claude/zbiory/weryfikacja.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  u:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        cmd: ["if [[ data/mckay/r44_12.g6.gz == *.gz ]]; then zcat data/mckay/r44_12.g6.gz > k.g6; else cp data/mckay/r44_12.g6.gz k.g6; fi && ./wyb 4 4 k.g6 -g > r.txt && python research/claude/zbiory/weryfikacja.py rdzen 4 4 k.g6 r.txt 20000",
+            "if [[ data/mckay/r44_13.g6.gz == *.gz ]]; then zcat data/mckay/r44_13.g6.gz > k.g6; else cp data/mckay/r44_13.g6.gz k.g6; fi && ./wyb 4 4 k.g6 -g > r.txt && python research/claude/zbiory/weryfikacja.py rdzen 4 4 k.g6 r.txt 20000",
+            "if [[ data/mckay/r44_14.g6.gz == *.gz ]]; then zcat data/mckay/r44_14.g6.gz > k.g6; else cp data/mckay/r44_14.g6.gz k.g6; fi && ./wyb 4 4 k.g6 -g > r.txt && python research/claude/zbiory/weryfikacja.py rdzen 4 4 k.g6 r.txt 20000",
+            "if [[ data/mckay/r44_15.g6 == *.gz ]]; then zcat data/mckay/r44_15.g6 > k.g6; else cp data/mckay/r44_15.g6 k.g6; fi && ./wyb 4 4 k.g6 -g > r.txt && python research/claude/zbiory/weryfikacja.py rdzen 4 4 k.g6 r.txt 1000000000",
+            "if [[ data/mckay/r44_16.g6 == *.gz ]]; then zcat data/mckay/r44_16.g6 > k.g6; else cp data/mckay/r44_16.g6 k.g6; fi && ./wyb 4 4 k.g6 -g > r.txt && python research/claude/zbiory/weryfikacja.py rdzen 4 4 k.g6 r.txt 1000000000",
+            "if [[ data/mckay/r44_17.g6 == *.gz ]]; then zcat data/mckay/r44_17.g6 > k.g6; else cp data/mckay/r44_17.g6 k.g6; fi && ./wyb 4 4 k.g6 -g > r.txt && python research/claude/zbiory/weryfikacja.py rdzen 4 4 k.g6 r.txt 1000000000",
+            "if [[ data/r37_22.g6 == *.gz ]]; then zcat data/r37_22.g6 > k.g6; else cp data/r37_22.g6 k.g6; fi && ./wyb 3 7 k.g6 -g > r.txt && python research/claude/zbiory/weryfikacja.py rdzen 3 7 k.g6 r.txt 1000000000",
+            "if [[ data/r38_27.g6.gz == *.gz ]]; then zcat data/r38_27.g6.gz > k.g6; else cp data/r38_27.g6.gz k.g6; fi && ./wyb 3 8 k.g6 -g > r.txt && python research/claude/zbiory/weryfikacja.py rdzen 3 8 k.g6 r.txt 3000",
+            "if [[ data/r45_24.g6.gz == *.gz ]]; then zcat data/r45_24.g6.gz > k.g6; else cp data/r45_24.g6.gz k.g6; fi && ./wyb 4 5 k.g6 -g > r.txt && python research/claude/zbiory/weryfikacja.py rdzen 4 5 k.g6 r.txt 3000",
+            "if [[ data/mckay/r36_16.g6.gz == *.gz ]]; then zcat data/mckay/r36_16.g6.gz > k.g6; else cp data/mckay/r36_16.g6.gz k.g6; fi && ./wyb 3 6 k.g6 -g > r.txt && python research/claude/zbiory/weryfikacja.py rdzen 3 6 k.g6 r.txt 1000000000",
+            "head -3 data/r55_42some.g6 > k.g6 && ./wyb 5 5 k.g6 -g > r.txt && python research/claude/zbiory/weryfikacja.py rdzen 5 5 k.g6 r.txt 3",
+            "zcat data/r45_24.g6.gz > b45.g6 && python research/claude/zbiory/weryfikacja.py sasiedztwa 4 5 b45.g6 15 1000000000",
+            "zcat data/r45_24.g6.gz > b45.g6 && python research/claude/zbiory/weryfikacja.py sasiedztwa 4 5 b45.g6 16 1000000000",
+            "zcat data/r45_24.g6.gz > b45.g6 && python research/claude/zbiory/weryfikacja.py sasiedztwa 4 5 b45.g6 17 1000000000",
+            "zcat data/r45_24.g6.gz > b45.g6 && python research/claude/zbiory/weryfikacja.py sasiedztwa 4 5 b45.g6 14 30000",
+            "zcat data/r45_24.g6.gz > b45.g6 && if [[ data/mckay/r44_12.g6.gz == *.gz ]]; then zcat data/mckay/r44_12.g6.gz > k.g6; else cp data/mckay/r44_12.g6.gz k.g6; fi && ./wyb 4 4 k.g6 -g > r.txt && python research/claude/zbiory/uczenie.py 4 5 b45.g6 niebieskie 12 k.g6 r.txt",
+            "zcat data/r45_24.g6.gz > b45.g6 && if [[ data/mckay/r44_13.g6.gz == *.gz ]]; then zcat data/mckay/r44_13.g6.gz > k.g6; else cp data/mckay/r44_13.g6.gz k.g6; fi && ./wyb 4 4 k.g6 -g > r.txt && python research/claude/zbiory/uczenie.py 4 5 b45.g6 niebieskie 13 k.g6 r.txt",
+            "zcat data/r45_24.g6.gz > b45.g6 && if [[ data/mckay/r44_14.g6.gz == *.gz ]]; then zcat data/mckay/r44_14.g6.gz > k.g6; else cp data/mckay/r44_14.g6.gz k.g6; fi && ./wyb 4 4 k.g6 -g > r.txt && python research/claude/zbiory/uczenie.py 4 5 b45.g6 niebieskie 14 k.g6 r.txt",
+            "zcat data/r45_24.g6.gz > b45.g6 && if [[ data/mckay/r44_15.g6 == *.gz ]]; then zcat data/mckay/r44_15.g6 > k.g6; else cp data/mckay/r44_15.g6 k.g6; fi && ./wyb 4 4 k.g6 -g > r.txt && python research/claude/zbiory/uczenie.py 4 5 b45.g6 niebieskie 15 k.g6 r.txt",
+            "zcat data/r45_24.g6.gz > b45.g6 && if [[ data/mckay/r35_9.g6 == *.gz ]]; then zcat data/mckay/r35_9.g6 > k.g6; else cp data/mckay/r35_9.g6 k.g6; fi && ./wyb 3 5 k.g6 -g > r.txt && python research/claude/zbiory/uczenie.py 4 5 b45.g6 czerwone 9 k.g6 r.txt",
+            "zcat data/r45_24.g6.gz > b45.g6 && if [[ data/mckay/r35_10.g6 == *.gz ]]; then zcat data/mckay/r35_10.g6 > k.g6; else cp data/mckay/r35_10.g6 k.g6; fi && ./wyb 3 5 k.g6 -g > r.txt && python research/claude/zbiory/uczenie.py 4 5 b45.g6 czerwone 10 k.g6 r.txt",
+            "zcat data/r45_24.g6.gz > b45.g6 && if [[ data/mckay/r35_11.g6 == *.gz ]]; then zcat data/mckay/r35_11.g6 > k.g6; else cp data/mckay/r35_11.g6 k.g6; fi && ./wyb 3 5 k.g6 -g > r.txt && python research/claude/zbiory/uczenie.py 4 5 b45.g6 czerwone 11 k.g6 r.txt",
+            "zcat data/r45_24.g6.gz > b45.g6 && if [[ data/mckay/r35_12.g6 == *.gz ]]; then zcat data/mckay/r35_12.g6 > k.g6; else cp data/mckay/r35_12.g6 k.g6; fi && ./wyb 3 5 k.g6 -g > r.txt && python research/claude/zbiory/uczenie.py 4 5 b45.g6 czerwone 12 k.g6 r.txt",
+            "if [[ data/mckay/r36_15.g6.gz == *.gz ]]; then zcat data/mckay/r36_15.g6.gz > k.g6; else cp data/mckay/r36_15.g6.gz k.g6; fi && ./wyb 3 6 k.g6 -g > r.txt && python research/claude/zbiory/uczenie.py 3 7 data/r37_22.g6 niebieskie 15 k.g6 r.txt",
+            "if [[ data/mckay/r36_16.g6.gz == *.gz ]]; then zcat data/mckay/r36_16.g6.gz > k.g6; else cp data/mckay/r36_16.g6.gz k.g6; fi && ./wyb 3 6 k.g6 -g > r.txt && python research/claude/zbiory/uczenie.py 3 7 data/r37_22.g6 niebieskie 16 k.g6 r.txt",
+            "if [[ data/mckay/r35_11.g6 == *.gz ]]; then zcat data/mckay/r35_11.g6 > k.g6; else cp data/mckay/r35_11.g6 k.g6; fi && ./wyb 3 5 k.g6 -g > r.txt && python research/claude/zbiory/uczenie.py 3 6 data/r36_17.g6 niebieskie 11 k.g6 r.txt",
+            "if [[ data/mckay/r35_12.g6 == *.gz ]]; then zcat data/mckay/r35_12.g6 > k.g6; else cp data/mckay/r35_12.g6 k.g6; fi && ./wyb 3 5 k.g6 -g > r.txt && python research/claude/zbiory/uczenie.py 3 6 data/r36_17.g6 niebieskie 12 k.g6 r.txt"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pynauty
+      - run: gcc -O3 -march=native -o wyb research/claude/luz/wybielanie.c
+      - run: bash -c "$CMD"
+        env:
+          CMD: ${{ matrix.cmd }}
