@@ -18,6 +18,9 @@ jobs:
             "zcat data/r45_24.g6.gz > k.g6 && ./wyb 4 5 k.g6 -g -d -s > rd.txt && python research/claude/zbiory/klucz.py 4 5 k.g6 rd.txt",
             "zcat data/r38_27.g6.gz > k.g6 && ./wyb 3 8 k.g6 -g -d -s > rd.txt && python research/claude/zbiory/klucz.py 3 8 k.g6 rd.txt",
             "./wyb 3 7 data/r37_22.g6 -g -d -s > rd.txt && python research/claude/zbiory/klucz.py 3 7 data/r37_22.g6 rd.txt",
+            "./wyb 4 6 data/r46_35some.g6 -g -d -s > rd.txt && python research/claude/zbiory/klucz.py 4 6 data/r46_35some.g6 rd.txt",
+            "zcat data/mckay/r44_14.g6.gz > k.g6 && ./wyb 4 4 k.g6 -g -d -s > rd.txt && python research/claude/zbiory/klucz.py 4 4 k.g6 rd.txt",
+            "zcat data/mckay/r44_13.g6.gz > k.g6 && ./wyb 4 4 k.g6 -g -d -s > rd.txt && python research/claude/zbiory/klucz.py 4 4 k.g6 rd.txt",
             "./wyb 4 4 data/mckay/r44_15.g6 -g -d -s > rd.txt && python research/claude/zbiory/klucz.py 4 4 data/mckay/r44_15.g6 rd.txt"]
     steps:
       - uses: actions/checkout@v4
