@@ -76,3 +76,6 @@ import RamseyCore.Rdzen
 #print axioms Rdzen.dobre_przelacz_iff
 #print axioms Rdzen.dol_zamkniete
 #print axioms Rdzen.sciezka_do_zarodka
+#print axioms Rdzen.lod_po_usunieciu
+#print axioms Rdzen.krytyczny_iff
+#print axioms Rdzen.lod_43_z_lodu_42

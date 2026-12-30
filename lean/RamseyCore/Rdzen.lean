@@ -219,4 +219,38 @@ theorem sciezka_do_zarodka {C : Wiez E → Prop} {y : E → Bool} {Fr : E → Pr
   · have := dol_zamkniete (X' := fun _ => false) hz hX (fun f h => by simp at h) hd
     rwa [przelacz_zero] at this
 
+/-! ## Odporność lodu: usunięcie wierzchołka jako zawężenie więzów
+
+Usunięcie wierzchołka `v` zostawia tylko więzy, które go omijają: `C_v w := C w ∧ omija w`. (Krawędzie przy `v` znikają, ale
+żaden więz z `C_v` ich nie zawiera, więc dla krawędzi bez `v` nic się nie zmienia.)
+* `lod_po_usunieciu` — jeśli niepusty zbiór samopodtrzymujący `K` używa tylko więzów omijających `v`, to po usunięciu `v`
+  krawędzie `K` dalej są zamrożone (lód przeżywa usunięcie `v`);
+* `krytyczny_iff` — `v` jest krytyczny (po usunięciu wszystko jest wolne) wtedy i tylko wtedy, gdy każdy zbiór samopodtrzymujący
+  oparty na więzach omijających `v` jest pusty, czyli każde podtrzymanie rdzenia przechodzi przez `v`;
+* `lod_43_z_lodu_42` — jeśli po usunięciu jakiegoś wierzchołka zostaje lód, to całość jest lodem (np. hipotetyczny graf na 43
+  wierzchołkach, którego podgraf na 42 jest lodem, sam jest lodem). Wniosek z `zamrozona_mono`.
+-/
+
+def Zawez (C : Wiez E → Prop) (omija : Wiez E → Prop) : Wiez E → Prop := fun w => C w ∧ omija w
+
+omit [DecidableEq E] in
+theorem lod_po_usunieciu {C : Wiez E → Prop} {omija : Wiez E → Prop} {c : E → Bool} {K : E → Prop}
+    (hK : Podtrzymuje (Zawez C omija) c K) {e : E} (he : K e) : Zamrozona (Zawez C omija) c e :=
+  ⟨K, hK, he⟩
+
+omit [DecidableEq E] in
+theorem krytyczny_iff {C : Wiez E → Prop} {omija : Wiez E → Prop} {c : E → Bool} :
+    (∀ e, ¬ Zamrozona (Zawez C omija) c e) ↔
+      ∀ K : E → Prop, Podtrzymuje (Zawez C omija) c K → ∀ e, ¬ K e := by
+  constructor
+  · intro h K hK e he
+    exact h e ⟨K, hK, he⟩
+  · intro h e ⟨K, hK, he⟩
+    exact h K hK e he
+
+omit [DecidableEq E] in
+theorem lod_43_z_lodu_42 {C : Wiez E → Prop} {omija : Wiez E → Prop} {c : E → Bool} {e : E}
+    (hz : Zamrozona (Zawez C omija) c e) : Zamrozona C c e :=
+  zamrozona_mono (fun w hw => hw.1) hz
+
 end Rdzen
