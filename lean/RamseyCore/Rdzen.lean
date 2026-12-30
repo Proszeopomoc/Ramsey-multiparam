@@ -153,6 +153,7 @@ def Konflikt (y : E → Bool) (w : Wiez E) (f : E) : Prop := w.kraw f ∧ y f �
 def Zarodek (C : Wiez E → Prop) (y : E → Bool) (Fr : E → Prop) : Prop :=
   ∀ w, C w → ∀ f, w.kraw f → Fr f → y f ≠ w.kol
 
+omit [DecidableEq E] in
 theorem lamany_iff_konflikt {C : Wiez E → Prop} {y X : E → Bool} {Fr : E → Prop} (hz : Zarodek C y Fr)
     (hX : ∀ f, X f = true → Fr f) {w : Wiez E} (hw : C w) :
     Lamany (przelacz y X) w ↔ ∀ f, Konflikt y w f → X f = true := by
@@ -168,6 +169,7 @@ theorem lamany_iff_konflikt {C : Wiez E → Prop} {y X : E → Bool} {Fr : E →
       exact h f ⟨hf, hne⟩
 
 /-- **A2.** Dla zarodka: dobre ⇔ `X` jest zbiorem niezależnym hipergrafu konfliktów. -/
+omit [DecidableEq E] in
 theorem dobre_przelacz_iff {C : Wiez E → Prop} {y X : E → Bool} {Fr : E → Prop} (hz : Zarodek C y Fr)
     (hX : ∀ f, X f = true → Fr f) :
     Dobre C (przelacz y X) ↔ ∀ w, C w → ¬ ∀ f, Konflikt y w f → X f = true := by
@@ -178,6 +180,7 @@ theorem dobre_przelacz_iff {C : Wiez E → Prop} {y X : E → Bool} {Fr : E → 
     exact h w hw ((lamany_iff_konflikt hz hX hw).1 hl)
 
 /-- **A3.** Zamknięcie w dół: mniejszy podzbiór zmienianych krawędzi też daje dobre kolorowanie. -/
+omit [DecidableEq E] in
 theorem dol_zamkniete {C : Wiez E → Prop} {y X X' : E → Bool} {Fr : E → Prop} (hz : Zarodek C y Fr)
     (hX : ∀ f, X f = true → Fr f) (hsub : ∀ f, X' f = true → X f = true)
     (hd : Dobre C (przelacz y X)) : Dobre C (przelacz y X') := by
