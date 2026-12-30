@@ -1,0 +1,31 @@
+# Claude, 30.12.2026: czy „znalezione wszystkie klasy” to przypadek? Wyżarzanie + niezależna kontrola + oczekiwane pokrycie, wiele rodzin.
+name: pokrycie
+on:
+  push:
+    branches: [claude/krzywa-przezycia]
+    paths: ['.github/workflows/pokrycie.yml', 'research/claude/luz/pokrycie.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pok:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        z: ['3 4 8 data/mckay/r34_8.g6', '3 5 12 data/mckay/r35_12.g6', '3 5 13 data/r35_13.g6', '3 6 16 data/r36_16.g6.gz',
+            '3 6 17 data/r36_17.g6', '4 4 15 data/mckay/r44_15.g6', '4 4 16 data/r44_16.g6', '4 4 17 data/r44_17.g6',
+            '3 7 22 data/r37_22.g6', '3 8 27 data/r38_27.g6.gz', '4 5 24 data/r45_24.g6.gz', '3 9 35 data/r39_35.g6']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pynauty
+      - run: gcc -O3 -march=native -o szukaj research/claude/luz/szukaj.c -lm
+      - run: |
+          set -- ${{ matrix.z }}
+          if [[ "$4" == *.gz ]]; then zcat "$4" > kat.g6; else cp "$4" kat.g6; fi
+          ./szukaj $1 $2 $3 1200 11 0.3 > znalezione.g6
+          python research/claude/luz/pokrycie.py $1 $2 kat.g6 znalezione.g6
