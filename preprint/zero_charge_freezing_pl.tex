@@ -956,6 +956,7 @@ zerowy ładunek: dwa dobre kolorowania brzegowe są równe albo różnią się n
 pełność $656$ grafów $\Rightarrow$ każde $2$-kolorowanie $K_{43}$ ma dwie jednobarwne $K_5$ o różnych zbiorach wierzchołków ($328$ dowodów LRAT, dopełnienia przez odwrócenie literałów, sprawdzacz przez \lean{native\_decide}) & \lean{energia2} & \lean{Energia2}\\
 rdzeń zamrożony: zmiana miękkiej krawędzi zachowuje krawędzie zamrożone i ich kolory; mniej więzów (np.\ $G-v$) daje mniej krawędzi zamrożonych & \lean{zamrozona\_flip}, \lean{kolor\_zamrozonej\_flip}, \lean{zamrozona\_mono} & \lean{Rdzen}\\
 klaster = kompleks niezależności: po zmianie zbioru $X$ wolnych krawędzi więz jest złamany $\iff$ $X$ to dokładnie jego krawędzie w kolorze niezakazanym; dla zarodka: dobre $\iff$ $X$ nie zawiera krawędzi konfliktu; dobre zbiory są zamknięte w dół i połączone z zarodkiem zmianami pojedynczych krawędzi & \lean{lamany\_przelacz}, \lean{dobre\_przelacz\_iff}, \lean{dol\_zamkniete}, \lean{sciezka\_do\_zarodka} & \lean{Rdzen}\\
+odporność lodu: usunięcie wierzchołka zostawia tylko więzy go omijające; lód przetrwa, gdy zbiór samopodtrzymujący omija wierzchołek; wierzchołek jest krytyczny $\iff$ każde podtrzymanie przez niego przechodzi; kolorowanie z zamrożoną częścią po usunięciu wierzchołka jest zamrożone & \lean{lod\_po\_usunieciu}, \lean{krytyczny\_iff}, \lean{lod\_43\_z\_lodu\_42} & \lean{Rdzen}\\
 \bottomrule
 \end{tabular}
 \end{center}

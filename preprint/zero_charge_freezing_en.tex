@@ -945,6 +945,7 @@ zero charge: two good boundary colourings are equal or differ on $\ge4$ edges & 
 completeness of the $656$ graphs $\Rightarrow$ every $2$-colouring of $K_{43}$ has two monochromatic $K_5$ with different vertex sets ($328$ LRAT proofs, complements by literal negation, checker via \lean{native\_decide}) & \lean{energia2} & \lean{Energia2}\\
 frozen core: a soft flip preserves the frozen edges and their colours; fewer constraints (e.g.\ $G-v$) give fewer frozen edges & \lean{zamrozona\_flip}, \lean{kolor\_zamrozonej\_flip}, \lean{zamrozona\_mono} & \lean{Rdzen}\\
 cluster = independence complex: after flipping a set $X$ of free edges a constraint is violated iff $X$ is exactly its edges of the non-forbidden colour; for a seed, good $\iff$ $X$ contains no conflict edge; good sets are closed downwards and joined to the seed by single flips & \lean{lamany\_przelacz}, \lean{dobre\_przelacz\_iff}, \lean{dol\_zamkniete}, \lean{sciezka\_do\_zarodka} & \lean{Rdzen}\\
+robustness of ice: deleting a vertex keeps only the constraints avoiding it; ice survives if a self-supporting set avoids the vertex; a vertex is critical iff every support passes through it; a colouring with a frozen vertex-deleted part is frozen & \lean{lod\_po\_usunieciu}, \lean{krytyczny\_iff}, \lean{lod\_43\_z\_lodu\_42} & \lean{Rdzen}\\
 \bottomrule
 \end{tabular}
 \end{center}
