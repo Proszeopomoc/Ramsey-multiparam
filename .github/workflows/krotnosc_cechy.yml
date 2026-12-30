@@ -1,0 +1,40 @@
+# Claude, 31.12.2026: krotność podtrzymań rdzenia i szukanie cechy P wspólnej dla wszystkich grafów brzegowych.
+name: krotnosc_cechy
+on:
+  push:
+    branches: [claude/krzywa-przezycia]
+    paths: ['.github/workflows/krotnosc_cechy.yml', 'research/claude/zbiory/krotnosc.py', 'research/claude/zbiory/cechy.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  k:
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    strategy:
+      fail-fast: false
+      matrix:
+        cmd: ["cp data/r55_42some.g6 k.g6 && ./wyb 5 5 k.g6 -s > gw.txt && python research/claude/zbiory/krotnosc.py 5 5 k.g6 gw.txt ",
+            "zcat data/r45_24.g6.gz > k.g6 && ./wyb 4 5 k.g6 -s > gw.txt && python research/claude/zbiory/krotnosc.py 4 5 k.g6 gw.txt 5000",
+            "zcat data/r38_27.g6.gz > k.g6 && ./wyb 3 8 k.g6 -s > gw.txt && python research/claude/zbiory/krotnosc.py 3 8 k.g6 gw.txt 5000",
+            "cp data/r37_22.g6 k.g6 && ./wyb 3 7 k.g6 -s > gw.txt && python research/claude/zbiory/krotnosc.py 3 7 k.g6 gw.txt ",
+            "cp data/mckay/r44_15.g6 k.g6 && ./wyb 4 4 k.g6 -s > gw.txt && python research/claude/zbiory/krotnosc.py 4 4 k.g6 gw.txt ",
+            "cp data/r46_35some.g6 k.g6 && ./wyb 4 6 k.g6 -s > gw.txt && python research/claude/zbiory/krotnosc.py 4 6 k.g6 gw.txt ",
+            "cp data/r34_8.g6 k.g6 && ./wyb 3 4 k.g6 -g > rd.txt && python research/claude/zbiory/cechy.py 3 4 k.g6 rd.txt",
+            "cp data/r35_13.g6 k.g6 && ./wyb 3 5 k.g6 -g > rd.txt && python research/claude/zbiory/cechy.py 3 5 k.g6 rd.txt",
+            "cp data/r36_17.g6 k.g6 && ./wyb 3 6 k.g6 -g > rd.txt && python research/claude/zbiory/cechy.py 3 6 k.g6 rd.txt",
+            "cp data/r37_22.g6 k.g6 && ./wyb 3 7 k.g6 -g > rd.txt && python research/claude/zbiory/cechy.py 3 7 k.g6 rd.txt",
+            "zcat data/r38_27.g6.gz > k.g6 && ./wyb 3 8 k.g6 -g > rd.txt && python research/claude/zbiory/cechy.py 3 8 k.g6 rd.txt",
+            "cp data/r39_35.g6 k.g6 && ./wyb 3 9 k.g6 -g > rd.txt && python research/claude/zbiory/cechy.py 3 9 k.g6 rd.txt",
+            "cp data/r44_17.g6 k.g6 && ./wyb 4 4 k.g6 -g > rd.txt && python research/claude/zbiory/cechy.py 4 4 k.g6 rd.txt",
+            "zcat data/r45_24.g6.gz > k.g6 && ./wyb 4 5 k.g6 -g > rd.txt && python research/claude/zbiory/cechy.py 4 5 k.g6 rd.txt",
+            "cp data/r55_42some.g6 k.g6 && ./wyb 5 5 k.g6 -g > rd.txt && python research/claude/zbiory/cechy.py 5 5 k.g6 rd.txt"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: gcc -O3 -march=native -o wyb research/claude/luz/wybielanie.c
+      - run: bash -c "$CMD"
+        env:
+          CMD: ${{ matrix.cmd }}
