@@ -9,6 +9,17 @@ import RamseyCore.Zamrozenie
 import RamseyCore.ZeroLadunek
 import RamseyCore.Trojkolor
 import RamseyCore.Ext656
+import RamseyCore.Miekkie
+import RamseyCore.Slownik
+import RamseyCore.Warstwy43
+import RamseyCore.Luz
+import RamseyCore.DwieTwarde
+import RamseyCore.Parzystosc
+import RamseyCore.Odleglosc4
+import RamseyCore.Krawedzie114
+import RamseyCore.Zapas43
+import RamseyCore.Izolacja4
+import RamseyCore.Energia2
 #print axioms RamseyCore.ramsey_step
 #print axioms RamseyCore.ramsey_step_parity
 #print axioms RamseyCore.R34_eq_9
@@ -43,3 +54,17 @@ import RamseyCore.Ext656
 #print axioms RamseyCore.gf16_isolated
 #print axioms RamseyCore.Ext656.R55_of_complete
 #print axioms RamseyCore.Ext656.cat_good
+#print axioms RamseyCore.miekka_iff
+#print axioms RamseyCore.stopnie43
+#print axioms RamseyCore.trojki43
+#print axioms RamseyCore.miekka_zawezenie
+#print axioms RamseyCore.licz_luz_wierzcholek
+#print axioms RamseyCore.dwie_twarde
+#print axioms RamseyCore.odleglosc_parzysta
+#print axioms RamseyCore.zero_charge_L2
+#print axioms RamseyCore.zero_charge_parzysta
+#print axioms RamseyCore.krawedzie114
+#print axioms RamseyCore.excess43
+#print axioms RamseyCore.zapas43
+#print axioms RamseyCore.zero_charge_izolacja
+#print axioms RamseyCore.Energia2.energia2
