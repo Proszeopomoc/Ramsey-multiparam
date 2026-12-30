@@ -638,6 +638,62 @@ $L_1=0$ przy $|\mathrm{Aut}|>1$), ale większość z nich nie ma symetrii, a naj
 więc luz nie jest funkcją samej symetrii.
 
 
+\section{Sześć zarodków znanego katalogu $(5,5,42)$}\label{sec:seeds}
+
+\emph{Jak to powstało.} M.~Machura zapytał, czy liczba $656$ znanych $(5,5)$-dobrych kolorowań $K_{42}$ \cite{mr97} jest
+przypadkowa, „zarówno podzielona, jak i w całości'', i czy coś przeoczonego mogłoby dowieść pełności katalogu bez przeglądania
+wszystkich kolorowań. Sprawdziliśmy trzy rzeczy, w tej kolejności.
+
+\emph{(a) Parzystość (dowód).} Graf samodopełniający na $n$ wierzchołkach ma $n(n-1)/4$ krawędzi; dla $n=42$ to $430{,}5$, więc
+żaden $(5,5,42)$-graf nie jest swoim dopełnieniem i każda klasa ma parę: $656=2\times 328$. Dotyczy to każdej rodziny grafów na
+$42$ wierzchołkach i nic nie mówi o samym $(5,5)$.
+
+\emph{(b) Dwie wyspy (pomiar; potwierdza \cite{pang}).} Łącząc dwie z $328$ klas (z dokładnością do dopełnienia), gdy mają wspólny
+indukowany $K_{41}$ (z dokładnością do zamiany kolorów), dostajemy $1269$ krawędzi i dwie składowe: $280$ i $48$ klas, tak jak
+niezależnie znalazł Pangari\'c \cite{pang}.
+
+\emph{(c) Przejścia przez miękkie krawędzie (pomiar; według naszej wiedzy nowy).} Zmiana jednej miękkiej krawędzi klasy zawsze
+daje inną klasę katalogu: wszystkie $2040$ miękkich krawędzi, żadnego nowego grafu, nigdy ta sama klasa. Przejścia łączą $988$
+par klas w sześć składowych o rozmiarach $128,96,48,40,12,4$, wszystkie podzielne przez $4$; żadne przejście nie łączy wysp,
+wyspa $48$ jest jedną składową (każda jej klasa ma dokładnie $6$ miękkich krawędzi), a wyspa $280$ rozkłada się na
+$128+96+40+12+4$. \emph{Kostką} kolorowania nazywamy zbiór klas otrzymanych przez jednoczesną zmianę dowolnego podzbioru jego
+miękkich krawędzi, który zostawia kolorowanie dobrym. Każda z sześciu składowych jest kostką jednego kolorowania, jej
+\emph{zarodka} (Tabela~\ref{tab:seeds}).
+
+\begin{table}[h]\centering\small
+\begin{tabular}{rrrr}\toprule
+składowa & miękkie krawędzie zarodka & dobre podzbiory & klasy\\\midrule
+$128$ & $7$ & $128=2^7$ (pełna kostka) & $128$\\
+$96$ & $8$ & $112$ z $256$ & $96$\\
+$48$ (cała druga wyspa) & $6$ & $64=2^6$ & $48$\\
+$40$ & $6$ & $40$ z $64$ & $40$\\
+$12$ & $4$ & $12$ z $16$ & $12$\\
+$4$ & $2$ & $4=2^2$ & $4$\\\midrule
+razem & & & $328$, czyli $656=2\times 328$ kolorowań\\\bottomrule
+\end{tabular}
+\caption{Sześć zarodków znanego katalogu $(5,5,42)$ (GitHub Actions, skrypty \texttt{wyspy.py}, \texttt{kostki.py},
+\texttt{zarodki\_kostek.py}).}\label{tab:seeds}
+\end{table}
+
+Znany katalog to więc $2\times$ sześć kostek: każda klasa różni się od swojego zarodka tylko na co najwyżej $8$ miękkich
+krawędziach tego zarodka. W składowej $128$ wszystkie $2^7$ podzbiorów siedmiu miękkich krawędzi są dobre i parami
+nieizomorficzne. W innych rodzinach brzegowych przejścia są znacznie mniej „kostkowe'': w $(5,5,42)$ pełną kostkę ma $300$ z
+$328$ klas ($96\%$ podzbiorów dobrych), w $(3,7,22)$ $72$ ze $187$ ($68\%$), w $(3,6,17)$ i $(3,4,8)$ żadna; kryształy
+$(3,5,13),(4,4,17),(3,9,35)$ nie mają ruchów. Rozmiar $128=2^7$ nie jest po prostu $2^{c}$: $(3,6,17)$ i $(3,7,22)$ mają ładunek $2$,
+a największe składowe $7$ i $144$. Rozstrzygająca kontrola, $(4,5,24)$ ze znanym $\R(4,5)=25$ i ładunkiem $7$, oraz $(3,8,27)$
+z ładunkiem $3$, jeszcze się liczyły, gdy to pisaliśmy.
+
+\emph{Przeformułowanie (nie dowód).} Katalog jest pełny wtedy i tylko wtedy, gdy każde dobre kolorowanie $K_{42}$ leży w kostce
+jednego z tych sześciu zarodków; pytanie „czy istnieje $657$. graf'' zmienia się w „czy istnieje siódmy zarodek''. Zarodek jest
+szczególny (wiele miękkich krawędzi, które sobie nie przeszkadzają), co może pozwolić szukać zarodków inaczej niż przez
+przeglądanie kolorowań. Nie znaleźliśmy tego opisu w literaturze; przemienne kwadraty zmian z \cite{pang} wyglądają jak jego cień,
+ale brak w literaturze nie dowodzi nowości.
+
+\emph{Kryształy wewnętrzne.} Dla każdej krawędzi niech $x$ będzie rozmiarem wspólnego sąsiedztwa w jej kolorze (graf $(3,5)$).
+Wśród wszystkich $282\,408$ krawędzi katalogu każda krawędź z $x\ge11$ ($66\,384$ krawędzi, w tym wszystkie $6072$, których
+sąsiedztwo to kryształ $C_{13}(1,5)$) jest twarda i wymaga ponad $5$ dalszych zmian do naprawy; krawędzie miękkie występują tylko
+przy $x\le10$ ($82\%$ z $524$ krawędzi z $x=6$). To pomiar na katalogu; że zachodzi dla każdego dobrego $K_{42}$, to hipoteza.
+
 \section{Które sondy mierzą to samo}
 
 Sondy z poprzednich rozdziałów nie są niezależne. \emph{Tożsamości dokładne:} rozrzut ładunków lokalnych równa się rozrzutowi
@@ -821,7 +877,7 @@ bezwarunkowo $\R(5,5)\le57$ (\lean{R55\_le\_57}); $\le50$ przy $\R(4,5)\le25$; $
 oraz $\R(5,5)=43$ przy pełności katalogu $656$ grafów (\lean{R55\_of\_complete}; to twierdzenie używa też
 \lean{Lean.ofReduceBool} przy uruchomieniu sprawdzacza LRAT). Równoważnie (\lean{charge\_seven\_iff\_pentagons}) $\R(5,5)=43$
 wtedy i tylko wtedy, gdy każde kolorowanie $K_{43}$ z czterema rozłącznymi pięciokątami ma jednobarwną $K_5$. Brakujące
-elementy, od najtrudniejszego: (i) pełność katalogu $(5,5,42)$ albo bezpośredni dowód, że nie ma dobrego kolorowania $K_{43}$;
+elementy, od najtrudniejszego: (i) pełność katalogu $(5,5,42)$ (równoważnie, wg rozdziału~\ref{sec:seeds}: brak siódmego zarodka) albo bezpośredni dowód, że nie ma dobrego kolorowania $K_{43}$;
 to problem otwarty na świecie, a nasze próby (SAT warstwami dla stopnia czerwonego $24$; SAT z czterema pięciokątami) nie
 zakończyły się w limitach GitHub Actions. Uznane wyniki $\R(4,5)=25$ \cite{mr45,gb} i $\R(5,5)\le46$ \cite{am} nie są lukami: powołujemy się na nie i
 przekazujemy je do Lean jako jawne parametry; ponowny dowód w Lean (w HOL4 dla $\R(4,5)$ około $950$ dni CPU) usunąłby
@@ -882,5 +938,6 @@ Repozytorium \repo: źródła i sprawdzanie Lean na gałęzi \texttt{claude/lean
 \bibitem{mpz} M.~M\'ezard, G.~Parisi, R.~Zecchina, Analytic and algorithmic solution of random satisfiability problems, \emph{Science} 297 (2002) 812--815.
 \bibitem{dss} J.~Ding, A.~Sly, N.~Sun, Proof of the satisfiability conjecture for large $k$, \emph{Ann. of Math.} 196 (2022) 1--388.
 \bibitem{dvorak} M.~Dvořák i in., General-valued CSP w Lean 4 / Mathlib (\lean{Mathlib.Combinatorics.Optimization.ValuedCSP}).
+\bibitem{pang} Z.~Pangari\'c, Commuting edge-switch squares in induced-subgraph overlaps of 42-vertex Ramsey $(5,5)$ colourings, Preprints.org 202611.1095 (2026), bez recenzji.
 \end{thebibliography}
 \end{document}

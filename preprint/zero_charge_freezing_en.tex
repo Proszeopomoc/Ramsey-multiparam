@@ -630,6 +630,62 @@ $\log_2|\mathrm{Aut}|$ $2.70$ vs $0.29$; $(4,5)$ and $(3,8)$: a several- to twel
 but most of them are asymmetric and the most symmetric glasses can have the largest slack, so slack is not a function of symmetry.
 
 
+\section{Six seeds of the known $(5,5,42)$ catalogue}\label{sec:seeds}
+
+\emph{How this arose.} M.~Machura asked whether the number $656$ of known $(5,5)$-good colourings of $K_{42}$
+\cite{mr97} is accidental, ``as divided and as a whole'', and whether something overlooked could prove the completeness of
+the catalogue without enumerating all colourings. We checked three things, in this order.
+
+\emph{(a) Parity (proved).} A self-complementary graph on $n$ vertices has $n(n-1)/4$ edges; for $n=42$ this is $430.5$, so no
+$(5,5,42)$-graph is its own complement and every class has a partner: $656=2\times 328$. This holds for any family of graphs
+on $42$ vertices and says nothing specific about $(5,5)$.
+
+\emph{(b) Two islands (measured; confirms \cite{pang}).} Joining two of the $328$ colour-complement classes when they share an
+induced $K_{41}$ (up to swapping colours) gives $1269$ edges and two components of $280$ and $48$ classes, as found
+independently by Pangari\'c \cite{pang}.
+
+\emph{(c) Transitions through soft edges (measured; new as far as we know).} Flipping one soft edge of a class always gives
+another class of the catalogue: all $2040$ soft edges, no new graph, never the same class. These transitions join $988$ pairs of
+classes into six components of sizes $128,96,48,40,12,4$, all divisible by $4$; no transition crosses the two islands, the
+island of $48$ is one component (every class there has exactly $6$ soft edges), and the island of $280$ splits as
+$128+96+40+12+4$. Call the \emph{cube} of a colouring the set of classes obtained by flipping simultaneously any subset of its
+soft edges that keeps it good. Each of the six components is the cube of a single colouring, its \emph{seed}
+(Table~\ref{tab:seeds}).
+
+\begin{table}[h]\centering\small
+\begin{tabular}{rrrr}\toprule
+component & soft edges of the seed & good subsets & classes\\\midrule
+$128$ & $7$ & $128=2^7$ (full cube) & $128$\\
+$96$ & $8$ & $112$ of $256$ & $96$\\
+$48$ (whole second island) & $6$ & $64=2^6$ & $48$\\
+$40$ & $6$ & $40$ of $64$ & $40$\\
+$12$ & $4$ & $12$ of $16$ & $12$\\
+$4$ & $2$ & $4=2^2$ & $4$\\\midrule
+total & & & $328$, i.e.\ $656=2\times 328$ colourings\\\bottomrule
+\end{tabular}
+\caption{The six seeds of the known $(5,5,42)$ catalogue (GitHub Actions, scripts \texttt{wyspy.py}, \texttt{kostki.py},
+\texttt{zarodki\_kostek.py}).}\label{tab:seeds}
+\end{table}
+
+So the known catalogue is $2\times$ six cubes: every class differs from its seed only on at most $8$ soft edges of that seed.
+In the component of $128$ all $2^7$ subsets of seven soft edges are good and pairwise non-isomorphic. Across the other boundary
+families the transitions are much less cube-like: in $(5,5,42)$ $300$ of $328$ classes have a full cube ($96\%$ of subsets good),
+in $(3,7,22)$ $72$ of $187$ ($68\%$), in $(3,6,17)$ and $(3,4,8)$ none; the crystals $(3,5,13),(4,4,17),(3,9,35)$ have no moves.
+The size $128=2^7$ is not simply $2^{c}$: $(3,6,17)$ and $(3,7,22)$ both have charge $2$ and largest components $7$ and $144$.
+The decisive control, $(4,5,24)$ with known $\R(4,5)=25$ and charge $7$, and $(3,8,27)$ with charge $3$, were still running
+when this was written.
+
+\emph{Reformulation (not a proof).} The catalogue is complete if and only if every good colouring of $K_{42}$ lies in the cube
+of one of these six seeds; the question ``is there a $657$th graph'' becomes ``is there a seventh seed''. A seed is special
+(many soft edges that do not interfere), which may allow a search for seeds that is different from enumerating colourings.
+We have not found this description in the literature; the commuting switch squares of \cite{pang} look like a shadow of it,
+but absence from the literature does not prove novelty.
+
+\emph{Inner crystals.} For every edge let $x$ be the size of the common neighbourhood in its colour (a $(3,5)$-graph). In all
+$282\,408$ edges of the catalogue, every edge with $x\ge11$ ($66\,384$ edges, including all $6072$ whose neighbourhood is the
+crystal $C_{13}(1,5)$) is hard and needs more than $5$ further flips to repair; soft edges occur only for $x\le10$ ($82\%$ of the
+$524$ edges with $x=6$). This is a measurement on the catalogue; that it holds for every good $K_{42}$ is a hypothesis.
+
 \section{Which probes measure the same thing}
 
 The probes of the previous sections are not independent. \emph{Exact identities:} the spread of local charges equals the spread of
@@ -809,7 +865,7 @@ unconditionally $\R(5,5)\le57$ (\lean{R55\_le\_57}); $\le50$ given $\R(4,5)\le25
 and $\R(5,5)=43$ given completeness of the $656$-graph catalogue (\lean{R55\_of\_complete}; this one also uses
 \lean{Lean.ofReduceBool} for the LRAT checker run). Equivalently (\lean{charge\_seven\_iff\_pentagons}), $\R(5,5)=43$ iff every
 colouring of $K_{43}$ with four disjoint pentagons has a monochromatic $K_5$. The missing pieces, in decreasing difficulty:
-(i) completeness of the $(5,5,42)$ catalogue, or a direct proof that no good colouring of $K_{43}$ exists; this is open
+(i) completeness of the $(5,5,42)$ catalogue (equivalently, by Section~\ref{sec:seeds}, that there is no seventh seed), or a direct proof that no good colouring of $K_{43}$ exists; this is open
 worldwide, and our pilots (layered SAT for red degree $24$; four-pentagon SAT) did not finish within the limits of GitHub
 Actions. The accepted results $\R(4,5)=25$ \cite{mr45,gb} and $\R(5,5)\le46$ \cite{am} are not gaps: we cite them and use them
 as explicit Lean parameters; re-proving them in Lean (about $950$ CPU days for $\R(4,5)$ in HOL4) would only remove the citation
@@ -870,5 +926,6 @@ Repository \repo: Lean sources and checks on branch \texttt{claude/lean-piecioka
 \bibitem{mpz} M.~M\'ezard, G.~Parisi, R.~Zecchina, Analytic and algorithmic solution of random satisfiability problems, \emph{Science} 297 (2002) 812--815.
 \bibitem{dss} J.~Ding, A.~Sly, N.~Sun, Proof of the satisfiability conjecture for large $k$, \emph{Ann. of Math.} 196 (2022) 1--388.
 \bibitem{dvorak} M.~Dvořák et al., General-valued CSP in Lean 4 / Mathlib (\lean{Mathlib.Combinatorics.Optimization.ValuedCSP}).
+\bibitem{pang} Z.~Pangari\'c, Commuting edge-switch squares in induced-subgraph overlaps of 42-vertex Ramsey $(5,5)$ colourings, Preprints.org 202611.1095 (2026), not peer-reviewed.
 \end{thebibliography}
 \end{document}
