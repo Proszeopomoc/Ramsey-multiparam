@@ -80,3 +80,14 @@ za ≤ 5 dodatkowych zmian (66 384 krawędzi, bez wyjątku). Ruch (miękkie kraw
 **Udowodnialne od razu:** x w kolorze przeciwnym ≥ 14 ⇒ twarda (po zmianie to sąsiedztwo musiałoby być grafem (3,5), a R(3,5)=14).
 **Hipoteza (nie dowód):** x ≥ 11 w kolorze krawędzi ⇒ twarda w każdym dobrym kolorowaniu K42; w danych przeciwne sąsiedztwo
 ma wtedy 9–15 wierzchołków i zawsze zawiera trójkąt w swoim kolorze. Łączy się z `Krawedzie114` (≥ 114 krawędzi z x ≥ 10 w hipotetycznym K43).
+
+## Wyspy katalogu (30.12.2026, `wyspy.py`, workflow `wyspy.yml`, wyniki `wyniki/wyspy_actions.txt`)
+
+- Nakładanie na K41 (wspólny indukowany podgraf na 41 wierzchołkach, z dokładnością do zamiany kolorów): 1269 krawędzi,
+  składowe **280 i 48** — niezależne potwierdzenie wyniku Pangarića (Preprints.org 202611.1095, listopad 2026).
+- Przejścia przez jedną miękką krawędź: wszystkie 2040 prowadzą do innej klasy katalogu (0 nowych grafów, 0 pętli),
+  988 par klas, **6 składowych: 128, 96, 48, 40, 12, 4** (wszystkie podzielne przez 4). Żadne przejście nie łączy wysp.
+  Wyspa 48 = dokładnie jedna składowa przejść; wyspa 280 = 128 + 96 + 40 + 12 + 4.
+- Wyspa 48: luz L1 = 6 w każdej klasie, |Aut| ∈ {1 (16 klas), 2 (32 klasy)}. Wyspa 280: L1 od 2 do 8, |Aut| ∈ {1 (196), 2 (84)}.
+- **Hipoteza do sprawdzenia:** każda składowa przejść to „hiperkostka” niezależnych (rozłącznych, przemiennych) miękkich
+  krawędzi modulo automorfizmy; wtedy katalog = 6 zarodków × kostki.
