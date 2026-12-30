@@ -60,7 +60,7 @@ static void usun(int v) {   // R, B := kolorowanie bez wierzchołka v
     }
 }
 int main(int argc, char **argv) {
-    s = atoi(argv[1]); t = atoi(argv[2]); FILE *f = fopen(argv[3], "r"); int naGraf = 0, usuwanie = 0; for (int a = 4; a < argc; a++) { if (!strcmp(argv[a], "-g")) naGraf = 1; if (!strcmp(argv[a], "-d")) usuwanie = 1; }
+    s = atoi(argv[1]); t = atoi(argv[2]); FILE *f = fopen(argv[3], "r"); int naGraf = 0, usuwanie = 0, gwiazdki = 0; for (int a = 4; a < argc; a++) { if (!strcmp(argv[a], "-g")) naGraf = 1; if (!strcmp(argv[a], "-d")) usuwanie = 1; if (!strcmp(argv[a], "-s")) gwiazdki = 1; }
     long lodu = 0, lodWodnePodgrafy = 0;
     static char l[1 << 16]; long g = 0; long hist[2100] = {0}, histR[2100] = {0}; long trywialny = 0, zamrozony = 0, kask = 0;
     double sumaGw = 0;
@@ -78,6 +78,7 @@ int main(int argc, char **argv) {
         hist[gw]++; histR[gw - L1]++; sumaGw += (double)gw / m;
         if (gw == m) trywialny++; if (gw == 0) zamrozony++; if (gw > L1) kask++;
         if (naGraf) printf("G %ld %d %d\n", g, L1, gw);
+        if (gwiazdki) { printf("S %ld", g); for (int u = 0; u < n; u++) for (int v = u + 1; v < n; v++) if (S[u] >> v & 1) printf(" %d-%d", u, v); printf("\n"); }
         g++;
     }
     int m = n * (n - 1) / 2;

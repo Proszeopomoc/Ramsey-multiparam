@@ -1,0 +1,24 @@
+# Claude, 30.12.2026: hipergraf konfliktów H klastrów (5,5,42) i warunek zarodka z Rdzen.lean (punkt 4 planu).
+name: hipergraf
+on:
+  push:
+    branches: [claude/krzywa-przezycia]
+    paths: ['.github/workflows/hipergraf.yml', 'research/claude/zbiory/hipergraf.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  h:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: gcc -O3 -march=native -o wyb research/claude/luz/wybielanie.c
+      - run: |
+          ./wyb 5 5 data/r55_42some.g6 -s > gw.txt
+          python research/claude/zbiory/hipergraf.py 5 5 data/r55_42some.g6 gw.txt > wynik.txt
+          grep -v "^klasa" wynik.txt
+          grep "^klasa" wynik.txt | grep -v "H = \[\]" | head -60
