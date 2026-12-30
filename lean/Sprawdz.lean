@@ -21,6 +21,7 @@ import RamseyCore.Zapas43
 import RamseyCore.Izolacja4
 import RamseyCore.Energia2
 import RamseyCore.Rdzen
+import RamseyCore.Lokalna656
 #print axioms RamseyCore.ramsey_step
 #print axioms RamseyCore.ramsey_step_parity
 #print axioms RamseyCore.R34_eq_9
@@ -79,3 +80,4 @@ import RamseyCore.Rdzen
 #print axioms Rdzen.lod_po_usunieciu
 #print axioms Rdzen.krytyczny_iff
 #print axioms Rdzen.lod_43_z_lodu_42
+#print axioms RamseyCore.Lokalna656.lokalna
