@@ -702,7 +702,11 @@ klastry. Znany katalog $(5,5,42)$ nie ma cieczy \emph{wcale}; nie ma jej też cz
 (ładunek $7$, jeśli $\R=43$) jest całkowicie zamrożony. Wartość $\R$ anomalii nie usuwa: przy $n=\R-2$ pełne katalogi też są w $100\%$
 cieczą. Albo $(5,5,42)$ jest naprawdę zamrożone, inaczej niż każda rodzina o znanym $\R$ (w losowych CSP algorytmy lokalne najłatwiej
 znajdują rozwiązania niezamrożone, więc nieznalezienie grafów-cieczy to słaby dowód, że ich nie ma), albo grafów-cieczy $(5,5,42)$
-brakuje w katalogu (wyszukiwania startowały z jednego zamrożonego klastra, a zmiany pojedynczych krawędzi nigdy nie wychodzą z klastra).
+brakuje w katalogu. Uwaga: \cite{mr97} oprócz usuwania i ponownego rozszerzania znanych grafów oraz przeszukiwania ich otoczenia
+użyli też wyżarzania z losowych startów ($5812$ grafów budowanych wierzchołek po wierzchołku od losowych $30$ wierzchołków) i
+przeszukiwania tabu, i każda metoda dawała tylko znane grafy; katalog nie jest więc tylko domknięciem jednego zamrożonego klastra.
+Brakujący graf musiałby być taki, do którego te losowe metody rzadko trafiają, np.\ o dużej grupie automorfizmów (mało kopii z
+etykietami) albo o nietypowych mniejszych podgrafach indukowanych.
 Te dane tego nie rozstrzygają; rozstrzygnięcie dotyczy wprost pełności katalogu.
 
 \emph{Przeformułowanie (nie dowód).} Katalog jest pełny wtedy i tylko wtedy, gdy każde dobre kolorowanie $K_{42}$ leży w kostce

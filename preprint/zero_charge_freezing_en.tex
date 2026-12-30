@@ -695,7 +695,11 @@ all, and neither has the partial catalogue $(4,6,35)$, also found by search.
 $(5,5,42)$ catalogue (charge $7$ if $\R=43$) is entirely frozen. The value of $\R$ does not remove the anomaly: at $n=\R-2$ the complete
 catalogues are $100\%$ liquid as well. Either $(5,5,42)$ is genuinely frozen, unlike every family with known $\R$ (in random CSPs local
 algorithms find unfrozen solutions most easily, so failing to find liquid graphs is weak evidence that there are none), or liquid
-$(5,5,42)$-graphs are missing from the catalogue (the searches started from one frozen cluster, and single flips never leave a cluster).
+$(5,5,42)$-graphs are missing from the catalogue. Note that \cite{mr97} used, besides removal and re-extension of known graphs and
+searches around them, also random-start simulated annealing ($5812$ graphs built vertex by vertex from random $30$-vertex starts) and
+tabu search, and every method reproduced only the known graphs; so the catalogue is not merely the closure of one frozen cluster.
+A missing graph would have to be one these random searches rarely reach, e.g.\ one with a large automorphism group (few labelled
+copies) or one whose smaller induced subgraphs are atypical.
 These data do not distinguish the two; deciding it would bear directly on the completeness of the catalogue.
 
 \emph{Reformulation (not a proof).} The catalogue is complete if and only if every good colouring of $K_{42}$ lies in the cube
