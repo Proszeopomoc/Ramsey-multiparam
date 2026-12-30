@@ -58,3 +58,25 @@ zerowego ładunku, i wyjaśnienie, dlaczego kryształy zmieniają się tylko „
 **Lean:** `Parzystosc.lean` (`odleglosc_parzysta`, CI zielone): kolorowania o tych samych stopniach czerwonych różnią się na
 parzystej liczbie krawędzi. Łańcuch do „odległość ≥ 4 przy zerowym ładunku” (regularność z okna stopni + `ZeroLadunek` +
 `DwieTwarde` + parzystość) jest opisany w komentarzu modułu; jego złożenie w jedno twierdzenie Lean jest jeszcze do zrobienia.
+
+## Kryształ wewnątrz szkła (30.12.2026, `wewnetrzny.py`, workflow `wewnetrzny.yml`)
+
+Dla każdej z 282 408 krawędzi wszystkich 328 klas (5,5,42): x = rozmiar wspólnego sąsiedztwa w kolorze krawędzi (graf (3,5)),
+eskalacja liczona dokładnie do 5. Wyniki: `wyniki/wewnetrzny_actions.txt`.
+
+| x | krawędzi | miękkich | eskalacja > 5 |
+|---|---|---|---|
+| 6 | 524 | 81,7% | 18,3% |
+| 7 | 15 670 | 1,5% | 94,8% |
+| 8 | 91 164 | 1,1% | 96,6% |
+| 9 | 67 088 | 0,29% | 99,7% |
+| 10 | 47 578 | 0,34% | 99,5% |
+| 11 | 23 618 | 0 | 100% |
+| 12 (wszystkie 12 klas (3,5,12)) | 30 694 | 0 | 100% |
+| 13 (kryształ C13(1,5)) | 6 072 | 0 | 100% |
+
+**Pomiar:** każda krawędź, której wspólne sąsiedztwo w jej kolorze ma ≥ 11 wierzchołków, jest twarda i nie da się jej naprawić
+za ≤ 5 dodatkowych zmian (66 384 krawędzi, bez wyjątku). Ruch (miękkie krawędzie) żyje tylko tam, gdzie wnętrze jest małe (x ≤ 10).
+**Udowodnialne od razu:** x w kolorze przeciwnym ≥ 14 ⇒ twarda (po zmianie to sąsiedztwo musiałoby być grafem (3,5), a R(3,5)=14).
+**Hipoteza (nie dowód):** x ≥ 11 w kolorze krawędzi ⇒ twarda w każdym dobrym kolorowaniu K42; w danych przeciwne sąsiedztwo
+ma wtedy 9–15 wierzchołków i zawsze zawiera trójkąt w swoim kolorze. Łączy się z `Krawedzie114` (≥ 114 krawędzi z x ≥ 10 w hipotetycznym K43).
