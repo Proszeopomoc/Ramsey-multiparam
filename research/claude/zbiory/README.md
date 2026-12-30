@@ -36,3 +36,22 @@ sąsiedztwa — grafy o mniejszej liczbie czerwonych krawędzi, czyli gęstsze w
 0,07–0,12; (3,5,m) w (3,6,17): 0,09–0,16). Sąsiedztwa są blisko maksimum krawędzi swojego koloru. To ta sama dźwignia co ograniczenia
 liczby krawędzi e(s,t,n) McKaya–Radziszowskiego (1997) i nasz `Zapas43` — potwierdzenie, nie nowość. Luz, symetria i faza dają słabsze,
 niespójne sygnały (AUC 0,3–0,8).
+
+## Punkt 4: hipergraf konfliktów H klastrów (5,5,42) (30.12.2026, `hipergraf.py`, wyniki `wyniki_hipergraf.txt`)
+
+Twierdzenie A2 (`Rdzen.dobre_przelacz_iff`) sprawdzone na wszystkich 208 klasach spełniających warunek zarodka: |Ind(H)| równa się
+liczbie dobrych podzbiorów policzonej wprost w 208 z 208. Wszystkie krawędzie konfliktu mają rozmiar 2: H jest zwykłym grafem.
+
+| składowa | wolnych k | H | |Ind(H)| (kolorowania z etykietami) | klas | zarodków w składowej |
+|---|---|---|---|---|---|
+| 128 | 7 | pusty | 2^7 = 128 | 128 | 128 |
+| 48 | 6 | pusty | 2^6 = 64 | 48 | 48 |
+| 4 | 2 | pusty | 2^2 = 4 | 4 | 4 |
+| 12 | 4 | jedna krawędź K2 | 3 · 2^2 = 12 | 12 | 4 |
+| 40 | 6 | ścieżka P3 (dwie krawędzie ze wspólnym końcem) | 5 · 2^3 = 40 | 40 | 8 |
+| 96 | 8 | cykl C4 | 7 · 2^4 = 112 | 96 | 16 |
+
+Stąd dokładny schemat: 656 = 2 · (128 + 48 + 4 + 12 + 40 + 96), gdzie klastry to Ind(H) dla H ∈ {pusty, K2, P3, C4} razy wolne
+krawędzie bez konfliktu; 64 → 48 i 112 → 96 to sklejenie wierzchołków kostki przez automorfizmy (Burnside), w pozostałych żadnego sklejenia.
+Konflikt = para wolnych krawędzi w jednej piątce, której pozostałe 8 krawędzi jest zamrożonych w kolorze zakazanym; konfliktów
+trzech i więcej krawędzi nie ma (pomiar). W pełnych kostkach każda klasa jest zarodkiem, w pozostałych tylko część (4/12, 8/40, 16/96).
