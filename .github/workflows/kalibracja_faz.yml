@@ -70,5 +70,5 @@ jobs:
       - run: |
           set -- ${{ matrix.z }}
           if [[ "$3" == *.gz ]]; then zcat "$3" > g.g6; else cp "$3" g.g6; fi
-          ./wyb $1 $2 g.g6 -g > rd.txt
+          ./wyb $1 $2 g.g6 -g -d > rd.txt
           timeout 20000 python research/claude/luz/kalibracja_faz.py $1 $2 g.g6 rd.txt

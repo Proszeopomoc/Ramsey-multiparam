@@ -35,10 +35,12 @@ def usun(n, A, v):
         B.append(r)
     return n - 1, B
 
-lod = {}
+lod = {}; wodneV = {}
 for l in open(rdz):
     if l.startswith("G "):
         _, i, L1, gw = l.split(); lod[int(i)] = int(gw)
+    if l.startswith("D "):
+        x = l.split(); wodneV[int(x[1])] = [int(v) for v in x[3:]]
 G = [l for l in open(kat) if l.strip()]
 N = len(G); n0 = g6(G[0])[0]; m = n0 * (n0 - 1) // 2
 ciecz = [lod[i] == m for i in range(N)]
@@ -76,3 +78,20 @@ print(f"lód z wodnym sąsiadem w 1 kroku (wspólny K{n0 - 1}): {sasiad} z {nl}"
 print(f"składowe (wymiana wierzchołka + ta sama klasa): {len(S)} | czysto lodowe: {len(czyste_lod)} (klas lodu w nich {sum(czyste_lod)}) | "
       f"mieszane: {len(mieszane)} (lodu w nich {sum(v[1] for v in mieszane)}) | czysto wodne: {sum(1 for v in S.values() if v[1] == 0)}")
 print("rozmiary czysto lodowych składowych:", sorted(czyste_lod, reverse=True)[:30])
+
+# mechanizm odcięcia: dla lodu G i wierzchołka v, przy którym G − v jest wodą — ile klas katalogu zawiera ten sam podgraf
+# (rozszerzenia G − v o jeden wierzchołek) i w jakiej są fazie. Lemat (Rdzen.zamrozona_mono): wodny sąsiad wymaga wodnego G − v.
+ile = collections.Counter(); faza = collections.Counter(); jedyne = 0; wszystkie = 0
+klasy_k = collections.defaultdict(set)
+for i in range(N):
+    for k in klucze[i]: klasy_k[k].add(f(i) if False else i)
+for i in range(N):
+    if ciecz[i] or i not in wodneV: continue
+    for v in wodneV[i]:
+        S_ = klasy_k[klucze[i][v]]; ile[len(S_)] += 1; wszystkie += 1
+        if len(S_) == 1: jedyne += 1
+        for j in S_:
+            if j != i: faza["woda" if ciecz[j] else "lód"] += 1
+print(f"lód: par (G, v) z wodnym G − v: {wszystkie}; z nich G − v ma w katalogu jedno rozszerzenie (samo G): {jedyne}")
+print("liczba rozszerzeń wodnego G − v (ile klas zawiera ten podgraf):", dict(sorted(ile.items())[:20]))
+print("fazy pozostałych rozszerzeń:", dict(faza))
