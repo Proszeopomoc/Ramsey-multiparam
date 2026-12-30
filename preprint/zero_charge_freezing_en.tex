@@ -746,8 +746,8 @@ $53\%$ and $100\%$. Far from the boundary, in $(4,4,12)$--$(4,4,14)$, these subg
 \emph{The algebra of a cluster (proved, \lean{Rdzen}, theorems A1--A3).} Fix a base colouring $y$ and a set of free edges, and let
 $X$ be the set of free edges that are flipped. (A1) A forbidden set becomes monochromatic exactly when $X$ meets it precisely in its
 edges whose colour in $y$ differs from the forbidden one (\lean{lamany\_przelacz}). Call these edges the \emph{conflict edge} of the
-forbidden set; they form the \emph{conflict hypergraph} $H$ on the free edges. Call $y$ a \emph{seed} if every free edge of every forbidden
-set has, in $y$, the colour opposite to the forbidden one. (A2) For a seed, the flipped colouring is good if and only if $X$ contains no
+forbidden set; they form the \emph{conflict hypergraph} $H$ on the free edges. Call a forbidden set \emph{dangerous} if all its non-free edges already have the forbidden colour (only such a set can be completed by
+flipping free edges), and call $y$ a \emph{seed} if every free edge of every dangerous set has, in $y$, the colour opposite to the forbidden one. (A2) For a seed, the flipped colouring is good if and only if $X$ contains no
 conflict edge, i.e.\ $X$ is an independent set of $H$ (\lean{dobre\_przelacz\_iff}): the cluster is the independence complex
 $\mathrm{Ind}(H)$, its size is the number of independent sets, and a full cube $2^k$ is the case where no conflict edge lies inside the free
 edges. (A3) The good sets are closed downwards (\lean{dol\_zamkniete}), so from every good colouring of the cluster a sequence of single

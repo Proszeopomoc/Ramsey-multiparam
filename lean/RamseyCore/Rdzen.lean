@@ -123,7 +123,8 @@ Baza `y`, zbiór krawędzi wolnych `Fr` (dowolny; w zastosowaniu: krawędzie nie
 krawędzi do zmiany. `przelacz y X` zmienia kolor dokładnie na `X`.
 * A1 (`lamany_przelacz`): więz `w` jest złamany po zmianie `X` ⇔ dla każdej jego krawędzi: `f ∈ X` ⇔ `y f ≠ kol`.
 * Krawędź konfliktu więzu `w` względem `y`: jego krawędzie w kolorze innym niż zakazany (`Konflikt`).
-  `y` jest zarodkiem dla `Fr`, gdy każda wolna krawędź każdego więzu ma w `y` kolor inny niż zakazany.
+  `y` jest zarodkiem dla `Fr`, gdy w każdym groźnym więzie (wszystkie krawędzie niewolne mają już kolor zakazany)
+  każda wolna krawędź ma w `y` kolor inny niż zakazany.
 * A2 (`dobre_przelacz_iff`): dla zarodka `y` kolorowanie `przelacz y X` jest dobre ⇔ `X` nie zawiera żadnej krawędzi konfliktu,
   czyli `X` jest zbiorem niezależnym hipergrafu konfliktów H (pełna kostka ⇔ H bez krawędzi zawartych w `Fr`).
 * A3 (`dol_zamkniete`, `sciezka_do_zarodka`): zbiór dobrych `X` jest zamknięty w dół; z każdego dobrego `przelacz y X`
@@ -150,8 +151,12 @@ theorem lamany_przelacz (y X : E → Bool) (w : Wiez E) :
 
 def Konflikt (y : E → Bool) (w : Wiez E) (f : E) : Prop := w.kraw f ∧ y f ≠ w.kol
 
+/-- Więz jest groźny, gdy wszystkie jego krawędzie niewolne mają już kolor zakazany (tylko taki może zostać złamany przez
+zmianę krawędzi wolnych). Zarodek: w każdym groźnym więzie każda wolna krawędź ma kolor przeciwny do zakazanego. -/
+def Grozny (y : E → Bool) (Fr : E → Prop) (w : Wiez E) : Prop := ∀ f, w.kraw f → ¬ Fr f → y f = w.kol
+
 def Zarodek (C : Wiez E → Prop) (y : E → Bool) (Fr : E → Prop) : Prop :=
-  ∀ w, C w → ∀ f, w.kraw f → Fr f → y f ≠ w.kol
+  ∀ w, C w → Grozny y Fr w → ∀ f, w.kraw f → Fr f → y f ≠ w.kol
 
 omit [DecidableEq E] in
 theorem lamany_iff_konflikt {C : Wiez E → Prop} {y X : E → Bool} {Fr : E → Prop} (hz : Zarodek C y Fr)
@@ -161,10 +166,16 @@ theorem lamany_iff_konflikt {C : Wiez E → Prop} {y X : E → Bool} {Fr : E →
   constructor
   · intro h f ⟨hf, hne⟩
     exact (h f hf).2 hne
-  · intro h f hf
+  · intro h
+    have hg : Grozny y Fr w := by
+      intro f hf hnf
+      by_cases hk : y f = w.kol
+      · exact hk
+      · exact absurd (hX f (h f ⟨hf, hk⟩)) hnf
+    intro f hf
     constructor
     · intro hx
-      exact hz w hw f hf (hX f hx)
+      exact hz w hw hg f hf (hX f hx)
     · intro hne
       exact h f ⟨hf, hne⟩
 

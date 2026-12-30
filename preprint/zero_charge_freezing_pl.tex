@@ -755,8 +755,8 @@ $100\%$. Daleko od brzegu, w $(4,4,12)$--$(4,4,14)$, te podgrafy mają wiele roz
 \emph{Algebra klastra (dowód, \lean{Rdzen}, twierdzenia A1--A3).} Ustalmy kolorowanie bazowe $y$ i zbiór krawędzi wolnych, a niech $X$
 będzie zbiorem zmienianych krawędzi wolnych. (A1) Zbiór zakazany staje się jednobarwny dokładnie wtedy, gdy $X$ przecina go dokładnie
 w tych krawędziach, których kolor w $y$ jest inny niż zakazany (\lean{lamany\_przelacz}). Te krawędzie nazywamy \emph{krawędzią
-konfliktu} zbioru zakazanego; razem tworzą \emph{hipergraf konfliktów} $H$ na krawędziach wolnych. $y$ nazywamy \emph{zarodkiem}, gdy każda
-wolna krawędź każdego zbioru zakazanego ma w $y$ kolor przeciwny do zakazanego. (A2) Dla zarodka kolorowanie po zmianie jest dobre wtedy
+konfliktu} zbioru zakazanego; razem tworzą \emph{hipergraf konfliktów} $H$ na krawędziach wolnych. Zbiór zakazany nazywamy \emph{groźnym}, gdy wszystkie jego krawędzie niewolne mają już kolor zakazany (tylko taki można dopełnić zmianą
+krawędzi wolnych), a $y$ nazywamy \emph{zarodkiem}, gdy każda wolna krawędź każdego groźnego zbioru ma w $y$ kolor przeciwny do zakazanego. (A2) Dla zarodka kolorowanie po zmianie jest dobre wtedy
 i tylko wtedy, gdy $X$ nie zawiera żadnej krawędzi konfliktu, tj.\ $X$ jest zbiorem niezależnym $H$ (\lean{dobre\_przelacz\_iff}): klaster to
 kompleks niezależności $\mathrm{Ind}(H)$, jego rozmiar to liczba zbiorów niezależnych, a pełna kostka $2^k$ to przypadek, gdy żadna krawędź
 konfliktu nie leży w całości wśród krawędzi wolnych. (A3) Dobre zbiory są zamknięte w dół (\lean{dol\_zamkniete}), więc z każdego dobrego
