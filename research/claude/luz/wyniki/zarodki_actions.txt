@@ -1,0 +1,8 @@
+# zarodki (Actions run 52760297517), 328 klas (5,5,42)
+grafów, których kostka wychodzi poza katalog: 0
+składowa  128: L1 {7: 128} | pełnych kostek 128 | największa kostka pokrywa 128 klas (L1 = 7, dobrych podzbiorów 128) | zarodków do pokrycia: 1 (L1 zarodków [7])
+składowa   96: L1 {6: 80, 8: 16} | pełnych kostek 80 | największa kostka pokrywa 96 klas (L1 = 8, dobrych podzbiorów 112) | zarodków do pokrycia: 1 (L1 zarodków [8])
+składowa   48: L1 {6: 48} | pełnych kostek 48 | największa kostka pokrywa 48 klas (L1 = 6, dobrych podzbiorów 64) | zarodków do pokrycia: 1 (L1 zarodków [6])
+składowa   40: L1 {4: 8, 5: 24, 6: 8} | pełnych kostek 32 | największa kostka pokrywa 40 klas (L1 = 6, dobrych podzbiorów 40) | zarodków do pokrycia: 1 (L1 zarodków [6])
+składowa   12: L1 {3: 8, 4: 4} | pełnych kostek 8 | największa kostka pokrywa 12 klas (L1 = 4, dobrych podzbiorów 12) | zarodków do pokrycia: 1 (L1 zarodków [4])
+składowa    4: L1 {2: 4} | pełnych kostek 4 | największa kostka pokrywa 4 klas (L1 = 2, dobrych podzbiorów 4) | zarodków do pokrycia: 1 (L1 zarodków [2])

@@ -91,3 +91,22 @@ ma wtedy 9–15 wierzchołków i zawsze zawiera trójkąt w swoim kolorze. Łąc
 - Wyspa 48: luz L1 = 6 w każdej klasie, |Aut| ∈ {1 (16 klas), 2 (32 klasy)}. Wyspa 280: L1 od 2 do 8, |Aut| ∈ {1 (196), 2 (84)}.
 - **Hipoteza do sprawdzenia:** każda składowa przejść to „hiperkostka” niezależnych (rozłącznych, przemiennych) miękkich
   krawędzi modulo automorfizmy; wtedy katalog = 6 zarodków × kostki.
+
+## Sześć zarodków (30.12.2026, `zarodki_kostek.py`, wyniki `wyniki/zarodki_actions.txt`)
+
+Kostka grafu = wszystkie klasy osiągane przez przełączenie naraz dowolnego dobrego podzbioru jego miękkich krawędzi.
+**Pomiar:** każdą z 6 składowych przejść pokrywa kostka jednego grafu (zarodka):
+
+| składowa | L1 zarodka | dobrych podzbiorów | klas w kostce |
+|---|---|---|---|
+| 128 | 7 | 128 = 2^7 (pełna kostka, wszystkie wierzchołki kostki nieizomorficzne) | 128 |
+| 96 | 8 | 112 z 256 | 96 |
+| 48 (wyspa 48) | 6 | 64 = 2^6 | 48 |
+| 40 | 6 | 40 z 64 | 40 |
+| 12 | 4 | 12 z 16 | 12 |
+| 4 | 2 | 4 = 2^2 | 4 |
+
+Znany katalog 656 = 2 (dopełnienia) × 6 kostek: każda klasa różni się od swojego zarodka tylko na ≤ 8 miękkich krawędziach zarodka.
+**Przeformułowanie (nie dowód):** pełność katalogu ⇔ każde dobre kolorowanie K42 leży w kostce jednego z tych 6 zarodków.
+Nie znalazłem tego opisu w literaturze (Pangarić 2026 opisuje kwadraty przemiennych zmian w nakładaniu K38 — to cień tej
+struktury); brak w literaturze nie dowodzi nowości.
