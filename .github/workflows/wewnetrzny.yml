@@ -1,0 +1,28 @@
+# Claude, 30.12.2026: „kryształ wewnątrz szkła” — eskalacja krawędzi (5,5,42) a typ wspólnego sąsiedztwa (rodzina wewnętrzna (3,5)).
+name: wewnetrzny
+on:
+  push:
+    branches: [claude/krzywa-przezycia]
+    paths: ['.github/workflows/wewnetrzny.yml', 'research/claude/luz/wewnetrzny.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  wewnetrzny:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy pynauty
+      - run: gcc -O3 -march=native -o esk research/claude/luz/eskalacja.c -lm
+      - run: |
+          sed -n "$(( ${{ matrix.part }} * 82 + 1 )),$(( ${{ matrix.part }} * 82 + 82 ))p" data/r55_42some.g6 > czesc.g6
+          timeout 19000 ./esk 5 5 czesc.g6 999 5 -e > e.txt
+          python research/claude/luz/wewnetrzny.py czesc.g6 e.txt 5

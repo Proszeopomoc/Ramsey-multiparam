@@ -36,6 +36,7 @@ static int napraw(int budzet) {
 }
 int main(int argc, char **argv) {
     s = atoi(argv[1]); t = atoi(argv[2]); FILE *f = fopen(argv[3], "r"); long lim = atol(argv[4]); int K = atoi(argv[5]);
+    int naKrawedz = argc > 6 && !strcmp(argv[6], "-e");   // -e: wypisz eskalacje kazdej krawedzi, wiersze E g u v k
     static char line[4096]; long H[20] = {0}, g = 0; int nn = 0;
     while (g < lim && fgets(line, sizeof line, f)) {
         line[strcspn(line, "\r\n")] = 0; if (!line[0]) continue; czytaj_g6(line); odB(); nn = n; g++; long Hg[20] = {0};
@@ -43,6 +44,7 @@ int main(int argc, char **argv) {
             fl(u, v); nf = 1; FU[0] = u; FV[0] = v; int e = K + 1;
             for (int k = 0; k <= K; k++) if (napraw(k)) { e = k; break; }
             fl(u, v); nf = 0; H[e]++; Hg[e]++;
+            if (naKrawedz) printf("E %ld %d %d %d\n", g - 1, u, v, e);
         }
         if (g <= 3) { printf("  graf %ld:", g); for (int k = 0; k <= K + 1; k++) if (Hg[k]) printf(" %s%d:%ld", k > K ? ">" : "", k > K ? K : k, Hg[k]); printf("\n"); }
     }
