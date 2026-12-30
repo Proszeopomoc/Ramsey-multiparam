@@ -104,3 +104,24 @@ Wszystkie 27 552 sąsiedztwa (czerwone i niebieskie, d = 19…22) to 908 klas gr
 nie w żadnym z nich. Zgadza się to z obrazem pełnych rodzin: (4,5,d) przy d = 19…22 leży 2–5 poniżej brzegu (4,5,24), a poniżej brzegu
 pełne katalogi są w 100% wodą ((4,4,m) dla m ≤ 11). Kontrola: liczby czerwonych sąsiedztw o d wierzchołkach i niebieskich o 41 − d zgadzają
 się parami (2255, 6075, 3921, 1525).
+
+## Które wierzchołki trzymają lód (30.12.2026, `klucz.py`, wyniki `wyniki_klucz.txt`)
+
+Wierzchołek v grafu-lodu G jest krytyczny, gdy G − v jest wodą (jego usunięcie topi cały rdzeń).
+
+| rodzina | n | grafów lodu | wierzchołków krytycznych |
+|---|---|---|---|
+| (4,4,13) | 13 | 21 | 12–13 |
+| (4,4,14) | 14 | 40 | 12 |
+| (4,4,15) | 15 | 58 | 12 lub 15 |
+| (3,7,22) | 22 | 12 | 20–22 |
+| (4,5,24) | 24 | 25 775 | 24 w 24 049 grafach (93%), 18–23 w pozostałych |
+| (3,8,27) | 27 | 20 695 | 27 w 20 654 grafach, 26 w 41 |
+| (4,6,35) częściowy | 35 | 37 | 28 |
+| **(5,5,42) znany** | 42 | 328 | **6 w 312 grafach, 4 w 12, 2 w 4** |
+
+**Pomiar:** we wszystkich rodzinach poza (5,5,42) lód jest kruchy — usunięcie prawie każdego wierzchołka topi cały rdzeń.
+W (5,5,42) lód jest odporny: topi go usunięcie tylko 2–6 z 42 wierzchołków. To nie jest efekt rozmiaru ani metody szukania:
+(4,6,35) ma 35 wierzchołków, pochodzi z wyszukiwań i jest kruchy (28 z 35). Wierzchołki krytyczne (5,5,42) prawie nigdy nie są
+końcami krawędzi wolnych. Co to znaczy — otwarte; zgadza się z wynikiem Lieby'ego–McKaya, że inne grafy (5,5,42) nie mają z katalogiem
+wspólnego podgrafu na 37 wierzchołkach (duże podgrafy (5,5,42) wciąż są lodem).

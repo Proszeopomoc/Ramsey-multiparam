@@ -1,0 +1,76 @@
+# klucz (run 52853259421)
+rodzina (3,8): grafów lodu 20695
+liczba wierzchołków krytycznych |Cr| → grafów: {26: 41, 27: 20654}
+relacja z wierzchołkami krawędzi wolnych: {'Cr ⊆ wierzchołki wolnych': '0/20695', 'wierzchołki wolnych ⊆ Cr': '20657/20695', 'Cr = wierzchołki wolnych': '0/20695', 'Cr ∩ wierzchołki wolnych = ∅': '0/20695'}
+deficyt (a,b): udział wśród krytycznych | wśród pozostałych:
+   (0, 3): 0.8195 | 0.8049
+   (1, 2): 0.1756 | 0.1951
+   (2, 1): 0.0049 | 0.0000
+   (3, 0): 0.0000 | 0.0000
+
+rodzina (4,4): grafów lodu 58
+liczba wierzchołków krytycznych |Cr| → grafów: {12: 44, 15: 14}
+relacja z wierzchołkami krawędzi wolnych: {'Cr ⊆ wierzchołki wolnych': '15/58', 'wierzchołki wolnych ⊆ Cr': '14/58', 'Cr = wierzchołki wolnych': '0/58', 'Cr ∩ wierzchołki wolnych = ∅': '0/58'}
+deficyt (a,b): udział wśród krytycznych | wśród pozostałych:
+   (0, 2): 0.1260 | 0.2879
+   (1, 1): 0.7480 | 0.4242
+   (2, 0): 0.1260 | 0.2879
+
+rodzina (4,5): grafów lodu 25775
+liczba wierzchołków krytycznych |Cr| → grafów: {18: 1, 20: 10, 21: 61, 22: 293, 23: 1361, 24: 24049}
+relacja z wierzchołkami krawędzi wolnych: {'Cr ⊆ wierzchołki wolnych': '0/25775', 'wierzchołki wolnych ⊆ Cr': '24139/25775', 'Cr = wierzchołki wolnych': '0/25775', 'Cr ∩ wierzchołki wolnych = ∅': '0/25775'}
+deficyt (a,b): udział wśród krytycznych | wśród pozostałych:
+   (0, 7): 0.0003 | 0.0000
+   (1, 6): 0.0225 | 0.0188
+   (2, 5): 0.2704 | 0.3166
+   (3, 4): 0.5884 | 0.5354
+   (4, 3): 0.1136 | 0.1195
+   (5, 2): 0.0048 | 0.0087
+   (6, 1): 0.0001 | 0.0009
+   (7, 0): 0.0000 | 0.0000
+
+rodzina (4,4): grafów lodu 40
+liczba wierzchołków krytycznych |Cr| → grafów: {12: 40}
+relacja z wierzchołkami krawędzi wolnych: {'Cr ⊆ wierzchołki wolnych': '4/40', 'wierzchołki wolnych ⊆ Cr': '4/40', 'Cr = wierzchołki wolnych': '4/40', 'Cr ∩ wierzchołki wolnych = ∅': '0/40'}
+deficyt (a,b): udział wśród krytycznych | wśród pozostałych:
+   (0, 3): 0.0417 | 0.0000
+   (1, 2): 0.4583 | 0.5000
+   (2, 1): 0.4583 | 0.5000
+   (3, 0): 0.0417 | 0.0000
+
+rodzina (4,6): grafów lodu 37
+liczba wierzchołków krytycznych |Cr| → grafów: {28: 37}
+relacja z wierzchołkami krawędzi wolnych: {'Cr ⊆ wierzchołki wolnych': '0/37', 'wierzchołki wolnych ⊆ Cr': '0/37', 'Cr = wierzchołki wolnych': '0/37', 'Cr ∩ wierzchołki wolnych = ∅': '0/37'}
+deficyt (a,b): udział wśród krytycznych | wśród pozostałych:
+   (1, 6): 0.0174 | 0.0000
+   (2, 5): 0.5048 | 0.1583
+   (3, 4): 0.4006 | 0.3514
+   (4, 3): 0.0203 | 0.1815
+   (5, 2): 0.0521 | 0.2278
+   (6, 1): 0.0048 | 0.0811
+
+rodzina (4,4): grafów lodu 21
+liczba wierzchołków krytycznych |Cr| → grafów: {12: 20, 13: 1}
+relacja z wierzchołkami krawędzi wolnych: {'Cr ⊆ wierzchołki wolnych': '1/21', 'wierzchołki wolnych ⊆ Cr': '2/21', 'Cr = wierzchołki wolnych': '1/21', 'Cr ∩ wierzchołki wolnych = ∅': '0/21'}
+deficyt (a,b): udział wśród krytycznych | wśród pozostałych:
+   (1, 3): 0.2372 | 0.0000
+   (2, 2): 0.5257 | 1.0000
+   (3, 1): 0.2372 | 0.0000
+
+rodzina (5,5): grafów lodu 328
+liczba wierzchołków krytycznych |Cr| → grafów: {2: 4, 4: 12, 6: 312}
+relacja z wierzchołkami krawędzi wolnych: {'Cr ⊆ wierzchołki wolnych': '1/328', 'wierzchołki wolnych ⊆ Cr': '0/328', 'Cr = wierzchołki wolnych': '0/328', 'Cr ∩ wierzchołki wolnych = ∅': '4/328'}
+deficyt (a,b): udział wśród krytycznych | wśród pozostałych:
+   (2, 5): 0.3008 | 0.0798
+   (3, 4): 0.1234 | 0.3109
+   (4, 3): 0.4056 | 0.4467
+   (5, 2): 0.1701 | 0.1626
+
+rodzina (3,7): grafów lodu 12
+liczba wierzchołków krytycznych |Cr| → grafów: {20: 2, 21: 1, 22: 9}
+relacja z wierzchołkami krawędzi wolnych: {'Cr ⊆ wierzchołki wolnych': '0/12', 'wierzchołki wolnych ⊆ Cr': '9/12', 'Cr = wierzchołki wolnych': '0/12', 'Cr ∩ wierzchołki wolnych = ∅': '0/12'}
+deficyt (a,b): udział wśród krytycznych | wśród pozostałych:
+   (0, 2): 0.9344 | 0.6000
+   (1, 1): 0.0463 | 0.4000
+   (2, 0): 0.0193 | 0.0000
+
