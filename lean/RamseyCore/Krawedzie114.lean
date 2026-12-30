@@ -63,7 +63,7 @@ theorem len_dwa (n a b : Nat) (ha : a < n) (hb : b < n) (hab : a ≠ b) :
 
 theorem wiersz1 (n a : Nat) (ha : a < n) : sumTo n (fun b => if (b != a) then (1 : Int) else 0) = (n : Int) - 1 := by
   have h := suma_wskaznikow n (fun b => b != a)
-  dsimp only at h
+  try dsimp only at h
   rw [h]
   have := len_others (List.range n) (List.nodup_range ..) a (List.mem_range.mpr ha)
   rw [List.length_range] at this
@@ -75,7 +75,7 @@ theorem wewn (n a b : Nat) (ha : a < n) (hb : b < n) (hab : a ≠ b) :
     intro c; unfold distinct3
     rw [bne_iff_ne.mpr hab, Bool.true_and, bne_symm a c, bne_symm b c]
   have h := suma_wskaznikow n (fun c => c != a && c != b)
-  dsimp only at h
+  try dsimp only at h
   rw [show (fun c => if distinct3 a b c then (1 : Int) else 0) = (fun c => if (c != a && c != b) then 1 else 0)
     from funext (fun c => by rw [e c]), h]
   have := len_dwa n a b ha hb hab
@@ -102,7 +102,7 @@ theorem T3_distinct43 : T3 43 (fun a b c => if distinct3 a b c then (1 : Int) el
     omega
   unfold T3
   rw [sumTo_ext 43 (fun a => sumTo 43 (fun b => sumTo 43 (fun c => if distinct3 a b c then (1 : Int) else 0)))
-    (fun _ => 1722 * 1) (fun a ha => by dsimp only; have := row a ha; omega), sumTo_smul, sumTo_one]
+    (fun _ => 1722 * 1) (fun a ha => by try dsimp only; have := row a ha; omega), sumTo_smul, sumTo_one]
   omega
 
 theorem rozklad_trojek (red : Nat → Nat → Bool) (a b c : Nat) :
@@ -204,7 +204,7 @@ theorem Xe_le13 (red : Nat → Nat → Bool) (hs : Symm red)
     (hr : ¬ HasRed red (List.range 43) 5) (hb : ¬ HasBlue red (List.range 43) 5)
     (a b : Nat) (ha : a < 43) (hb' : b < 43) (hab : a ≠ b) : Xe red 43 a b ≤ 13 := by
   have h := suma_wskaznikow 43 (fun c => monoB red a b c)
-  dsimp only at h
+  try dsimp only at h
   unfold Xe
   rw [h]
   apply Classical.byContradiction
@@ -261,11 +261,11 @@ theorem krawedzie114 (h45 : Ramsey 4 5 25) (red : Nat → Nat → Bool) (hs : Sy
           + 4 * sumTo 43 (fun b => if (a != b && decide (10 ≤ Xe red 43 a b)) then (1 : Int) else 0)) := by
     apply sumTo_le
     intro a ha
-    dsimp only
+    try dsimp only
     rw [← lin2]
     apply sumTo_le
     intro b hb'
-    dsimp only
+    try dsimp only
     by_cases hab : a = b
     · subst hab
       rw [Xe_diag]
@@ -284,13 +284,13 @@ theorem krawedzie114 (h45 : Ramsey 4 5 25) (red : Nat → Nat → Bool) (hs : Sy
       = 9 * (43 * 42) + 4 * sumTo 43 (fun a => sumTo 43 (fun b =>
           if (a != b && decide (10 ≤ Xe red 43 a b)) then (1 : Int) else 0)) := by
     rw [lin2, sumTo_ext 43 (fun a => sumTo 43 (fun b => if (b != a) then (1 : Int) else 0)) (fun _ => 42 * 1)
-      (fun a ha => by dsimp only; have := hrow a ha; omega), sumTo_smul, sumTo_one]
+      (fun a ha => by try dsimp only; have := hrow a ha; omega), sumTo_smul, sumTo_one]
     omega
   -- parzystość K
   obtain ⟨j, hj⟩ := sym_even 43 (fun a b => if (a != b && decide (10 ≤ Xe red 43 a b)) then (1 : Int) else 0)
-    (fun a b => by dsimp only; rw [bne_symm a b, Xe_symm red hs 43 a b])
+    (fun a b => by try dsimp only; rw [bne_symm a b, Xe_symm red hs 43 a b])
     (fun a => by simp)
-  dsimp only at hk hj
+  try dsimp only at hk hj
   refine ⟨j, hj, ?_⟩
   rw [hsplit2] at hup
   rw [hj] at hup
