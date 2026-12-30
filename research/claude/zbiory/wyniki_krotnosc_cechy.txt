@@ -1,0 +1,139 @@
+# krotnosc_cechy (run 52859447115)
+rodzina (4,6): grafów lodu 37
+krotność podtrzymania krawędzi zamrożonej (krotność → krawędzi; 50 = ≥ 50): {1: 1274, 2: 1539, 3: 2408, 4: 2746, 5: 2300, 6: 1682, 7: 1844, 8: 1240, 9: 894, 10: 518, 11: 1018, 12: 900, 13: 388, 14: 678, 15: 352, 16: 184, 17: 148, 18: 204, 19: 160, 20: 92, 21: 92, 22: 272, 23: 12, 24: 80, 25: 136, 26: 68, 28: 24, 29: 80, 31: 68, 32: 68, 36: 12}
+najmniejsza krotność w grafie → grafów: {1: 37}
+średnia krotność w grafie: min 7.34, średnio 7.40, max 8.13
+
+rodzina (3,7,22), c = 2: grafów 191
+   jest wierzchołek z a = 0: 1.0000   ← KAŻDY GRAF
+   jest wierzchołek z b = 0: 0.0157
+   jest wierzchołek z a ≤ c/2 i b ≤ c/2 (zrównoważony): 0.9424
+   co najmniej 2 typy (a,b): 0.9476
+   co najwyżej 3 typy (a,b): 1.0000   ← KAŻDY GRAF
+   rozpiętość a ≤ 2: 1.0000   ← KAŻDY GRAF
+   rozpiętość a ≤ 3: 1.0000   ← KAŻDY GRAF
+   luz L1 ≥ 1: 0.9791
+   woda: 0.9372
+   lód: 0.0628
+
+rodzina (5,5): grafów lodu 328
+krotność podtrzymania krawędzi zamrożonej (krotność → krawędzi; 50 = ≥ 50): {1: 4100, 2: 7320, 3: 10892, 4: 6952, 5: 11112, 6: 13044, 7: 14844, 8: 19048, 9: 21468, 10: 18460, 11: 16124, 12: 12080, 13: 6452, 14: 9780, 15: 19996, 16: 7916, 17: 5456, 18: 14180, 19: 2500, 20: 7848, 21: 9608, 22: 2420, 23: 2428, 24: 5184, 25: 1716, 26: 2644, 27: 4116, 28: 2596, 29: 1040, 30: 5120, 31: 2400, 32: 2640, 33: 796, 34: 4432, 35: 1832, 36: 528, 37: 224, 38: 736, 40: 40, 43: 88}
+najmniejsza krotność w grafie → grafów: {1: 328}
+średnia krotność w grafie: min 13.32, średnio 13.37, max 13.74
+
+rodzina (4,4,17), c = 0: grafów 1
+   jest wierzchołek z a = 0: 1.0000   ← KAŻDY GRAF
+   jest wierzchołek z b = 0: 1.0000   ← KAŻDY GRAF
+   jest wierzchołek z a ≤ c/2 i b ≤ c/2 (zrównoważony): 1.0000   ← KAŻDY GRAF
+   co najmniej 2 typy (a,b): 0.0000
+   co najwyżej 3 typy (a,b): 1.0000   ← KAŻDY GRAF
+   rozpiętość a ≤ 2: 1.0000   ← KAŻDY GRAF
+   rozpiętość a ≤ 3: 1.0000   ← KAŻDY GRAF
+   luz L1 ≥ 1: 0.0000
+   woda: 0.0000
+   lód: 1.0000   ← KAŻDY GRAF
+
+rodzina (4,4): grafów lodu 58
+krotność podtrzymania krawędzi zamrożonej (krotność → krawędzi; 50 = ≥ 50): {1: 1596, 2: 3702, 3: 336, 4: 24}
+najmniejsza krotność w grafie → grafów: {1: 58}
+średnia krotność w grafie: min 1.75, średnio 1.78, max 2.11
+
+rodzina (3,7): grafów lodu 12
+krotność podtrzymania krawędzi zamrożonej (krotność → krawędzi; 50 = ≥ 50): {1: 729, 2: 925, 3: 509, 4: 143, 5: 97, 6: 73, 7: 107, 8: 25, 9: 40, 10: 28, 11: 48, 12: 16}
+najmniejsza krotność w grafie → grafów: {1: 12}
+średnia krotność w grafie: min 2.50, średnio 2.89, max 3.43
+
+rodzina (5,5,42), c = 7: grafów 328
+   jest wierzchołek z a = 0: 0.0000
+   jest wierzchołek z b = 0: 0.0000
+   jest wierzchołek z a ≤ c/2 i b ≤ c/2 (zrównoważony): 0.0000
+   co najmniej 2 typy (a,b): 1.0000   ← KAŻDY GRAF
+   co najwyżej 3 typy (a,b): 0.0000
+   rozpiętość a ≤ 2: 0.0000
+   rozpiętość a ≤ 3: 1.0000   ← KAŻDY GRAF
+   luz L1 ≥ 1: 1.0000   ← KAŻDY GRAF
+   woda: 0.0000
+   lód: 1.0000   ← KAŻDY GRAF
+
+rodzina (3,4,8), c = 1: grafów 3
+   jest wierzchołek z a = 0: 1.0000   ← KAŻDY GRAF
+   jest wierzchołek z b = 0: 0.6667
+   jest wierzchołek z a ≤ c/2 i b ≤ c/2 (zrównoważony): 0.0000
+   co najmniej 2 typy (a,b): 0.6667
+   co najwyżej 3 typy (a,b): 1.0000   ← KAŻDY GRAF
+   rozpiętość a ≤ 2: 1.0000   ← KAŻDY GRAF
+   rozpiętość a ≤ 3: 1.0000   ← KAŻDY GRAF
+   luz L1 ≥ 1: 1.0000   ← KAŻDY GRAF
+   woda: 1.0000   ← KAŻDY GRAF
+   lód: 0.0000
+
+rodzina (3,5,13), c = 0: grafów 1
+   jest wierzchołek z a = 0: 1.0000   ← KAŻDY GRAF
+   jest wierzchołek z b = 0: 1.0000   ← KAŻDY GRAF
+   jest wierzchołek z a ≤ c/2 i b ≤ c/2 (zrównoważony): 1.0000   ← KAŻDY GRAF
+   co najmniej 2 typy (a,b): 0.0000
+   co najwyżej 3 typy (a,b): 1.0000   ← KAŻDY GRAF
+   rozpiętość a ≤ 2: 1.0000   ← KAŻDY GRAF
+   rozpiętość a ≤ 3: 1.0000   ← KAŻDY GRAF
+   luz L1 ≥ 1: 0.0000
+   woda: 0.0000
+   lód: 1.0000   ← KAŻDY GRAF
+
+rodzina (4,5,24), c = 7: grafów 352366
+   jest wierzchołek z a = 0: 0.0027
+   jest wierzchołek z b = 0: 0.0056
+   jest wierzchołek z a ≤ c/2 i b ≤ c/2 (zrównoważony): 0.0000
+   co najmniej 2 typy (a,b): 0.9998
+   co najwyżej 3 typy (a,b): 0.6907
+   rozpiętość a ≤ 2: 0.6729
+   rozpiętość a ≤ 3: 0.9305
+   luz L1 ≥ 1: 0.9997
+   woda: 0.9269
+   lód: 0.0731
+
+rodzina (4,5): grafów lodu 5000
+krotność podtrzymania krawędzi zamrożonej (krotność → krawędzi; 50 = ≥ 50): {1: 198936, 2: 266007, 3: 326105, 4: 215868, 5: 151660, 6: 79698, 7: 42062, 8: 23693, 9: 11613, 10: 6368, 11: 1841, 12: 3340, 13: 330, 14: 151, 15: 41, 16: 13}
+najmniejsza krotność w grafie → grafów: {1: 5000}
+średnia krotność w grafie: min 2.59, średnio 3.40, max 4.39
+
+rodzina (3,8,27), c = 3: grafów 477142
+   jest wierzchołek z a = 0: 1.0000   ← KAŻDY GRAF
+   jest wierzchołek z b = 0: 0.0013
+   jest wierzchołek z a ≤ c/2 i b ≤ c/2 (zrównoważony): 0.0000
+   co najmniej 2 typy (a,b): 1.0000   ← KAŻDY GRAF
+   co najwyżej 3 typy (a,b): 0.9995
+   rozpiętość a ≤ 2: 0.9987
+   rozpiętość a ≤ 3: 1.0000   ← KAŻDY GRAF
+   luz L1 ≥ 1: 0.9994
+   woda: 0.9566
+   lód: 0.0434
+
+rodzina (3,8): grafów lodu 5000
+krotność podtrzymania krawędzi zamrożonej (krotność → krawędzi; 50 = ≥ 50): {1: 449708, 2: 537388, 3: 317945, 4: 83491, 5: 35893, 6: 28401, 7: 31556, 8: 30784, 9: 27037, 10: 26209, 11: 22928, 12: 21982, 13: 19085, 14: 16630, 15: 14609, 16: 13330, 17: 11066, 18: 8455, 19: 7219, 20: 5718, 21: 4265, 22: 4486, 23: 2708, 24: 2461, 25: 2145, 26: 547, 27: 689, 28: 458, 29: 387, 30: 260, 31: 137, 32: 137, 33: 74, 34: 72, 35: 18, 36: 7, 37: 56, 38: 6, 40: 8, 41: 6, 42: 15}
+najmniejsza krotność w grafie → grafów: {1: 5000}
+średnia krotność w grafie: min 2.37, średnio 3.82, max 4.88
+
+rodzina (3,6,17), c = 2: grafów 7
+   jest wierzchołek z a = 0: 1.0000   ← KAŻDY GRAF
+   jest wierzchołek z b = 0: 0.0000
+   jest wierzchołek z a ≤ c/2 i b ≤ c/2 (zrównoważony): 1.0000   ← KAŻDY GRAF
+   co najmniej 2 typy (a,b): 1.0000   ← KAŻDY GRAF
+   co najwyżej 3 typy (a,b): 1.0000   ← KAŻDY GRAF
+   rozpiętość a ≤ 2: 1.0000   ← KAŻDY GRAF
+   rozpiętość a ≤ 3: 1.0000   ← KAŻDY GRAF
+   luz L1 ≥ 1: 1.0000   ← KAŻDY GRAF
+   woda: 1.0000   ← KAŻDY GRAF
+   lód: 0.0000
+
+rodzina (3,9,35), c = 1: grafów 1
+   jest wierzchołek z a = 0: 1.0000   ← KAŻDY GRAF
+   jest wierzchołek z b = 0: 0.0000
+   jest wierzchołek z a ≤ c/2 i b ≤ c/2 (zrównoważony): 0.0000
+   co najmniej 2 typy (a,b): 0.0000
+   co najwyżej 3 typy (a,b): 1.0000   ← KAŻDY GRAF
+   rozpiętość a ≤ 2: 1.0000   ← KAŻDY GRAF
+   rozpiętość a ≤ 3: 1.0000   ← KAŻDY GRAF
+   luz L1 ≥ 1: 0.0000
+   woda: 0.0000
+   lód: 1.0000   ← KAŻDY GRAF
+

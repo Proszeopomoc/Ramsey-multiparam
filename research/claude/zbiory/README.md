@@ -125,3 +125,14 @@ W (5,5,42) lód jest odporny: topi go usunięcie tylko 2–6 z 42 wierzchołków
 (4,6,35) ma 35 wierzchołków, pochodzi z wyszukiwań i jest kruchy (28 z 35). Wierzchołki krytyczne (5,5,42) prawie nigdy nie są
 końcami krawędzi wolnych. Co to znaczy — otwarte; zgadza się z wynikiem Lieby'ego–McKaya, że inne grafy (5,5,42) nie mają z katalogiem
 wspólnego podgrafu na 37 wierzchołkach (duże podgrafy (5,5,42) wciąż są lodem).
+
+## Krotność podtrzymań i szukanie cechy P (31.12.2026, `krotnosc.py`, `cechy.py`, wyniki `wyniki_krotnosc_cechy.txt`)
+
+**Krotność** = ile zbiorów zakazanych wymusza daną krawędź zamrożoną wewnątrz rdzenia. Średnio na krawędź: (4,4,15) 1,8; (3,7,22) 2,9;
+(4,5,24) 3,4; (3,8,27) 3,8; (4,6,35) 7,4; **(5,5,42) 13,4**. W każdej rodzinie są krawędzie o krotności 1 (minimum 1 wszędzie, jak
+wymaga definicja rdzenia). Wysoka krotność tłumaczy część odporności lodu (5,5,42), ale nie całą: (4,6,35) ma krotność 7,4 i jest kruchy.
+
+**Cecha P (pomiar, kandydaci):** jedyna nietrywialna cecha, którą ma każdy graf brzegowy w kilku rodzinach, to „jest wierzchołek z a = 0”
+(czerwone sąsiedztwo maksymalne) — ale tylko w rodzinach (3,t): (3,4,8), (3,6,17), (3,7,22), (3,8,27) i kryształach; w (4,5,24) ma ją 0,27%
+grafów, w (5,5,42) żaden. Dla (3,t) to znaczy: każdy graf (3,t,R−1) ma wierzchołek czerwonego stopnia t − 1. Nie wiem, czy to jest znane
+twierdzenie — do sprawdzenia w literaturze; do (5,5) się nie przenosi. Cechy wspólnej dla rodzin z (4,5) i (5,5) nie znaleźliśmy.
