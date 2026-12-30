@@ -14,3 +14,60 @@ s t n | klas | woda | lód | lód z wodnym sąsiadem | lód w składowych czysto
 4 | 6 | 35 | 37 | 0 | 37 | 0 | 37 | 0 | 2
 5 | 5 | 42 | 328 | 0 | 328 | 0 | 328 | 0 | 2
 rodziny bez lodu: ['(3,4,5)', '(3,4,6)', '(3,4,7)', '(3,4,8)', '(3,5,5)', '(3,5,6)', '(3,5,7)', '(3,5,8)', '(3,5,9)', '(3,5,10)', '(3,5,11)', '(3,5,12)', '(3,6,5)', '(3,6,6)', '(3,6,7)', '(3,6,8)', '(3,6,9)', '(3,6,10)', '(3,6,11)', '(3,6,12)', '(3,6,13)', '(3,6,14)', '(3,6,15)', '(3,6,16)', '(3,6,17)', '(4,4,5)', '(4,4,6)', '(4,4,7)', '(4,4,8)', '(4,4,9)', '(4,4,10)', '(4,4,11)']
+
+# mechanizm odcięcia (run 52812150381, z -d): wodne G − v lodu i ich rozszerzenia
+rodzina (3,5,13): klas 1, woda 0, lód 1
+lód: par (G, v) z wodnym G − v: 13; z nich G − v ma w katalogu jedno rozszerzenie (samo G): 13
+liczba rozszerzeń wodnego G − v (ile klas zawiera ten podgraf): {1: 13}
+fazy pozostałych rozszerzeń: {}
+
+rodzina (3,7,22): klas 191, woda 179, lód 12
+lód: par (G, v) z wodnym G − v: 259; z nich G − v ma w katalogu jedno rozszerzenie (samo G): 235
+liczba rozszerzeń wodnego G − v (ile klas zawiera ten podgraf): {1: 235, 2: 14, 3: 10}
+fazy pozostałych rozszerzeń: {'lód': 34}
+
+rodzina (3,8,27): klas 477142, woda 456447, lód 20695
+lód: par (G, v) z wodnym G − v: 558724; z nich G − v ma w katalogu jedno rozszerzenie (samo G): 428662
+liczba rozszerzeń wodnego G − v (ile klas zawiera ten podgraf): {1: 428662, 2: 107400, 3: 15738, 4: 5135, 5: 225, 6: 1480, 7: 7, 8: 56, 9: 9, 12: 12}
+fazy pozostałych rozszerzeń: {'lód': 162810, 'woda': 409}
+
+rodzina (4,4,12): klas 1449166, woda 1449158, lód 8
+lód: par (G, v) z wodnym G − v: 96; z nich G − v ma w katalogu jedno rozszerzenie (samo G): 0
+liczba rozszerzeń wodnego G − v (ile klas zawiera ten podgraf): {12: 28, 27: 40, 28: 28}
+fazy pozostałych rozszerzeń: {'lód': 248, 'woda': 1856}
+
+rodzina (4,4,13): klas 1184231, woda 1184210, lód 21
+lód: par (G, v) z wodnym G − v: 253; z nich G − v ma w katalogu jedno rozszerzenie (samo G): 13
+liczba rozszerzeń wodnego G − v (ile klas zawiera ten podgraf): {1: 13, 9: 16, 11: 8, 16: 16, 18: 16, 20: 16, 22: 16, 23: 20, 25: 24, 28: 12, 29: 24, 33: 24, 36: 12, 37: 8, 39: 12, 42: 16}
+fazy pozostałych rozszerzeń: {'woda': 5376, 'lód': 584}
+
+rodzina (4,4,14): klas 130816, woda 130776, lód 40
+lód: par (G, v) z wodnym G − v: 480; z nich G − v ma w katalogu jedno rozszerzenie (samo G): 0
+liczba rozszerzeń wodnego G − v (ile klas zawiera ten podgraf): {4: 8, 6: 16, 8: 16, 10: 32, 12: 52, 14: 60, 16: 48, 18: 20, 20: 36, 22: 64, 26: 48, 32: 32, 36: 48}
+fazy pozostałych rozszerzeń: {'lód': 1280, 'woda': 7536}
+
+rodzina (4,6,35): klas 37, woda 0, lód 37
+lód: par (G, v) z wodnym G − v: 1036; z nich G − v ma w katalogu jedno rozszerzenie (samo G): 893
+liczba rozszerzeń wodnego G − v (ile klas zawiera ten podgraf): {1: 893, 2: 129, 3: 4, 4: 10}
+fazy pozostałych rozszerzeń: {'lód': 167}
+
+rodzina (4,4,15): klas 640, woda 582, lód 58
+lód: par (G, v) z wodnym G − v: 738; z nich G − v ma w katalogu jedno rozszerzenie (samo G): 0
+liczba rozszerzeń wodnego G − v (ile klas zawiera ten podgraf): {2: 328, 4: 336, 6: 50, 8: 12, 10: 8, 14: 4}
+fazy pozostałych rozszerzeń: {'lód': 1482, 'woda': 312}
+
+rodzina (5,5,42): klas 328, woda 0, lód 328
+lód: par (G, v) z wodnym G − v: 1928; z nich G − v ma w katalogu jedno rozszerzenie (samo G): 1025
+liczba rozszerzeń wodnego G − v (ile klas zawiera ten podgraf): {1: 1025, 2: 810, 3: 89, 4: 4}
+fazy pozostałych rozszerzeń: {'lód': 1000}
+
+rodzina (4,4,16): klas 2, woda 0, lód 2
+lód: par (G, v) z wodnym G − v: 8; z nich G − v ma w katalogu jedno rozszerzenie (samo G): 8
+liczba rozszerzeń wodnego G − v (ile klas zawiera ten podgraf): {1: 8}
+fazy pozostałych rozszerzeń: {}
+
+rodzina (4,5,24): klas 352366, woda 326591, lód 25775
+lód: par (G, v) z wodnym G − v: 616424; z nich G − v ma w katalogu jedno rozszerzenie (samo G): 365753
+liczba rozszerzeń wodnego G − v (ile klas zawiera ten podgraf): {1: 365753, 2: 178237, 3: 28039, 4: 38076, 5: 2081, 6: 2371, 7: 315, 8: 816, 9: 148, 10: 190, 11: 5, 12: 74, 13: 52, 14: 120, 15: 15, 16: 48, 17: 2, 18: 54, 20: 4, 24: 24}
+fazy pozostałych rozszerzeń: {'lód': 383826, 'woda': 948}
+
