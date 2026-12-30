@@ -55,3 +55,25 @@ Stąd dokładny schemat: 656 = 2 · (128 + 48 + 4 + 12 + 40 + 96), gdzie klastry
 krawędzie bez konfliktu; 64 → 48 i 112 → 96 to sklejenie wierzchołków kostki przez automorfizmy (Burnside), w pozostałych żadnego sklejenia.
 Konflikt = para wolnych krawędzi w jednej piątce, której pozostałe 8 krawędzi jest zamrożonych w kolorze zakazanym; konfliktów
 trzech i więcej krawędzi nie ma (pomiar). W pełnych kostkach każda klasa jest zarodkiem, w pozostałych tylko część (4/12, 8/40, 16/96).
+
+## Punkt 5: hipergraf konfliktów w rodzinach o znanym R (30.12.2026, `wyniki_hipergraf_rodziny.txt`)
+
+Klastry zamrożone (lód) z pełnych katalogów; (3,8,27) i (4,5,24): pierwsze 4000 klas lodu z wolnymi ≤ 14.
+
+| rodzina | lód zbadany | zarodki | A2: |Ind(H)| = wprost | rozmiary konfliktów w zarodkach | niezarodki: typy więzów |
+|---|---|---|---|---|---|
+| (4,4,12) | 8 | 8 | 8/8 | brak (pełne kostki, 6 wolnych) | — |
+| (4,4,13) | 21 | 21 | 21/21 | brak (pełne kostki) | — |
+| (4,4,14) | 40 | 0 | — | — | (1,1), (2,0) |
+| (4,4,15) | 58 | 14 | 14/14 | brak | (1,1), (2,0) |
+| (3,7,22) | 12 | 6 | 6/6 | brak | (1,1), (2,0) |
+| (3,8,27) | 4000 | 1297 | 1297/1297 | 2 (543 razy) | (1,1) najczęściej, też (1,2), (2,1), (3,0)… |
+| (4,5,24) | 4000 | 526 | 526/526 | 2 (229), 3 (1), 4 (2) | jak wyżej |
+| (5,5,42) | 328 | 208 | 208/208 | 2 (84) | — (każda składowa ma zarodek) |
+
+Typ (p, q): groźny więz, w którym p wolnych krawędzi trzeba zmienić, a q wolnych krawędzi już ma kolor zakazany (musi zostać).
+**Algebra ogólna:** klaster = zbiór rozwiązań układu klauzul „nie (zmień wszystkie z P i żadnej z N)”; zarodek ⇔ wszystkie N puste
+(kompleks niezależności, A2); typ (1,1) to implikacja „zmiana a wymusza zmianę b”, więc klastry bez zarodka to rozwiązania układów
+z implikacjami (2-SAT). **Pomiar:** A2 potwierdzone bez wyjątku (2 092 zarodki); konflikty prawie zawsze dwuelementowe, ale nie zawsze
+((4,5,24): jeden 3- i dwa 4-elementowe), więc „tylko pary” nie jest prawem. Daleko od brzegu ((4,4,12), (4,4,13)) każdy lód to pełna
+kostka; na brzegu pełnych rodzin są klastry bez zarodka ((3,7,22): składowa 6 klas, (4,4,14): wszystkie 40 klas).
