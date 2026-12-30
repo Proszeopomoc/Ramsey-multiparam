@@ -1,0 +1,20 @@
+# Claude, 30.12.2026: wyspy katalogu (5,5,42): nakładanie K41, przejścia przez miękkie krawędzie, automorfizmy.
+name: wyspy
+on:
+  push:
+    branches: [claude/krzywa-przezycia]
+    paths: ['.github/workflows/wyspy.yml', 'research/claude/luz/wyspy.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  wyspy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pynauty
+      - run: python research/claude/luz/wyspy.py data/r55_42some.g6
