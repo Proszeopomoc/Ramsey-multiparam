@@ -1,0 +1,99 @@
+# uczenie + weryfikacja (run 52829094899)
+sąsiedztwa bez katalogu: brzeg (4,5) m = 17: sąsiedztw 1979, lód 1979 (1.0000)
+rdzeń: (4,4) k.g6: grafów 2, zgodnych z C 2, różnych 0
+brzeg (4,5), czerwone sąsiedztwa, m = 11: klas wewnętrznych 105, użytych 103, wystąpień 2800499
+   krawędzie: AUC 0.988 | średnia użyte 18.417, nieużyte 15.500
+   rozpiętość stopni: AUC 0.282 | średnia użyte 1.553, nieużyte 2.000
+   log2 |Aut|: AUC 0.097 | średnia użyte 1.002, nieużyte 2.500
+   luz L1: AUC 0.000 | średnia użyte 10.291, nieużyte 15.000
+   wolne krawędzie (rdzeń): AUC 0.500 | średnia użyte 55.000, nieużyte 55.000
+   lód (0/1): AUC 0.500 | średnia użyte 0.000, nieużyte 0.000
+brzeg (4,5), czerwone sąsiedztwa, m = 9: klas wewnętrznych 290, użytych 240, wystąpień 832288
+   krawędzie: AUC 0.959 | średnia użyte 12.571, nieużyte 9.880
+   rozpiętość stopni: AUC 0.612 | średnia użyte 2.075, nieużyte 1.760
+   log2 |Aut|: AUC 0.340 | średnia użyte 1.163, nieużyte 1.911
+   luz L1: AUC 0.219 | średnia użyte 15.154, nieużyte 17.680
+   wolne krawędzie (rdzeń): AUC 0.500 | średnia użyte 36.000, nieużyte 36.000
+   lód (0/1): AUC 0.500 | średnia użyte 0.000, nieużyte 0.000
+rdzeń: (4,5) k.g6: grafów 3000, zgodnych z C 3000, różnych 0
+sąsiedztwa bez katalogu: brzeg (4,5) m = 14: sąsiedztw 73154, lód 39 (0.0005)
+brzeg (3,7), niebieskie sąsiedztwa, m = 15: klas wewnętrznych 64732, użytych 346, wystąpień 3249
+   krawędzie: AUC 0.073 | średnia użyte 29.038, nieużyte 31.468
+   rozpiętość stopni: AUC 0.714 | średnia użyte 2.422, nieużyte 1.949
+   log2 |Aut|: AUC 0.549 | średnia użyte 0.191, nieużyte 0.065
+   luz L1: AUC 0.706 | średnia użyte 17.584, nieużyte 15.972
+   wolne krawędzie (rdzeń): AUC 0.500 | średnia użyte 105.000, nieużyte 105.000
+   lód (0/1): AUC 0.500 | średnia użyte 0.000, nieużyte 0.000
+rdzeń: (4,4) k.g6: grafów 20000, zgodnych z C 20000, różnych 0
+brzeg (4,5), czerwone sąsiedztwa, m = 10: klas wewnętrznych 313, użytych 294, wystąpień 4651124
+   krawędzie: AUC 0.907 | średnia użyte 15.173, nieużyte 12.632
+   rozpiętość stopni: AUC 0.525 | średnia użyte 1.799, nieużyte 1.737
+   log2 |Aut|: AUC 0.220 | średnia użyte 1.064, nieużyte 2.350
+   luz L1: AUC 0.169 | średnia użyte 14.020, nieużyte 17.158
+   wolne krawędzie (rdzeń): AUC 0.500 | średnia użyte 45.000, nieużyte 45.000
+   lód (0/1): AUC 0.500 | średnia użyte 0.000, nieużyte 0.000
+brzeg (3,6), niebieskie sąsiedztwa, m = 11: klas wewnętrznych 105, użytych 12, wystąpień 98
+   krawędzie: AUC 0.158 | średnia użyte 17.083, nieużyte 18.527
+   rozpiętość stopni: AUC 0.742 | średnia użyte 2.000, nieużyte 1.505
+   log2 |Aut|: AUC 0.364 | średnia użyte 0.667, nieużyte 1.078
+   luz L1: AUC 0.658 | średnia użyte 11.000, nieużyte 10.301
+   wolne krawędzie (rdzeń): AUC 0.500 | średnia użyte 55.000, nieużyte 55.000
+   lód (0/1): AUC 0.500 | średnia użyte 0.000, nieużyte 0.000
+brzeg (4,5), niebieskie sąsiedztwa, m = 12: klas wewnętrznych 1449166, użytych 43004, wystąpień 2800499
+   krawędzie: AUC 0.113 | średnia użyte 30.694, nieużyte 33.071
+   rozpiętość stopni: AUC 0.494 | średnia użyte 2.538, nieużyte 2.517
+   log2 |Aut|: AUC 0.503 | średnia użyte 0.037, nieużyte 0.029
+   luz L1: AUC 0.506 | średnia użyte 22.250, nieużyte 22.201
+   wolne krawędzie (rdzeń): AUC 0.500 | średnia użyte 65.997, nieużyte 66.000
+   lód (0/1): AUC 0.500 | średnia użyte 0.000, nieużyte 0.000
+sąsiedztwa bez katalogu: brzeg (4,5) m = 16: sąsiedztw 7497, lód 7497 (1.0000)
+brzeg (4,5), niebieskie sąsiedztwa, m = 14: klas wewnętrznych 130816, użytych 12920, wystąpień 832288
+   krawędzie: AUC 0.223 | średnia użyte 44.345, nieużyte 45.627
+   rozpiętość stopni: AUC 0.533 | średnia użyte 2.210, nieużyte 2.120
+   log2 |Aut|: AUC 0.507 | średnia użyte 0.033, nieużyte 0.017
+   luz L1: AUC 0.460 | średnia użyte 12.441, nieużyte 12.719
+   wolne krawędzie (rdzeń): AUC 0.499 | średnia użyte 90.863, nieużyte 90.986
+   lód (0/1): AUC 0.501 | średnia użyte 0.002, nieużyte 0.000
+rdzeń: (3,6) k.g6: grafów 2576, zgodnych z C 2576, różnych 0
+sąsiedztwa bez katalogu: brzeg (4,5) m = 15: sąsiedztw 64395, lód 26624 (0.4134)
+rdzeń: (5,5) k.g6: grafów 3, zgodnych z C 3, różnych 0
+rdzeń: (4,4) k.g6: grafów 20000, zgodnych z C 20000, różnych 0
+rdzeń: (4,4) k.g6: grafów 640, zgodnych z C 640, różnych 0
+brzeg (4,5), niebieskie sąsiedztwa, m = 13: klas wewnętrznych 1184231, użytych 89368, wystąpień 4651124
+   krawędzie: AUC 0.171 | średnia użyte 37.382, nieużyte 39.132
+   rozpiętość stopni: AUC 0.534 | średnia użyte 2.382, nieużyte 2.311
+   log2 |Aut|: AUC 0.502 | średnia użyte 0.019, nieużyte 0.015
+   luz L1: AUC 0.502 | średnia użyte 18.322, nieużyte 18.306
+   wolne krawędzie (rdzeń): AUC 0.500 | średnia użyte 77.993, nieużyte 77.999
+   lód (0/1): AUC 0.500 | średnia użyte 0.000, nieużyte 0.000
+brzeg (4,5), niebieskie sąsiedztwa, m = 15: klas wewnętrznych 640, użytych 172, wystąpień 64395
+   krawędzie: AUC 0.293 | średnia użyte 51.930, nieużyte 52.709
+   rozpiętość stopni: AUC 0.508 | średnia użyte 1.971, nieużyte 1.955
+   log2 |Aut|: AUC 0.569 | średnia użyte 0.358, nieużyte 0.236
+   luz L1: AUC 0.555 | średnia użyte 7.267, nieużyte 7.047
+   wolne krawędzie (rdzeń): AUC 0.477 | średnia użyte 92.983, nieużyte 97.327
+   lód (0/1): AUC 0.522 | średnia użyte 0.122, nieużyte 0.079
+rdzeń: (4,4) k.g6: grafów 1, zgodnych z C 1, różnych 0
+brzeg (3,7), niebieskie sąsiedztwa, m = 16: klas wewnętrznych 2576, użytych 70, wystąpień 948
+   krawędzie: AUC 0.116 | średnia użyte 34.343, nieużyte 36.178
+   rozpiętość stopni: AUC 0.787 | średnia użyte 2.029, nieużyte 1.417
+   log2 |Aut|: AUC 0.522 | średnia użyte 0.362, nieużyte 0.288
+   luz L1: AUC 0.728 | średnia użyte 12.043, nieużyte 10.412
+   wolne krawędzie (rdzeń): AUC 0.500 | średnia użyte 120.000, nieużyte 120.000
+   lód (0/1): AUC 0.500 | średnia użyte 0.000, nieużyte 0.000
+rdzeń: (3,7) k.g6: grafów 191, zgodnych z C 191, różnych 0
+rdzeń: (4,4) k.g6: grafów 20000, zgodnych z C 20000, różnych 0
+brzeg (3,6), niebieskie sąsiedztwa, m = 12: klas wewnętrznych 12, użytych 5, wystąpień 21
+   krawędzie: AUC 0.086 | średnia użyte 21.200, nieużyte 22.857
+   rozpiętość stopni: AUC 0.643 | średnia użyte 1.000, nieużyte 0.714
+   log2 |Aut|: AUC 0.557 | średnia użyte 2.400, nieużyte 2.369
+   luz L1: AUC 0.714 | średnia użyte 7.000, nieużyte 6.000
+   wolne krawędzie (rdzeń): AUC 0.500 | średnia użyte 66.000, nieużyte 66.000
+   lód (0/1): AUC 0.500 | średnia użyte 0.000, nieużyte 0.000
+brzeg (4,5), czerwone sąsiedztwa, m = 12: klas wewnętrznych 12, użytych 11, wystąpień 97968
+   krawędzie: AUC 1.000 | średnia użyte 22.364, nieużyte 20.000
+   rozpiętość stopni: AUC 0.409 | średnia użyte 0.818, nieużyte 1.000
+   log2 |Aut|: AUC 0.227 | średnia użyte 2.326, nieużyte 3.000
+   luz L1: AUC 0.182 | średnia użyte 6.273, nieużyte 8.000
+   wolne krawędzie (rdzeń): AUC 0.500 | średnia użyte 66.000, nieużyte 66.000
+   lód (0/1): AUC 0.500 | średnia użyte 0.000, nieużyte 0.000
