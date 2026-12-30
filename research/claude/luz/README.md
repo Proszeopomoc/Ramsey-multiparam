@@ -171,3 +171,27 @@ temperatura); mimo to woda to 62–97% trafień. W (3,7,22) znaleziono wszystkie
 w większości trafień; McKay–Radziszowski mieli 5812 grafów z losowych startów i ani jednej wody. To wzmacnia hipotezę (a),
 o ile ich metoda (budowa wierzchołek po wierzchołku od 30, tabu) zachowuje się podobnie, czego nie sprawdziliśmy. Zostaje
 ślepy punkt: woda o bardzo małej wadze (np. grafy o dużej grupie automorfizmów) albo nieosiągalna przez budowę wierzchołek po wierzchołku.
+
+## Kalibracja fazowego testu pełności (30.12.2026, `kalibracja_faz.py`, wyniki `wyniki/kalibracja_faz_actions.txt`)
+
+Czy lód łączy się z wodą przez wymianę wierzchołka (wspólny indukowany podgraf na n−1 wierzchołkach)? Pomiar:
+
+| rodzina | lód | lód z wodnym sąsiadem w 1 kroku | lód w składowych czysto lodowych |
+|---|---|---|---|
+| (4,4,12), (4,4,13), (4,4,14) | 8, 21, 40 | 8, 20, 40 | 0, 1, 0 |
+| (4,4,15) = R−3 | 58 | 20 | 14 (24%) |
+| (3,7,22) = R−1 | 12 | 0 | 12 (100%) |
+| (3,8,27) = R−1 | 20 695 | 348 | 19 092 (92%) |
+| (4,5,24) = R−1 | 25 775 | 459 | 24 708 (96%) |
+| (5,5,42) znany, (4,6,35) częściowy | 328, 37 | 0 | 100% |
+
+Daleko od brzegu lód przylega do wody; na brzegu R−1 lód jest w 92–100% odcięty od wody. Katalog budowany z lodu tylko
+usuwaniem/dobudowywaniem wierzchołków (metody 1 i 4 McKaya–Radziszowskiego) dałby więc same lody — tak jak znany (5,5,42).
+To tłumaczy te dwie metody; metody z losowych startów (wyżarzanie, tabu) zostają silnym argumentem za (a).
+
+## Pokrycie klas przez wyżarzanie (30.12.2026, `pokrycie.py`, wyniki `wyniki/pokrycie_actions.txt`)
+
+„Znalezione wszystkie 191 klas (3,7,22)” to nie przypadek: przy 8298 trafieniach losowanie równomierne po kolorowaniach z etykietami
+przewiduje 190,9 różnych klas, a wyszło 191; (4,5,24): 8376 różnych przy oczekiwanych 8509,7. Niezależna kontrola (itertools, inny kod)
+100 losowych znalezionych grafów w każdej rodzinie: 0 niepoprawnych; 0 grafów spoza katalogów. Najtrudniejsze do znalezienia są grafy o
+dużej grupie automorfizmów: jedyny (3,9,35) — 0 trafień w 20 min.

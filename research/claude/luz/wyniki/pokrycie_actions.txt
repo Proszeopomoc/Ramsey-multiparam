@@ -1,0 +1,49 @@
+# pokrycie (run 52798499258), wyżarzanie T=0.3, 20 min na rodzinę (częściowe: zadania jeszcze trwające dopisane później)
+przebiegów 826180, znalezionych 826180
+rodzina (4,4,16): klas w katalogu 2, znalezionych grafów 826180
+niezależna kontrola (itertools) na 100 losowych znalezionych: niepoprawnych 0
+spoza katalogu 0 | różnych klas 2 z 2 | oczekiwane przy losowaniu równomiernym 2.0
+Good–Turing: klas widzianych raz 0, szacowane prawdopodobieństwo trafienia w niewidzianą 0.00000
+najrzadziej trafiana klasa: 287753 trafień (|Aut| = [8]); oczekiwane minimum przy równomiernym: 413090.0
+
+przebiegów 8615, znalezionych 8615
+rodzina (4,5,24): klas w katalogu 352366, znalezionych grafów 8615
+niezależna kontrola (itertools) na 100 losowych znalezionych: niepoprawnych 0
+spoza katalogu 0 | różnych klas 8376 z 352366 | oczekiwane przy losowaniu równomiernym 8509.7
+Good–Turing: klas widzianych raz 8140, szacowane prawdopodobieństwo trafienia w niewidzianą 0.94486
+najrzadziej trafiana klasa: 1 trafień (|Aut| = [1, 1, 1, 1, 1]); oczekiwane minimum przy równomiernym: 0.0
+
+przebiegów 8298, znalezionych 8298
+rodzina (3,7,22): klas w katalogu 191, znalezionych grafów 8298
+niezależna kontrola (itertools) na 100 losowych znalezionych: niepoprawnych 0
+spoza katalogu 0 | różnych klas 191 z 191 | oczekiwane przy losowaniu równomiernym 190.9
+Good–Turing: klas widzianych raz 2, szacowane prawdopodobieństwo trafienia w niewidzianą 0.00024
+najrzadziej trafiana klasa: 1 trafień (|Aut| = [10, 10]); oczekiwane minimum przy równomiernym: 2.3
+
+przebiegów 185, znalezionych 30
+rodzina (3,8,27): klas w katalogu 477142, znalezionych grafów 30
+niezależna kontrola (itertools) na 30 losowych znalezionych: niepoprawnych 0
+spoza katalogu 0 | różnych klas 30 z 477142 | oczekiwane przy losowaniu równomiernym 30.0
+Good–Turing: klas widzianych raz 30, szacowane prawdopodobieństwo trafienia w niewidzianą 1.00000
+najrzadziej trafiana klasa: 1 trafień (|Aut| = [1, 1, 1, 1, 1]); oczekiwane minimum przy równomiernym: 0.0
+
+przebiegów 185069, znalezionych 185069
+rodzina (4,4,17): klas w katalogu 1, znalezionych grafów 185069
+niezależna kontrola (itertools) na 100 losowych znalezionych: niepoprawnych 0
+spoza katalogu 0 | różnych klas 1 z 1 | oczekiwane przy losowaniu równomiernym 1.0
+Good–Turing: klas widzianych raz 0, szacowane prawdopodobieństwo trafienia w niewidzianą 0.00000
+najrzadziej trafiana klasa: 185069 trafień (|Aut| = [136]); oczekiwane minimum przy równomiernym: 185069.0
+
+przebiegów 56, znalezionych 0
+rodzina (3,9,35): klas w katalogu 1, znalezionych grafów 0
+niezależna kontrola (itertools) na 0 losowych znalezionych: niepoprawnych 0
+spoza katalogu 0 | różnych klas 0 z 1 | oczekiwane przy losowaniu równomiernym 0.0
+Good–Turing: klas widzianych raz 0, szacowane prawdopodobieństwo trafienia w niewidzianą 0.00000
+
+przebiegów 598277, znalezionych 598277
+rodzina (3,6,17): klas w katalogu 7, znalezionych grafów 598277
+niezależna kontrola (itertools) na 100 losowych znalezionych: niepoprawnych 0
+spoza katalogu 0 | różnych klas 7 z 7 | oczekiwane przy losowaniu równomiernym 7.0
+Good–Turing: klas widzianych raz 0, szacowane prawdopodobieństwo trafienia w niewidzianą 0.00000
+najrzadziej trafiana klasa: 21335 trafień (|Aut| = [8]); oczekiwane minimum przy równomiernym: 20630.2
+
