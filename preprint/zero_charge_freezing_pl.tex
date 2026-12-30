@@ -793,7 +793,16 @@ Daleko od brzegu, w $(4,4,12)$ i $(4,4,13)$, każda klasa zamrożona to pełna k
 $768$ z $1198$ ma, a $430$ nie (te bez zarodka są większe, średnio $44{,}6$ klasy wobec $8{,}6$); w $(3,7,22)$ $5$ z $6$; w $(4,4,15)$ $2$ z $4$;
 w $(4,4,14)$ żaden z $1$. Znany $(5,5,42)$ ma zarodki we wszystkich $6$, częściowy $(4,6,35)$ w żadnym ze swoich $2$, więc monotoniczność nie jest
 prostym skutkiem znajdowania katalogów wyszukiwaniem. W każdej rodzinie żadna zmiana miękkiej krawędzi nie wychodzi z części zamrożonej,
-tak jak wymaga twierdzenie \lean{zamrozona\_flip}. Dlaczego tak jest, nie jest udowodnione.
+tak jak wymaga twierdzenie \lean{zamrozona\_flip}.
+
+\emph{Które wierzchołki trzymają lód (pomiar).} Wierzchołek $v$ zamrożonego kolorowania $G$ nazywamy \emph{krytycznym}, gdy $G-v$ jest
+płynne. Każde sąsiedztwo wierzchołka w $(5,5,42)$ jest płynne ($908$ klas grafów $(4,5,d)$, $d=19$--$22$, wszystkie płynne), więc zamrożenie
+powstaje dopiero przy sklejaniu. We wszystkich rodzinach poza $(5,5,42)$ lód jest \emph{kruchy}: prawie każdy wierzchołek jest krytyczny
+($12$--$13$ z $13$ w $(4,4,13)$, $12$ z $14$ w $(4,4,14)$, $20$--$22$ z $22$ w $(3,7,22)$, wszystkie $24$ w $93\%$ zamrożonych grafów $(4,5,24)$,
+wszystkie $27$ w $20\,654$ z $20\,695$ zamrożonych grafów $(3,8,27)$, $28$ z $35$ w częściowym $(4,6,35)$). W znanym $(5,5,42)$ lód jest
+\emph{odporny}: krytycznych jest tylko $6$ z $42$ wierzchołków w $312$ grafach, $4$ w $12$ i $2$ w $4$. To nie jest efekt rozmiaru ani
+wyszukiwania ($(4,6,35)$ ma $35$ wierzchołków, pochodzi z wyszukiwań i jest kruchy). Znaczenie jest otwarte; zgadza się z wynikiem
+Lieby'ego--McKaya, że inne grafy $(5,5,42)$ nie mają z katalogiem wspólnego podgrafu na $37$ wierzchołkach. Dlaczego tak jest, nie jest udowodnione.
 
 \emph{Przeformułowanie (nie dowód).} Katalog jest pełny wtedy i tylko wtedy, gdy każde dobre kolorowanie $K_{42}$ leży w kostce
 jednego z tych sześciu zarodków; pytanie „czy istnieje $657$. graf'' zmienia się w „czy istnieje siódmy zarodek''. Zarodek jest
