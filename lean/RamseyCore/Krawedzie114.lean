@@ -102,7 +102,7 @@ theorem T3_distinct43 : T3 43 (fun a b c => if distinct3 a b c then (1 : Int) el
     omega
   unfold T3
   rw [sumTo_ext 43 (fun a => sumTo 43 (fun b => sumTo 43 (fun c => if distinct3 a b c then (1 : Int) else 0)))
-    (fun _ => 1722 * 1) (fun a ha => by try dsimp only; have := row a ha; omega), sumTo_smul, sumTo_one]
+    (fun _ => 1722 * 1) (fun a ha => by (try dsimp only); have := row a ha; omega), sumTo_smul, sumTo_one]
   omega
 
 theorem rozklad_trojek (red : Nat → Nat → Bool) (a b c : Nat) :
@@ -284,11 +284,11 @@ theorem krawedzie114 (h45 : Ramsey 4 5 25) (red : Nat → Nat → Bool) (hs : Sy
       = 9 * (43 * 42) + 4 * sumTo 43 (fun a => sumTo 43 (fun b =>
           if (a != b && decide (10 ≤ Xe red 43 a b)) then (1 : Int) else 0)) := by
     rw [lin2, sumTo_ext 43 (fun a => sumTo 43 (fun b => if (b != a) then (1 : Int) else 0)) (fun _ => 42 * 1)
-      (fun a ha => by try dsimp only; have := hrow a ha; omega), sumTo_smul, sumTo_one]
+      (fun a ha => by (try dsimp only); have := hrow a ha; omega), sumTo_smul, sumTo_one]
     omega
   -- parzystość K
   obtain ⟨j, hj⟩ := sym_even 43 (fun a b => if (a != b && decide (10 ≤ Xe red 43 a b)) then (1 : Int) else 0)
-    (fun a b => by try dsimp only; rw [bne_symm a b, Xe_symm red hs 43 a b])
+    (fun a b => by (try dsimp only); rw [bne_symm a b, Xe_symm red hs 43 a b])
     (fun a => by simp)
   try dsimp only at hk hj
   refine ⟨j, hj, ?_⟩
