@@ -1,0 +1,33 @@
+# Claude, 30.12.2026: czy wyszukiwanie lokalne (wyżarzanie) najłatwiej znajduje ciecz? Test na pełnych katalogach (3,7,22) i (4,5,24).
+name: ciecz_lod
+on:
+  push:
+    branches: [claude/krzywa-przezycia]
+    paths: ['.github/workflows/ciecz_lod.yml', 'research/claude/luz/szukaj.c', 'research/claude/luz/ciecz_czy_lod.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  szukaj:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        z: ['3 7 22 data/r37_22.g6 1 0.3', '3 7 22 data/r37_22.g6 2 0.3', '3 7 22 data/r37_22.g6 3 0.2', '3 7 22 data/r37_22.g6 4 0.2',
+            '4 5 24 data/r45_24.g6.gz 5 0.3', '4 5 24 data/r45_24.g6.gz 6 0.3', '4 5 24 data/r45_24.g6.gz 7 0.2', '4 5 24 data/r45_24.g6.gz 8 0.2']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pynauty
+      - run: |
+          gcc -O3 -march=native -o wyb research/claude/luz/wybielanie.c
+          gcc -O3 -march=native -o szukaj research/claude/luz/szukaj.c -lm
+      - run: |
+          set -- ${{ matrix.z }}
+          if [[ "$4" == *.gz ]]; then zcat "$4" > kat.g6; else cp "$4" kat.g6; fi
+          ./wyb $1 $2 kat.g6 -g > rdzenie.txt
+          ./szukaj $1 $2 $3 2700 $5 $6 > znalezione.g6
+          python research/claude/luz/ciecz_czy_lod.py $1 $2 kat.g6 rdzenie.txt znalezione.g6
