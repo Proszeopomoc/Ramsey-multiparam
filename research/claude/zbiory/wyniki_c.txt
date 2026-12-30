@@ -1,0 +1,55 @@
+# deficyt (widmo (a,b)) — run deficyt
+rodzina (3,4,8): grafów 3, R(s−1,t) = 4, R(s,t−1) = 6, a + b = 1 = c (n = R − 1)
+rozkład (a, b) po wszystkich wierzchołkach: {(0, 1): '0.7500', (1, 0): '0.2500'}
+wierzchołki z a = 0 (czerwone sąsiedztwo ekstremalne): 0.7500 | z b = 0: 0.2500 | z a = b (równy podział): 0.0000
+--
+rodzina (3,5,13): grafów 1, R(s−1,t) = 5, R(s,t−1) = 9, a + b = 0 = c (n = R − 1)
+rozkład (a, b) po wszystkich wierzchołkach: {(0, 0): '1.0000'}
+wierzchołki z a = 0 (czerwone sąsiedztwo ekstremalne): 1.0000 | z b = 0: 1.0000 | z a = b (równy podział): 1.0000
+--
+rodzina (3,7,22): grafów 191, R(s−1,t) = 7, R(s,t−1) = 18, a + b = 2 = c (n = R − 1)
+rozkład (a, b) po wszystkich wierzchołkach: {(0, 2): '0.7732', (1, 1): '0.2256', (2, 0): '0.0012'}
+wierzchołki z a = 0 (czerwone sąsiedztwo ekstremalne): 0.7732 | z b = 0: 0.0012 | z a = b (równy podział): 0.2256
+--
+rodzina (3,6,17): grafów 7, R(s−1,t) = 6, R(s,t−1) = 14, a + b = 2 = c (n = R − 1)
+rozkład (a, b) po wszystkich wierzchołkach: {(0, 2): '0.8235', (1, 1): '0.1765'}
+wierzchołki z a = 0 (czerwone sąsiedztwo ekstremalne): 0.8235 | z b = 0: 0.0000 | z a = b (równy podział): 0.1765
+--
+rodzina (3,8,27): grafów 477142, R(s−1,t) = 8, R(s,t−1) = 23, a + b = 3 = c (n = R − 1)
+rozkład (a, b) po wszystkich wierzchołkach: {(0, 3): '0.7402', (1, 2): '0.2465', (2, 1): '0.0133', (3, 0): '0.0000'}
+wierzchołki z a = 0 (czerwone sąsiedztwo ekstremalne): 0.7402 | z b = 0: 0.0000 | z a = b (równy podział): 0.0000
+rodzina (3,9,35): grafów 1, R(s−1,t) = 9, R(s,t−1) = 28, a + b = 1 = c (n = R − 1)
+rozkład (a, b) po wszystkich wierzchołkach: {(0, 1): '1.0000'}
+wierzchołki z a = 0 (czerwone sąsiedztwo ekstremalne): 1.0000 | z b = 0: 0.0000 | z a = b (równy podział): 0.0000
+--
+rodzina (4,4,17): grafów 1, R(s−1,t) = 9, R(s,t−1) = 9, a + b = 0 = c (n = R − 1)
+rozkład (a, b) po wszystkich wierzchołkach: {(0, 0): '1.0000'}
+wierzchołki z a = 0 (czerwone sąsiedztwo ekstremalne): 1.0000 | z b = 0: 1.0000 | z a = b (równy podział): 1.0000
+--
+rodzina (4,5,24): grafów 352366, R(s−1,t) = 14, R(s,t−1) = 18, a + b = 7 = c (n = R − 1)
+rozkład (a, b) po wszystkich wierzchołkach: {(0, 7): '0.0001', (1, 6): '0.0116', (2, 5): '0.3312', (3, 4): '0.5500', (4, 3): '0.0984', (5, 2): '0.0076', (6, 1): '0.0009', (7, 0): '0.0002'}
+wierzchołki z a = 0 (czerwone sąsiedztwo ekstremalne): 0.0001 | z b = 0: 0.0002 | z a = b (równy podział): 0.0000
+rodzina (5,5,42): grafów 328, R(s−1,t) = 25, R(s,t−1) = 25, a + b = 7 = c (n = R − 1)
+rozkład (a, b) po wszystkich wierzchołkach: {(2, 5): '0.1107', (3, 4): '0.2846', (4, 3): '0.4410', (5, 2): '0.1637'}
+wierzchołki z a = 0 (czerwone sąsiedztwo ekstremalne): 0.0000 | z b = 0: 0.0000 | z a = b (równy podział): 0.0000
+
+# sasiedztwa (fazy niebieskich sąsiedztw)
+brzeg (4,5,24); niebieskie sąsiedztwa to grafy (4,4,m); spoza katalogów wewnętrznych: 0
+m = 10: sąsiedztw 1034, lód 0.0000 (w katalogu ważonym 0.0000, stosunek nan) | użytych klas 60 z 103706, w tym lodu 0 z 0
+m = 11: sąsiedztw 97968, lód 0.0000 (w katalogu ważonym 0.0000, stosunek nan) | użytych klas 2640 z 546356, w tym lodu 0 z 0
+m = 12: sąsiedztw 2800499, lód 0.0000 (w katalogu ważonym 0.0000, stosunek 28.697) | użytych klas 43004 z 1449166, w tym lodu 2 z 8
+m = 13: sąsiedztw 4651124, lód 0.0002 (w katalogu ważonym 0.0000, stosunek 38.331) | użytych klas 89368 z 1184231, w tym lodu 9 z 21
+m = 14: sąsiedztw 832288, lód 0.0015 (w katalogu ważonym 0.0001, stosunek 11.847) | użytych klas 12920 z 130816, w tym lodu 21 z 40
+m = 15: sąsiedztw 64395, lód 0.4134 (w katalogu ważonym 0.0425, stosunek 9.718) | użytych klas 172 z 640, w tym lodu 21 z 58
+m = 16: sąsiedztw 7497, lód 1.0000 (w katalogu ważonym 1.0000, stosunek 1.000) | użytych klas 2 z 2, w tym lodu 2 z 2
+m = 17: sąsiedztw 1979, lód 1.0000 (w katalogu ważonym 1.0000, stosunek 1.000) | użytych klas 1 z 1, w tym lodu 1 z 1
+
+brzeg (3,7,22); niebieskie sąsiedztwa to grafy (3,6,m); spoza katalogów wewnętrznych: 0
+m = 15: sąsiedztw 3249, lód 0.0000 (w katalogu ważonym 0.0000, stosunek nan) | użytych klas 346 z 64732, w tym lodu 0 z 0
+m = 16: sąsiedztw 948, lód 0.0000 (w katalogu ważonym 0.0000, stosunek nan) | użytych klas 70 z 2576, w tym lodu 0 z 0
+m = 17: sąsiedztw 5, lód 0.0000 (w katalogu ważonym 0.0000, stosunek nan) | użytych klas 1 z 7, w tym lodu 0 z 0
+
+brzeg (3,6,17); niebieskie sąsiedztwa to grafy (3,5,m); spoza katalogów wewnętrznych: 0
+m = 11: sąsiedztw 98, lód 0.0000 (w katalogu ważonym 0.0000, stosunek nan) | użytych klas 12 z 105, w tym lodu 0 z 0
+m = 12: sąsiedztw 21, lód 0.0000 (w katalogu ważonym 0.0000, stosunek nan) | użytych klas 5 z 12, w tym lodu 0 z 0
+
