@@ -772,6 +772,15 @@ $96$ & $8$ & cycle $C_4$ & $7\cdot2^4=112$ & $96$ & $16$\\\bottomrule
 Hence $656=2\,(128+48+4+12+40+96)$, each cluster being $\mathrm{Ind}(H)$ with $H\in\{\emptyset,K_2,P_3,C_4\}$ times the conflict-free free edges;
 the passages $64\to48$ and $112\to96$ are vertices of the cube identified by automorphisms of the seed. A conflict is a pair of free edges in
 one $5$-set whose other eight edges are frozen in the forbidden colour; no conflict of three or more free edges occurs.
+
+\emph{The same algebra in families with known $\R$ (computed).} In general a frozen cluster is the solution set of clauses
+``not (flip all of $P$ and none of $N$)'', one for each dangerous forbidden set, where $P$ are its free edges of the non-forbidden colour
+and $N$ its free edges already of the forbidden colour; a seed is the case $N=\emptyset$ for all of them (theorem A2), and a clause with
+$|P|=|N|=1$ is an implication ``flipping $a$ forces flipping $b$''. Theorem A2 held without exception in $2092$ seeds: $(4,4,12)$ $8/8$,
+$(4,4,13)$ $21/21$, $(4,4,15)$ $14/14$, $(3,7,22)$ $6/6$, $(3,8,27)$ $1297/1297$ and $(4,5,24)$ $526/526$ (the first $4000$ frozen classes of
+the last two), and $(5,5,42)$ $208/208$. Conflicts are almost always pairs, but not always: $(4,5,24)$ has one of size $3$ and two of size $4$.
+Far from the boundary, in $(4,4,12)$ and $(4,4,13)$, every frozen class is a full cube. At the boundary of the complete families there are
+clusters without any seed (the $6$-class cluster of $(3,7,22)$; all $40$ frozen classes of $(4,4,14)$), whose clauses include implications.
 Why this happens is not proved.
 
 \emph{Reformulation (not a proof).} The catalogue is complete if and only if every good colouring of $K_{42}$ lies in the cube
