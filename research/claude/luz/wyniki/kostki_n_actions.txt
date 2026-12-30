@@ -1,0 +1,372 @@
+# kostki_n (run 52763710413) + kostki (run 52758464255): (4,5,24), (3,8,27)
+s t n | klasy | składowe | największa | średni L1 | pełne kostki/testowane | udział dobrych podzbiorów
+3 | 4 | 5 | 9 | 1 | 9 | 6.56 | 0/9 | 0.5560
+3 | 4 | 6 | 15 | 1 | 15 | 8.33 | 1/15 | 0.4413
+3 | 4 | 7 | 9 | 1 | 9 | 7.11 | 0/9 | 0.3508
+3 | 4 | 8 | 3 | 1 | 3 | 3.67 | 0/3 | 0.5833
+3 | 5 | 5 | 13 | 1 | 13 | 7.23 | 0/13 | 0.7077
+3 | 5 | 6 | 32 | 1 | 32 | 10.25 | 0/31 | 0.6103
+3 | 5 | 7 | 71 | 1 | 71 | 13.0 | 0/52 | 0.5440
+3 | 5 | 8 | 179 | 1 | 179 | 15.4 | 2/69 | 0.4082
+3 | 5 | 9 | 290 | 1 | 290 | 15.59 | 0/88 | 0.3284
+3 | 5 | 10 | 313 | 1 | 313 | 14.21 | 0/177 | 0.2365
+3 | 5 | 11 | 105 | 1 | 105 | 10.38 | 0/104 | 0.2611
+3 | 5 | 12 | 12 | 1 | 12 | 6.42 | 4/12 | 0.5311
+3 | 5 | 13 | 1 | 1 | 1 | 0.0 | 0/0 | nan
+3 | 6 | 5 | 14 | 1 | 14 | 7.5 | 5/14 | 0.7037
+3 | 6 | 6 | 37 | 1 | 37 | 10.54 | 0/35 | 0.6630
+3 | 6 | 7 | 100 | 1 | 100 | 13.99 | 0/60 | 0.7466
+3 | 6 | 8 | 356 | 1 | 356 | 17.57 | 0/45 | 0.7704
+3 | 6 | 9 | 1407 | 1 | 1407 | 21.07 | 0/11 | 0.6186
+3 | 6 | 10 | 6657 | 1 | 6657 | 24.13 | 0/1 | 0.7385
+3 | 6 | 11 | 30395 | 1 | 30395 | 25.9 | 0/0 | nan
+3 | 6 | 12 | 116792 | 1 | 116792 | 26.18 | 0/0 | nan
+3 | 6 | 13 | 275086 | 1 | 275086 | 24.58 | 0/0 | nan
+3 | 6 | 14 | 263520 | 1 | 263520 | 20.95 | 2/68 | 0.4594
+3 | 6 | 15 | 64732 | 1 | 64732 | 15.98 | 5/15032 | 0.2459
+3 | 6 | 16 | 2576 | 1 | 2576 | 10.46 | 40/2469 | 0.3294
+3 | 6 | 17 | 7 | 1 | 7 | 3.71 | 0/7 | 0.5893
+3 | 8 | 27 | 477142 | 3237 | 386346 | 6.81 | 1783/20000 | 0.4922
+4 | 4 | 5 | 13 | 1 | 24 | 9.08 | 0/24 | 0.8584
+4 | 4 | 6 | 42 | 1 | 84 | 12.93 | 0/72 | 0.6741
+4 | 4 | 7 | 181 | 1 | 362 | 16.78 | 0/34 | 0.5848
+4 | 4 | 8 | 1043 | 1 | 2079 | 20.43 | 1/15 | 0.4912
+4 | 4 | 9 | 7362 | 1 | 14701 | 23.28 | 0/6 | 0.3454
+4 | 4 | 10 | 51853 | 1 | 103706 | 24.7 | 0/4 | 0.3814
+4 | 4 | 11 | 273178 | 1 | 546356 | 24.38 | 0/0 | nan
+4 | 4 | 12 | 724600 | 2 | 1449158 | 22.2 | 18/192 | 0.4670
+4 | 4 | 13 | 592159 | 3 | 1184210 | 18.31 | 14/20000 | 0.3035
+4 | 4 | 14 | 65408 | 2 | 130776 | 12.69 | 6/20000 | 0.2302
+4 | 4 | 15 | 320 | 7 | 570 | 7.11 | 38/638 | 0.4989
+4 | 4 | 16 | 2 | 2 | 1 | 0.0 | 0/0 | nan
+4 | 4 | 17 | 1 | 1 | 1 | 0.0 | 0/0 | nan
+4 | 5 | 24 | 352366 | 1899 | 89370 | 8.9 | 3616/20000 | 0.6348
+
+rodzina (3,4,8), ładunek c = R=9,n=8: klas 3 (różnych kluczy 3)
+miękkich krawędzi 11 | nowe grafy (spoza pliku) 0 | przejścia w tę samą klasę 0 | par klas 2
+składowych 1 | największa 3 | NWD rozmiarów 3 | rozmiary (rozmiar: ile) {3: 1}
+składowe będące potęgą 2: 0 z 1; log2 największej = 1.585
+pary miękkich krawędzi w jednym grafie: 15, ze wspólnym wierzchołkiem: 4
+test kostki: grafów 3 (L1 ≤ 14); pełna kostka 2^L1: 0; średni udział dobrych podzbiorów 0.5833
+rozkład L1: {3: 1, 4: 2}
+
+rodzina (3,5,13), ładunek c = R=14,n=13: klas 1 (różnych kluczy 1)
+miękkich krawędzi 0 | nowe grafy (spoza pliku) 0 | przejścia w tę samą klasę 0 | par klas 0
+składowych 1 | największa 1 | NWD rozmiarów 1 | rozmiary (rozmiar: ile) {1: 1}
+składowe będące potęgą 2: 1 z 1; log2 największej = 0.000
+pary miękkich krawędzi w jednym grafie: 0, ze wspólnym wierzchołkiem: 0
+test kostki: grafów 0 (L1 ≤ 14); pełna kostka 2^L1: 0; średni udział dobrych podzbiorów nan
+rozkład L1: {0: 1}
+
+rodzina (3,5,9), ładunek c = R=14,n=9: klas 290 (różnych kluczy 290)
+miękkich krawędzi 4521 | nowe grafy (spoza pliku) 0 | przejścia w tę samą klasę 0 | par klas 1434
+składowych 1 | największa 290 | NWD rozmiarów 290 | rozmiary (rozmiar: ile) {290: 1}
+składowe będące potęgą 2: 0 z 1; log2 największej = 8.180
+pary miękkich krawędzi w jednym grafie: 33687, ze wspólnym wierzchołkiem: 12832
+test kostki: grafów 88 (L1 ≤ 14); pełna kostka 2^L1: 0; średni udział dobrych podzbiorów 0.3284
+rozkład L1: {10: 1, 11: 3, 12: 17, 13: 32, 14: 35, 15: 51, 16: 62, 17: 40, 18: 28, 19: 10, 20: 3, 21: 3, 22: 3, 24: 2}
+
+rodzina (3,5,11), ładunek c = R=14,n=11: klas 105 (różnych kluczy 105)
+miękkich krawędzi 1090 | nowe grafy (spoza pliku) 0 | przejścia w tę samą klasę 0 | par klas 349
+składowych 1 | największa 105 | NWD rozmiarów 105 | rozmiary (rozmiar: ile) {105: 1}
+składowe będące potęgą 2: 0 z 1; log2 największej = 6.714
+pary miękkich krawędzi w jednym grafie: 5229, ze wspólnym wierzchołkiem: 1564
+test kostki: grafów 104 (L1 ≤ 14); pełna kostka 2^L1: 0; średni udział dobrych podzbiorów 0.2611
+rozkład L1: {8: 10, 9: 22, 10: 25, 11: 25, 12: 16, 13: 5, 14: 1, 16: 1}
+
+rodzina (3,4,5), ładunek c = R=9,n=5: klas 9 (różnych kluczy 9)
+miękkich krawędzi 59 | nowe grafy (spoza pliku) 0 | przejścia w tę samą klasę 0 | par klas 12
+składowych 1 | największa 9 | NWD rozmiarów 9 | rozmiary (rozmiar: ile) {9: 1}
+składowe będące potęgą 2: 0 z 1; log2 największej = 3.170
+pary miękkich krawędzi w jednym grafie: 170, ze wspólnym wierzchołkiem: 106
+test kostki: grafów 9 (L1 ≤ 14); pełna kostka 2^L1: 0; średni udział dobrych podzbiorów 0.5560
+rozkład L1: {5: 2, 6: 3, 7: 1, 8: 3}
+
+rodzina (3,6,11), ładunek c = R=18,n=11: klas 30395 (różnych kluczy 30395)
+miękkich krawędzi 787261 | nowe grafy (spoza pliku) 0 | przejścia w tę samą klasę 0 | par klas 328311
+składowych 1 | największa 30395 | NWD rozmiarów 30395 | rozmiary (rozmiar: ile) {30395: 1}
+składowe będące potęgą 2: 0 z 1; log2 największej = 14.892
+pary miękkich krawędzi w jednym grafie: 9925713, ze wspólnym wierzchołkiem: 3170569
+test kostki: grafów 0 (L1 ≤ 14); pełna kostka 2^L1: 0; średni udział dobrych podzbiorów nan
+rozkład L1: {15: 1, 16: 5, 17: 18, 18: 68, 19: 188, 20: 410, 21: 923, 22: 1721, 23: 2578, 24: 3447, 25: 4360, 26: 4596, 27: 3995, 28: 3025, 29: 2044, 30: 1305, 31: 765, 32: 429, 33: 237, 34: 132, 35: 68, 36: 38, 37: 15, 38: 9, 39: 11, 40: 5, 42: 2}
+
+rodzina (3,4,7), ładunek c = R=9,n=7: klas 9 (różnych kluczy 9)
+miękkich krawędzi 64 | nowe grafy (spoza pliku) 0 | przejścia w tę samą klasę 0 | par klas 12
+składowych 1 | największa 9 | NWD rozmiarów 9 | rozmiary (rozmiar: ile) {9: 1}
+składowe będące potęgą 2: 0 z 1; log2 największej = 3.170
+pary miękkich krawędzi w jednym grafie: 204, ze wspólnym wierzchołkiem: 96
+test kostki: grafów 9 (L1 ≤ 14); pełna kostka 2^L1: 0; średni udział dobrych podzbiorów 0.3508
+rozkład L1: {5: 1, 6: 2, 7: 3, 8: 2, 10: 1}
+
+rodzina (4,4,5), ładunek c = R=18,n=5: klas 24 (różnych kluczy 13)
+miękkich krawędzi 218 | nowe grafy (spoza pliku) 0 | przejścia w tę samą klasę 0 | par klas 65
+składowych 1 | największa 24 | NWD rozmiarów 24 | rozmiary (rozmiar: ile) {24: 1}
+składowe będące potęgą 2: 0 z 1; log2 największej = 4.585
+pary miękkich krawędzi w jednym grafie: 892, ze wspólnym wierzchołkiem: 594
+test kostki: grafów 24 (L1 ≤ 14); pełna kostka 2^L1: 0; średni udział dobrych podzbiorów 0.8584
+rozkład L1: {7: 2, 8: 4, 9: 8, 10: 10}
+
+rodzina (3,5,12), ładunek c = R=14,n=12: klas 12 (różnych kluczy 12)
+miękkich krawędzi 77 | nowe grafy (spoza pliku) 0 | przejścia w tę samą klasę 0 | par klas 16
+składowych 1 | największa 12 | NWD rozmiarów 12 | rozmiary (rozmiar: ile) {12: 1}
+składowe będące potęgą 2: 0 z 1; log2 największej = 3.585
+pary miękkich krawędzi w jednym grafie: 240, ze wspólnym wierzchołkiem: 41
+test kostki: grafów 12 (L1 ≤ 14); pełna kostka 2^L1: 4; średni udział dobrych podzbiorów 0.5311
+rozkład L1: {4: 4, 6: 3, 7: 1, 8: 3, 12: 1}
+
+rodzina (3,5,7), ładunek c = R=14,n=7: klas 71 (różnych kluczy 71)
+miękkich krawędzi 923 | nowe grafy (spoza pliku) 0 | przejścia w tę samą klasę 0 | par klas 218
+składowych 1 | największa 71 | NWD rozmiarów 71 | rozmiary (rozmiar: ile) {71: 1}
+składowe będące potęgą 2: 0 z 1; log2 największej = 6.150
+pary miękkich krawędzi w jednym grafie: 5723, ze wspólnym wierzchołkiem: 2739
+test kostki: grafów 52 (L1 ≤ 14); pełna kostka 2^L1: 0; średni udział dobrych podzbiorów 0.5440
+rozkład L1: {8: 1, 9: 3, 10: 4, 11: 8, 12: 20, 13: 9, 14: 7, 15: 8, 16: 6, 17: 1, 18: 4}
+
+rodzina (3,5,6), ładunek c = R=14,n=6: klas 32 (różnych kluczy 32)
+miękkich krawędzi 328 | nowe grafy (spoza pliku) 0 | przejścia w tę samą klasę 0 | par klas 68
+składowych 1 | największa 32 | NWD rozmiarów 32 | rozmiary (rozmiar: ile) {32: 1}
+składowe będące potęgą 2: 1 z 1; log2 największej = 5.000
+pary miękkich krawędzi w jednym grafie: 1581, ze wspólnym wierzchołkiem: 870
+test kostki: grafów 31 (L1 ≤ 14); pełna kostka 2^L1: 0; średni udział dobrych podzbiorów 0.6103
+rozkład L1: {7: 2, 8: 4, 9: 8, 10: 5, 11: 5, 12: 1, 13: 6, 15: 1}
+
+rodzina (3,5,8), ładunek c = R=14,n=8: klas 179 (różnych kluczy 179)
+miękkich krawędzi 2756 | nowe grafy (spoza pliku) 0 | przejścia w tę samą klasę 0 | par klas 713
+składowych 1 | największa 179 | NWD rozmiarów 179 | rozmiary (rozmiar: ile) {179: 1}
+składowe będące potęgą 2: 0 z 1; log2 największej = 7.484
+pary miękkich krawędzi w jednym grafie: 20466, ze wspólnym wierzchołkiem: 8583
+test kostki: grafów 69 (L1 ≤ 14); pełna kostka 2^L1: 2; średni udział dobrych podzbiorów 0.4082
+rozkład L1: {10: 3, 11: 4, 12: 14, 13: 23, 14: 25, 15: 24, 16: 41, 17: 14, 18: 14, 19: 2, 20: 5, 21: 5, 22: 2, 24: 3}
+
+rodzina (3,5,5), ładunek c = R=14,n=5: klas 13 (różnych kluczy 13)
+miękkich krawędzi 94 | nowe grafy (spoza pliku) 0 | przejścia w tę samą klasę 0 | par klas 19
+składowych 1 | największa 13 | NWD rozmiarów 13 | rozmiary (rozmiar: ile) {13: 1}
+składowe będące potęgą 2: 0 z 1; log2 największej = 3.700
+pary miękkich krawędzi w jednym grafie: 312, ze wspólnym wierzchołkiem: 204
+test kostki: grafów 13 (L1 ≤ 14); pełna kostka 2^L1: 0; średni udział dobrych podzbiorów 0.7077
+rozkład L1: {4: 1, 5: 1, 6: 3, 7: 2, 8: 2, 9: 3, 10: 1}
+
+rodzina (3,6,12), ładunek c = R=18,n=12: klas 116792 (różnych kluczy 116792)
+miękkich krawędzi 3057137 | nowe grafy (spoza pliku) 0 | przejścia w tę samą klasę 0 | par klas 1379615
+składowych 1 | największa 116792 | NWD rozmiarów 116792 | rozmiary (rozmiar: ile) {116792: 1}
+składowe będące potęgą 2: 0 z 1; log2 największej = 16.834
+pary miękkich krawędzi w jednym grafie: 38855910, ze wspólnym wierzchołkiem: 11392283
+test kostki: grafów 0 (L1 ≤ 14); pełna kostka 2^L1: 0; średni udział dobrych podzbiorów nan
+rozkład L1: {16: 3, 17: 8, 18: 68, 19: 313, 20: 895, 21: 2304, 22: 4642, 23: 8262, 24: 12274, 25: 16529, 26: 19433, 27: 18343, 28: 14347, 29: 9305, 30: 5114, 31: 2683, 32: 1175, 33: 523, 34: 281, 35: 156, 36: 59, 37: 33, 38: 18, 39: 8, 40: 7, 41: 3, 42: 3, 43: 2, 45: 1}
+
+rodzina (4,4,8), ładunek c = R=18,n=8: klas 2079 (różnych kluczy 1043)
+miękkich krawędzi 42482 | nowe grafy (spoza pliku) 0 | przejścia w tę samą klasę 0 | par klas 24083
+składowych 1 | największa 2079 | NWD rozmiarów 2079 | rozmiary (rozmiar: ile) {2079: 1}
+składowe będące potęgą 2: 0 z 1; log2 największej = 11.022
+pary miękkich krawędzi w jednym grafie: 417857, ze wspólnym wierzchołkiem: 182676
+test kostki: grafów 15 (L1 ≤ 14); pełna kostka 2^L1: 1; średni udział dobrych podzbiorów 0.4912
+rozkład L1: {12: 2, 13: 4, 14: 9, 15: 14, 16: 50, 17: 124, 18: 199, 19: 258, 20: 390, 21: 342, 22: 319, 23: 200, 24: 133, 25: 26, 26: 8, 28: 1}
+
+rodzina (3,6,9), ładunek c = R=18,n=9: klas 1407 (różnych kluczy 1407)
+miękkich krawędzi 29643 | nowe grafy (spoza pliku) 0 | przejścia w tę samą klasę 0 | par klas 9315
+składowych 1 | największa 1407 | NWD rozmiarów 1407 | rozmiary (rozmiar: ile) {1407: 1}
+składowe będące potęgą 2: 0 z 1; log2 największej = 10.458
+pary miękkich krawędzi w jednym grafie: 304474, ze wspólnym wierzchołkiem: 117244
+test kostki: grafów 11 (L1 ≤ 14); pełna kostka 2^L1: 0; średni udział dobrych podzbiorów 0.6186
+rozkład L1: {12: 2, 14: 9, 15: 26, 16: 46, 17: 89, 18: 117, 19: 127, 20: 236, 21: 189, 22: 157, 23: 121, 24: 103, 25: 60, 26: 53, 27: 21, 28: 16, 29: 19, 30: 8, 31: 3, 32: 5}
+
+rodzina (3,4,6), ładunek c = R=9,n=6: klas 15 (różnych kluczy 15)
+miękkich krawędzi 125 | nowe grafy (spoza pliku) 0 | przejścia w tę samą klasę 0 | par klas 23
+składowych 1 | największa 15 | NWD rozmiarów 15 | rozmiary (rozmiar: ile) {15: 1}
+składowe będące potęgą 2: 0 z 1; log2 największej = 3.907
+pary miękkich krawędzi w jednym grafie: 489, ze wspólnym wierzchołkiem: 257
+test kostki: grafów 15 (L1 ≤ 14); pełna kostka 2^L1: 1; średni udział dobrych podzbiorów 0.4413
+rozkład L1: {5: 1, 6: 3, 7: 1, 8: 2, 9: 5, 10: 1, 12: 2}
+
+rodzina (3,6,17), ładunek c = R=18,n=17: klas 7 (różnych kluczy 7)
+miękkich krawędzi 26 | nowe grafy (spoza pliku) 0 | przejścia w tę samą klasę 0 | par klas 7
+składowych 1 | największa 7 | NWD rozmiarów 7 | rozmiary (rozmiar: ile) {7: 1}
+składowe będące potęgą 2: 0 z 1; log2 największej = 2.807
+pary miękkich krawędzi w jednym grafie: 36, ze wspólnym wierzchołkiem: 8
+test kostki: grafów 7 (L1 ≤ 14); pełna kostka 2^L1: 0; średni udział dobrych podzbiorów 0.5893
+rozkład L1: {3: 2, 4: 5}
+
+rodzina (4,4,7), ładunek c = R=18,n=7: klas 362 (różnych kluczy 181)
+miękkich krawędzi 6076 | nowe grafy (spoza pliku) 0 | przejścia w tę samą klasę 8 | par klas 2895
+składowych 1 | największa 362 | NWD rozmiarów 362 | rozmiary (rozmiar: ile) {362: 1}
+składowe będące potęgą 2: 0 z 1; log2 największej = 8.500
+pary miękkich krawędzi w jednym grafie: 48538, ze wspólnym wierzchołkiem: 24008
+test kostki: grafów 34 (L1 ≤ 14); pełna kostka 2^L1: 0; średni udział dobrych podzbiorów 0.5848
+rozkład L1: {11: 2, 12: 6, 13: 6, 14: 20, 15: 50, 16: 72, 17: 64, 18: 80, 19: 50, 20: 8, 21: 4}
+
+rodzina (3,6,8), ładunek c = R=18,n=8: klas 356 (różnych kluczy 356)
+miękkich krawędzi 6256 | nowe grafy (spoza pliku) 0 | przejścia w tę samą klasę 0 | par klas 1625
+składowych 1 | największa 356 | NWD rozmiarów 356 | rozmiary (rozmiar: ile) {356: 1}
+składowe będące potęgą 2: 0 z 1; log2 największej = 8.476
+pary miękkich krawędzi w jednym grafie: 53490, ze wspólnym wierzchołkiem: 22992
+test kostki: grafów 45 (L1 ≤ 14); pełna kostka 2^L1: 0; średni udział dobrych podzbiorów 0.7704
+rozkład L1: {10: 1, 11: 2, 12: 9, 13: 12, 14: 21, 15: 44, 16: 61, 17: 43, 18: 40, 19: 38, 20: 25, 21: 16, 22: 18, 23: 12, 24: 6, 25: 5, 26: 2, 28: 1}
+
+rodzina (3,6,6), ładunek c = R=18,n=6: klas 37 (różnych kluczy 37)
+miękkich krawędzi 390 | nowe grafy (spoza pliku) 0 | przejścia w tę samą klasę 0 | par klas 78
+składowych 1 | największa 37 | NWD rozmiarów 37 | rozmiary (rozmiar: ile) {37: 1}
+składowe będące potęgą 2: 0 z 1; log2 największej = 5.209
+pary miękkich krawędzi w jednym grafie: 1966, ze wspólnym wierzchołkiem: 1100
+test kostki: grafów 35 (L1 ≤ 14); pełna kostka 2^L1: 0; średni udział dobrych podzbiorów 0.6630
+rozkład L1: {5: 1, 7: 1, 8: 5, 9: 9, 10: 4, 11: 4, 12: 3, 13: 5, 14: 3, 15: 2}
+
+rodzina (3,5,10), ładunek c = R=14,n=10: klas 313 (różnych kluczy 313)
+miękkich krawędzi 4448 | nowe grafy (spoza pliku) 0 | przejścia w tę samą klasę 0 | par klas 1467
+składowych 1 | największa 313 | NWD rozmiarów 313 | rozmiary (rozmiar: ile) {313: 1}
+składowe będące potęgą 2: 0 z 1; log2 największej = 8.290
+pary miękkich krawędzi w jednym grafie: 29996, ze wspólnym wierzchołkiem: 10072
+test kostki: grafów 177 (L1 ≤ 14); pełna kostka 2^L1: 0; średni udział dobrych podzbiorów 0.2365
+rozkład L1: {9: 1, 10: 2, 11: 21, 12: 29, 13: 63, 14: 61, 15: 76, 16: 28, 17: 18, 18: 5, 19: 3, 20: 4, 21: 1, 25: 1}
+
+rodzina (3,6,15), ładunek c = R=18,n=15: klas 64732 (różnych kluczy 64732)
+miękkich krawędzi 1034449 | nowe grafy (spoza pliku) 0 | przejścia w tę samą klasę 0 | par klas 503284
+składowych 1 | największa 64732 | NWD rozmiarów 64732 | rozmiary (rozmiar: ile) {64732: 1}
+składowe będące potęgą 2: 0 z 1; log2 największej = 15.982
+pary miękkich krawędzi w jednym grafie: 7883709, ze wspólnym wierzchołkiem: 1741789
+test kostki: grafów 15032 (L1 ≤ 14); pełna kostka 2^L1: 5; średni udział dobrych podzbiorów 0.2459
+rozkład L1: {5: 2, 7: 3, 8: 5, 9: 16, 10: 92, 11: 368, 12: 1516, 13: 4489, 14: 8541, 15: 12329, 16: 13026, 17: 10596, 18: 6987, 19: 3642, 20: 1843, 21: 705, 22: 326, 23: 133, 24: 70, 25: 19, 26: 17, 27: 3, 28: 1, 29: 1, 30: 1, 35: 1}
+
+rodzina (4,4,6), ładunek c = R=18,n=6: klas 84 (różnych kluczy 42)
+miękkich krawędzi 1086 | nowe grafy (spoza pliku) 0 | przejścia w tę samą klasę 5 | par klas 421
+składowych 1 | największa 84 | NWD rozmiarów 84 | rozmiary (rozmiar: ile) {84: 1}
+składowe będące potęgą 2: 0 z 1; log2 największej = 6.392
+pary miękkich krawędzi w jednym grafie: 6554, ze wspólnym wierzchołkiem: 3718
+test kostki: grafów 72 (L1 ≤ 14); pełna kostka 2^L1: 0; średni udział dobrych podzbiorów 0.6741
+rozkład L1: {10: 4, 11: 8, 12: 20, 13: 22, 14: 18, 15: 12}
+
+rodzina (3,6,14), ładunek c = R=18,n=14: klas 263520 (różnych kluczy 263520)
+miękkich krawędzi 5519983 | nowe grafy (spoza pliku) 0 | przejścia w tę samą klasę 0 | par klas 2670769
+składowych 1 | największa 263520 | NWD rozmiarów 263520 | rozmiary (rozmiar: ile) {263520: 1}
+składowe będące potęgą 2: 0 z 1; log2 największej = 18.008
+pary miękkich krawędzi w jednym grafie: 55582471, ze wspólnym wierzchołkiem: 13673062
+test kostki: grafów 68 (L1 ≤ 14); pełna kostka 2^L1: 2; średni udział dobrych podzbiorów 0.4594
+rozkład L1: {9: 2, 12: 5, 13: 6, 14: 55, 15: 405, 16: 2029, 17: 7064, 18: 17954, 19: 33976, 20: 48451, 21: 53295, 22: 45042, 23: 29473, 24: 15474, 25: 6510, 26: 2421, 27: 831, 28: 310, 29: 105, 30: 61, 31: 25, 32: 13, 33: 7, 34: 3, 35: 1, 36: 1, 37: 1}
+
+rodzina (3,6,5), ładunek c = R=18,n=5: klas 14 (różnych kluczy 14)
+miękkich krawędzi 105 | nowe grafy (spoza pliku) 0 | przejścia w tę samą klasę 0 | par klas 20
+składowych 1 | największa 14 | NWD rozmiarów 14 | rozmiary (rozmiar: ile) {14: 1}
+składowe będące potęgą 2: 0 z 1; log2 największej = 3.807
+pary miękkich krawędzi w jednym grafie: 366, ze wspólnym wierzchołkiem: 240
+test kostki: grafów 14 (L1 ≤ 14); pełna kostka 2^L1: 5; średni udział dobrych podzbiorów 0.7037
+rozkład L1: {4: 1, 5: 1, 6: 3, 7: 2, 8: 2, 9: 2, 10: 3}
+
+rodzina (3,6,13), ładunek c = R=18,n=13: klas 275086 (różnych kluczy 275086)
+miękkich krawędzi 6761353 | nowe grafy (spoza pliku) 0 | przejścia w tę samą klasę 0 | par klas 3207786
+składowych 1 | największa 275086 | NWD rozmiarów 275086 | rozmiary (rozmiar: ile) {275086: 1}
+składowe będące potęgą 2: 0 z 1; log2 największej = 18.070
+pary miękkich krawędzi w jednym grafie: 80412450, ze wspólnym wierzchołkiem: 21567011
+test kostki: grafów 0 (L1 ≤ 14); pełna kostka 2^L1: 0; średni udział dobrych podzbiorów nan
+rozkład L1: {16: 11, 17: 108, 18: 584, 19: 2146, 20: 6442, 21: 13895, 22: 24383, 23: 37784, 24: 47624, 25: 50373, 26: 41116, 27: 26059, 28: 13619, 29: 6178, 30: 2754, 31: 1122, 32: 491, 33: 219, 34: 97, 35: 46, 36: 20, 37: 3, 38: 5, 39: 3, 40: 1, 43: 1, 44: 2}
+
+rodzina (3,6,7), ładunek c = R=18,n=7: klas 100 (różnych kluczy 100)
+miękkich krawędzi 1399 | nowe grafy (spoza pliku) 0 | przejścia w tę samą klasę 0 | par klas 318
+składowych 1 | największa 100 | NWD rozmiarów 100 | rozmiary (rozmiar: ile) {100: 1}
+składowe będące potęgą 2: 0 z 1; log2 największej = 6.644
+pary miękkich krawędzi w jednym grafie: 9465, ze wspólnym wierzchołkiem: 4614
+test kostki: grafów 60 (L1 ≤ 14); pełna kostka 2^L1: 0; średni udział dobrych podzbiorów 0.7466
+rozkład L1: {9: 3, 10: 8, 11: 5, 12: 19, 13: 13, 14: 12, 15: 12, 16: 7, 17: 9, 18: 4, 19: 6, 20: 1, 21: 1}
+
+rodzina (3,6,10), ładunek c = R=18,n=10: klas 6657 (różnych kluczy 6657)
+miękkich krawędzi 160628 | nowe grafy (spoza pliku) 0 | przejścia w tę samą klasę 0 | par klas 58338
+składowych 1 | największa 6657 | NWD rozmiarów 6657 | rozmiary (rozmiar: ile) {6657: 1}
+składowe będące potęgą 2: 0 z 1; log2 największej = 12.701
+pary miękkich krawędzi w jednym grafie: 1891656, ze wspólnym wierzchołkiem: 659127
+test kostki: grafów 1 (L1 ≤ 14); pełna kostka 2^L1: 0; średni udział dobrych podzbiorów 0.7385
+rozkład L1: {13: 1, 15: 3, 16: 22, 17: 45, 18: 106, 19: 211, 20: 376, 21: 603, 22: 751, 23: 798, 24: 765, 25: 943, 26: 694, 27: 482, 28: 299, 29: 207, 30: 124, 31: 85, 32: 64, 33: 26, 34: 20, 35: 10, 36: 7, 37: 10, 38: 2, 40: 3}
+
+rodzina (3,6,16), ładunek c = R=18,n=16: klas 2576 (różnych kluczy 2576)
+miękkich krawędzi 26935 | nowe grafy (spoza pliku) 0 | przejścia w tę samą klasę 0 | par klas 11983
+składowych 1 | największa 2576 | NWD rozmiarów 2576 | rozmiary (rozmiar: ile) {2576: 1}
+składowe będące potęgą 2: 0 z 1; log2 największej = 11.331
+pary miękkich krawędzi w jednym grafie: 134421, ze wspólnym wierzchołkiem: 25272
+test kostki: grafów 2469 (L1 ≤ 14); pełna kostka 2^L1: 40; średni udział dobrych podzbiorów 0.3294
+rozkład L1: {4: 4, 5: 12, 6: 56, 7: 131, 8: 274, 9: 396, 10: 509, 11: 446, 12: 344, 13: 187, 14: 110, 15: 50, 16: 33, 17: 12, 18: 2, 19: 1, 20: 3, 21: 1, 22: 2, 24: 1, 29: 1, 40: 1}
+
+rodzina (4,4,9), ładunek c = R=18,n=9: klas 14701 (różnych kluczy 7362)
+miękkich krawędzi 342182 | nowe grafy (spoza pliku) 0 | przejścia w tę samą klasę 0 | par klas 221855
+składowych 1 | największa 14701 | NWD rozmiarów 14701 | rozmiary (rozmiar: ile) {14701: 1}
+składowe będące potęgą 2: 0 z 1; log2 największej = 13.844
+pary miękkich krawędzi w jednym grafie: 3859770, ze wspólnym wierzchołkiem: 1509978
+test kostki: grafów 6 (L1 ≤ 14); pełna kostka 2^L1: 0; średni udział dobrych podzbiorów 0.3454
+rozkład L1: {11: 2, 12: 4, 15: 2, 16: 42, 17: 108, 18: 280, 19: 578, 20: 1032, 21: 1622, 22: 1931, 23: 2210, 24: 2281, 25: 1704, 26: 1344, 27: 894, 28: 386, 29: 152, 30: 117, 31: 2, 32: 9, 36: 1}
+
+rodzina (4,4,13), ładunek c = R=18,n=13: klas 1184231 (różnych kluczy 592159)
+miękkich krawędzi 21679978 | nowe grafy (spoza pliku) 0 | przejścia w tę samą klasę 0 | par klas 16151196
+składowych 3 | największa 1184210 | NWD rozmiarów 1 | rozmiary (rozmiar: ile) {1184210: 1, 20: 1, 1: 1}
+składowe będące potęgą 2: 1 z 3; log2 największej = 20.175
+pary miękkich krawędzi w jednym grafie: 190013346, ze wspólnym wierzchołkiem: 51392714
+test kostki: grafów 20000 (L1 ≤ 14); pełna kostka 2^L1: 14; średni udział dobrych podzbiorów 0.3035
+rozkład L1: {0: 1, 6: 20, 8: 1, 9: 12, 10: 60, 11: 254, 12: 1625, 13: 7256, 14: 23697, 15: 62164, 16: 121998, 17: 188362, 18: 230233, 19: 222214, 20: 166231, 21: 96954, 22: 42821, 23: 14712, 24: 4119, 25: 1098, 26: 279, 27: 96, 28: 20, 29: 4}
+
+rodzina (4,4,12), ładunek c = R=18,n=12: klas 1449166 (różnych kluczy 724600)
+miękkich krawędzi 32174992 | nowe grafy (spoza pliku) 0 | przejścia w tę samą klasę 0 | par klas 23867639
+składowych 2 | największa 1449158 | NWD rozmiarów 2 | rozmiary (rozmiar: ile) {1449158: 1, 8: 1}
+składowe będące potęgą 2: 1 z 2; log2 największej = 20.467
+pary miękkich krawędzi w jednym grafie: 344440140, ze wspólnym wierzchołkiem: 101813802
+test kostki: grafów 192 (L1 ≤ 14); pełna kostka 2^L1: 18; średni udział dobrych podzbiorów 0.4670
+rozkład L1: {6: 8, 10: 3, 12: 10, 13: 14, 14: 157, 15: 840, 16: 4227, 17: 14934, 18: 40669, 19: 88732, 20: 156047, 21: 227202, 22: 269091, 23: 255542, 24: 193422, 25: 113098, 26: 53060, 27: 21536, 28: 7534, 29: 2278, 30: 588, 31: 138, 32: 28, 33: 6, 34: 2}
+
+rodzina (4,4,15), ładunek c = R=18,n=15: klas 640 (różnych kluczy 320)
+miękkich krawędzi 4548 | nowe grafy (spoza pliku) 0 | przejścia w tę samą klasę 11 | par klas 3207
+składowych 7 | największa 570 | NWD rozmiarów 1 | rozmiary (rozmiar: ile) {570: 1, 24: 1, 20: 1, 12: 2, 1: 2}
+składowe będące potęgą 2: 2 z 7; log2 największej = 9.155
+pary miękkich krawędzi w jednym grafie: 14864, ze wspólnym wierzchołkiem: 2564
+test kostki: grafów 638 (L1 ≤ 14); pełna kostka 2^L1: 38; średni udział dobrych podzbiorów 0.4989
+rozkład L1: {0: 2, 2: 2, 3: 32, 4: 26, 5: 44, 6: 76, 7: 146, 8: 188, 9: 100, 10: 22, 11: 2}
+
+rodzina (4,4,10), ładunek c = R=18,n=10: klas 103706 (różnych kluczy 51853)
+miękkich krawędzi 2561058 | nowe grafy (spoza pliku) 0 | przejścia w tę samą klasę 36 | par klas 1803405
+składowych 1 | największa 103706 | NWD rozmiarów 103706 | rozmiary (rozmiar: ile) {103706: 1}
+składowe będące potęgą 2: 0 z 1; log2 największej = 16.662
+pary miękkich krawędzi w jednym grafie: 30679434, ze wspólnym wierzchołkiem: 10871718
+test kostki: grafów 4 (L1 ≤ 14); pełna kostka 2^L1: 0; średni udział dobrych podzbiorów 0.3814
+rozkład L1: {13: 2, 14: 2, 15: 12, 16: 40, 17: 134, 18: 430, 19: 1474, 20: 3244, 21: 5962, 22: 9432, 23: 12482, 24: 14898, 25: 15612, 26: 14226, 27: 11488, 28: 7750, 29: 4100, 30: 1594, 31: 586, 32: 168, 33: 58, 34: 12}
+
+rodzina (4,4,11), ładunek c = R=18,n=11: klas 546356 (różnych kluczy 273178)
+miękkich krawędzi 13319768 | nowe grafy (spoza pliku) 0 | przejścia w tę samą klasę 50 | par klas 9725382
+składowych 1 | największa 546356 | NWD rozmiarów 546356 | rozmiary (rozmiar: ile) {546356: 1}
+składowe będące potęgą 2: 0 z 1; log2 największej = 19.059
+pary miękkich krawędzi w jednym grafie: 157220948, ze wspólnym wierzchołkiem: 50798292
+test kostki: grafów 0 (L1 ≤ 14); pełna kostka 2^L1: 0; średni udział dobrych podzbiorów nan
+rozkład L1: {15: 32, 16: 166, 17: 610, 18: 2370, 19: 7264, 20: 17900, 21: 33760, 22: 54348, 23: 74370, 24: 89524, 25: 90224, 26: 75706, 27: 51170, 28: 29502, 29: 12760, 30: 4680, 31: 1420, 32: 392, 33: 114, 34: 32, 35: 4, 36: 8}
+
+rodzina (4,4,14), ładunek c = R=18,n=14: klas 130816 (różnych kluczy 65408)
+miękkich krawędzi 1660200 | nowe grafy (spoza pliku) 0 | przejścia w tę samą klasę 17 | par klas 1235240
+składowych 2 | największa 130776 | NWD rozmiarów 8 | rozmiary (rozmiar: ile) {130776: 1, 40: 1}
+składowe będące potęgą 2: 0 z 2; log2 największej = 16.997
+pary miękkich krawędzi w jednym grafie: 9914946, ze wspólnym wierzchołkiem: 2413414
+test kostki: grafów 20000 (L1 ≤ 14); pełna kostka 2^L1: 6; średni udział dobrych podzbiorów 0.2302
+rozkład L1: {5: 22, 6: 44, 7: 158, 8: 896, 9: 3752, 10: 9486, 11: 18414, 12: 26478, 13: 28682, 14: 22928, 15: 12820, 16: 5302, 17: 1432, 18: 344, 19: 52, 20: 6}
+
+rodzina (4,4,16), ładunek c = R=18,n=16: klas 2 (różnych kluczy 2)
+miękkich krawędzi 0 | nowe grafy (spoza pliku) 0 | przejścia w tę samą klasę 0 | par klas 0
+składowych 2 | największa 1 | NWD rozmiarów 1 | rozmiary (rozmiar: ile) {1: 2}
+składowe będące potęgą 2: 2 z 2; log2 największej = 0.000
+pary miękkich krawędzi w jednym grafie: 0, ze wspólnym wierzchołkiem: 0
+test kostki: grafów 0 (L1 ≤ 14); pełna kostka 2^L1: 0; średni udział dobrych podzbiorów nan
+rozkład L1: {0: 2}
+
+rodzina (4,4,17), ładunek c = R=18,n=17: klas 1 (różnych kluczy 1)
+miękkich krawędzi 0 | nowe grafy (spoza pliku) 0 | przejścia w tę samą klasę 0 | par klas 0
+składowych 1 | największa 1 | NWD rozmiarów 1 | rozmiary (rozmiar: ile) {1: 1}
+składowe będące potęgą 2: 1 z 1; log2 największej = 0.000
+pary miękkich krawędzi w jednym grafie: 0, ze wspólnym wierzchołkiem: 0
+test kostki: grafów 0 (L1 ≤ 14); pełna kostka 2^L1: 0; średni udział dobrych podzbiorów nan
+rozkład L1: {0: 1}
+
+rodzina (4,5,24), ładunek c = 7: klas 352366 (różnych kluczy 352366)
+miękkich krawędzi 3137403 | nowe grafy (spoza pliku) 0 | przejścia w tę samą klasę 0 | par klas 1546474
+składowych 1899 | największa 89370 | NWD rozmiarów 1 | rozmiary (rozmiar: ile) {89370: 1, 50036: 1, 20629: 1, 7363: 1, 7311: 1, 5761: 1, 4940: 1, 3678: 1, 3620: 1, 3379: 1, 3363: 1, 3254: 1, 3087: 1, 3052: 1, 2970: 1, 2600: 1, 2577: 1, 2538: 1, 2375: 1, 2373: 1, 1921: 1, 1771: 1, 1765: 1, 1737: 1, 1562: 1}
+składowe będące potęgą 2: 559 z 1899; log2 największej = 16.448
+pary miękkich krawędzi w jednym grafie: 14835629, ze wspólnym wierzchołkiem: 1846147
+test kostki: grafów 20000 (L1 ≤ 14); pełna kostka 2^L1: 3616; średni udział dobrych podzbiorów 0.6348
+rozkład L1: {0: 104, 1: 718, 2: 3189, 3: 9555, 4: 20628, 5: 32243, 6: 40116, 7: 41762, 8: 37463, 9: 30610, 10: 24947, 11: 21060, 12: 19592, 13: 19277, 14: 17152, 15: 14047, 16: 11490, 17: 5596, 18: 1541, 19: 542, 20: 463, 21: 218, 22: 47, 23: 1, 24: 5}
+
+rodzina (3,8,27), ładunek c = 3: klas 477142 (różnych kluczy 477142)
+miękkich krawędzi 3251158 | nowe grafy (spoza pliku) 0 | przejścia w tę samą klasę 0 | par klas 1622251
+składowych 3237 | największa 386346 | NWD rozmiarów 1 | rozmiary (rozmiar: ile) {386346: 1, 2889: 1, 1140: 1, 1043: 1, 1022: 1, 1007: 1, 889: 1, 868: 1, 859: 1, 842: 1, 838: 1, 766: 1, 722: 1, 710: 1, 688: 1, 666: 1, 661: 1, 592: 1, 570: 1, 568: 1, 565: 1, 539: 1, 503: 1, 460: 1, 451: 1}
+składowe będące potęgą 2: 1532 z 3237; log2 największej = 18.560
+pary miękkich krawędzi w jednym grafie: 10563318, ze wspólnym wierzchołkiem: 1419834
+test kostki: grafów 20000 (L1 ≤ 14); pełna kostka 2^L1: 1783; średni udział dobrych podzbiorów 0.4922
+rozkład L1: {0: 289, 1: 1587, 2: 6075, 3: 17739, 4: 40461, 5: 65732, 6: 85627, 7: 86449, 8: 70978, 9: 50421, 10: 28842, 11: 14486, 12: 5645, 13: 1970, 14: 629, 15: 146, 16: 55, 17: 8, 18: 3}
+

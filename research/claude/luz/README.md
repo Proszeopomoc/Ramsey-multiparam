@@ -110,3 +110,18 @@ Znany katalog 656 = 2 (dopełnienia) × 6 kostek: każda klasa różni się od s
 **Przeformułowanie (nie dowód):** pełność katalogu ⇔ każde dobre kolorowanie K42 leży w kostce jednego z tych 6 zarodków.
 Nie znalazłem tego opisu w literaturze (Pangarić 2026 opisuje kwadraty przemiennych zmian w nakładaniu K38 — to cień tej
 struktury); brak w literaturze nie dowodzi nowości.
+
+## Kostki dla każdego n i kontrola (4,5,24), (3,8,27) (30.12.2026, `kostki.py`, `kostki.yml`, `kostki_n.yml`)
+
+Pełna tabela: `wyniki/kostki_n_actions.txt`. Najważniejsze (pomiar):
+- (3,4), (3,5), (3,6) dla każdego n aż do R−1: **jedna składowa** przejść (cały katalog to jedna „ciecz”, nawet 275 086 grafów (3,6,13)).
+- (4,4): 1 składowa do n = 11, potem 2, 3, 2, 7, 2 (izolowane), 1 przy n = 12…17 (R = 18): rozpad od R−6.
+- Pełne katalogi brzegowe z ładunkiem ≥ 2 rozpadają się na wiele nieregularnych składowych: (3,7,22) 9, (3,8,27) 3237
+  (największa 386 346), **(4,5,24) — ładunek 7, znane R — 1899 składowych, największa 89 370, NWD 1, pełne kostki 18%**.
+- Znany (5,5,42): 6 składowych, wszystkie podzielne przez 4, 91% klas to pełne kostki.
+
+**Ocena:** 2^7 ↔ c = 7 **nie przetrwało kontroli** ((4,5,24) ma ten sam ładunek i nie ma kostek). Rozpad na składowe nie rozpoznaje R
+((3,6) nie rozpada się wcale, (4,4) od R−6). Ekstrapolacja średniego luzu do zera to stara metoda miękkich krawędzi (audyt 29.12).
+Kontrast, który zostaje (bez wniosku): pełne katalogi brzegowe są rozbite na setki–tysiące nieregularnych kawałków, a znany
+katalog (5,5,42) to 6 regularnych kostek. Albo (5,5,42) jest naprawdę inne, albo poszukiwania lokalne znalazły tylko regularne
+kawałki — tych dwóch możliwości te dane nie rozróżniają.
