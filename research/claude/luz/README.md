@@ -151,3 +151,23 @@ powtarzamy do punktu stałego („rdzeń”). Rdzeń jest stały wzdłuż zmian 
 nie ma cieczy wcale. Możliwości: (a) (5,5,42) jest naprawdę całkiem zamrożone, inaczej niż wszystkie znane rodziny; (b) w katalogu
 brakuje grafów-cieczy (wyszukiwania zaczynały od zamrożonego klastra Exoo, a zmiany pojedynczych krawędzi nie wychodzą z klastra);
 (c) R nie rozstrzyga sprawy: przy R−2 pełne katalogi też są w 100% cieczą, więc brak cieczy jest anomalią niezależnie od R. Za (a) przemawia to, że w losowych CSP algorytmy lokalne najłatwiej znajdują właśnie rozwiązania niezamrożone; za (b) przemawiało, że część wyszukiwań startowała ze znanych grafów — **poprawka:** McKay–Radziszowski 1997 użyli też wyżarzania z losowych startów (5812 grafów) i tabu, wszystkie dały tylko znane grafy; brakujący graf musiałby być rzadko osiągany przez losowe metody (np. duża grupa automorfizmów). Ten sam brak cieczy ma częściowy katalog (4,6,35), też znaleziony wyszukiwaniem, co pasuje do (b), ale niczego nie dowodzi.
+
+## Czy wyszukiwanie preferuje wodę? (30.12.2026, `szukaj.c`, `ciecz_czy_lod.py`, workflow `ciecz_lod.yml`, wyniki `wyniki/ciecz_lod_actions.txt`)
+
+Wyżarzanie z losowych startów (zmiana jednej krawędzi), 45 min na zadanie, porównanie z pełnymi katalogami.
+„Oczekiwany” = udział lodu wśród kolorowań z etykietami (waga n!/|Aut|), czyli przy losowaniu równomiernym.
+
+| rodzina | T | trafień | lód w trafieniach | oczekiwany | stosunek |
+|---|---|---|---|---|---|
+| (3,7,22) | 0,3 | 31 972 | 3,4% | 2,7% | 1,26 |
+| (3,7,22) | 0,2 | 1 240 791 | 6,2% | 2,7% | 2,28 |
+| (4,5,24) | 0,3 | 31 739 | 16,2% | 7,1% | 2,27 |
+| (4,5,24) | 0,2 | 52 597 | 37,7% | 7,1% | 5,29 |
+
+**Pomiar:** wyżarzanie nie omija lodu — trafia w niego 1,3–5,3 razy częściej niż wynika z jego udziału (tym częściej, im niższa
+temperatura); mimo to woda to 62–97% trafień. W (3,7,22) znaleziono wszystkie 191 klas, w tym wszystkie 12 klas lodu; 0 grafów spoza katalogu.
+**Poprawka:** wcześniejsze zdanie „algorytmy lokalne najłatwiej znajdują wodę” jest dla tych rodzin fałszywe.
+**Wniosek (warunkowy):** gdyby w (5,5,42) była woda o udziale podobnym do (4,5,24), losowe wyszukiwanie tego typu dawałoby ją
+w większości trafień; McKay–Radziszowski mieli 5812 grafów z losowych startów i ani jednej wody. To wzmacnia hipotezę (a),
+o ile ich metoda (budowa wierzchołek po wierzchołku od 30, tabu) zachowuje się podobnie, czego nie sprawdziliśmy. Zostaje
+ślepy punkt: woda o bardzo małej wadze (np. grafy o dużej grupie automorfizmów) albo nieosiągalna przez budowę wierzchołek po wierzchołku.
