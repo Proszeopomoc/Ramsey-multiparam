@@ -72,3 +72,7 @@ import RamseyCore.Rdzen
 #print axioms Rdzen.zamrozona_mono
 #print axioms Rdzen.zamrozona_flip
 #print axioms Rdzen.kolor_zamrozonej_flip
+#print axioms Rdzen.lamany_przelacz
+#print axioms Rdzen.dobre_przelacz_iff
+#print axioms Rdzen.dol_zamkniete
+#print axioms Rdzen.sciezka_do_zarodka

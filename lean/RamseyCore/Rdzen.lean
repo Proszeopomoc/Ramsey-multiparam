@@ -117,4 +117,92 @@ theorem kolor_zamrozonej_flip {C : Wiez E → Prop} {c : E → Bool} {e : E} (hm
   obtain ⟨K, hK, hf⟩ := hz
   exact flip_ne (fun h => miekka_nie_w_K hm hK (h ▸ hf))
 
+/-! ## A1–A3: klaster jako kompleks niezależności hipergrafu konfliktów
+
+Baza `y`, zbiór krawędzi wolnych `Fr` (dowolny; w zastosowaniu: krawędzie niezamrożone rdzenia) i podzbiór `X ⊆ Fr`
+krawędzi do zmiany. `przelacz y X` zmienia kolor dokładnie na `X`.
+* A1 (`lamany_przelacz`): więz `w` jest złamany po zmianie `X` ⇔ dla każdej jego krawędzi: `f ∈ X` ⇔ `y f ≠ kol`.
+* Krawędź konfliktu więzu `w` względem `y`: jego krawędzie w kolorze innym niż zakazany (`Konflikt`).
+  `y` jest zarodkiem dla `Fr`, gdy każda wolna krawędź każdego więzu ma w `y` kolor inny niż zakazany.
+* A2 (`dobre_przelacz_iff`): dla zarodka `y` kolorowanie `przelacz y X` jest dobre ⇔ `X` nie zawiera żadnej krawędzi konfliktu,
+  czyli `X` jest zbiorem niezależnym hipergrafu konfliktów H (pełna kostka ⇔ H bez krawędzi zawartych w `Fr`).
+* A3 (`dol_zamkniete`, `sciezka_do_zarodka`): zbiór dobrych `X` jest zamknięty w dół; z każdego dobrego `przelacz y X`
+  prowadzi do `y` ciąg zmian pojedynczych krawędzi przez same dobre kolorowania (klaster jest spójny, `y` jest jego minimum).
+-/
+
+def przelacz (y X : E → Bool) : E → Bool := fun f => xor (y f) (X f)
+
+def Lamany (c : E → Bool) (w : Wiez E) : Prop := ∀ f, w.kraw f → c f = w.kol
+
+omit [DecidableEq E] in
+theorem lamany_przelacz (y X : E → Bool) (w : Wiez E) :
+    Lamany (przelacz y X) w ↔ ∀ f, w.kraw f → (X f = true ↔ y f ≠ w.kol) := by
+  unfold Lamany przelacz
+  constructor
+  · intro h f hf
+    have := h f hf
+    revert this
+    cases y f <;> cases X f <;> cases w.kol <;> decide
+  · intro h f hf
+    have := h f hf
+    revert this
+    cases y f <;> cases X f <;> cases w.kol <;> decide
+
+def Konflikt (y : E → Bool) (w : Wiez E) (f : E) : Prop := w.kraw f ∧ y f ≠ w.kol
+
+def Zarodek (C : Wiez E → Prop) (y : E → Bool) (Fr : E → Prop) : Prop :=
+  ∀ w, C w → ∀ f, w.kraw f → Fr f → y f ≠ w.kol
+
+theorem lamany_iff_konflikt {C : Wiez E → Prop} {y X : E → Bool} {Fr : E → Prop} (hz : Zarodek C y Fr)
+    (hX : ∀ f, X f = true → Fr f) {w : Wiez E} (hw : C w) :
+    Lamany (przelacz y X) w ↔ ∀ f, Konflikt y w f → X f = true := by
+  rw [lamany_przelacz]
+  constructor
+  · intro h f ⟨hf, hne⟩
+    exact (h f hf).2 hne
+  · intro h f hf
+    constructor
+    · intro hx
+      exact hz w hw f hf (hX f hx)
+    · intro hne
+      exact h f ⟨hf, hne⟩
+
+/-- **A2.** Dla zarodka: dobre ⇔ `X` jest zbiorem niezależnym hipergrafu konfliktów. -/
+theorem dobre_przelacz_iff {C : Wiez E → Prop} {y X : E → Bool} {Fr : E → Prop} (hz : Zarodek C y Fr)
+    (hX : ∀ f, X f = true → Fr f) :
+    Dobre C (przelacz y X) ↔ ∀ w, C w → ¬ ∀ f, Konflikt y w f → X f = true := by
+  constructor
+  · intro hd w hw hk
+    exact hd w hw ((lamany_iff_konflikt hz hX hw).2 hk)
+  · intro h w hw hl
+    exact h w hw ((lamany_iff_konflikt hz hX hw).1 hl)
+
+/-- **A3.** Zamknięcie w dół: mniejszy podzbiór zmienianych krawędzi też daje dobre kolorowanie. -/
+theorem dol_zamkniete {C : Wiez E → Prop} {y X X' : E → Bool} {Fr : E → Prop} (hz : Zarodek C y Fr)
+    (hX : ∀ f, X f = true → Fr f) (hsub : ∀ f, X' f = true → X f = true)
+    (hd : Dobre C (przelacz y X)) : Dobre C (przelacz y X') := by
+  have hX' : ∀ f, X' f = true → Fr f := fun f h => hX f (hsub f h)
+  rw [dobre_przelacz_iff hz hX'] 
+  intro w hw hk
+  exact (dobre_przelacz_iff hz hX).1 hd w hw (fun f hf => hsub f (hk f hf))
+
+omit [DecidableEq E] in
+theorem przelacz_zero (y : E → Bool) : przelacz y (fun _ => false) = y := by
+  funext f; simp [przelacz]
+
+/-- Wskaźnik listy krawędzi. -/
+def ind (L : List E) : E → Bool := fun f => decide (f ∈ L)
+
+/-- **A3 (spójność).** Zmiany z listy `L` odwracamy po jednej (`L.drop k` dla k = 0, 1, …): każde kolorowanie po drodze jest
+dobre, a na końcu (`k = L.length`) jest sam zarodek `y`. Kolejne kolorowania różnią się na jednej krawędzi. -/
+theorem sciezka_do_zarodka {C : Wiez E → Prop} {y : E → Bool} {Fr : E → Prop} (hz : Zarodek C y Fr)
+    (L : List E) (hL : ∀ f ∈ L, Fr f) (hd : Dobre C (przelacz y (ind L))) :
+    (∀ k, Dobre C (przelacz y (ind (L.drop k)))) ∧ Dobre C y := by
+  have hX : ∀ f, ind L f = true → Fr f := fun f h => hL f (by simpa [ind] using h)
+  refine ⟨fun k => dol_zamkniete hz hX (fun f h => ?_) hd, ?_⟩
+  · simp only [ind, decide_eq_true_eq] at h ⊢
+    exact List.mem_of_mem_drop h
+  · have := dol_zamkniete (X' := fun _ => false) hz hX (fun f h => by simp at h) hd
+    rwa [przelacz_zero] at this
+
 end Rdzen
