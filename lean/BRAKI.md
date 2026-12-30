@@ -21,9 +21,11 @@ Cel: udowodnić R(5,5) = 43 (hipoteza McKaya–Radziszowskiego), czyli `Ramsey 5
 
 1. **Pełność katalogu (5,5,42)** albo bezpośredni dowód, że nie ma dobrego K43. Problem otwarty na świecie.
    Nasze próby: SAT warstwami (stopień 24) — za ciężki; SAT z czterema pięciokątami — 8/8 przypadków > 20 000 s.
-2. **R(4,5) ≤ 25 w Lean** — plan `PLAN_R45.md`, zrobiona redukcja stopni; HOL4 potrzebował ok. 950 dni CPU.
-3. **R(5,5) ≤ 46 w Lean** — obliczenie Angeltveita–McKaya, bardzo duże.
-4. **Drobne — zrobione 30.12.2026:** ✅ `Krawedzie114` (≥ 114 krawędzi z x ≥ 10); ✅ `Zapas43` (tożsamość excess dla każdego
+2. ~~R(4,5) ≤ 25 w Lean~~, ~~R(5,5) ≤ 46 w Lean~~ — **to nie są luki** (decyzja 30.12.2026). R(4,5) = 25 (McKay–Radziszowski 1995,
+   HOL4: Gauthier–Brown 2024) i R(5,5) ≤ 46 (Angeltveit–McKay 2024) to uznane wyniki: cytujemy je i podajemy w Lean jako jawny
+   parametr (`h45 : Ramsey 4 5 25`), bez nowego aksjomatu. Ponowne liczenie (~950 dni CPU w HOL4) usunęłoby tylko cytat i nic
+   nie daje dla R(5,5). `PLAN_R45.md` zostaje jako opcja, nie jako zadanie.
+3. **Drobne — zrobione 30.12.2026:** ✅ `Krawedzie114` (≥ 114 krawędzi z x ≥ 10); ✅ `Zapas43` (tożsamość excess dla każdego
    kolorowania K43 + niesprzeczność jej warunków koniecznych); ✅ `Izolacja4` (zerowy ładunek: różne dobre kolorowania różnią się
    na ≥ 4 krawędziach); ✅ `Energia2` (pełność 656 ⇒ każde kolorowanie K43 ma ≥ 2 różne jednobarwne K5; 328 dowodów LRAT).
 

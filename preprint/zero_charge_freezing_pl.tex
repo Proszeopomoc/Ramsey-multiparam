@@ -789,8 +789,8 @@ ogólnie i zawężona (\lean{frozen\_iff}); funkcja podziału to \lean{Polynomia
 \lean{R35\_isolated}, \lean{R44\_isolated}).
 
 Hipotezy, które nie są sformalizowane, występują jako jawne argumenty, nigdy jako aksjomaty: $\R(4,5)\le 25$
-(udowodnione komputerowo \cite{mr45}, sformalizowane w HOL4 \cite{gb}; przenoszenie do Lean trwa, zob.
-\lean{lean/PLAN\_R45.md}) oraz $\R(5,5)\le 46$ \cite{am}. Twierdzenie~\ref{thm:main} i Wniosek~\ref{cor:zero} nie
+(udowodnione komputerowo \cite{mr45}, sformalizowane w HOL4 \cite{gb}; to uznane twierdzenie, więc je cytujemy i
+podajemy do Lean jako parametr \lean{h45 : Ramsey 4 5 25}, bez nowego aksjomatu) oraz $\R(5,5)\le 46$ \cite{am}. Twierdzenie~\ref{thm:main} i Wniosek~\ref{cor:zero} nie
 zależą od żadnej z nich.
 
 \section{Co to daje}
@@ -823,8 +823,9 @@ oraz $\R(5,5)=43$ przy pełności katalogu $656$ grafów (\lean{R55\_of\_complet
 wtedy i tylko wtedy, gdy każde kolorowanie $K_{43}$ z czterema rozłącznymi pięciokątami ma jednobarwną $K_5$. Brakujące
 elementy, od najtrudniejszego: (i) pełność katalogu $(5,5,42)$ albo bezpośredni dowód, że nie ma dobrego kolorowania $K_{43}$;
 to problem otwarty na świecie, a nasze próby (SAT warstwami dla stopnia czerwonego $24$; SAT z czterema pięciokątami) nie
-zakończyły się w limitach GitHub Actions; (ii) dowód $\R(4,5)\le25$ w Lean (jest plan i redukcja stopni; dowód w HOL4
-wymagał około $950$ dni CPU); (iii) dowód $\R(5,5)\le46$ w Lean. Udowodniliśmy też, że kilka naturalnych skrótów nie działa:
+zakończyły się w limitach GitHub Actions. Uznane wyniki $\R(4,5)=25$ \cite{mr45,gb} i $\R(5,5)\le46$ \cite{am} nie są lukami: powołujemy się na nie i
+przekazujemy je do Lean jako jawne parametry; ponowny dowód w Lean (w HOL4 dla $\R(4,5)$ około $950$ dni CPU) usunąłby
+tylko cytat i nie daje nic nowego dla $\R(5,5)$. Udowodniliśmy też, że kilka naturalnych skrótów nie działa:
 tożsamość zliczająca krawędzie w sąsiedztwach zostawia przy $n=43$ zapas co najmniej $14{,}5$ na wierzchołek i nie wyklucza
 żadnego $n\le48$; wierzchołek „dołączony do połowy” nic nie daje (kopia istniejącego wierzchołka zawsze dołącza się do $n-1$
 wierzchołków); zerowy luz nie blokuje rozszerzenia. Najbardziej realnym krokiem obliczeniowym w naszych zasobach jest

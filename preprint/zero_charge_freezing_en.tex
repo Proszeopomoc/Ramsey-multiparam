@@ -778,7 +778,7 @@ defined generally and specialised (\lean{frozen\_iff}); the partition function i
 (\lean{zero\_charge\_isolated}, \lean{R35\_isolated}, \lean{R44\_isolated}).
 
 Hypotheses that are not formalized appear as explicit arguments, never as axioms: $\R(4,5)\le 25$ (proved by computer
-\cite{mr45}, formalized in HOL4 \cite{gb}; a Lean port is in progress, see \lean{lean/PLAN\_R45.md}) and
+\cite{mr45}, formalized in HOL4 \cite{gb}; it is an accepted theorem, so we cite it and pass it to Lean as the parameter \lean{h45 : Ramsey 4 5 25}, adding no axiom) and
 $\R(5,5)\le 46$ \cite{am}. Theorem~\ref{thm:main} and Corollary~\ref{cor:zero} depend on neither.
 
 \section{What this gives}
@@ -811,8 +811,9 @@ and $\R(5,5)=43$ given completeness of the $656$-graph catalogue (\lean{R55\_of\
 colouring of $K_{43}$ with four disjoint pentagons has a monochromatic $K_5$. The missing pieces, in decreasing difficulty:
 (i) completeness of the $(5,5,42)$ catalogue, or a direct proof that no good colouring of $K_{43}$ exists; this is open
 worldwide, and our pilots (layered SAT for red degree $24$; four-pentagon SAT) did not finish within the limits of GitHub
-Actions; (ii) a Lean proof of $\R(4,5)\le25$ (plan and degree reduction exist; the HOL4 proof needed about $950$ CPU days);
-(iii) a Lean proof of $\R(5,5)\le46$. We also proved that several natural shortcuts cannot work: the counting identity of
+Actions. The accepted results $\R(4,5)=25$ \cite{mr45,gb} and $\R(5,5)\le46$ \cite{am} are not gaps: we cite them and use them
+as explicit Lean parameters; re-proving them in Lean (about $950$ CPU days for $\R(4,5)$ in HOL4) would only remove the citation
+and gives nothing new for $\R(5,5)$. We also proved that several natural shortcuts cannot work: the counting identity of
 neighbourhoods leaves at least $14.5$ per vertex of slack at $n=43$ and cannot exclude any $n\le48$;
 a ``half-attached'' vertex never helps (a copy of an existing vertex always attaches to $n-1$ vertices); and zero slack does
 not prevent extension. The most realistic computational step within our resources is a \emph{neighbourhood completeness}
