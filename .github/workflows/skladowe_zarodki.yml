@@ -1,0 +1,33 @@
+# Claude, 30.12.2026: czy każda zamrożona składowa ma zarodek (klaster monotoniczny) — rodziny o znanym R i (5,5,42).
+name: skladowe_zarodki
+on:
+  push:
+    branches: [claude/krzywa-przezycia]
+    paths: ['.github/workflows/skladowe_zarodki.yml', 'research/claude/zbiory/skladowe_zarodki.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  z:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        cmd: ["./wyb 3 7 data/r37_22.g6 -s > gw.txt && python research/claude/zbiory/skladowe_zarodki.py 3 7 data/r37_22.g6 gw.txt",
+            "zcat data/r38_27.g6.gz > k.g6 && ./wyb 3 8 k.g6 -s > gw.txt && python research/claude/zbiory/skladowe_zarodki.py 3 8 k.g6 gw.txt",
+            "zcat data/r45_24.g6.gz > k.g6 && ./wyb 4 5 k.g6 -s > gw.txt && python research/claude/zbiory/skladowe_zarodki.py 4 5 k.g6 gw.txt",
+            "./wyb 4 4 data/mckay/r44_15.g6 -s > gw.txt && python research/claude/zbiory/skladowe_zarodki.py 4 4 data/mckay/r44_15.g6 gw.txt",
+            "zcat data/mckay/r44_14.g6.gz > k.g6 && ./wyb 4 4 k.g6 -s > gw.txt && python research/claude/zbiory/skladowe_zarodki.py 4 4 k.g6 gw.txt",
+            "./wyb 4 6 data/r46_35some.g6 -s > gw.txt && python research/claude/zbiory/skladowe_zarodki.py 4 6 data/r46_35some.g6 gw.txt",
+            "./wyb 5 5 data/r55_42some.g6 -s > gw.txt && python research/claude/zbiory/skladowe_zarodki.py 5 5 data/r55_42some.g6 gw.txt"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pynauty
+      - run: gcc -O3 -march=native -o wyb research/claude/luz/wybielanie.c
+      - run: bash -c "$CMD"
+        env:
+          CMD: ${{ matrix.cmd }}
