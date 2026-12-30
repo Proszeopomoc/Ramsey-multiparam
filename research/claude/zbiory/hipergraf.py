@@ -25,17 +25,26 @@ for l in open(gwp):
 
 def kolor(A, u, v): return A[u] >> v & 1      # 1 = czerwona
 
+def kliki(adj, W, k):
+    """Wszystkie kliki rozmiaru k w W (bitmaski)."""
+    if k == 0: yield (); return
+    w = W
+    while w:
+        x = w & -w; a = x.bit_length() - 1; w ^= x
+        for r in kliki(adj, adj[a] & w, k - 1): yield (a,) + r
+
 def wiezy_grozne(n, A, F):
-    """Groźne więzy zawierające co najmniej jedną krawędź wolną: (zbiór wierzchołków, kol)."""
-    wolne = set(F); wyn = set()
+    """Groźne więzy z co najmniej jedną krawędzią wolną: wszystkie krawędzie niewolne mają kolor zakazany.
+    Szukamy klik w grafie (krawędzie koloru kol) ∪ (krawędzie wolne)."""
+    full = (1 << n) - 1; wol = [0] * n
+    for (u, v) in F: wol[u] |= 1 << v; wol[v] |= 1 << u
+    Rr = [A[a] | wol[a] for a in range(n)]
+    Bb = [((full ^ A[a]) & ~(1 << a)) | wol[a] for a in range(n)]
+    wyn = set()
     for (u, v) in F:
-        rest = [w for w in range(n) if w not in (u, v)]
-        for k, kol in ((s, 1), (t, 0)):
-            for C in itertools.combinations(rest, k - 2):
-                S = tuple(sorted((u, v) + C))
-                if (S, kol) in wyn: continue
-                ok = all(kolor(A, a, b) == kol for a, b in itertools.combinations(S, 2) if (a, b) not in wolne)
-                if ok: wyn.add((S, kol))
+        for k, kol, adj in ((s, 1, Rr), (t, 0, Bb)):
+            for C in kliki(adj, adj[u] & adj[v], k - 2):
+                wyn.add((tuple(sorted((u, v) + C)), kol))
     return wyn
 
 def dobre_wprost(n, A, F):
@@ -62,9 +71,14 @@ def dobre_wprost(n, A, F):
         ile += ok
     return ile
 
-podsum = collections.Counter(); ksztalty = collections.Counter(); zgodne = 0; razem = 0
+znaki = collections.Counter(); rozm = collections.Counter(); podsum = collections.Counter(); ksztalty = collections.Counter(); zgodne = 0; razem = 0
+CAP = 14; LIMIT = int(sys.argv[5]) if len(sys.argv) > 5 else 10 ** 9
+woda = za_duzo = 0
 for i, (n, A) in enumerate(G):
+    if i not in FR: woda += 1; continue
     F = FR[i]; idx = {e: j for j, e in enumerate(F)}
+    if len(F) > CAP: za_duzo += 1; continue
+    if razem >= LIMIT: break
     W = wiezy_grozne(n, A, F)
     zarodek = True; H = set()
     for S, kol in W:
@@ -76,11 +90,20 @@ for i, (n, A) in enumerate(G):
     razem += 1
     if zarodek:
         d = dobre_wprost(n, A, F); zgodne += (d == ind)
-        ks = tuple(sorted(len(h) for h in Hmin))
+        ks = tuple(sorted(len(h) for h in Hmin)); rozm.update(len(h) for h in Hmin)
         ksztalty[(len(F), ks)] += 1
-        print(f"klasa {i}: zarodek, wolnych {len(F)}, krawędzie konfliktu H (rozmiary) {list(ks)}, |Ind(H)| = {ind}, "
+        if len(sys.argv) <= 6: print(f"klasa {i}: zarodek, wolnych {len(F)}, krawędzie konfliktu H (rozmiary) {list(ks)}, |Ind(H)| = {ind}, "
               f"dobrych podzbiorów wprost = {d}, H = {sorted(sorted(h) for h in Hmin)}")
+    else:
+        zn = collections.Counter()
+        for S, kol in W:
+            wol = [e for e in itertools.combinations(S, 2) if e in idx]
+            neg = sum(1 for a, b in wol if kolor(A, a, b) == kol); zn[(len(wol) - neg, neg)] += 1
+        znaki.update(zn.keys())
     podsum[(len(F), zarodek)] += 1
-print(f"klas {razem}; (wolnych, zarodek?) → liczba: {dict(sorted(podsum.items()))}")
+print(f"pominięte: woda {woda}, lód z wolnymi > {CAP}: {za_duzo}")
+print(f"klas lodu zbadanych {razem}; (wolnych, zarodek?) → liczba: {dict(sorted(podsum.items()))}")
 print(f"zarodki: |Ind(H)| = liczba dobrych podzbiorów wprost w {zgodne} z {sum(v for (k, z), v in podsum.items() if z)}")
 print("kształty H zarodków (wolnych, rozmiary krawędzi konfliktu) → ile:", dict(ksztalty))
+print("rozmiary krawędzi konfliktu w zarodkach (rozmiar → ile):", dict(sorted(rozm.items())))
+print("niezarodki: typy groźnych więzów (wolne krawędzie do zmiany, wolne już w kolorze zakazanym) → w ilu klasach:", dict(sorted(znaki.items())))

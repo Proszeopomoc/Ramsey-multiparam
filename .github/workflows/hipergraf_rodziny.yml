@@ -1,0 +1,34 @@
+# Claude, 30.12.2026: punkt 5 planu — hipergraf konfliktów zamrożonych klastrów w rodzinach o znanym R.
+name: hipergraf_rodziny
+on:
+  push:
+    branches: [claude/krzywa-przezycia]
+    paths: ['.github/workflows/hipergraf_rodziny.yml', 'research/claude/zbiory/hipergraf.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  h:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        cmd: ["./wyb 3 7 data/r37_22.g6 -s > gw.txt && python research/claude/zbiory/hipergraf.py 3 7 data/r37_22.g6 gw.txt 1000000 cicho",
+            "zcat data/r38_27.g6.gz > k.g6 && ./wyb 3 8 k.g6 -s > gw.txt && python research/claude/zbiory/hipergraf.py 3 8 k.g6 gw.txt 4000 cicho",
+            "zcat data/r45_24.g6.gz > k.g6 && ./wyb 4 5 k.g6 -s > gw.txt && python research/claude/zbiory/hipergraf.py 4 5 k.g6 gw.txt 4000 cicho",
+            "./wyb 4 4 data/mckay/r44_15.g6 -s > gw.txt && python research/claude/zbiory/hipergraf.py 4 4 data/mckay/r44_15.g6 gw.txt 1000000 cicho",
+            "./wyb 4 4 data/r44_16.g6 -s > gw.txt && python research/claude/zbiory/hipergraf.py 4 4 data/r44_16.g6 gw.txt 1000000 cicho",
+            "./wyb 4 6 data/r46_35some.g6 -s > gw.txt && python research/claude/zbiory/hipergraf.py 4 6 data/r46_35some.g6 gw.txt 1000000 cicho",
+            "zcat data/mckay/r44_14.g6.gz > k.g6 && ./wyb 4 4 k.g6 -s > gw.txt && python research/claude/zbiory/hipergraf.py 4 4 k.g6 gw.txt 1000000 cicho",
+            "zcat data/mckay/r44_13.g6.gz > k.g6 && ./wyb 4 4 k.g6 -s > gw.txt && python research/claude/zbiory/hipergraf.py 4 4 k.g6 gw.txt 1000000 cicho",
+            "zcat data/mckay/r44_12.g6.gz > k.g6 && ./wyb 4 4 k.g6 -s > gw.txt && python research/claude/zbiory/hipergraf.py 4 4 k.g6 gw.txt 1000000 cicho"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: gcc -O3 -march=native -o wyb research/claude/luz/wybielanie.c
+      - run: bash -c "$CMD"
+        env:
+          CMD: ${{ matrix.cmd }}

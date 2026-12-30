@@ -78,7 +78,7 @@ int main(int argc, char **argv) {
         hist[gw]++; histR[gw - L1]++; sumaGw += (double)gw / m;
         if (gw == m) trywialny++; if (gw == 0) zamrozony++; if (gw > L1) kask++;
         if (naGraf) printf("G %ld %d %d\n", g, L1, gw);
-        if (gwiazdki) { printf("S %ld", g); for (int u = 0; u < n; u++) for (int v = u + 1; v < n; v++) if (S[u] >> v & 1) printf(" %d-%d", u, v); printf("\n"); }
+        if (gwiazdki && gw < m) { printf("S %ld", g); for (int u = 0; u < n; u++) for (int v = u + 1; v < n; v++) if (S[u] >> v & 1) printf(" %d-%d", u, v); printf("\n"); }
         g++;
     }
     int m = n * (n - 1) / 2;
