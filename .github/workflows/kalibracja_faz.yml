@@ -1,0 +1,74 @@
+# Claude, 30.12.2026: kalibracja fazowego testu pełności na wszystkich katalogach: czy lód łączy się z wodą przez wymianę wierzchołka.
+name: kalibracja_faz
+on:
+  push:
+    branches: [claude/krzywa-przezycia]
+    paths: ['.github/workflows/kalibracja_faz.yml', 'research/claude/luz/kalibracja_faz.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  kal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        z: ['3 4 data/mckay/r34_5.g6',
+            '3 4 data/mckay/r34_6.g6',
+            '3 4 data/mckay/r34_7.g6',
+            '3 4 data/mckay/r34_8.g6',
+            '3 5 data/mckay/r35_5.g6',
+            '3 5 data/mckay/r35_6.g6',
+            '3 5 data/mckay/r35_7.g6',
+            '3 5 data/mckay/r35_8.g6',
+            '3 5 data/mckay/r35_9.g6',
+            '3 5 data/mckay/r35_10.g6',
+            '3 5 data/mckay/r35_11.g6',
+            '3 5 data/mckay/r35_12.g6',
+            '3 5 data/mckay/r35_13.g6',
+            '3 6 data/mckay/r36_5.g6',
+            '3 6 data/mckay/r36_6.g6',
+            '3 6 data/mckay/r36_7.g6',
+            '3 6 data/mckay/r36_8.g6',
+            '3 6 data/mckay/r36_9.g6',
+            '3 6 data/mckay/r36_10.g6',
+            '3 6 data/mckay/r36_11.g6.gz',
+            '3 6 data/mckay/r36_12.g6.gz',
+            '3 6 data/mckay/r36_13.g6.gz',
+            '3 6 data/mckay/r36_14.g6.gz',
+            '3 6 data/mckay/r36_15.g6.gz',
+            '3 6 data/mckay/r36_16.g6.gz',
+            '3 6 data/mckay/r36_17.g6',
+            '3 7 data/r37_22.g6',
+            '3 8 data/r38_27.g6.gz',
+            '3 9 data/r39_35.g6',
+            '4 4 data/mckay/r44_5.g6',
+            '4 4 data/mckay/r44_6.g6',
+            '4 4 data/mckay/r44_7.g6',
+            '4 4 data/mckay/r44_8.g6',
+            '4 4 data/mckay/r44_9.g6',
+            '4 4 data/mckay/r44_10.g6.gz',
+            '4 4 data/mckay/r44_11.g6.gz',
+            '4 4 data/mckay/r44_12.g6.gz',
+            '4 4 data/mckay/r44_13.g6.gz',
+            '4 4 data/mckay/r44_14.g6.gz',
+            '4 4 data/mckay/r44_15.g6',
+            '4 4 data/mckay/r44_16.g6',
+            '4 4 data/mckay/r44_17.g6',
+            '4 5 data/r45_24.g6.gz',
+            '4 6 data/r46_35some.g6',
+            '5 5 data/r55_42some.g6']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pynauty
+      - run: gcc -O3 -march=native -o wyb research/claude/luz/wybielanie.c
+      - run: |
+          set -- ${{ matrix.z }}
+          if [[ "$3" == *.gz ]]; then zcat "$3" > g.g6; else cp "$3" g.g6; fi
+          ./wyb $1 $2 g.g6 -g > rd.txt
+          timeout 20000 python research/claude/luz/kalibracja_faz.py $1 $2 g.g6 rd.txt
