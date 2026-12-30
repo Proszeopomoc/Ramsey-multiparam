@@ -1,0 +1,51 @@
+# Claude, 30.12.2026: czy sąsiedztwa na brzegu omijają zamrożone grafy rodziny wewnętrznej (lód) i jej kryształy?
+name: sasiedztwa
+on:
+  push:
+    branches: [claude/krzywa-przezycia]
+    paths: ['.github/workflows/sasiedztwa.yml', 'research/claude/zbiory/sasiedztwa_fazy.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        z: ['45', '37', '36']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pynauty
+      - run: gcc -O3 -march=native -o wyb research/claude/luz/wybielanie.c
+      - name: (4,5,24) — niebieskie sąsiedztwa w (4,4,m)
+        if: matrix.z == '45'
+        run: |
+          A=""
+          for m in 10 11 12 13 14 15 16 17; do
+            f=data/mckay/r44_$m.g6; [ -f $f ] || f=$f.gz; [ -f $f ] || f=data/r44_$m.g6
+            if [[ "$f" == *.gz ]]; then zcat $f > k$m.g6; else cp $f k$m.g6; fi
+            ./wyb 4 4 k$m.g6 -g > r$m.txt; A="$A $m k$m.g6 r$m.txt"
+          done
+          zcat data/r45_24.g6.gz > b.g6
+          python research/claude/zbiory/sasiedztwa_fazy.py 4 5 b.g6 $A
+      - name: (3,7,22) — niebieskie sąsiedztwa w (3,6,m)
+        if: matrix.z == '37'
+        run: |
+          A=""
+          for m in 14 15 16 17; do
+            f=data/mckay/r36_$m.g6; [ -f $f ] || f=$f.gz
+            if [[ "$f" == *.gz ]]; then zcat $f > k$m.g6; else cp $f k$m.g6; fi
+            ./wyb 3 6 k$m.g6 -g > r$m.txt; A="$A $m k$m.g6 r$m.txt"
+          done
+          python research/claude/zbiory/sasiedztwa_fazy.py 3 7 data/r37_22.g6 $A
+      - name: (3,6,17) — niebieskie sąsiedztwa w (3,5,m)
+        if: matrix.z == '36'
+        run: |
+          A=""
+          for m in 10 11 12 13; do ./wyb 3 5 data/mckay/r35_$m.g6 -g > r$m.txt; A="$A $m data/mckay/r35_$m.g6 r$m.txt"; done
+          python research/claude/zbiory/sasiedztwa_fazy.py 3 6 data/r36_17.g6 $A
