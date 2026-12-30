@@ -742,6 +742,18 @@ extension. In $(3,7,22)$, of the $259$ pairs $(G,v)$ with $G$ frozen and $G-v$ l
 the catalogue and the other $24$ extend only to frozen classes: at the boundary extensions are scarce and the added vertex re-freezes. The same holds in every boundary family with both phases: in $(3,8,27)$ $77\%$ of these pairs have $G$ as the only extension and the
 other extensions are frozen in $99.75\%$ ($162\,810$ against $409$); in $(4,5,24)$ $59\%$ and $99.75\%$ ($383\,826$ against $948$); in $(5,5,42)$
 $53\%$ and $100\%$. Far from the boundary, in $(4,4,12)$--$(4,4,14)$, these subgraphs have many extensions, mostly liquid.
+
+\emph{The algebra of a cluster (proved, \lean{Rdzen}, theorems A1--A3).} Fix a base colouring $y$ and a set of free edges, and let
+$X$ be the set of free edges that are flipped. (A1) A forbidden set becomes monochromatic exactly when $X$ meets it precisely in its
+edges whose colour in $y$ differs from the forbidden one (\lean{lamany\_przelacz}). Call these edges the \emph{conflict edge} of the
+forbidden set; they form the \emph{conflict hypergraph} $H$ on the free edges. Call $y$ a \emph{seed} if every free edge of every forbidden
+set has, in $y$, the colour opposite to the forbidden one. (A2) For a seed, the flipped colouring is good if and only if $X$ contains no
+conflict edge, i.e.\ $X$ is an independent set of $H$ (\lean{dobre\_przelacz\_iff}): the cluster is the independence complex
+$\mathrm{Ind}(H)$, its size is the number of independent sets, and a full cube $2^k$ is the case where no conflict edge lies inside the free
+edges. (A3) The good sets are closed downwards (\lean{dol\_zamkniete}), so from every good colouring of the cluster a sequence of single
+flips through good colourings leads to the seed (\lean{sciezka\_do\_zarodka}): the cluster is connected and the seed is its minimum. This is
+the mechanism behind ``each component is covered by the cube of one seed''; that the six graphs found in $(5,5,42)$ satisfy the seed
+condition is still to be checked against the theorem rather than inferred.
 Why this happens is not proved.
 
 \emph{Reformulation (not a proof).} The catalogue is complete if and only if every good colouring of $K_{42}$ lies in the cube
@@ -892,6 +904,7 @@ every $2$-colouring of $K_{43}$: $\sum_{a,b}x(a,b)+3\sum_a r_ab_a=74046$ (excess
 zero charge: two good boundary colourings are equal or differ on $\ge4$ edges & \lean{zero\_charge\_izolacja} & \lean{Izolacja4}\\
 completeness of the $656$ graphs $\Rightarrow$ every $2$-colouring of $K_{43}$ has two monochromatic $K_5$ with different vertex sets ($328$ LRAT proofs, complements by literal negation, checker via \lean{native\_decide}) & \lean{energia2} & \lean{Energia2}\\
 frozen core: a soft flip preserves the frozen edges and their colours; fewer constraints (e.g.\ $G-v$) give fewer frozen edges & \lean{zamrozona\_flip}, \lean{kolor\_zamrozonej\_flip}, \lean{zamrozona\_mono} & \lean{Rdzen}\\
+cluster = independence complex: after flipping a set $X$ of free edges a constraint is violated iff $X$ is exactly its edges of the non-forbidden colour; for a seed, good $\iff$ $X$ contains no conflict edge; good sets are closed downwards and joined to the seed by single flips & \lean{lamany\_przelacz}, \lean{dobre\_przelacz\_iff}, \lean{dol\_zamkniete}, \lean{sciezka\_do\_zarodka} & \lean{Rdzen}\\
 \bottomrule
 \end{tabular}
 \end{center}
