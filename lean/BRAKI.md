@@ -12,7 +12,8 @@ Cel: udowodnić R(5,5) = 43 (hipoteza McKaya–Radziszowskiego), czyli `Ramsey 5
 | górna ≤ 46 | warunkowo: Angeltveit–McKay | `R55_window`, Calosc |
 | **R(5,5) = 43** | warunkowo: pełność 656 (+ `Lean.ofReduceBool`) | `R55_of_complete`, Ext656 |
 | R ≤ 43 ⇔ cztery pięciokąty | warunkowo: PentFree45_16 (DRAT) | `charge_seven_iff_pentagons`, Calosc |
-| hipotetyczny K43: stopnie 18–24, trójkąty 2860–3053 | warunkowo: R(4,5) ≤ 25 | `stopnie43`, `trojki43`, Warstwy43 |
+| hipotetyczny K43: stopnie 18–24, trójkąty 2860–3053, ≥ 114 krawędzi z x ≥ 10 | warunkowo: R(4,5) ≤ 25 | Warstwy43, Krawedzie114 |
+| energia ≥ 2 (dwie różne jednobarwne K5 w każdym K43) | warunkowo: pełność 656 | `energia2`, Energia2 |
 | teoria luzu i izolacji | bezwarunkowo, ogólnie | Miekkie, Luz, DwieTwarde, Parzystosc, Odleglosc4 |
 | zerowy ładunek ⇒ zamrożenie, odległość ≥ 4 | bezwarunkowo (nie dotyczy (5,5): ładunek 4–7) | ZeroLadunek, Odleglosc4 |
 
@@ -22,8 +23,9 @@ Cel: udowodnić R(5,5) = 43 (hipoteza McKaya–Radziszowskiego), czyli `Ramsey 5
    Nasze próby: SAT warstwami (stopień 24) — za ciężki; SAT z czterema pięciokątami — 8/8 przypadków > 20 000 s.
 2. **R(4,5) ≤ 25 w Lean** — plan `PLAN_R45.md`, zrobiona redukcja stopni; HOL4 potrzebował ok. 950 dni CPU.
 3. **R(5,5) ≤ 46 w Lean** — obliczenie Angeltveita–McKaya, bardzo duże.
-4. Drobne (wykonalne od ręki): ✅ lemat „≥ 114 krawędzi z x ≥ 10” (Krawedzie114.lean, zrobione 30.12); twierdzenie o zapasie (tożsamość nie wyklucza
-   n ≤ 48); certyfikaty UNSAT twierdzenia „energia ≥ 2”; utożsamienie „odległość 2 = podwójne przełożenie”.
+4. **Drobne — zrobione 30.12.2026:** ✅ `Krawedzie114` (≥ 114 krawędzi z x ≥ 10); ✅ `Zapas43` (tożsamość excess dla każdego
+   kolorowania K43 + niesprzeczność jej warunków koniecznych); ✅ `Izolacja4` (zerowy ładunek: różne dobre kolorowania różnią się
+   na ≥ 4 krawędziach); ✅ `Energia2` (pełność 656 ⇒ każde kolorowanie K43 ma ≥ 2 różne jednobarwne K5; 328 dowodów LRAT).
 
 ## Udowodnione ślepe uliczki (nie da się nimi dojść do 43)
 

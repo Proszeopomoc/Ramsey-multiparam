@@ -625,7 +625,7 @@ w każdym wierzchołku różnią się na parzystej liczbie krawędzi; przy zerow
 wymuszone stopnie, więc każde dwa różnią się na parzystej liczbie krawędzi (\texttt{zero\_charge\_parzysta}); podwójne przełożenie
 dwóch różnych krawędzi zawsze tworzy zakazaną klikę (\texttt{zero\_charge\_L2}); razem z twierdzeniem o zamrożeniu kolorowanie
 brzegowe o zerowym ładunku nie ma dobrego sąsiada w odległości $1$, $2$ ani w żadnej nieparzystej, zatem $\rho\ge4$ (utożsamienie
-kolorowania w odległości~$2$ z podwójnym przełożeniem jest oczywiste, ale nie jest osobnym twierdzeniem Lean). Lukę
+kolorowania w odległości~$2$ z podwójnym przełożeniem to \lean{zero\_charge\_izolacja} w \lean{Izolacja4.lean}). Lukę
 $\rho\notin\{2,3\}$ dla każdego kolorowania zamrożonego wskazał GPT; wyjaśnienie przez parzystość (zmiany w kryształach idą parami,
 wzdłuż cykli naprzemiennych) wynika z obserwacji M.~Machury. Pomiar (przebiegi 52631254663 i \texttt{rho}): pięciokąt $(3,3,5)$ ma
 $\rho=4$ (każda krawędź eskaluje o $3$); $(3,5,13)$ ma dokładnie $\rho=8$ (każda krawędź eskaluje o $7$); $P_{17}$ ma $\rho\ge11$;
@@ -774,6 +774,9 @@ dwie twarde krawędzie przeciwnych kolorów nie dają dobrego przełożenia podw
 równe stopnie $\Rightarrow$ parzysta odległość Hamminga & \lean{odleglosc\_parzysta} & \lean{Parzystosc}\\
 zerowy ładunek: brak dobrego przełożenia podwójnego; tylko parzyste odległości & \lean{zero\_charge\_L2}, \lean{zero\_charge\_parzysta} & \lean{Odleglosc4}\\
 hipotetyczny $(5,5,43)$: co najmniej $114$ krawędzi leży w $\ge10$ jednobarwnych trójkątach swojego koloru (przy $\R(4,5)\le25$; rachunek zaproponował GPT) & \lean{krawedzie114}, \lean{Xe\_le13} & \lean{Krawedzie114}\\
+każde $2$-kolorowanie $K_{43}$: $\sum_{a,b}x(a,b)+3\sum_a r_ab_a=74046$ (tożsamość excess); jej warunki konieczne z tablicowymi granicami krawędzi są niesprzeczne & \lean{excess43}, \lean{zapas43} & \lean{Zapas43}\\
+zerowy ładunek: dwa dobre kolorowania brzegowe są równe albo różnią się na $\ge4$ krawędziach & \lean{zero\_charge\_izolacja} & \lean{Izolacja4}\\
+pełność $656$ grafów $\Rightarrow$ każde $2$-kolorowanie $K_{43}$ ma dwie jednobarwne $K_5$ o różnych zbiorach wierzchołków ($328$ dowodów LRAT, dopełnienia przez odwrócenie literałów, sprawdzacz przez \lean{native\_decide}) & \lean{energia2} & \lean{Energia2}\\
 \bottomrule
 \end{tabular}
 \end{center}

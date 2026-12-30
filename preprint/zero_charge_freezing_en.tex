@@ -618,7 +618,7 @@ needed after a forced change of its colour (exact repair search; every bad cliqu
 of edges; with zero charge all good boundary colourings have the forced degrees, so any two differ on an even number of edges
 (\texttt{zero\_charge\_parzysta}); a double flip of two distinct edges always creates a forbidden clique (\texttt{zero\_charge\_L2});
 together with the freezing theorem, a zero-charge boundary colouring has no good neighbour at distance $1$, $2$ or any odd distance,
-hence $\rho\ge4$ (the identification of a colouring at distance~$2$ with a double flip is evident but not a separate Lean theorem).
+hence $\rho\ge4$ (the identification of a colouring at distance~$2$ with a double flip is \lean{zero\_charge\_izolacja} in \lean{Izolacja4.lean}).
 The gap $\rho\notin\{2,3\}$ for every frozen colouring was pointed out by GPT; the parity explanation (changes in crystals come in
 pairs along alternating cycles) follows an observation of M.~Machura. Measured (runs 52631254663 and \texttt{rho}): the pentagon
 $(3,3,5)$ has $\rho=4$ (every edge escalates by $3$); $(3,5,13)$ has $\rho=8$ exactly (every edge escalates by $7$); $P_{17}$ has
@@ -763,6 +763,9 @@ two hard edges of opposite colours never form a good double flip & \lean{dwie\_t
 equal degrees $\Rightarrow$ even Hamming distance & \lean{odleglosc\_parzysta} & \lean{Parzystosc}\\
 zero charge: no good double flip; even distances only & \lean{zero\_charge\_L2}, \lean{zero\_charge\_parzysta} & \lean{Odleglosc4}\\
 hypothetical $(5,5,43)$: at least $114$ edges lie in $\ge10$ monochromatic triangles of their colour (given $\R(4,5)\le25$; computation suggested by GPT) & \lean{krawedzie114}, \lean{Xe\_le13} & \lean{Krawedzie114}\\
+every $2$-colouring of $K_{43}$: $\sum_{a,b}x(a,b)+3\sum_a r_ab_a=74046$ (excess identity); its necessary conditions with the tabulated edge bounds are consistent & \lean{excess43}, \lean{zapas43} & \lean{Zapas43}\\
+zero charge: two good boundary colourings are equal or differ on $\ge4$ edges & \lean{zero\_charge\_izolacja} & \lean{Izolacja4}\\
+completeness of the $656$ graphs $\Rightarrow$ every $2$-colouring of $K_{43}$ has two monochromatic $K_5$ with different vertex sets ($328$ LRAT proofs, complements by literal negation, checker via \lean{native\_decide}) & \lean{energia2} & \lean{Energia2}\\
 \bottomrule
 \end{tabular}
 \end{center}
