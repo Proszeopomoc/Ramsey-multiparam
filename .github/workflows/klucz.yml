@@ -1,0 +1,30 @@
+# Claude, 30.12.2026: które wierzchołki trzymają lód (G − v staje się wodą) — (5,5,42) i rodziny o znanym R.
+name: klucz
+on:
+  push:
+    branches: [claude/krzywa-przezycia]
+    paths: ['.github/workflows/klucz.yml', 'research/claude/zbiory/klucz.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  k:
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    strategy:
+      fail-fast: false
+      matrix:
+        cmd: ["./wyb 5 5 data/r55_42some.g6 -g -d -s > rd.txt && python research/claude/zbiory/klucz.py 5 5 data/r55_42some.g6 rd.txt",
+            "zcat data/r45_24.g6.gz > k.g6 && ./wyb 4 5 k.g6 -g -d -s > rd.txt && python research/claude/zbiory/klucz.py 4 5 k.g6 rd.txt",
+            "zcat data/r38_27.g6.gz > k.g6 && ./wyb 3 8 k.g6 -g -d -s > rd.txt && python research/claude/zbiory/klucz.py 3 8 k.g6 rd.txt",
+            "./wyb 3 7 data/r37_22.g6 -g -d -s > rd.txt && python research/claude/zbiory/klucz.py 3 7 data/r37_22.g6 rd.txt",
+            "./wyb 4 4 data/mckay/r44_15.g6 -g -d -s > rd.txt && python research/claude/zbiory/klucz.py 4 4 data/mckay/r44_15.g6 rd.txt"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: gcc -O3 -march=native -o wyb research/claude/luz/wybielanie.c
+      - run: bash -c "$CMD"
+        env:
+          CMD: ${{ matrix.cmd }}
