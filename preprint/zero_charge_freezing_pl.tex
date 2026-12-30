@@ -762,7 +762,25 @@ kompleks niezależności $\mathrm{Ind}(H)$, jego rozmiar to liczba zbiorów niez
 konfliktu nie leży w całości wśród krawędzi wolnych. (A3) Dobre zbiory są zamknięte w dół (\lean{dol\_zamkniete}), więc z każdego dobrego
 kolorowania klastra ciąg zmian pojedynczych krawędzi przez dobre kolorowania prowadzi do zarodka (\lean{sciezka\_do\_zarodka}): klaster jest
 spójny, a zarodek jest jego minimum. To mechanizm stojący za tym, że „każdą składową pokrywa kostka jednego zarodka”; to, że sześć grafów
-znalezionych w $(5,5,42)$ spełnia warunek zarodka, trzeba jeszcze sprawdzić względem twierdzenia, a nie wnioskować. Dlaczego tak jest, nie jest udowodnione.
+znalezionych w $(5,5,42)$ spełnia warunek zarodka, trzeba jeszcze sprawdzić względem twierdzenia, a nie wnioskować.
+
+\emph{Schemat znanego katalogu $(5,5,42)$ (obliczenie; sprawdza twierdzenie A2).} Biorąc za krawędzie wolne każdej klasy gwiazdki
+wybielania, $208$ z $328$ klas spełnia warunek zarodka, i dla wszystkich $208$ liczba zbiorów niezależnych $H$ równa się liczbie dobrych
+podzbiorów krawędzi wolnych policzonej wprost. Każda krawędź konfliktu ma dokładnie dwie krawędzie wolne, więc $H$ jest zwykłym grafem,
+i występują tylko cztery kształty:
+\begin{center}\small
+\begin{tabular}{rrlrrr}\toprule
+składowa & $k$ & $H$ & $|\mathrm{Ind}(H)|$ & klasy & zarodki\\\midrule
+$128$ & $7$ & pusty & $2^7=128$ & $128$ & $128$\\
+$48$ & $6$ & pusty & $2^6=64$ & $48$ & $48$\\
+$4$ & $2$ & pusty & $2^2=4$ & $4$ & $4$\\
+$12$ & $4$ & jedna krawędź $K_2$ & $3\cdot2^2=12$ & $12$ & $4$\\
+$40$ & $6$ & ścieżka $P_3$ & $5\cdot2^3=40$ & $40$ & $8$\\
+$96$ & $8$ & cykl $C_4$ & $7\cdot2^4=112$ & $96$ & $16$\\\bottomrule
+\end{tabular}\end{center}
+Stąd $656=2\,(128+48+4+12+40+96)$, przy czym każdy klaster to $\mathrm{Ind}(H)$ dla $H\in\{\emptyset,K_2,P_3,C_4\}$ razy krawędzie wolne
+bez konfliktu; przejścia $64\to48$ i $112\to96$ to wierzchołki kostki sklejone przez automorfizmy zarodka. Konflikt to para krawędzi wolnych
+w jednej piątce, której pozostałe osiem krawędzi jest zamrożonych w kolorze zakazanym; konfliktów trzech i więcej krawędzi nie ma. Dlaczego tak jest, nie jest udowodnione.
 
 \emph{Przeformułowanie (nie dowód).} Katalog jest pełny wtedy i tylko wtedy, gdy każde dobre kolorowanie $K_{42}$ leży w kostce
 jednego z tych sześciu zarodków; pytanie „czy istnieje $657$. graf'' zmienia się w „czy istnieje siódmy zarodek''. Zarodek jest

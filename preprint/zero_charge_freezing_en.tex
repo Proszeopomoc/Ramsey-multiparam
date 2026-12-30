@@ -754,6 +754,24 @@ edges. (A3) The good sets are closed downwards (\lean{dol\_zamkniete}), so from 
 flips through good colourings leads to the seed (\lean{sciezka\_do\_zarodka}): the cluster is connected and the seed is its minimum. This is
 the mechanism behind ``each component is covered by the cube of one seed''; that the six graphs found in $(5,5,42)$ satisfy the seed
 condition is still to be checked against the theorem rather than inferred.
+
+\emph{The scheme of the known $(5,5,42)$ catalogue (computed; checks theorem A2).} Taking the free edges of each class to be the
+stars of whitening, $208$ of the $328$ classes satisfy the seed condition, and for all $208$ the number of independent sets of $H$ equals the
+number of good subsets of free edges counted directly. Every conflict edge has exactly two free edges, so $H$ is an ordinary graph, and only
+four shapes occur:
+\begin{center}\small
+\begin{tabular}{rrlrrr}\toprule
+component & $k$ & $H$ & $|\mathrm{Ind}(H)|$ & classes & seeds\\\midrule
+$128$ & $7$ & empty & $2^7=128$ & $128$ & $128$\\
+$48$ & $6$ & empty & $2^6=64$ & $48$ & $48$\\
+$4$ & $2$ & empty & $2^2=4$ & $4$ & $4$\\
+$12$ & $4$ & one edge $K_2$ & $3\cdot2^2=12$ & $12$ & $4$\\
+$40$ & $6$ & path $P_3$ & $5\cdot2^3=40$ & $40$ & $8$\\
+$96$ & $8$ & cycle $C_4$ & $7\cdot2^4=112$ & $96$ & $16$\\\bottomrule
+\end{tabular}\end{center}
+Hence $656=2\,(128+48+4+12+40+96)$, each cluster being $\mathrm{Ind}(H)$ with $H\in\{\emptyset,K_2,P_3,C_4\}$ times the conflict-free free edges;
+the passages $64\to48$ and $112\to96$ are vertices of the cube identified by automorphisms of the seed. A conflict is a pair of free edges in
+one $5$-set whose other eight edges are frozen in the forbidden colour; no conflict of three or more free edges occurs.
 Why this happens is not proved.
 
 \emph{Reformulation (not a proof).} The catalogue is complete if and only if every good colouring of $K_{42}$ lies in the cube
