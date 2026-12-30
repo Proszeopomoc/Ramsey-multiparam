@@ -725,6 +725,23 @@ check (plain enumeration of subsets, code separate from the search) of $100$ ran
 lay outside a catalogue. Graphs with large automorphism groups are the hardest to hit: the unique $(3,9,35)$-graph was not found in
 $20$ minutes.
 
+\emph{Mathematical explanation (proved, Lean module \lean{Rdzen}).} Call a set $K$ of edges \emph{self-supporting} if every edge of $K$
+is forced by some forbidden set (red $K_s$ or blue $K_t$) all of whose other edges have the forbidden colour and lie in $K$; an edge is
+\emph{frozen} if it lies in a self-supporting set. The union of self-supporting sets is self-supporting, so the frozen edges form the
+largest such set, the core; whitening never stars an edge of a self-supporting set, and the unstarred edges at its fixed point form one,
+so the stars are exactly the non-frozen edges. Two facts then explain the cubes. (i) If $e$ is soft in a good colouring, flipping $e$
+keeps every self-supporting set self-supporting, so the frozen edges and their colours are unchanged (\lean{zamrozona\_flip},
+\lean{kolor\_zamrozonej\_flip}); hence a whole component of single soft flips lies in one subcube, with the frozen edges fixed and only
+the $k$ non-frozen edges varying, and $k$ is the same for the whole component (this is the measured $2,4,6,6,7,8$). Whether the subcube
+is full, i.e.\ all $2^k$ choices are good, is a separate, measured fact ($300$ of $328$ classes in $(5,5,42)$). (ii) Fewer constraints give
+fewer frozen edges (\lean{zamrozona\_mono}); since the forbidden sets of $G-v$ are forbidden sets of $G$, a liquid $G$ has only liquid
+$G-v$, and a liquid neighbour $H$ of $G$ by vertex replacement needs a liquid common subgraph $G-v\cong H-w$.
+\emph{What this does not explain.} Every frozen class we tested, including all $328$ of $(5,5,42)$, has a liquid $G-v$; so the isolation of
+ice at the boundary is not that ice subgraphs stay frozen, but that the liquid $(n-1)$-subgraphs of ice graphs have no liquid one-vertex
+extension. In $(3,7,22)$, of the $259$ pairs $(G,v)$ with $G$ frozen and $G-v$ liquid, $235$ have $G$ as the \emph{only} extension of $G-v$ in
+the catalogue and the other $24$ extend only to frozen classes: at the boundary extensions are scarce and the added vertex re-freezes.
+Why this happens is not proved.
+
 \emph{Reformulation (not a proof).} The catalogue is complete if and only if every good colouring of $K_{42}$ lies in the cube
 of one of these six seeds; the question ``is there a $657$th graph'' becomes ``is there a seventh seed''. A seed is special
 (many soft edges that do not interfere), which may allow a search for seeds that is different from enumerating colourings.
@@ -872,6 +889,7 @@ hypothetical $(5,5,43)$: at least $114$ edges lie in $\ge10$ monochromatic trian
 every $2$-colouring of $K_{43}$: $\sum_{a,b}x(a,b)+3\sum_a r_ab_a=74046$ (excess identity); its necessary conditions with the tabulated edge bounds are consistent & \lean{excess43}, \lean{zapas43} & \lean{Zapas43}\\
 zero charge: two good boundary colourings are equal or differ on $\ge4$ edges & \lean{zero\_charge\_izolacja} & \lean{Izolacja4}\\
 completeness of the $656$ graphs $\Rightarrow$ every $2$-colouring of $K_{43}$ has two monochromatic $K_5$ with different vertex sets ($328$ LRAT proofs, complements by literal negation, checker via \lean{native\_decide}) & \lean{energia2} & \lean{Energia2}\\
+frozen core: a soft flip preserves the frozen edges and their colours; fewer constraints (e.g.\ $G-v$) give fewer frozen edges & \lean{zamrozona\_flip}, \lean{kolor\_zamrozonej\_flip}, \lean{zamrozona\_mono} & \lean{Rdzen}\\
 \bottomrule
 \end{tabular}
 \end{center}

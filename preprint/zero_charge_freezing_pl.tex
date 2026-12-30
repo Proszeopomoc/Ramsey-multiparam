@@ -732,6 +732,24 @@ $8509{,}7$. Niezależna kontrola (zwykłe przeglądanie podzbiorów, kod osobny 
 znalazła błędnego kolorowania, a żadne trafienie nie leżało poza katalogiem. Najtrudniej trafić grafy o dużej grupie automorfizmów:
 jedynego grafu $(3,9,35)$ nie znaleźliśmy w $20$ minut.
 
+\emph{Wyjaśnienie matematyczne (dowód, moduł Lean \lean{Rdzen}).} Zbiór krawędzi $K$ nazywamy \emph{samopodtrzymującym}, gdy każdą
+krawędź $K$ wymusza jakiś zbiór zakazany (czerwona $K_s$ lub niebieska $K_t$), którego wszystkie pozostałe krawędzie mają zakazany kolor
+i leżą w $K$; krawędź jest \emph{zamrożona}, gdy leży w zbiorze samopodtrzymującym. Suma zbiorów samopodtrzymujących jest
+samopodtrzymująca, więc krawędzie zamrożone tworzą największy taki zbiór, rdzeń; wybielanie nigdy nie stawia gwiazdki krawędzi zbioru
+samopodtrzymującego, a krawędzie bez gwiazdki w jego punkcie stałym tworzą taki zbiór, więc gwiazdki to dokładnie krawędzie
+niezamrożone. Dwa fakty tłumaczą wtedy kostki. (i) Jeśli $e$ jest miękka w dobrym kolorowaniu, zmiana $e$ zachowuje każdy zbiór
+samopodtrzymujący, więc krawędzie zamrożone i ich kolory się nie zmieniają (\lean{zamrozona\_flip}, \lean{kolor\_zamrozonej\_flip});
+cała składowa zmian miękkich krawędzi leży więc w jednej podkostce: krawędzie zamrożone są ustalone, zmienia się tylko $k$ krawędzi
+niezamrożonych, a $k$ jest wspólne dla całej składowej (to zmierzone $2,4,6,6,7,8$). Czy podkostka jest pełna, tj.\ czy wszystkie $2^k$
+wyborów są dobre, to osobny, zmierzony fakt ($300$ z $328$ klas w $(5,5,42)$). (ii) Mniej więzów daje mniej krawędzi zamrożonych
+(\lean{zamrozona\_mono}); zbiory zakazane $G-v$ są zbiorami zakazanymi $G$, więc płynne $G$ ma tylko płynne $G-v$, a płynny sąsiad $H$
+grafu $G$ przez wymianę wierzchołka wymaga płynnego wspólnego podgrafu $G-v\cong H-w$.
+\emph{Czego to nie wyjaśnia.} Każda sprawdzona klasa zamrożona, w tym wszystkie $328$ z $(5,5,42)$, ma płynny podgraf $G-v$; odcięcie
+lodu na brzegu nie polega więc na tym, że podgrafy lodu zostają zamrożone, tylko na tym, że płynne podgrafy na $n-1$ wierzchołkach nie
+mają płynnych rozszerzeń o jeden wierzchołek. W $(3,7,22)$ z $259$ par $(G,v)$, w których $G$ jest zamrożony, a $G-v$ płynny, w $235$ samo $G$
+jest \emph{jedynym} rozszerzeniem $G-v$ w katalogu, a pozostałe $24$ rozszerzają się tylko do klas zamrożonych: na brzegu rozszerzeń jest
+mało, a dodany wierzchołek zamraża graf z powrotem. Dlaczego tak jest, nie jest udowodnione.
+
 \emph{Przeformułowanie (nie dowód).} Katalog jest pełny wtedy i tylko wtedy, gdy każde dobre kolorowanie $K_{42}$ leży w kostce
 jednego z tych sześciu zarodków; pytanie „czy istnieje $657$. graf'' zmienia się w „czy istnieje siódmy zarodek''. Zarodek jest
 szczególny (wiele miękkich krawędzi, które sobie nie przeszkadzają), co może pozwolić szukać zarodków inaczej niż przez
@@ -882,6 +900,7 @@ hipotetyczny $(5,5,43)$: co najmniej $114$ krawędzi leży w $\ge10$ jednobarwny
 każde $2$-kolorowanie $K_{43}$: $\sum_{a,b}x(a,b)+3\sum_a r_ab_a=74046$ (tożsamość excess); jej warunki konieczne z tablicowymi granicami krawędzi są niesprzeczne & \lean{excess43}, \lean{zapas43} & \lean{Zapas43}\\
 zerowy ładunek: dwa dobre kolorowania brzegowe są równe albo różnią się na $\ge4$ krawędziach & \lean{zero\_charge\_izolacja} & \lean{Izolacja4}\\
 pełność $656$ grafów $\Rightarrow$ każde $2$-kolorowanie $K_{43}$ ma dwie jednobarwne $K_5$ o różnych zbiorach wierzchołków ($328$ dowodów LRAT, dopełnienia przez odwrócenie literałów, sprawdzacz przez \lean{native\_decide}) & \lean{energia2} & \lean{Energia2}\\
+rdzeń zamrożony: zmiana miękkiej krawędzi zachowuje krawędzie zamrożone i ich kolory; mniej więzów (np.\ $G-v$) daje mniej krawędzi zamrożonych & \lean{zamrozona\_flip}, \lean{kolor\_zamrozonej\_flip}, \lean{zamrozona\_mono} & \lean{Rdzen}\\
 \bottomrule
 \end{tabular}
 \end{center}
