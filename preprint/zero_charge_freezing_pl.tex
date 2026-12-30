@@ -700,14 +700,25 @@ klastry. Znany katalog $(5,5,42)$ nie ma cieczy \emph{wcale}; nie ma jej też cz
 
 \emph{Anomalia (bez wniosku).} Każdy pełny katalog brzegowy z ładunkiem $\ge2$ jest w ponad $90\%$ cieczą, a znany katalog $(5,5,42)$
 (ładunek $7$, jeśli $\R=43$) jest całkowicie zamrożony. Wartość $\R$ anomalii nie usuwa: przy $n=\R-2$ pełne katalogi też są w $100\%$
-cieczą. Albo $(5,5,42)$ jest naprawdę zamrożone, inaczej niż każda rodzina o znanym $\R$ (w losowych CSP algorytmy lokalne najłatwiej
-znajdują rozwiązania niezamrożone, więc nieznalezienie grafów-cieczy to słaby dowód, że ich nie ma), albo grafów-cieczy $(5,5,42)$
+cieczą. Albo $(5,5,42)$ jest naprawdę zamrożone, inaczej niż każda rodzina o znanym $\R$, albo grafów-cieczy $(5,5,42)$
 brakuje w katalogu. Uwaga: \cite{mr97} oprócz usuwania i ponownego rozszerzania znanych grafów oraz przeszukiwania ich otoczenia
 użyli też wyżarzania z losowych startów ($5812$ grafów budowanych wierzchołek po wierzchołku od losowych $30$ wierzchołków) i
 przeszukiwania tabu, i każda metoda dawała tylko znane grafy; katalog nie jest więc tylko domknięciem jednego zamrożonego klastra.
 Brakujący graf musiałby być taki, do którego te losowe metody rzadko trafiają, np.\ o dużej grupie automorfizmów (mało kopii z
 etykietami) albo o nietypowych mniejszych podgrafach indukowanych.
 Te dane tego nie rozstrzygają; rozstrzygnięcie dotyczy wprost pełności katalogu.
+
+\emph{Czy wyszukiwanie omija ciecz? (pomiar).} Na pełnych katalogach $(3,7,22)$ i $(4,5,24)$ uruchomiliśmy wyżarzanie z losowych
+startów (zmiany pojedynczych krawędzi, $45$ minut na przebieg w GitHub Actions) i porównaliśmy trafienia z udziałem klas zamrożonych
+wśród kolorowań z etykietami (waga $n!/|\mathrm{Aut}|$, czyli losowanie równomierne): $(3,7,22)$, $T=0{,}3$: lód $3{,}4\%$ z $31\,972$
+trafień wobec oczekiwanych $2{,}7\%$ (stosunek $1{,}26$); $T=0{,}2$: $6{,}2\%$ z $1\,240\,791$ (stosunek $2{,}28$), znalezione wszystkie $191$ klas;
+$(4,5,24)$, $T=0{,}3$: $16{,}2\%$ z $31\,739$ wobec $7{,}1\%$ (stosunek $2{,}27$); $T=0{,}2$: $37{,}7\%$ z $52\,597$ (stosunek $5{,}29$); żadnego
+grafu spoza katalogów. Wyżarzanie więc nadreprezentuje zamrożone klastry zamiast je omijać, a mimo to ciecz to $62$--$97\%$ trafień.
+(Heurystyka, że algorytmy lokalne najłatwiej znajdują rozwiązania niezamrożone, jest tu fałszywa.) \emph{Wniosek warunkowy:} gdyby
+$(5,5,42)$ miało ciecz o wadze porównywalnej z $(4,5,24)$, wyszukiwania tego typu z losowych startów zwracałyby ją w większości trafień,
+tymczasem wśród $5812$ grafów z losowych startów w \cite{mr97} nie ma żadnej. To wzmacnia pierwszą możliwość, o ile ich metoda
+(budowa wierzchołek po wierzchołku od $30$ wierzchołków, tabu) zachowuje się jak nasza, czego nie sprawdziliśmy; ślepy punkt, który
+zostaje, to ciecz o bardzo małej wadze (np.\ grafy o dużej grupie automorfizmów) albo nieosiągalna przez budowę wierzchołek po wierzchołku.
 
 \emph{Przeformułowanie (nie dowód).} Katalog jest pełny wtedy i tylko wtedy, gdy każde dobre kolorowanie $K_{42}$ leży w kostce
 jednego z tych sześciu zarodków; pytanie „czy istnieje $657$. graf'' zmienia się w „czy istnieje siódmy zarodek''. Zarodek jest
