@@ -22,7 +22,7 @@ Cel: udowodnić R(5,5) = 43 (hipoteza McKaya–Radziszowskiego), czyli `Ramsey 5
    Nasze próby: SAT warstwami (stopień 24) — za ciężki; SAT z czterema pięciokątami — 8/8 przypadków > 20 000 s.
 2. **R(4,5) ≤ 25 w Lean** — plan `PLAN_R45.md`, zrobiona redukcja stopni; HOL4 potrzebował ok. 950 dni CPU.
 3. **R(5,5) ≤ 46 w Lean** — obliczenie Angeltveita–McKaya, bardzo duże.
-4. Drobne (wykonalne od ręki): lemat Astry „≥ 114 krawędzi z x ≥ 10”; twierdzenie o zapasie (tożsamość nie wyklucza
+4. Drobne (wykonalne od ręki): ✅ lemat „≥ 114 krawędzi z x ≥ 10” (Krawedzie114.lean, zrobione 30.12); twierdzenie o zapasie (tożsamość nie wyklucza
    n ≤ 48); certyfikaty UNSAT twierdzenia „energia ≥ 2”; utożsamienie „odległość 2 = podwójne przełożenie”.
 
 ## Udowodnione ślepe uliczki (nie da się nimi dojść do 43)
