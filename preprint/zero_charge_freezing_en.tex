@@ -672,8 +672,14 @@ In the component of $128$ all $2^7$ subsets of seven soft edges are good and pai
 families the transitions are much less cube-like: in $(5,5,42)$ $300$ of $328$ classes have a full cube ($96\%$ of subsets good),
 in $(3,7,22)$ $72$ of $187$ ($68\%$), in $(3,6,17)$ and $(3,4,8)$ none; the crystals $(3,5,13),(4,4,17),(3,9,35)$ have no moves.
 The size $128=2^7$ is not simply $2^{c}$: $(3,6,17)$ and $(3,7,22)$ both have charge $2$ and largest components $7$ and $144$.
-The decisive control, $(4,5,24)$ with known $\R(4,5)=25$ and charge $7$, and $(3,8,27)$ with charge $3$, were still running
-when this was written.
+The decisive control fails: $(4,5,24)$, with known $\R(4,5)=25$ and the same charge $7$, splits into $1899$ components
+(largest $89\,370$, sizes with gcd $1$) and only $18\%$ of its classes have a full cube; $(3,8,27)$ (charge $3$) has $3237$ components.
+So $2^7$ is not a law of charge $7$. Along $n$, the complete catalogues of $(3,4)$, $(3,5)$ and $(3,6)$ form a single component for
+every $n$ up to $\R-1$, and $(4,4)$ starts to split at $n=12=\R-6$; fragmentation therefore does not locate $\R$ (and extrapolating
+the mean number of soft edges to zero is the soft-edge estimate of Section~\ref{sec:measure}, not a new method). What remains is a
+contrast without a conclusion: complete boundary catalogues are broken into hundreds or thousands of irregular pieces, whereas the
+known $(5,5,42)$ catalogue is six regular cubes. Either $(5,5,42)$ is genuinely different, or local searches found only regular
+pieces; these data do not distinguish the two.
 
 \emph{Reformulation (not a proof).} The catalogue is complete if and only if every good colouring of $K_{42}$ lies in the cube
 of one of these six seeds; the question ``is there a $657$th graph'' becomes ``is there a seventh seed''. A seed is special
