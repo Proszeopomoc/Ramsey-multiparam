@@ -713,6 +713,18 @@ comparable to $(4,5,24)$, random-start searches of this kind would return it in 
 tabu search) behaves like ours, which we have not tested; the blind spot that remains is a liquid of very small weight (e.g.\ graphs
 with large automorphism groups) or one not reachable by vertex-by-vertex growth.
 
+\emph{Calibration of the phase test (measured).} Is ice connected to liquid by vertex replacement (two classes sharing an induced
+subgraph on $n-1$ vertices), the move behind removal-and-re-extension? Far from the boundary it is: in $(4,4,12)$--$(4,4,14)$ almost
+every frozen class has a liquid neighbour. At the boundary it is not: the frozen classes lying in purely frozen components are
+$14$ of $58$ in $(4,4,15)$, all $12$ in $(3,7,22)$, $19\,092$ of $20\,695$ ($92\%$) in $(3,8,27)$ and $24\,708$ of $25\,775$ ($96\%$) in $(4,5,24)$.
+A catalogue grown from a frozen class by vertex replacement alone would therefore be entirely frozen, like the known $(5,5,42)$; this
+explains two of the four methods of \cite{mr97}, while their random-start methods remain the strong argument for the first alternative.
+\emph{Coverage check.} Finding all $191$ classes of $(3,7,22)$ is not luck: with $8298$ hits, uniform sampling over labelled colourings
+predicts $190.9$ distinct classes and we found $191$; in $(4,5,24)$, $8376$ distinct classes against $8509.7$ predicted. An independent
+check (plain enumeration of subsets, code separate from the search) of $100$ random hits per family found no invalid colouring, and no hit
+lay outside a catalogue. Graphs with large automorphism groups are the hardest to hit: the unique $(3,9,35)$-graph was not found in
+$20$ minutes.
+
 \emph{Reformulation (not a proof).} The catalogue is complete if and only if every good colouring of $K_{42}$ lies in the cube
 of one of these six seeds; the question ``is there a $657$th graph'' becomes ``is there a seventh seed''. A seed is special
 (many soft edges that do not interfere), which may allow a search for seeds that is different from enumerating colourings.

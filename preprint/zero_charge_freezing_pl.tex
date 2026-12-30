@@ -720,6 +720,18 @@ tymczasem wśród $5812$ grafów z losowych startów w \cite{mr97} nie ma żadne
 (budowa wierzchołek po wierzchołku od $30$ wierzchołków, tabu) zachowuje się jak nasza, czego nie sprawdziliśmy; ślepy punkt, który
 zostaje, to ciecz o bardzo małej wadze (np.\ grafy o dużej grupie automorfizmów) albo nieosiągalna przez budowę wierzchołek po wierzchołku.
 
+\emph{Kalibracja testu fazowego (pomiar).} Czy lód łączy się z cieczą przez wymianę wierzchołka (dwie klasy mają wspólny podgraf
+indukowany na $n-1$ wierzchołkach), czyli ruch stojący za usuwaniem i ponownym rozszerzaniem? Daleko od brzegu tak: w
+$(4,4,12)$--$(4,4,14)$ prawie każda klasa zamrożona ma sąsiada-ciecz. Na brzegu nie: klas zamrożonych w składowych czysto zamrożonych
+jest $14$ z $58$ w $(4,4,15)$, wszystkie $12$ w $(3,7,22)$, $19\,092$ z $20\,695$ ($92\%$) w $(3,8,27)$ i $24\,708$ z $25\,775$ ($96\%$) w $(4,5,24)$.
+Katalog budowany z klasy zamrożonej samą wymianą wierzchołków byłby więc całkowicie zamrożony, jak znany $(5,5,42)$; to tłumaczy dwie
+z czterech metod \cite{mr97}, a ich metody z losowych startów pozostają mocnym argumentem za pierwszą możliwością.
+\emph{Sprawdzenie pokrycia.} Znalezienie wszystkich $191$ klas $(3,7,22)$ to nie przypadek: przy $8298$ trafieniach losowanie równomierne
+po kolorowaniach z etykietami przewiduje $190{,}9$ różnych klas, a znaleźliśmy $191$; w $(4,5,24)$ $8376$ różnych klas wobec przewidywanych
+$8509{,}7$. Niezależna kontrola (zwykłe przeglądanie podzbiorów, kod osobny od wyszukiwania) $100$ losowych trafień w każdej rodzinie nie
+znalazła błędnego kolorowania, a żadne trafienie nie leżało poza katalogiem. Najtrudniej trafić grafy o dużej grupie automorfizmów:
+jedynego grafu $(3,9,35)$ nie znaleźliśmy w $20$ minut.
+
 \emph{Przeformułowanie (nie dowód).} Katalog jest pełny wtedy i tylko wtedy, gdy każde dobre kolorowanie $K_{42}$ leży w kostce
 jednego z tych sześciu zarodków; pytanie „czy istnieje $657$. graf'' zmienia się w „czy istnieje siódmy zarodek''. Zarodek jest
 szczególny (wiele miękkich krawędzi, które sobie nie przeszkadzają), co może pozwolić szukać zarodków inaczej niż przez
