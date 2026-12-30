@@ -129,6 +129,9 @@ theorem code_lt (a b c d : Nat) (ha : a < 42) (hb : b < 42) (hc : c < 42) (hd : 
     codeQ a b c d < 3111696 := by
   unfold codeQ; omega
 
+theorem bool_t {b : Bool} (h : ¬ b = false) : b = true := by cases b <;> simp_all
+theorem bool_f {b : Bool} (h : ¬ b = true) : b = false := by cases b <;> simp_all
+
 /-- niespełnialność daje dwie różne naruszone czwórki -/
 theorem witness2 (col : Nat → Nat → Bool) (h : (cnf2 col).Unsat) (x : Nat → Bool) :
     ∃ q1 q2 : Nat × Nat × Nat × Nat, violQ col x q1 ∧ violQ col x q2 ∧ q1 ≠ q2 := by
@@ -146,7 +149,8 @@ theorem witness2 (col : Nat → Nat → Bool) (h : (cnf2 col).Unsat) (x : Nat �
     else if hq : ∃ q, violQ col x q then (codeT (Classical.choose hq)).testBit (v - 42 - 3111696) else false
   have hy := h y
   simp only [CNF.eval, cnf2, Array.all_eq_false] at hy
-  obtain ⟨i, hi, hev⟩ := hy
+  obtain ⟨i, hi, hev1⟩ := hy
+  have hev := bool_f hev1
   have hcl := Array.getElem_mem hi
   rw [List.mem_toArray] at hcl
   obtain ⟨⟨a, b, c, d⟩, hq, hC⟩ := List.mem_flatMap.mp hcl
@@ -180,13 +184,13 @@ theorem witness2 (col : Nat → Nat → Bool) (h : (cnf2 col).Unsat) (x : Nat �
           have : p = false := by injection hp with e; exact e.symm
           subst this
           left
-          refine ⟨hr6, ?_, ?_, ?_, ?_⟩ <;> simp_all
+          exact ⟨hr6, bool_t xa, bool_t xb, bool_t xc, bool_t xd⟩
         · split at hp
           · rename_i _ hb6
             have : p = true := by injection hp with e; exact e.symm
             subst this
             right
-            refine ⟨hb6, ?_, ?_, ?_, ?_⟩ <;> simp_all
+            exact ⟨hb6, bool_f xa, bool_f xb, bool_f xc, bool_f xd⟩
           · simp at hp
       simp only [decide_eq_true_eq]
       exact ⟨(a, b, c, d), hv, rfl⟩
@@ -352,6 +356,7 @@ theorem energia2 (hc : Complete656) (red : Nat → Nat → Bool) (hs : Symm red)
     have nw : ∀ i, i < 42 → w ≠ g i := fun i hi e => hwW (e ▸ hgV i hi)
     obtain ⟨a1, b1, c1, d1⟩ := q1
     obtain ⟨a2, b2, c2, d2⟩ := q2
+    dsimp only [violQ, viol] at hv1 hv2
     have m1 := piatka red hs V w hwV k g hgV' nw hginj hgc a1 b1 c1 d1 hv1
     have m2 := piatka red hs V w hwV k g hgV' nw hginj hgc a2 b2 c2 d2 hv2
     obtain ⟨o1, o2, o3, o4, _⟩ := hv1
