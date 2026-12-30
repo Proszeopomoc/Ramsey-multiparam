@@ -1,0 +1,43 @@
+# skladowe_zarodki (run 52846917202)
+rodzina (4,6,35): klas lodu 37, przejść poza lód 0, składowych lodu 2
+składowe z zarodkiem: 0 (klas 0) | bez zarodka: 2 (klas 37)
+rozmiary składowych bez zarodka (rozmiar → ile): {3: 1, 34: 1}
+rozmiary składowych z zarodkiem (rozmiar → ile): {}
+wolne krawędzie w składowych bez zarodka (k → ile składowych): {8: 1, 15: 1}
+
+rodzina (5,5,42): klas lodu 328, przejść poza lód 0, składowych lodu 6
+składowe z zarodkiem: 6 (klas 328) | bez zarodka: 0 (klas 0)
+rozmiary składowych bez zarodka (rozmiar → ile): {}
+rozmiary składowych z zarodkiem (rozmiar → ile): {4: 1, 12: 1, 40: 1, 48: 1, 96: 1, 128: 1}
+wolne krawędzie w składowych bez zarodka (k → ile składowych): {}
+
+rodzina (4,4,15): klas lodu 58, przejść poza lód 0, składowych lodu 4
+składowe z zarodkiem: 2 (klas 14) | bez zarodka: 2 (klas 44)
+rozmiary składowych bez zarodka (rozmiar → ile): {20: 1, 24: 1}
+rozmiary składowych z zarodkiem (rozmiar → ile): {2: 1, 12: 1}
+wolne krawędzie w składowych bez zarodka (k → ile składowych): {9: 2}
+
+rodzina (4,5,24): klas lodu 25775, przejść poza lód 0, składowych lodu 1198
+składowe z zarodkiem: 768 (klas 6582) | bez zarodka: 430 (klas 19193)
+rozmiary składowych bez zarodka (rozmiar → ile): {3: 10, 4: 24, 5: 12, 6: 24, 7: 13, 8: 19, 9: 7, 10: 16, 11: 4, 12: 21, 13: 10, 14: 15, 15: 6, 16: 15, 17: 2, 18: 15, 19: 1, 20: 16, 21: 10, 22: 6}
+rozmiary składowych z zarodkiem (rozmiar → ile): {1: 104, 2: 142, 3: 66, 4: 110, 5: 9, 6: 82, 7: 6, 8: 69, 9: 11, 10: 17, 12: 55, 13: 1, 14: 2, 15: 2, 16: 21, 18: 9, 19: 2, 20: 9, 21: 1, 24: 14}
+wolne krawędzie w składowych bez zarodka (k → ile składowych): {3: 18, 4: 44, 5: 48, 6: 75, 7: 63, 8: 42, 9: 34, 10: 24, 11: 23, 12: 18, 13: 9, 14: 7, 15: 6, 16: 6, 17: 4, 18: 1, 19: 1, 20: 2, 27: 1, 28: 1, 29: 2, 30: 1}
+
+rodzina (4,4,14): klas lodu 40, przejść poza lód 0, składowych lodu 1
+składowe z zarodkiem: 0 (klas 0) | bez zarodka: 1 (klas 40)
+rozmiary składowych bez zarodka (rozmiar → ile): {40: 1}
+rozmiary składowych z zarodkiem (rozmiar → ile): {}
+wolne krawędzie w składowych bez zarodka (k → ile składowych): {7: 1}
+
+rodzina (3,8,27): klas lodu 20695, przejść poza lód 0, składowych lodu 2421
+składowe z zarodkiem: 1919 (klas 11453) | bez zarodka: 502 (klas 9242)
+rozmiary składowych bez zarodka (rozmiar → ile): {2: 1, 3: 11, 4: 38, 5: 17, 6: 26, 7: 20, 8: 57, 9: 15, 10: 23, 11: 5, 12: 30, 13: 4, 14: 32, 15: 8, 16: 32, 17: 1, 18: 18, 20: 26, 21: 7, 22: 4}
+rozmiary składowych z zarodkiem (rozmiar → ile): {1: 289, 2: 442, 3: 135, 4: 371, 5: 28, 6: 148, 7: 4, 8: 161, 9: 12, 10: 33, 12: 119, 14: 3, 15: 3, 16: 56, 17: 1, 18: 19, 20: 15, 21: 3, 24: 35, 25: 1}
+wolne krawędzie w składowych bez zarodka (k → ile składowych): {3: 33, 4: 80, 5: 96, 6: 96, 7: 75, 8: 44, 9: 32, 10: 19, 11: 11, 12: 3, 13: 5, 14: 6, 15: 2}
+
+rodzina (3,7,22): klas lodu 12, przejść poza lód 0, składowych lodu 6
+składowe z zarodkiem: 5 (klas 6) | bez zarodka: 1 (klas 6)
+rozmiary składowych bez zarodka (rozmiar → ile): {6: 1}
+rozmiary składowych z zarodkiem (rozmiar → ile): {1: 4, 2: 1}
+wolne krawędzie w składowych bez zarodka (k → ile składowych): {5: 1}
+

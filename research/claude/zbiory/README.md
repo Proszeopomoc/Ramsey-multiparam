@@ -77,3 +77,22 @@ Typ (p, q): groźny więz, w którym p wolnych krawędzi trzeba zmienić, a q wo
 z implikacjami (2-SAT). **Pomiar:** A2 potwierdzone bez wyjątku (2 092 zarodki); konflikty prawie zawsze dwuelementowe, ale nie zawsze
 ((4,5,24): jeden 3- i dwa 4-elementowe), więc „tylko pary” nie jest prawem. Daleko od brzegu ((4,4,12), (4,4,13)) każdy lód to pełna
 kostka; na brzegu pełnych rodzin są klastry bez zarodka ((3,7,22): składowa 6 klas, (4,4,14): wszystkie 40 klas).
+
+## Czy każda zamrożona składowa ma zarodek? (30.12.2026, `skladowe_zarodki.py`, wyniki `wyniki_skladowe_zarodki.txt`)
+
+Składowe = przejścia przez miękkie krawędzie między klasami lodu. We wszystkich rodzinach **0 przejść z lodu poza lód** — zgodnie
+z twierdzeniem `Rdzen.zamrozona_flip` (rdzeń stały w składowej), kolejne niezależne sprawdzenie.
+
+| rodzina | składowe lodu | z zarodkiem (monotoniczne, Ind(H)) | bez zarodka (z implikacjami) |
+|---|---|---|---|
+| (4,4,14) | 1 | 0 | 1 (40 klas) |
+| (4,4,15) | 4 | 2 (14 klas) | 2 (44 klasy) |
+| (3,7,22) | 6 | 5 (6 klas) | 1 (6 klas) |
+| (3,8,27) | 2421 | 1919 (11 453 klasy) | 502 (9242 klasy) |
+| (4,5,24) | 1198 | 768 (6582 klasy) | 430 (19 193 klasy) |
+| (4,6,35) częściowy | 2 | 0 | 2 (37 klas) |
+| (5,5,42) znany | 6 | **6 (328 klas)** | 0 |
+
+W pełnych rodzinach brzegowych są oba rodzaje klastrów, a te bez zarodka są większe ((4,5,24): średnio 44,6 klasy wobec 8,6).
+Znany (5,5,42) ma wyłącznie klastry monotoniczne; częściowy katalog (4,6,35), też z wyszukiwania, ma wyłącznie bez zarodka — więc
+monotoniczność nie jest prostym skutkiem metody szukania. Co to znaczy, nie wiadomo (pomiar, nie wniosek).
