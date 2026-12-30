@@ -125,3 +125,29 @@ Pełna tabela: `wyniki/kostki_n_actions.txt`. Najważniejsze (pomiar):
 Kontrast, który zostaje (bez wniosku): pełne katalogi brzegowe są rozbite na setki–tysiące nieregularnych kawałków, a znany
 katalog (5,5,42) to 6 regularnych kostek. Albo (5,5,42) jest naprawdę inne, albo poszukiwania lokalne znalazły tylko regularne
 kawałki — tych dwóch możliwości te dane nie rozróżniają.
+
+## Wybielanie: skąd kostki (30.12.2026, `wybielanie.c`, workflow `wybielanie.yml`, wyniki `wyniki/wybielanie_actions.txt`)
+
+Narzędzie z fizyki problemów CSP (whitening: Parisi 2002, Maneva–Mossel–Wainwright 2007, Zdeborová 2008; model losowych
+podkostek: Mora–Zdeborová 2007). Krawędź dostaje gwiazdkę, gdy żaden zakazany zbiór bez gwiazdek nie wymusza jej koloru;
+powtarzamy do punktu stałego („rdzeń”). Rdzeń jest stały wzdłuż zmian pojedynczych krawędzi, więc cała składowa ma jeden rdzeń.
+
+**Skąd kostki (pomiar):** w (5,5,42) liczba gwiazdek = wymiar kostki składowej: 4 klasy z 2 gwiazdkami (składowa 4),
+12 z 4 (składowa 12), 88 z 6 (składowe 48 + 40), 128 z 7 (składowa 128), 96 z 8 (składowa 96). Kostka = zamrożony klaster:
+99,2% krawędzi zamrożonych, wolne są tylko gwiazdki.
+
+**Ciecz i zamrożenie w pełnych katalogach (pomiar):**
+- (3,4), (3,5), (3,6), (4,4) dla każdego n poniżej brzegu: 100% grafów ma rdzeń trywialny (wybielanie uwalnia wszystkie krawędzie) —
+  „ciecz”, kostek brak; pierwsze zamrożone klastry w (4,4) od n = 12 (8 grafów z 1 449 166).
+- Brzeg n = R−1, ładunek 0 lub kryształ: (3,5,13), (4,4,17), (3,9,35) — 100% zamrożone.
+- Brzeg n = R−1, pełne katalogi z ładunkiem ≥ 1: (3,4,8) 100% ciecz, (3,6,17) 100%, (3,7,22) 93,7%, (3,8,27) 95,7%,
+  **(4,5,24) — ładunek 7, znane R — 92,7% ciecz**; reszta to małe zamrożone klastry.
+- Katalogi znalezione wyszukiwaniem: **(5,5,42) — 0% cieczy**, (4,6,35some) — 0% cieczy.
+
+**Poprawka wcześniejszego wniosku:** porównanie „6 składowych vs 1899” było złe — (4,5,24) to w ~93% ciecz plus zamrożone wysepki;
+(5,5,42) to same zamrożone wysepki. Porównywać trzeba zamrożoną część z zamrożoną częścią.
+
+**Anomalia (bez wniosku):** każdy pełny katalog brzegowy z ładunkiem ≥ 2 jest w > 90% cieczą, a znany (5,5,42) (ładunek 7, jeśli R = 43)
+nie ma cieczy wcale. Możliwości: (a) (5,5,42) jest naprawdę całkiem zamrożone, inaczej niż wszystkie znane rodziny; (b) w katalogu
+brakuje grafów-cieczy (wyszukiwania zaczynały od zamrożonego klastra Exoo, a zmiany pojedynczych krawędzi nie wychodzą z klastra);
+(c) R(5,5) > 43. Ten sam brak cieczy ma częściowy katalog (4,6,35), też znaleziony wyszukiwaniem, co pasuje do (b), ale niczego nie dowodzi.

@@ -1,0 +1,318 @@
+# wybielanie (Actions run 52779111517), 45 katalogów
+s t n | R | grafów | udział cieczy (rdzeń trywialny) | udział zamrożonych całkiem | średnio wolnych | kaskada | gwiazdki (początek rozkładu)
+3 | 4 | 5 | 9 | 9 | 1.0000 | 0.0000 | 1.0000 | 1.0000 | 10:9
+3 | 4 | 6 | 9 | 15 | 1.0000 | 0.0000 | 1.0000 | 1.0000 | 15:15
+3 | 4 | 7 | 9 | 9 | 1.0000 | 0.0000 | 1.0000 | 1.0000 | 21:9
+3 | 4 | 8 | 9 | 3 | 1.0000 | 0.0000 | 1.0000 | 1.0000 | 28:3
+3 | 5 | 5 | 14 | 13 | 1.0000 | 0.0000 | 1.0000 | 0.9231 | 10:13
+3 | 5 | 6 | 14 | 32 | 1.0000 | 0.0000 | 1.0000 | 0.9688 | 15:32
+3 | 5 | 7 | 14 | 71 | 1.0000 | 0.0000 | 1.0000 | 1.0000 | 21:71
+3 | 5 | 8 | 14 | 179 | 1.0000 | 0.0000 | 1.0000 | 1.0000 | 28:179
+3 | 5 | 9 | 14 | 290 | 1.0000 | 0.0000 | 1.0000 | 1.0000 | 36:290
+3 | 5 | 10 | 14 | 313 | 1.0000 | 0.0000 | 1.0000 | 1.0000 | 45:313
+3 | 5 | 11 | 14 | 105 | 1.0000 | 0.0000 | 1.0000 | 1.0000 | 55:105
+3 | 5 | 12 | 14 | 12 | 1.0000 | 0.0000 | 1.0000 | 1.0000 | 66:12
+3 | 5 | 13 | 14 | 1 | 0.0000 | 1.0000 | 0.0000 | 0.0000 | 0:1
+3 | 6 | 5 | 18 | 14 | 1.0000 | 0.0000 | 1.0000 | 0.7857 | 10:14
+3 | 6 | 6 | 18 | 37 | 1.0000 | 0.0000 | 1.0000 | 0.9459 | 15:37
+3 | 6 | 7 | 18 | 100 | 1.0000 | 0.0000 | 1.0000 | 0.9900 | 21:100
+3 | 6 | 8 | 18 | 356 | 1.0000 | 0.0000 | 1.0000 | 0.9972 | 28:356
+3 | 6 | 9 | 18 | 1407 | 1.0000 | 0.0000 | 1.0000 | 1.0000 | 36:1407
+3 | 6 | 10 | 18 | 6657 | 1.0000 | 0.0000 | 1.0000 | 1.0000 | 45:6657
+3 | 6 | 11 | 18 | 30395 | 1.0000 | 0.0000 | 1.0000 | 1.0000 | 55:30395
+3 | 6 | 12 | 18 | 116792 | 1.0000 | 0.0000 | 1.0000 | 1.0000 | 66:116792
+3 | 6 | 13 | 18 | 275086 | 1.0000 | 0.0000 | 1.0000 | 1.0000 | 78:275086
+3 | 6 | 14 | 18 | 263520 | 1.0000 | 0.0000 | 1.0000 | 1.0000 | 91:263520
+3 | 6 | 15 | 18 | 64732 | 1.0000 | 0.0000 | 1.0000 | 1.0000 | 105:64732
+3 | 6 | 16 | 18 | 2576 | 1.0000 | 0.0000 | 1.0000 | 1.0000 | 120:2576
+3 | 6 | 17 | 18 | 7 | 1.0000 | 0.0000 | 1.0000 | 1.0000 | 136:7
+3 | 7 | 22 | 23 | 191 | 0.9372 | 0.0209 | 0.9379 | 0.9686 | 0:4 1:2 5:6 231:179
+3 | 8 | 27 | 28 | 477142 | 0.9566 | 0.0006 | 0.9573 | 0.9865 | 0:289 1:870 2:1883 3:2332 4:3300 5:2996 6:2641 7:2293
+3 | 9 | 35 | 36 | 1 | 0.0000 | 1.0000 | 0.0000 | 0.0000 | 0:1
+4 | 4 | 5 | 18 | 24 | 1.0000 | 0.0000 | 1.0000 | 0.5833 | 10:24
+4 | 4 | 6 | 18 | 84 | 1.0000 | 0.0000 | 1.0000 | 0.8571 | 15:84
+4 | 4 | 7 | 18 | 362 | 1.0000 | 0.0000 | 1.0000 | 0.9890 | 21:362
+4 | 4 | 8 | 18 | 2079 | 1.0000 | 0.0000 | 1.0000 | 0.9995 | 28:2079
+4 | 4 | 9 | 18 | 14701 | 1.0000 | 0.0000 | 1.0000 | 0.9999 | 36:14701
+4 | 4 | 10 | 18 | 103706 | 1.0000 | 0.0000 | 1.0000 | 1.0000 | 45:103706
+4 | 4 | 11 | 18 | 546356 | 1.0000 | 0.0000 | 1.0000 | 1.0000 | 55:546356
+4 | 4 | 12 | 18 | 1449166 | 1.0000 | 0.0000 | 1.0000 | 1.0000 | 6:8 66:1449158
+4 | 4 | 13 | 18 | 1184231 | 1.0000 | 0.0000 | 1.0000 | 1.0000 | 0:1 6:20 78:1184210
+4 | 4 | 14 | 18 | 130816 | 0.9997 | 0.0000 | 0.9997 | 1.0000 | 7:40 91:130776
+4 | 4 | 15 | 18 | 640 | 0.9094 | 0.0031 | 0.9158 | 0.9781 | 0:2 3:12 9:44 105:582
+4 | 4 | 16 | 18 | 2 | 0.0000 | 1.0000 | 0.0000 | 0.0000 | 0:2
+4 | 4 | 17 | 18 | 1 | 0.0000 | 1.0000 | 0.0000 | 0.0000 | 0:1
+4 | 5 | 24 | 25 | 352366 | 0.9269 | 0.0003 | 0.9297 | 0.9920 | 0:104 1:268 2:626 3:1113 4:1596 5:1295 6:2015 7:1804
+4 | 6 | 35 | 36-40 | 37 | 0.0000 | 0.0000 | 0.0243 | 1.0000 | 8:3 15:34
+5 | 5 | 42 | 43? | 328 | 0.0000 | 0.0000 | 0.0080 | 0.3659 | 2:4 4:12 6:88 7:128 8:96
+
+rodzina (3,5,6): grafów 32, krawędzi 15
+rdzeń trywialny (wszystko wolne, „ciecz”): 32 (1.0000) | całkiem zamrożone (0 gwiazdek): 0 (0.0000)
+średni udział wolnych krawędzi po wybielaniu: 1.0000 | grafów, w których wybielanie uwalnia więcej niż L1 (kaskada): 31 (0.9688)
+rozkład liczby gwiazdek (wolnych): 15:32
+rozkład przyrostu gwiazdek ponad L1: 0:1 2:6 3:1 4:5 5:5 6:8 7:4 8:2
+
+rodzina (3,4,6): grafów 15, krawędzi 15
+rdzeń trywialny (wszystko wolne, „ciecz”): 15 (1.0000) | całkiem zamrożone (0 gwiazdek): 0 (0.0000)
+średni udział wolnych krawędzi po wybielaniu: 1.0000 | grafów, w których wybielanie uwalnia więcej niż L1 (kaskada): 15 (1.0000)
+rozkład liczby gwiazdek (wolnych): 15:15
+rozkład przyrostu gwiazdek ponad L1: 3:2 5:1 6:5 7:2 8:1 9:3 10:1
+
+rodzina (3,6,7): grafów 100, krawędzi 21
+rdzeń trywialny (wszystko wolne, „ciecz”): 100 (1.0000) | całkiem zamrożone (0 gwiazdek): 0 (0.0000)
+średni udział wolnych krawędzi po wybielaniu: 1.0000 | grafów, w których wybielanie uwalnia więcej niż L1 (kaskada): 99 (0.9900)
+rozkład liczby gwiazdek (wolnych): 21:100
+rozkład przyrostu gwiazdek ponad L1: 0:1 1:1 2:6 3:4 4:9 5:7 6:12 7:12 8:13 9:19 10:5 11:8 12:3
+
+rodzina (3,6,5): grafów 14, krawędzi 10
+rdzeń trywialny (wszystko wolne, „ciecz”): 14 (1.0000) | całkiem zamrożone (0 gwiazdek): 0 (0.0000)
+średni udział wolnych krawędzi po wybielaniu: 1.0000 | grafów, w których wybielanie uwalnia więcej niż L1 (kaskada): 11 (0.7857)
+rozkład liczby gwiazdek (wolnych): 10:14
+rozkład przyrostu gwiazdek ponad L1: 0:3 1:2 2:2 3:2 4:3 5:1 6:1
+
+rodzina (3,4,5): grafów 9, krawędzi 10
+rdzeń trywialny (wszystko wolne, „ciecz”): 9 (1.0000) | całkiem zamrożone (0 gwiazdek): 0 (0.0000)
+średni udział wolnych krawędzi po wybielaniu: 1.0000 | grafów, w których wybielanie uwalnia więcej niż L1 (kaskada): 9 (1.0000)
+rozkład liczby gwiazdek (wolnych): 10:9
+rozkład przyrostu gwiazdek ponad L1: 2:3 3:1 4:3 5:2
+
+rodzina (3,5,7): grafów 71, krawędzi 21
+rdzeń trywialny (wszystko wolne, „ciecz”): 71 (1.0000) | całkiem zamrożone (0 gwiazdek): 0 (0.0000)
+średni udział wolnych krawędzi po wybielaniu: 1.0000 | grafów, w których wybielanie uwalnia więcej niż L1 (kaskada): 71 (1.0000)
+rozkład liczby gwiazdek (wolnych): 21:71
+rozkład przyrostu gwiazdek ponad L1: 3:4 4:1 5:6 6:8 7:7 8:9 9:20 10:8 11:4 12:3 13:1
+
+rodzina (3,6,10): grafów 6657, krawędzi 45
+rdzeń trywialny (wszystko wolne, „ciecz”): 6657 (1.0000) | całkiem zamrożone (0 gwiazdek): 0 (0.0000)
+średni udział wolnych krawędzi po wybielaniu: 1.0000 | grafów, w których wybielanie uwalnia więcej niż L1 (kaskada): 6657 (1.0000)
+rozkład liczby gwiazdek (wolnych): 45:6657
+rozkład przyrostu gwiazdek ponad L1: 5:3 7:2 8:10 9:7 10:10 11:20 12:26 13:64 14:85 15:124 16:207 17:299 18:482 19:694 20:943 21:765 22:798 23:751 24:603 25:376 26:211 27:106 28:45 29:22 30:3 32:1
+
+rodzina (3,5,11): grafów 105, krawędzi 55
+rdzeń trywialny (wszystko wolne, „ciecz”): 105 (1.0000) | całkiem zamrożone (0 gwiazdek): 0 (0.0000)
+średni udział wolnych krawędzi po wybielaniu: 1.0000 | grafów, w których wybielanie uwalnia więcej niż L1 (kaskada): 105 (1.0000)
+rozkład liczby gwiazdek (wolnych): 55:105
+rozkład przyrostu gwiazdek ponad L1: 39:1 41:1 42:5 43:16 44:25 45:25 46:22 47:10
+
+rodzina (3,5,9): grafów 290, krawędzi 36
+rdzeń trywialny (wszystko wolne, „ciecz”): 290 (1.0000) | całkiem zamrożone (0 gwiazdek): 0 (0.0000)
+średni udział wolnych krawędzi po wybielaniu: 1.0000 | grafów, w których wybielanie uwalnia więcej niż L1 (kaskada): 290 (1.0000)
+rozkład liczby gwiazdek (wolnych): 36:290
+rozkład przyrostu gwiazdek ponad L1: 12:2 14:3 15:3 16:3 17:10 18:28 19:40 20:62 21:51 22:35 23:32 24:17 25:3 26:1
+
+rodzina (3,8,27): grafów 477142, krawędzi 351
+rdzeń trywialny (wszystko wolne, „ciecz”): 456447 (0.9566) | całkiem zamrożone (0 gwiazdek): 289 (0.0006)
+średni udział wolnych krawędzi po wybielaniu: 0.9573 | grafów, w których wybielanie uwalnia więcej niż L1 (kaskada): 470709 (0.9865)
+rozkład liczby gwiazdek (wolnych): 0:289 1:870 2:1883 3:2332 4:3300 5:2996 6:2641 7:2293 8:1489 9:1447 10:404 11:272 12:50 13:202 14:169 15:58 351:456447
+rozkład przyrostu gwiazdek ponad L1: 0:6433 1:4804 2:3401 3:2342 4:1583 5:820 6:389 7:303 8:253 9:153 10:112 11:73 12:25 13:4 333:3 334:8 335:55 336:146 337:629 338:1970 339:5645 340:14486 341:28842 342:50420 343:70951 344:86231 345:84602 346:62573 347:34894 348:12214 349:2555 350:223
+
+rodzina (3,6,9): grafów 1407, krawędzi 36
+rdzeń trywialny (wszystko wolne, „ciecz”): 1407 (1.0000) | całkiem zamrożone (0 gwiazdek): 0 (0.0000)
+średni udział wolnych krawędzi po wybielaniu: 1.0000 | grafów, w których wybielanie uwalnia więcej niż L1 (kaskada): 1407 (1.0000)
+rozkład liczby gwiazdek (wolnych): 36:1407
+rozkład przyrostu gwiazdek ponad L1: 4:5 5:3 6:8 7:19 8:16 9:21 10:53 11:60 12:103 13:121 14:157 15:189 16:236 17:127 18:117 19:89 20:46 21:26 22:9 24:2
+
+rodzina (3,4,7): grafów 9, krawędzi 21
+rdzeń trywialny (wszystko wolne, „ciecz”): 9 (1.0000) | całkiem zamrożone (0 gwiazdek): 0 (0.0000)
+średni udział wolnych krawędzi po wybielaniu: 1.0000 | grafów, w których wybielanie uwalnia więcej niż L1 (kaskada): 9 (1.0000)
+rozkład liczby gwiazdek (wolnych): 21:9
+rozkład przyrostu gwiazdek ponad L1: 11:1 13:2 14:3 15:2 16:1
+
+rodzina (3,6,14): grafów 263520, krawędzi 91
+rdzeń trywialny (wszystko wolne, „ciecz”): 263520 (1.0000) | całkiem zamrożone (0 gwiazdek): 0 (0.0000)
+średni udział wolnych krawędzi po wybielaniu: 1.0000 | grafów, w których wybielanie uwalnia więcej niż L1 (kaskada): 263520 (1.0000)
+rozkład liczby gwiazdek (wolnych): 91:263520
+rozkład przyrostu gwiazdek ponad L1: 54:1 55:1 56:1 57:3 58:7 59:13 60:25 61:61 62:105 63:310 64:831 65:2421 66:6510 67:15474 68:29473 69:45042 70:53295 71:48451 72:33976 73:17954 74:7064 75:2029 76:405 77:55 78:6 79:5 82:2
+
+rodzina (3,5,10): grafów 313, krawędzi 45
+rdzeń trywialny (wszystko wolne, „ciecz”): 313 (1.0000) | całkiem zamrożone (0 gwiazdek): 0 (0.0000)
+średni udział wolnych krawędzi po wybielaniu: 1.0000 | grafów, w których wybielanie uwalnia więcej niż L1 (kaskada): 313 (1.0000)
+rozkład liczby gwiazdek (wolnych): 45:313
+rozkład przyrostu gwiazdek ponad L1: 20:1 24:1 25:4 26:3 27:5 28:18 29:28 30:76 31:61 32:63 33:29 34:21 35:2 36:1
+
+rodzina (3,5,8): grafów 179, krawędzi 28
+rdzeń trywialny (wszystko wolne, „ciecz”): 179 (1.0000) | całkiem zamrożone (0 gwiazdek): 0 (0.0000)
+średni udział wolnych krawędzi po wybielaniu: 1.0000 | grafów, w których wybielanie uwalnia więcej niż L1 (kaskada): 179 (1.0000)
+rozkład liczby gwiazdek (wolnych): 28:179
+rozkład przyrostu gwiazdek ponad L1: 4:3 6:2 7:5 8:5 9:2 10:14 11:14 12:41 13:24 14:25 15:23 16:14 17:4 18:3
+
+rodzina (3,6,12): grafów 116792, krawędzi 66
+rdzeń trywialny (wszystko wolne, „ciecz”): 116792 (1.0000) | całkiem zamrożone (0 gwiazdek): 0 (0.0000)
+średni udział wolnych krawędzi po wybielaniu: 1.0000 | grafów, w których wybielanie uwalnia więcej niż L1 (kaskada): 116792 (1.0000)
+rozkład liczby gwiazdek (wolnych): 66:116792
+rozkład przyrostu gwiazdek ponad L1: 21:1 23:2 24:3 25:3 26:7 27:8 28:18 29:33 30:59 31:156 32:281 33:523 34:1175 35:2683 36:5114 37:9305 38:14347 39:18343 40:19433 41:16529 42:12274 43:8262 44:4642 45:2304 46:895 47:313 48:68 49:8 50:3
+
+rodzina (3,4,8): grafów 3, krawędzi 28
+rdzeń trywialny (wszystko wolne, „ciecz”): 3 (1.0000) | całkiem zamrożone (0 gwiazdek): 0 (0.0000)
+średni udział wolnych krawędzi po wybielaniu: 1.0000 | grafów, w których wybielanie uwalnia więcej niż L1 (kaskada): 3 (1.0000)
+rozkład liczby gwiazdek (wolnych): 28:3
+rozkład przyrostu gwiazdek ponad L1: 24:2 25:1
+
+rodzina (3,6,15): grafów 64732, krawędzi 105
+rdzeń trywialny (wszystko wolne, „ciecz”): 64732 (1.0000) | całkiem zamrożone (0 gwiazdek): 0 (0.0000)
+średni udział wolnych krawędzi po wybielaniu: 1.0000 | grafów, w których wybielanie uwalnia więcej niż L1 (kaskada): 64732 (1.0000)
+rozkład liczby gwiazdek (wolnych): 105:64732
+rozkład przyrostu gwiazdek ponad L1: 70:1 75:1 76:1 77:1 78:3 79:17 80:19 81:70 82:133 83:326 84:705 85:1843 86:3642 87:6987 88:10596 89:13026 90:12329 91:8541 92:4489 93:1516 94:368 95:92 96:16 97:5 98:3 100:2
+
+rodzina (3,5,5): grafów 13, krawędzi 10
+rdzeń trywialny (wszystko wolne, „ciecz”): 13 (1.0000) | całkiem zamrożone (0 gwiazdek): 0 (0.0000)
+średni udział wolnych krawędzi po wybielaniu: 1.0000 | grafów, w których wybielanie uwalnia więcej niż L1 (kaskada): 12 (0.9231)
+rozkład liczby gwiazdek (wolnych): 10:13
+rozkład przyrostu gwiazdek ponad L1: 0:1 1:3 2:2 3:2 4:3 5:1 6:1
+
+rodzina (3,7,22): grafów 191, krawędzi 231
+rdzeń trywialny (wszystko wolne, „ciecz”): 179 (0.9372) | całkiem zamrożone (0 gwiazdek): 4 (0.0209)
+średni udział wolnych krawędzi po wybielaniu: 0.9379 | grafów, w których wybielanie uwalnia więcej niż L1 (kaskada): 185 (0.9686)
+rozkład liczby gwiazdek (wolnych): 0:4 1:2 5:6 231:179
+rozkład przyrostu gwiazdek ponad L1: 0:6 1:1 3:5 219:2 220:1 221:12 222:8 223:45 224:21 225:62 226:9 227:7 228:10 229:2
+
+rodzina (3,6,8): grafów 356, krawędzi 28
+rdzeń trywialny (wszystko wolne, „ciecz”): 356 (1.0000) | całkiem zamrożone (0 gwiazdek): 0 (0.0000)
+średni udział wolnych krawędzi po wybielaniu: 1.0000 | grafów, w których wybielanie uwalnia więcej niż L1 (kaskada): 355 (0.9972)
+rozkład liczby gwiazdek (wolnych): 28:356
+rozkład przyrostu gwiazdek ponad L1: 0:1 2:2 3:5 4:6 5:12 6:18 7:16 8:25 9:38 10:40 11:43 12:61 13:44 14:21 15:12 16:9 17:2 18:1
+
+rodzina (3,5,13): grafów 1, krawędzi 78
+rdzeń trywialny (wszystko wolne, „ciecz”): 0 (0.0000) | całkiem zamrożone (0 gwiazdek): 1 (1.0000)
+średni udział wolnych krawędzi po wybielaniu: 0.0000 | grafów, w których wybielanie uwalnia więcej niż L1 (kaskada): 0 (0.0000)
+rozkład liczby gwiazdek (wolnych): 0:1
+rozkład przyrostu gwiazdek ponad L1: 0:1
+
+rodzina (3,6,16): grafów 2576, krawędzi 120
+rdzeń trywialny (wszystko wolne, „ciecz”): 2576 (1.0000) | całkiem zamrożone (0 gwiazdek): 0 (0.0000)
+średni udział wolnych krawędzi po wybielaniu: 1.0000 | grafów, w których wybielanie uwalnia więcej niż L1 (kaskada): 2576 (1.0000)
+rozkład liczby gwiazdek (wolnych): 120:2576
+rozkład przyrostu gwiazdek ponad L1: 80:1 91:1 96:1 98:2 99:1 100:3 101:1 102:2 103:12 104:33 105:50 106:110 107:187 108:344 109:446 110:509 111:396 112:274 113:131 114:56 115:12 116:4
+
+rodzina (3,5,12): grafów 12, krawędzi 66
+rdzeń trywialny (wszystko wolne, „ciecz”): 12 (1.0000) | całkiem zamrożone (0 gwiazdek): 0 (0.0000)
+średni udział wolnych krawędzi po wybielaniu: 1.0000 | grafów, w których wybielanie uwalnia więcej niż L1 (kaskada): 12 (1.0000)
+rozkład liczby gwiazdek (wolnych): 66:12
+rozkład przyrostu gwiazdek ponad L1: 54:1 58:3 59:1 60:3 62:4
+
+rodzina (3,6,11): grafów 30395, krawędzi 55
+rdzeń trywialny (wszystko wolne, „ciecz”): 30395 (1.0000) | całkiem zamrożone (0 gwiazdek): 0 (0.0000)
+średni udział wolnych krawędzi po wybielaniu: 1.0000 | grafów, w których wybielanie uwalnia więcej niż L1 (kaskada): 30395 (1.0000)
+rozkład liczby gwiazdek (wolnych): 55:30395
+rozkład przyrostu gwiazdek ponad L1: 13:2 15:5 16:11 17:9 18:15 19:38 20:68 21:132 22:237 23:429 24:765 25:1305 26:2044 27:3025 28:3995 29:4596 30:4360 31:3447 32:2578 33:1721 34:923 35:410 36:188 37:68 38:18 39:5 40:1
+
+rodzina (3,6,13): grafów 275086, krawędzi 78
+rdzeń trywialny (wszystko wolne, „ciecz”): 275086 (1.0000) | całkiem zamrożone (0 gwiazdek): 0 (0.0000)
+średni udział wolnych krawędzi po wybielaniu: 1.0000 | grafów, w których wybielanie uwalnia więcej niż L1 (kaskada): 275086 (1.0000)
+rozkład liczby gwiazdek (wolnych): 78:275086
+rozkład przyrostu gwiazdek ponad L1: 34:2 35:1 38:1 39:3 40:5 41:3 42:20 43:46 44:97 45:219 46:491 47:1122 48:2754 49:6178 50:13619 51:26059 52:41116 53:50373 54:47624 55:37784 56:24383 57:13895 58:6442 59:2146 60:584 61:108 62:11
+
+rodzina (3,6,17): grafów 7, krawędzi 136
+rdzeń trywialny (wszystko wolne, „ciecz”): 7 (1.0000) | całkiem zamrożone (0 gwiazdek): 0 (0.0000)
+średni udział wolnych krawędzi po wybielaniu: 1.0000 | grafów, w których wybielanie uwalnia więcej niż L1 (kaskada): 7 (1.0000)
+rozkład liczby gwiazdek (wolnych): 136:7
+rozkład przyrostu gwiazdek ponad L1: 132:5 133:2
+
+rodzina (3,9,35): grafów 1, krawędzi 595
+rdzeń trywialny (wszystko wolne, „ciecz”): 0 (0.0000) | całkiem zamrożone (0 gwiazdek): 1 (1.0000)
+średni udział wolnych krawędzi po wybielaniu: 0.0000 | grafów, w których wybielanie uwalnia więcej niż L1 (kaskada): 0 (0.0000)
+rozkład liczby gwiazdek (wolnych): 0:1
+rozkład przyrostu gwiazdek ponad L1: 0:1
+
+rodzina (4,4,5): grafów 24, krawędzi 10
+rdzeń trywialny (wszystko wolne, „ciecz”): 24 (1.0000) | całkiem zamrożone (0 gwiazdek): 0 (0.0000)
+średni udział wolnych krawędzi po wybielaniu: 1.0000 | grafów, w których wybielanie uwalnia więcej niż L1 (kaskada): 14 (0.5833)
+rozkład liczby gwiazdek (wolnych): 10:24
+rozkład przyrostu gwiazdek ponad L1: 0:10 1:8 2:4 3:2
+
+rodzina (3,6,6): grafów 37, krawędzi 15
+rdzeń trywialny (wszystko wolne, „ciecz”): 37 (1.0000) | całkiem zamrożone (0 gwiazdek): 0 (0.0000)
+średni udział wolnych krawędzi po wybielaniu: 1.0000 | grafów, w których wybielanie uwalnia więcej niż L1 (kaskada): 35 (0.9459)
+rozkład liczby gwiazdek (wolnych): 15:37
+rozkład przyrostu gwiazdek ponad L1: 0:2 1:3 2:5 3:3 4:4 5:4 6:9 7:5 8:1 10:1
+
+rodzina (4,4,7): grafów 362, krawędzi 21
+rdzeń trywialny (wszystko wolne, „ciecz”): 362 (1.0000) | całkiem zamrożone (0 gwiazdek): 0 (0.0000)
+średni udział wolnych krawędzi po wybielaniu: 1.0000 | grafów, w których wybielanie uwalnia więcej niż L1 (kaskada): 358 (0.9890)
+rozkład liczby gwiazdek (wolnych): 21:362
+rozkład przyrostu gwiazdek ponad L1: 0:4 1:8 2:50 3:80 4:64 5:72 6:50 7:20 8:6 9:6 10:2
+
+rodzina (4,4,6): grafów 84, krawędzi 15
+rdzeń trywialny (wszystko wolne, „ciecz”): 84 (1.0000) | całkiem zamrożone (0 gwiazdek): 0 (0.0000)
+średni udział wolnych krawędzi po wybielaniu: 1.0000 | grafów, w których wybielanie uwalnia więcej niż L1 (kaskada): 72 (0.8571)
+rozkład liczby gwiazdek (wolnych): 15:84
+rozkład przyrostu gwiazdek ponad L1: 0:12 1:18 2:22 3:20 4:8 5:4
+
+rodzina (4,4,8): grafów 2079, krawędzi 28
+rdzeń trywialny (wszystko wolne, „ciecz”): 2079 (1.0000) | całkiem zamrożone (0 gwiazdek): 0 (0.0000)
+średni udział wolnych krawędzi po wybielaniu: 1.0000 | grafów, w których wybielanie uwalnia więcej niż L1 (kaskada): 2078 (0.9995)
+rozkład liczby gwiazdek (wolnych): 28:2079
+rozkład przyrostu gwiazdek ponad L1: 0:1 2:8 3:26 4:133 5:200 6:319 7:342 8:390 9:258 10:199 11:124 12:50 13:14 14:9 15:4 16:2
+
+rodzina (4,4,9): grafów 14701, krawędzi 36
+rdzeń trywialny (wszystko wolne, „ciecz”): 14701 (1.0000) | całkiem zamrożone (0 gwiazdek): 0 (0.0000)
+średni udział wolnych krawędzi po wybielaniu: 1.0000 | grafów, w których wybielanie uwalnia więcej niż L1 (kaskada): 14700 (0.9999)
+rozkład liczby gwiazdek (wolnych): 36:14701
+rozkład przyrostu gwiazdek ponad L1: 0:1 4:9 5:2 6:117 7:152 8:386 9:894 10:1344 11:1704 12:2281 13:2210 14:1931 15:1622 16:1032 17:578 18:280 19:108 20:42 21:2 24:4 25:2
+
+rodzina (4,4,12): grafów 1449166, krawędzi 66
+rdzeń trywialny (wszystko wolne, „ciecz”): 1449158 (1.0000) | całkiem zamrożone (0 gwiazdek): 0 (0.0000)
+średni udział wolnych krawędzi po wybielaniu: 1.0000 | grafów, w których wybielanie uwalnia więcej niż L1 (kaskada): 1449158 (1.0000)
+rozkład liczby gwiazdek (wolnych): 6:8 66:1449158
+rozkład przyrostu gwiazdek ponad L1: 0:8 32:2 33:6 34:28 35:138 36:588 37:2278 38:7534 39:21536 40:53060 41:113098 42:193422 43:255542 44:269091 45:227202 46:156047 47:88732 48:40669 49:14934 50:4227 51:840 52:157 53:14 54:10 56:3
+
+rodzina (4,4,11): grafów 546356, krawędzi 55
+rdzeń trywialny (wszystko wolne, „ciecz”): 546356 (1.0000) | całkiem zamrożone (0 gwiazdek): 0 (0.0000)
+średni udział wolnych krawędzi po wybielaniu: 1.0000 | grafów, w których wybielanie uwalnia więcej niż L1 (kaskada): 546356 (1.0000)
+rozkład liczby gwiazdek (wolnych): 55:546356
+rozkład przyrostu gwiazdek ponad L1: 19:8 20:4 21:32 22:114 23:392 24:1420 25:4680 26:12760 27:29502 28:51170 29:75706 30:90224 31:89524 32:74370 33:54348 34:33760 35:17900 36:7264 37:2370 38:610 39:166 40:32
+
+rodzina (4,4,10): grafów 103706, krawędzi 45
+rdzeń trywialny (wszystko wolne, „ciecz”): 103706 (1.0000) | całkiem zamrożone (0 gwiazdek): 0 (0.0000)
+średni udział wolnych krawędzi po wybielaniu: 1.0000 | grafów, w których wybielanie uwalnia więcej niż L1 (kaskada): 103706 (1.0000)
+rozkład liczby gwiazdek (wolnych): 45:103706
+rozkład przyrostu gwiazdek ponad L1: 11:12 12:58 13:168 14:586 15:1594 16:4100 17:7750 18:11488 19:14226 20:15612 21:14898 22:12482 23:9432 24:5962 25:3244 26:1474 27:430 28:134 29:40 30:12 31:2 32:2
+
+rodzina (4,4,13): grafów 1184231, krawędzi 78
+rdzeń trywialny (wszystko wolne, „ciecz”): 1184210 (1.0000) | całkiem zamrożone (0 gwiazdek): 1 (0.0000)
+średni udział wolnych krawędzi po wybielaniu: 1.0000 | grafów, w których wybielanie uwalnia więcej niż L1 (kaskada): 1184210 (1.0000)
+rozkład liczby gwiazdek (wolnych): 0:1 6:20 78:1184210
+rozkład przyrostu gwiazdek ponad L1: 0:21 49:4 50:20 51:96 52:279 53:1098 54:4119 55:14712 56:42821 57:96954 58:166231 59:222214 60:230233 61:188362 62:121998 63:62164 64:23697 65:7256 66:1625 67:254 68:60 69:12 70:1
+
+rodzina (4,4,15): grafów 640, krawędzi 105
+rdzeń trywialny (wszystko wolne, „ciecz”): 582 (0.9094) | całkiem zamrożone (0 gwiazdek): 2 (0.0031)
+średni udział wolnych krawędzi po wybielaniu: 0.9158 | grafów, w których wybielanie uwalnia więcej niż L1 (kaskada): 626 (0.9781)
+rozkład liczby gwiazdek (wolnych): 0:2 3:12 9:44 105:582
+rozkład przyrostu gwiazdek ponad L1: 0:14 3:8 4:14 5:14 6:8 94:2 95:22 96:100 97:188 98:146 99:68 100:30 101:12 102:12 103:2
+
+rodzina (4,4,14): grafów 130816, krawędzi 91
+rdzeń trywialny (wszystko wolne, „ciecz”): 130776 (0.9997) | całkiem zamrożone (0 gwiazdek): 0 (0.0000)
+średni udział wolnych krawędzi po wybielaniu: 0.9997 | grafów, w których wybielanie uwalnia więcej niż L1 (kaskada): 130816 (1.0000)
+rozkład liczby gwiazdek (wolnych): 7:40 91:130776
+rozkład przyrostu gwiazdek ponad L1: 1:20 2:20 71:6 72:52 73:344 74:1432 75:5302 76:12820 77:22928 78:28682 79:26478 80:18414 81:9486 82:3752 83:896 84:158 85:24 86:2
+
+rodzina (4,4,17): grafów 1, krawędzi 136
+rdzeń trywialny (wszystko wolne, „ciecz”): 0 (0.0000) | całkiem zamrożone (0 gwiazdek): 1 (1.0000)
+średni udział wolnych krawędzi po wybielaniu: 0.0000 | grafów, w których wybielanie uwalnia więcej niż L1 (kaskada): 0 (0.0000)
+rozkład liczby gwiazdek (wolnych): 0:1
+rozkład przyrostu gwiazdek ponad L1: 0:1
+
+rodzina (4,4,16): grafów 2, krawędzi 120
+rdzeń trywialny (wszystko wolne, „ciecz”): 0 (0.0000) | całkiem zamrożone (0 gwiazdek): 2 (1.0000)
+średni udział wolnych krawędzi po wybielaniu: 0.0000 | grafów, w których wybielanie uwalnia więcej niż L1 (kaskada): 0 (0.0000)
+rozkład liczby gwiazdek (wolnych): 0:2
+rozkład przyrostu gwiazdek ponad L1: 0:2
+
+rodzina (4,5,24): grafów 352366, krawędzi 276
+rdzeń trywialny (wszystko wolne, „ciecz”): 326591 (0.9269) | całkiem zamrożone (0 gwiazdek): 104 (0.0003)
+średni udział wolnych krawędzi po wybielaniu: 0.9297 | grafów, w których wybielanie uwalnia więcej niż L1 (kaskada): 349533 (0.9920)
+rozkład liczby gwiazdek (wolnych): 0:104 1:268 2:626 3:1113 4:1596 5:1295 6:2015 7:1804 8:1379 9:2019 10:1869 11:1941 12:2183 13:376 14:716 15:1336 16:482 17:143 18:210 19:544 20:3401 27:14 28:36 29:257 30:48 276:326591
+rozkład przyrostu gwiazdek ponad L1: 0:2833 1:2900 2:2678 3:2549 4:2471 5:2007 6:2595 7:3370 8:1599 9:655 10:431 11:465 12:456 13:308 14:82 15:21 19:2 20:15 21:47 22:67 23:76 24:74 25:54 26:18 27:2 252:5 253:1 254:47 255:218 256:463 257:542 258:1541 259:5596 260:11490 261:14047 262:16336 263:17383 264:19045 265:21045 266:24795 267:30044 268:35924 269:39294 270:36441 271:28018 272:16269 273:6294 274:1556 275:197
+
+rodzina (4,6,35): grafów 37, krawędzi 595
+rdzeń trywialny (wszystko wolne, „ciecz”): 0 (0.0000) | całkiem zamrożone (0 gwiazdek): 0 (0.0000)
+średni udział wolnych krawędzi po wybielaniu: 0.0243 | grafów, w których wybielanie uwalnia więcej niż L1 (kaskada): 37 (1.0000)
+rozkład liczby gwiazdek (wolnych): 8:3 15:34
+rozkład przyrostu gwiazdek ponad L1: 6:3 7:1 8:2 9:3 10:6 11:13 12:8 13:1
+
+rodzina (5,5,42): grafów 328, krawędzi 861
+rdzeń trywialny (wszystko wolne, „ciecz”): 0 (0.0000) | całkiem zamrożone (0 gwiazdek): 0 (0.0000)
+średni udział wolnych krawędzi po wybielaniu: 0.0080 | grafów, w których wybielanie uwalnia więcej niż L1 (kaskada): 120 (0.3659)
+rozkład liczby gwiazdek (wolnych): 2:4 4:12 6:88 7:128 8:96
+rozkład przyrostu gwiazdek ponad L1: 0:208 1:32 2:88
+
