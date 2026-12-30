@@ -684,9 +684,26 @@ a największe składowe $7$ i $144$. Rozstrzygająca kontrola wypada negatywnie:
 na $1899$ składowych (największa $89\,370$, NWD rozmiarów $1$), a pełną kostkę ma tylko $18\%$ klas; $(3,8,27)$ (ładunek $3$) ma $3237$
 składowych. $2^7$ nie jest więc prawem ładunku $7$. Wzdłuż $n$ pełne katalogi $(3,4)$, $(3,5)$ i $(3,6)$ tworzą jedną składową dla
 każdego $n$ aż do $\R-1$, a $(4,4)$ zaczyna się rozpadać przy $n=12=\R-6$; rozpad nie wskazuje więc $\R$ (a ekstrapolacja średniej
-liczby miękkich krawędzi do zera to oszacowanie miękkimi krawędziami z rozdziału o linii kryształu, nie nowa metoda). Zostaje kontrast bez wniosku:
-pełne katalogi brzegowe są rozbite na setki lub tysiące nieregularnych kawałków, a znany katalog $(5,5,42)$ to sześć regularnych
-kostek. Albo $(5,5,42)$ jest naprawdę inne, albo poszukiwania lokalne znalazły tylko regularne kawałki; te dane tego nie rozróżniają.
+liczby miękkich krawędzi do zera to oszacowanie miękkimi krawędziami z rozdziału o linii kryształu, nie nowa metoda). To porównanie liczby składowych było jednak niewłaściwe.
+
+\emph{Wybielanie: skąd kostki (pomiar).} Zastosowaliśmy procedurę wybielania (whitening) z fizyki problemów spełnialności
+więzów \cite{parisi-wh,mmw,zdeb-thesis}: krawędź dostaje gwiazdkę (jest wolna), gdy żaden zakazany zbiór (czerwona $K_s$ lub
+niebieska $K_t$) bez gwiazdek nie wymusza jej koloru; powtarzamy to do punktu stałego, \emph{rdzenia}. Rdzeń jest stały wzdłuż ciągów
+zmian pojedynczych krawędzi \cite{zdeb-thesis}, więc każda składowa ma jeden rdzeń. W $(5,5,42)$ liczba gwiazdek równa się wymiarowi
+kostki składowej (4 klasy z 2 gwiazdkami, 12 z 4, $88=48+40$ z 6, 128 z 7, 96 z 8): każda kostka to \emph{zamrożony klaster} w sensie
+modelu losowych podkostek \cite{mz-subcube}, z $99{,}2\%$ krawędzi zamrożonych. W każdym pełnym katalogu poniżej brzegu, $(3,4),(3,5),(3,6),(4,4)$
+dla wszystkich $n<\R-1$, $100\%$ kolorowań ma rdzeń trywialny (wybielanie uwalnia każdą krawędź): przestrzeń rozwiązań to \emph{ciecz}
+i kostek nie ma; pierwsze zamrożone klastry $(4,4)$ pojawiają się przy $n=12$ ($8$ z $1\,449\,166$). Na brzegu $n=\R-1$ kryształy
+$(3,5,13),(4,4,17),(3,9,35)$ są w $100\%$ zamrożone, a pełne katalogi z ładunkiem $\ge1$ to głównie ciecz: $(3,4,8)$ i $(3,6,17)$ $100\%$,
+$(3,7,22)$ $93{,}7\%$, $(3,8,27)$ $95{,}7\%$, a $(4,5,24)$, ze znanym $\R(4,5)=25$ i ładunkiem $7$, $92{,}7\%$; reszta to małe zamrożone
+klastry. Znany katalog $(5,5,42)$ nie ma cieczy \emph{wcale}; nie ma jej też częściowy katalog $(4,6,35)$, również znaleziony wyszukiwaniem.
+
+\emph{Anomalia (bez wniosku).} Każdy pełny katalog brzegowy z ładunkiem $\ge2$ jest w ponad $90\%$ cieczą, a znany katalog $(5,5,42)$
+(ładunek $7$, jeśli $\R=43$) jest całkowicie zamrożony. Wartość $\R$ anomalii nie usuwa: przy $n=\R-2$ pełne katalogi też są w $100\%$
+cieczą. Albo $(5,5,42)$ jest naprawdę zamrożone, inaczej niż każda rodzina o znanym $\R$ (w losowych CSP algorytmy lokalne najłatwiej
+znajdują rozwiązania niezamrożone, więc nieznalezienie grafów-cieczy to słaby dowód, że ich nie ma), albo grafów-cieczy $(5,5,42)$
+brakuje w katalogu (wyszukiwania startowały z jednego zamrożonego klastra, a zmiany pojedynczych krawędzi nigdy nie wychodzą z klastra).
+Te dane tego nie rozstrzygają; rozstrzygnięcie dotyczy wprost pełności katalogu.
 
 \emph{Przeformułowanie (nie dowód).} Katalog jest pełny wtedy i tylko wtedy, gdy każde dobre kolorowanie $K_{42}$ leży w kostce
 jednego z tych sześciu zarodków; pytanie „czy istnieje $657$. graf'' zmienia się w „czy istnieje siódmy zarodek''. Zarodek jest
@@ -944,5 +961,9 @@ Repozytorium \repo: źródła i sprawdzanie Lean na gałęzi \texttt{claude/lean
 \bibitem{dss} J.~Ding, A.~Sly, N.~Sun, Proof of the satisfiability conjecture for large $k$, \emph{Ann. of Math.} 196 (2022) 1--388.
 \bibitem{dvorak} M.~Dvořák i in., General-valued CSP w Lean 4 / Mathlib (\lean{Mathlib.Combinatorics.Optimization.ValuedCSP}).
 \bibitem{pang} Z.~Pangari\'c, Commuting edge-switch squares in induced-subgraph overlaps of 42-vertex Ramsey $(5,5)$ colourings, Preprints.org 202611.1095 (2026), bez recenzji.
+\bibitem{parisi-wh} G.~Parisi, On local equilibrium equations for clustering states, arXiv:cs/0212047 (2002).
+\bibitem{mmw} E.~Maneva, E.~Mossel, M.~J.~Wainwright, A new look at survey propagation and its generalizations, \emph{J. ACM} 54 (2007) 17.
+\bibitem{zdeb-thesis} L.~Zdeborov\'a, Statistical physics of hard optimization problems, praca doktorska, arXiv:0806.4112 (2008).
+\bibitem{mz-subcube} T.~Mora, L.~Zdeborov\'a, Random subcubes as a toy model for constraint satisfaction problems, \emph{J. Stat. Phys.} 131 (2008) 1121--1138, arXiv:0710.3804.
 \end{thebibliography}
 \end{document}

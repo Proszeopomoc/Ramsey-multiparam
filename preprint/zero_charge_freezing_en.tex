@@ -676,10 +676,27 @@ The decisive control fails: $(4,5,24)$, with known $\R(4,5)=25$ and the same cha
 (largest $89\,370$, sizes with gcd $1$) and only $18\%$ of its classes have a full cube; $(3,8,27)$ (charge $3$) has $3237$ components.
 So $2^7$ is not a law of charge $7$. Along $n$, the complete catalogues of $(3,4)$, $(3,5)$ and $(3,6)$ form a single component for
 every $n$ up to $\R-1$, and $(4,4)$ starts to split at $n=12=\R-6$; fragmentation therefore does not locate $\R$ (and extrapolating
-the mean number of soft edges to zero is the soft-edge estimate of the section on the crystal line, not a new method). What remains is a
-contrast without a conclusion: complete boundary catalogues are broken into hundreds or thousands of irregular pieces, whereas the
-known $(5,5,42)$ catalogue is six regular cubes. Either $(5,5,42)$ is genuinely different, or local searches found only regular
-pieces; these data do not distinguish the two.
+the mean number of soft edges to zero is the soft-edge estimate of the section on the crystal line, not a new method). This comparison of component counts was, however, the wrong one.
+
+\emph{Whitening: where the cubes come from (measured).} We applied the whitening procedure of the physics of constraint
+satisfaction \cite{parisi-wh,mmw,zdeb-thesis}: an edge receives a star (free) when no forbidden set (red $K_s$ or blue $K_t$)
+without stars forces its colour, and this is repeated to a fixed point, the \emph{core}. The core is constant along chains of single
+flips \cite{zdeb-thesis}, so each component has one core. In $(5,5,42)$ the number of stars equals the dimension of the cube of the
+component (4 classes with 2 stars, 12 with 4, $88=48+40$ with 6, 128 with 7, 96 with 8): each cube is a \emph{frozen cluster} in the
+sense of the random-subcube model \cite{mz-subcube}, with $99.2\%$ of the edges frozen. In every complete catalogue below the
+boundary, $(3,4),(3,5),(3,6),(4,4)$ for all $n<\R-1$, $100\%$ of the colourings have a trivial core (whitening frees every edge):
+the solution space is a \emph{liquid} and there are no cubes; the first frozen clusters of $(4,4)$ appear at $n=12$ ($8$ of
+$1\,449\,166$). At the boundary $n=\R-1$ the crystals $(3,5,13),(4,4,17),(3,9,35)$ are $100\%$ frozen, while the complete catalogues
+with charge $\ge1$ are mostly liquid: $(3,4,8)$ and $(3,6,17)$ $100\%$, $(3,7,22)$ $93.7\%$, $(3,8,27)$ $95.7\%$, and $(4,5,24)$, with
+known $\R(4,5)=25$ and charge $7$, $92.7\%$; the rest are small frozen clusters. The known $(5,5,42)$ catalogue has \emph{no} liquid at
+all, and neither has the partial catalogue $(4,6,35)$, also found by search.
+
+\emph{An anomaly (no conclusion).} Every complete boundary catalogue with charge $\ge2$ is more than $90\%$ liquid, whereas the known
+$(5,5,42)$ catalogue (charge $7$ if $\R=43$) is entirely frozen. The value of $\R$ does not remove the anomaly: at $n=\R-2$ the complete
+catalogues are $100\%$ liquid as well. Either $(5,5,42)$ is genuinely frozen, unlike every family with known $\R$ (in random CSPs local
+algorithms find unfrozen solutions most easily, so failing to find liquid graphs is weak evidence that there are none), or liquid
+$(5,5,42)$-graphs are missing from the catalogue (the searches started from one frozen cluster, and single flips never leave a cluster).
+These data do not distinguish the two; deciding it would bear directly on the completeness of the catalogue.
 
 \emph{Reformulation (not a proof).} The catalogue is complete if and only if every good colouring of $K_{42}$ lies in the cube
 of one of these six seeds; the question ``is there a $657$th graph'' becomes ``is there a seventh seed''. A seed is special
@@ -933,5 +950,9 @@ Repository \repo: Lean sources and checks on branch \texttt{claude/lean-piecioka
 \bibitem{dss} J.~Ding, A.~Sly, N.~Sun, Proof of the satisfiability conjecture for large $k$, \emph{Ann. of Math.} 196 (2022) 1--388.
 \bibitem{dvorak} M.~Dvořák et al., General-valued CSP in Lean 4 / Mathlib (\lean{Mathlib.Combinatorics.Optimization.ValuedCSP}).
 \bibitem{pang} Z.~Pangari\'c, Commuting edge-switch squares in induced-subgraph overlaps of 42-vertex Ramsey $(5,5)$ colourings, Preprints.org 202611.1095 (2026), not peer-reviewed.
+\bibitem{parisi-wh} G.~Parisi, On local equilibrium equations for clustering states, arXiv:cs/0212047 (2002).
+\bibitem{mmw} E.~Maneva, E.~Mossel, M.~J.~Wainwright, A new look at survey propagation and its generalizations, \emph{J. ACM} 54 (2007) 17.
+\bibitem{zdeb-thesis} L.~Zdeborov\'a, Statistical physics of hard optimization problems, PhD thesis, arXiv:0806.4112 (2008).
+\bibitem{mz-subcube} T.~Mora, L.~Zdeborov\'a, Random subcubes as a toy model for constraint satisfaction problems, \emph{J. Stat. Phys.} 131 (2008) 1121--1138, arXiv:0710.3804.
 \end{thebibliography}
 \end{document}
