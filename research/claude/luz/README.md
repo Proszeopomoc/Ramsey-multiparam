@@ -150,4 +150,4 @@ powtarzamy do punktu stałego („rdzeń”). Rdzeń jest stały wzdłuż zmian 
 **Anomalia (bez wniosku):** każdy pełny katalog brzegowy z ładunkiem ≥ 2 jest w > 90% cieczą, a znany (5,5,42) (ładunek 7, jeśli R = 43)
 nie ma cieczy wcale. Możliwości: (a) (5,5,42) jest naprawdę całkiem zamrożone, inaczej niż wszystkie znane rodziny; (b) w katalogu
 brakuje grafów-cieczy (wyszukiwania zaczynały od zamrożonego klastra Exoo, a zmiany pojedynczych krawędzi nie wychodzą z klastra);
-(c) R(5,5) > 43. Ten sam brak cieczy ma częściowy katalog (4,6,35), też znaleziony wyszukiwaniem, co pasuje do (b), ale niczego nie dowodzi.
+(c) R nie rozstrzyga sprawy: przy R−2 pełne katalogi też są w 100% cieczą, więc brak cieczy jest anomalią niezależnie od R. Za (a) przemawia to, że w losowych CSP algorytmy lokalne najłatwiej znajdują właśnie rozwiązania niezamrożone; za (b) — że wyszukiwania startowały z jednego zamrożonego klastra. Ten sam brak cieczy ma częściowy katalog (4,6,35), też znaleziony wyszukiwaniem, co pasuje do (b), ale niczego nie dowodzi.
