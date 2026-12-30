@@ -29,6 +29,11 @@ Cel: udowodnić R(5,5) = 43 (hipoteza McKaya–Radziszowskiego), czyli `Ramsey 5
    kolorowania K43 + niesprzeczność jej warunków koniecznych); ✅ `Izolacja4` (zerowy ładunek: różne dobre kolorowania różnią się
    na ≥ 4 krawędziach); ✅ `Energia2` (pełność 656 ⇒ każde kolorowanie K43 ma ≥ 2 różne jednobarwne K5; 328 dowodów LRAT).
 
+5. **Zrobione 31.12.2026:** ✅ `Rdzen` (rdzeń, kostki jako kompleksy niezależności, zarodki, odporność lodu; bez `sorry`, standardowe
+   aksjomaty); ✅ `Lokalna656` — pełność lokalna: każde dobre K42 zgodne z jednym z 6 zarodków na jego krawędziach zamrożonych jest
+   w katalogu (532 przypadki, `native_decide`). Brakujące ogniwo 1 bez zmian: twierdzenie, że **każde** dobre K42 ma rdzeń jednego
+   z tych zarodków (lub inną wymuszoną cechę) — tego nie umiemy.
+
 ## Udowodnione ślepe uliczki (nie da się nimi dojść do 43)
 
 - tożsamość zliczająca (Goodman + krawędzie sąsiedztw): zapas ≥ 14,5 na wierzchołek przy 43, nie wyklucza n ≤ 48;

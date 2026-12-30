@@ -782,6 +782,12 @@ Stąd $656=2\,(128+48+4+12+40+96)$, przy czym każdy klaster to $\mathrm{Ind}(H)
 bez konfliktu; przejścia $64\to48$ i $112\to96$ to wierzchołki kostki sklejone przez automorfizmy zarodka. Konflikt to para krawędzi wolnych
 w jednej piątce, której pozostałe osiem krawędzi jest zamrożonych w kolorze zakazanym; konfliktów trzech i więcej krawędzi nie ma.
 
+\emph{Pełność lokalna (dowód, \lean{Lokalna656}).} Dla każdego z sześciu zarodków bierzemy jego krawędzie wolne (najwyżej $8$) i sprawdzamy
+wszystkie $2^k$ sposobów ich zmiany (razem $532$ przypadki): $172$ dają jednobarwną $K_5$, podaną wprost, a pozostałe $360$ są izomorficzne
+z grafem katalogu, z permutacją podaną wprost. Lean sprawdza każdy przypadek (\lean{native\_decide}). Stąd (\lean{lokalna}): każde dobre
+kolorowanie $K_{42}$, które zgadza się z zarodkiem na wszystkich jego krawędziach zamrożonych, jest w katalogu. To prawdziwy kawałek pełności,
+ale mały, dużo słabszy niż wynik Lieby'ego--McKaya o podgrafach na $37$ wierzchołkach; nie dotyczy kolorowań o innym rdzeniu.
+
 \emph{Ta sama algebra w rodzinach o znanym $\R$ (obliczenie).} Ogólnie klaster zamrożony to zbiór rozwiązań klauzul „nie (zmień
 wszystkie z $P$ i żadnej z $N$)'', po jednej dla każdego groźnego zbioru zakazanego, gdzie $P$ to jego wolne krawędzie w kolorze
 niezakazanym, a $N$ wolne krawędzie już w kolorze zakazanym; zarodek to przypadek $N=\emptyset$ dla wszystkich (twierdzenie A2), a klauzula
@@ -957,6 +963,7 @@ pełność $656$ grafów $\Rightarrow$ każde $2$-kolorowanie $K_{43}$ ma dwie j
 rdzeń zamrożony: zmiana miękkiej krawędzi zachowuje krawędzie zamrożone i ich kolory; mniej więzów (np.\ $G-v$) daje mniej krawędzi zamrożonych & \lean{zamrozona\_flip}, \lean{kolor\_zamrozonej\_flip}, \lean{zamrozona\_mono} & \lean{Rdzen}\\
 klaster = kompleks niezależności: po zmianie zbioru $X$ wolnych krawędzi więz jest złamany $\iff$ $X$ to dokładnie jego krawędzie w kolorze niezakazanym; dla zarodka: dobre $\iff$ $X$ nie zawiera krawędzi konfliktu; dobre zbiory są zamknięte w dół i połączone z zarodkiem zmianami pojedynczych krawędzi & \lean{lamany\_przelacz}, \lean{dobre\_przelacz\_iff}, \lean{dol\_zamkniete}, \lean{sciezka\_do\_zarodka} & \lean{Rdzen}\\
 odporność lodu: usunięcie wierzchołka zostawia tylko więzy go omijające; lód przetrwa, gdy zbiór samopodtrzymujący omija wierzchołek; wierzchołek jest krytyczny $\iff$ każde podtrzymanie przez niego przechodzi; kolorowanie z zamrożoną częścią po usunięciu wierzchołka jest zamrożone & \lean{lod\_po\_usunieciu}, \lean{krytyczny\_iff}, \lean{lod\_43\_z\_lodu\_42} & \lean{Rdzen}\\
+pełność lokalna: każde dobre kolorowanie $K_{42}$ zgodne z jednym z $6$ zarodków poza jego krawędziami wolnymi jest izomorficzne z grafem katalogu ($532$ przypadki: $172$ świadków jednobarwnej $K_5$, $360$ izomorfizmów) & \lean{lokalna} & \lean{Lokalna656}\\
 \bottomrule
 \end{tabular}
 \end{center}

@@ -773,6 +773,12 @@ Hence $656=2\,(128+48+4+12+40+96)$, each cluster being $\mathrm{Ind}(H)$ with $H
 the passages $64\to48$ and $112\to96$ are vertices of the cube identified by automorphisms of the seed. A conflict is a pair of free edges in
 one $5$-set whose other eight edges are frozen in the forbidden colour; no conflict of three or more free edges occurs.
 
+\emph{Local completeness (proved, \lean{Lokalna656}).} For each of the six seeds we take its free edges (at most $8$) and check all
+$2^k$ ways of flipping them ($532$ cases in total): $172$ give a monochromatic $K_5$, given explicitly, and the other $360$ are isomorphic to a
+catalogue graph, with the permutation given explicitly. Lean checks every case (\lean{native\_decide}). Hence (\lean{lokalna}): every good
+colouring of $K_{42}$ that agrees with a seed on all of its frozen edges is in the catalogue. This is a true piece of completeness, but a small
+one, much weaker than the Lieby--McKay result on $37$-vertex subgraphs; it does not touch colourings with a different core.
+
 \emph{The same algebra in families with known $\R$ (computed).} In general a frozen cluster is the solution set of clauses
 ``not (flip all of $P$ and none of $N$)'', one for each dangerous forbidden set, where $P$ are its free edges of the non-forbidden colour
 and $N$ its free edges already of the forbidden colour; a seed is the case $N=\emptyset$ for all of them (theorem A2), and a clause with
@@ -946,6 +952,7 @@ completeness of the $656$ graphs $\Rightarrow$ every $2$-colouring of $K_{43}$ h
 frozen core: a soft flip preserves the frozen edges and their colours; fewer constraints (e.g.\ $G-v$) give fewer frozen edges & \lean{zamrozona\_flip}, \lean{kolor\_zamrozonej\_flip}, \lean{zamrozona\_mono} & \lean{Rdzen}\\
 cluster = independence complex: after flipping a set $X$ of free edges a constraint is violated iff $X$ is exactly its edges of the non-forbidden colour; for a seed, good $\iff$ $X$ contains no conflict edge; good sets are closed downwards and joined to the seed by single flips & \lean{lamany\_przelacz}, \lean{dobre\_przelacz\_iff}, \lean{dol\_zamkniete}, \lean{sciezka\_do\_zarodka} & \lean{Rdzen}\\
 robustness of ice: deleting a vertex keeps only the constraints avoiding it; ice survives if a self-supporting set avoids the vertex; a vertex is critical iff every support passes through it; a colouring with a frozen vertex-deleted part is frozen & \lean{lod\_po\_usunieciu}, \lean{krytyczny\_iff}, \lean{lod\_43\_z\_lodu\_42} & \lean{Rdzen}\\
+local completeness: every good colouring of $K_{42}$ that agrees with one of the $6$ seeds off its free edges is isomorphic to a catalogue graph ($532$ cases: $172$ monochromatic $K_5$ witnesses, $360$ isomorphisms) & \lean{lokalna} & \lean{Lokalna656}\\
 \bottomrule
 \end{tabular}
 \end{center}
