@@ -113,7 +113,7 @@ theorem pairInd_suma (n u v : Nat) (hu : u < n) (hv : v < n) (huv : u ≠ v) :
       intro q _
       unfold pairInd
       by_cases a1 : p = u <;> by_cases a2 : q = v <;> by_cases a3 : p = v <;> by_cases a4 : q = u <;>
-        simp [a1, a2, a3, a4] <;> omega
+        simp [a1, a2, a3, a4, huv, Ne.symm huv] <;> omega
     rw [e, lin2, jeden_punkt, jeden_punkt, if_pos hv, if_pos hu, Int.mul_one, Int.mul_one]
   rw [sumTo_ext n _ _ (fun p _ => inner p), sumTo_add, jeden_punkt, jeden_punkt, if_pos hu, if_pos hv]
   all_goals omega
