@@ -195,7 +195,7 @@ theorem witness2 (col : Nat → Nat → Bool) (h : (cnf2 col).Unsat) (x : Nat �
       simp only [decide_eq_true_eq]
       exact ⟨(a, b, c, d), hv, rfl⟩
     · -- klauzula „najwyżej jedno”
-      have hev' : (amo a b c d l).eval y = false := by rw [← hC]; exact hev
+      have hev' : (amo a b c d l).eval y = false := by rw [hC]; exact hev
       rw [eval_amo, yr] at hev'
       simp only [Bool.or_eq_false_iff, beq_eq_false_iff_ne, ne_eq] at hev'
       obtain ⟨hr1, hb1⟩ := hev'
