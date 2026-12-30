@@ -96,3 +96,11 @@ z twierdzeniem `Rdzen.zamrozona_flip` (rdzeń stały w składowej), kolejne niez
 W pełnych rodzinach brzegowych są oba rodzaje klastrów, a te bez zarodka są większe ((4,5,24): średnio 44,6 klasy wobec 8,6).
 Znany (5,5,42) ma wyłącznie klastry monotoniczne; częściowy katalog (4,6,35), też z wyszukiwania, ma wyłącznie bez zarodka — więc
 monotoniczność nie jest prostym skutkiem metody szukania. Co to znaczy, nie wiadomo (pomiar, nie wniosek).
+
+## Sąsiedztwa znanego (5,5,42) jako grafy (4,5,d) (30.12.2026, `sasiedztwa55.py`, wyniki `wyniki_sasiedztwa55.txt`)
+
+Wszystkie 27 552 sąsiedztwa (czerwone i niebieskie, d = 19…22) to 908 klas grafów (4,5,d) i **wszystkie 908 są wodą** (rdzeń trywialny).
+(5,5,42) jest w całości lodem, a każdy jego kawałek lokalny jest płynny: zamrożenie powstaje dopiero przy sklejaniu dwóch sąsiedztw,
+nie w żadnym z nich. Zgadza się to z obrazem pełnych rodzin: (4,5,d) przy d = 19…22 leży 2–5 poniżej brzegu (4,5,24), a poniżej brzegu
+pełne katalogi są w 100% wodą ((4,4,m) dla m ≤ 11). Kontrola: liczby czerwonych sąsiedztw o d wierzchołkach i niebieskich o 41 − d zgadzają
+się parami (2255, 6075, 3921, 1525).

@@ -1,0 +1,9 @@
+# sasiedztwa55 (run 52850662628)
+sąsiedztw (strona, d) → ile: {('czerwone', 19): 2255, ('czerwone', 20): 6075, ('czerwone', 21): 3921, ('czerwone', 22): 1525, ('niebieskie', 19): 1525, ('niebieskie', 20): 3921, ('niebieskie', 21): 6075, ('niebieskie', 22): 2255}
+różnych klas grafów (4,5,d): 908 | według d: {19: 226, 20: 247, 21: 360, 22: 75}
+rdzeń trywialny (wszystko wolne, „ciecz”): 908 (1.0000) | całkiem zamrożone (0 gwiazdek): 0 (0.0000)
+średni udział wolnych krawędzi po wybielaniu: 1.0000 | grafów, w których wybielanie uwalnia więcej niż L1 (kaskada): 908 (1.0000)
+d = 19: klas 226, wystąpień 3780 | lód: klas 0 (0.0000), wystąpień 0 (0.0000) | krawędzi zamrożonych (ile → klas): {0: 226}
+d = 20: klas 247, wystąpień 9996 | lód: klas 0 (0.0000), wystąpień 0 (0.0000) | krawędzi zamrożonych (ile → klas): {0: 247}
+d = 21: klas 360, wystąpień 9996 | lód: klas 0 (0.0000), wystąpień 0 (0.0000) | krawędzi zamrożonych (ile → klas): {0: 360}
+d = 22: klas 75, wystąpień 3780 | lód: klas 0 (0.0000), wystąpień 0 (0.0000) | krawędzi zamrożonych (ile → klas): {0: 75}
