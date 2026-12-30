@@ -20,6 +20,7 @@ import RamseyCore.Krawedzie114
 import RamseyCore.Zapas43
 import RamseyCore.Izolacja4
 import RamseyCore.Energia2
+import RamseyCore.Rdzen
 #print axioms RamseyCore.ramsey_step
 #print axioms RamseyCore.ramsey_step_parity
 #print axioms RamseyCore.R34_eq_9
@@ -68,3 +69,6 @@ import RamseyCore.Energia2
 #print axioms RamseyCore.zapas43
 #print axioms RamseyCore.zero_charge_izolacja
 #print axioms RamseyCore.Energia2.energia2
+#print axioms Rdzen.zamrozona_mono
+#print axioms Rdzen.zamrozona_flip
+#print axioms Rdzen.kolor_zamrozonej_flip
