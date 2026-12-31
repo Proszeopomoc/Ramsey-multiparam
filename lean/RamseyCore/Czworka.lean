@@ -175,6 +175,60 @@ theorem niebiescy_w_B {red : Nat → Nat → Bool} (hs : Symm red) {V : List Nat
       · rw [hs]; exact (memC a (hSC a ha)).2.2.1
       · exact hSc a ha b hb' hab
 
+/-- **ogólne prawo czerwonych sąsiadów w B** (każde piętro): bez czerwonej K_s i niebieskiej K_{r+2}, dla x w niebieskim
+    sąsiedztwie B wierzchołka v mniej niż m wierzchołków B jest z x niebiesko połączonych, o ile R(s, r) ≤ m
+    (niebieska K_r wśród nich z x i v dałaby niebieską K_{r+2}). Zatem x ma w B co najmniej |B| − m czerwonych sąsiadów. -/
+theorem niebiescy_w_B_ogolnie {s r m : Nat} (hR : Ramsey s r m) {red : Nat → Nat → Bool} (hs : Symm red) {V : List Nat}
+    (hV : V.Nodup) (hr : ¬ HasRed red V s) (hb : ¬ HasBlue red V (r + 2)) {v x : Nat} (hv : v ∈ V) (hx : x ∈ V) (hxv : x ≠ v)
+    (hxb : red v x = false) :
+    ((V.filter (fun y => y != v && !red v y)).filter (fun y => y != x && !red x y)).length < m := by
+  let C := (V.filter (fun y => y != v && !red v y)).filter (fun y => y != x && !red x y)
+  have hCn : C.Nodup := (hV.sublist List.filter_sublist).sublist List.filter_sublist
+  have memC : ∀ y ∈ C, y ∈ V ∧ y ≠ v ∧ red v y = false ∧ y ≠ x ∧ red x y = false := by
+    intro y hy
+    have h2 := List.mem_filter.mp hy
+    have h1 := List.mem_filter.mp h2.1
+    have a := h1.2; have b := h2.2
+    simp only [Bool.and_eq_true, bne_iff_ne, ne_eq, Bool.not_eq_true'] at a b
+    exact ⟨h1.1, a.1, a.2, b.1, b.2⟩
+  apply Classical.byContradiction; intro hlen
+  rcases hR red hs C hCn (Nat.le_of_not_lt hlen) with ⟨S, hSC, hSl, hSc⟩ | ⟨S, hSC, hSl, hSn, hSc⟩
+  · exact hr ⟨S, fun y hy => (memC y (hSC y hy)).1, hSl, hSc⟩
+  · apply hb
+    refine ⟨x :: v :: S, ?_, by simp [hSl], ?_, ?_⟩
+    · intro z hz; simp only [List.mem_cons] at hz; rcases hz with rfl | rfl | hz
+      · exact hx
+      · exact hv
+      · exact (memC z (hSC z hz)).1
+    · simp only [List.nodup_cons, List.mem_cons, not_or]
+      exact ⟨⟨hxv, fun h => (memC x (hSC x h)).2.2.2.1 rfl⟩, fun h => (memC v (hSC v h)).2.1 rfl, hSn⟩
+    · intro a ha b hb' hab
+      simp only [List.mem_cons] at ha hb'
+      rcases ha with rfl | rfl | ha <;> rcases hb' with rfl | rfl | hb'
+      · exact absurd rfl hab
+      · rw [hs]; exact hxb
+      · exact (memC b (hSC b hb')).2.2.2.2
+      · exact hxb
+      · exact absurd rfl hab
+      · exact (memC b (hSC b hb')).2.2.1
+      · rw [hs]; exact (memC a (hSC a ha)).2.2.2.2
+      · rw [hs]; exact (memC a (hSC a ha)).2.2.1
+      · exact hSc a ha b hb' hab
+
+/-- piętro (5,5): x ∈ B ma < 14 niebieskich w B (R(5,3) = 14); przy |B| = 17 — co najmniej 3 czerwonych -/
+theorem pietro55 {red : Nat → Nat → Bool} (hs : Symm red) {V : List Nat} (hV : V.Nodup)
+    (hr : ¬ HasRed red V 5) (hb : ¬ HasBlue red V 5) {v x : Nat} (hv : v ∈ V) (hx : x ∈ V) (hxv : x ≠ v)
+    (hxb : red v x = false) :
+    ((V.filter (fun y => y != v && !red v y)).filter (fun y => y != x && !red x y)).length < 14 :=
+  niebiescy_w_B_ogolnie (ramsey_symm 3 5 14 R35_eq_14.1) hs hV hr hb hv hx hxv hxb
+
+/-- piętro (4,5): x ∈ B ma < 9 niebieskich w B (R(4,3) = 9); przy |B| = 10 — co najmniej 1 czerwonego -/
+theorem pietro45 {red : Nat → Nat → Bool} (hs : Symm red) {V : List Nat} (hV : V.Nodup)
+    (hr : ¬ HasRed red V 4) (hb : ¬ HasBlue red V 5) {v x : Nat} (hv : v ∈ V) (hx : x ∈ V) (hxv : x ≠ v)
+    (hxb : red v x = false) :
+    ((V.filter (fun y => y != v && !red v y)).filter (fun y => y != x && !red x y)).length < 9 :=
+  niebiescy_w_B_ogolnie (ramsey_symm 3 4 9 R34_eq_9.1) hs hV hr hb hv hx hxv hxb
+
 /-- wykluczenie stopnia 24 w K42 daje przypadek II (zbiór przypadku II ⊆ zbiór stopnia 24) -/
 theorem brak24_do_II (h : BrakStopnia42 24) : PrzypadekII :=
   fun red hs V hV hl hr hb v hv hdeg _ _ _ _ => h red hs V hV hl hr hb v hv hdeg

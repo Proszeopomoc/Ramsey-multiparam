@@ -121,3 +121,6 @@ import RamseyCore.Czworka
 #print axioms RamseyCore.czworka_bez_wspolnego
 #print axioms RamseyCore.redukcja_czworka
 #print axioms RamseyCore.niebiescy_w_B
+#print axioms RamseyCore.niebiescy_w_B_ogolnie
+#print axioms RamseyCore.pietro55
+#print axioms RamseyCore.pietro45

@@ -39,6 +39,7 @@ Równoważne / pomocnicze postaci tej samej redukcji (nie mieszać — każda je
 | pojemność trójkąta ≤ 3, sprzeczność pary | Swiadek | wszystkie |
 | czerwona K4 Q w B, tabela przecięć, S₁∩S₂∩S₃∩S₄ = ∅ | Czworka | PrzypadekII |
 | każdy x ∈ B: ≤ 13 niebieskich w B, więc ≥ 3 czerwonych (R(3,5) = 14) | Czworka (`niebiescy_w_B`) | PrzypadekII |
+| ogólnie, każde piętro: < R(s, r) niebieskich w B (`pietro55`: < 14, `pietro45`: < 9) | Czworka (`niebiescy_w_B_ogolnie`) | wszystkie |
 | deficyty a+b = 7 (K42), a+b = 6 (K43) | Deficyt | wszystkie |
 | lemat o uściskach dłoni | Stopien21 | wszystkie |
 
@@ -48,7 +49,7 @@ Równoważne / pomocnicze postaci tej samej redukcji (nie mieszać — każda je
 |---|---|---|
 | **A. Lean + preprint** | `claude/lean-pieciokaty`: `lean/RamseyCore/*.lean`, `preprint/*.tex` | moduły wyżej, CI „lean” zielone |
 | **B. SAT dla 17** (sklejanie) | `claude/krzywa-przezycia`: `research/claude/zbiory/sklejanie24.py`, `sklejanie_k4.py`, workflowy `sklejanie24`, `sklejanie_k4` | v1: limit (kontrola SAT 13 min); v2 (łamanie symetrii): wszystko limit; **v3 (świadkowie -w): w toku**; **v4 (czerwona K4 w B + świadkowie): w toku** |
-| **C. Laboratorium praw** | `claude/krzywa-przezycia`: `research/claude/swiadkowie/`, workflow `profile_lab` | 📏 odpowiednik stopnia 24 istnieje w (4,5,24) — prawo musi odróżniać piętra; przestrzeń profili S ⊆ A (w toku) |
+| **C. Laboratorium praw** | `claude/krzywa-przezycia`: `research/claude/swiadkowie/`, workflow `profile_lab` | 📏 odpowiednik stopnia 24 istnieje w (4,5,24) — prawo musi odróżniać piętra; 📏 gęstość zgodnych par profili NIE jest prawem (kontrola: stopień 22 istnieje przy 4,6% i ≥ 5 wymaganych czerwonych); otwarte: łączna zgodność 17 profili |
 | **D. Katalog 656 / lód–woda** | `claude/krzywa-przezycia`: `research/claude/luz/`, `zbiory/` | zakończone pomiary, w preprincie |
 
 Zasady (bez zmian): `main` zmienia tylko M. Machura; plików GPT (`gpt-*`, „GPT Astra”) nie ruszamy; każdy wynik od razu do Lean / preprintu / repo;
