@@ -1,0 +1,20 @@
+# Claude, 31.12.2026: β(B) — największy podzbiór niebieskiego sąsiedztwa bez czerwonej K4 — dla wszystkich wierzchołków (5,5,42) (656 grafów).
+name: beta_B
+on:
+  push:
+    branches: [claude/krzywa-przezycia]
+    paths: ['.github/workflows/beta_B.yml', 'research/claude/swiadkowie/tau_k4.c', 'research/claude/swiadkowie/beta_stopnie.py', 'research/claude/swiadkowie/beta_podsumuj.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  b:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - run: gcc -O2 -o tau_k4 research/claude/swiadkowie/tau_k4.c
+      - run: |
+          python3 research/claude/swiadkowie/beta_stopnie.py 0 1 > B.g6 2> S.txt
+          ./tau_k4 < B.g6 > T.txt
+          python3 research/claude/swiadkowie/beta_podsumuj.py S.txt T.txt
