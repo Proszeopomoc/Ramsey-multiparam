@@ -24,6 +24,7 @@ import RamseyCore.Rdzen
 import RamseyCore.Lokalna656
 import RamseyCore.Deficyt
 import RamseyCore.Redukcja43
+import RamseyCore.Zbiory
 #print axioms RamseyCore.ramsey_step
 #print axioms RamseyCore.ramsey_step_parity
 #print axioms RamseyCore.R34_eq_9
@@ -92,3 +93,7 @@ import RamseyCore.Redukcja43
 #print axioms RamseyCore.redukcja43
 #print axioms RamseyCore.brak42_do_43
 #print axioms RamseyCore.redukcja42_43
+#print axioms RamseyCore.Zbiory.dobre43_w_typach
+#print axioms RamseyCore.Zbiory.typ_43_do_42
+#print axioms RamseyCore.Zbiory.typ24_twarde
+#print axioms RamseyCore.Zbiory.pusty_iff
