@@ -53,6 +53,9 @@ Cel: udowodnić R(5,5) = 43 (hipoteza McKaya–Radziszowskiego), czyli `Ramsey 5
    ✅ `Stopien21.redukcja_parzystosc`: R(5,5) ≤ 43 wynika z **trzech** zdań — `BrakStopnia42 24`, `BrakStopnia42 23`, `BrakStopnia43 22`
    (lemat o uściskach dłoni `suma_stopni_parzysta`; obserwacja z notatek M. Machury w opracowaniu GPT, dowód Claude).
    ✅ `Swiadek`: świadkowie twardości przy stopniu 24, pojemność czerwonego trójkąta ≤ 3, sprzeczność pary.
+   ✅ `Maksymalne` (argument ekstremalny z opracowania GPT): każde dobre kolorowanie rozszerza się do maksymalnego (wszystkie niebieskie
+   twarde, `istnieje_maksymalne`); świadek z samej twardości (`swiadek_z_twardosci`); `redukcja_maksymalna`: wystarczą trzy zdania
+   `BrakTwardego43 22/23/24` — o kolorowaniach K43 ze wszystkimi niebieskimi krawędziami twardymi (wynikają ze zwykłych: `brak_do_twardego`).
 
    Sklejanie = przeszukiwanie z certyfikatami (UNSAT → LRAT → Lean), obudowane twardymi definicjami i twierdzeniami (`Deficyt`,
    `Rdzen`, `Redukcja43`). Równolegle budujemy algebrę zbiorów kolorowań (`Zbiory`): każdy warunek = zbiór, każde twierdzenie = zawieranie; cel: Dobre 43 = ∅

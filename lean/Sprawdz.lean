@@ -27,6 +27,7 @@ import RamseyCore.Redukcja43
 import RamseyCore.Zbiory
 import RamseyCore.Swiadek
 import RamseyCore.Stopien21
+import RamseyCore.Maksymalne
 #print axioms RamseyCore.ramsey_step
 #print axioms RamseyCore.ramsey_step_parity
 #print axioms RamseyCore.R34_eq_9
@@ -107,3 +108,6 @@ import RamseyCore.Stopien21
 #print axioms RamseyCore.suma_stopni_parzysta
 #print axioms RamseyCore.brak21
 #print axioms RamseyCore.redukcja_parzystosc
+#print axioms RamseyCore.istnieje_maksymalne
+#print axioms RamseyCore.swiadek_z_twardosci
+#print axioms RamseyCore.redukcja_maksymalna
