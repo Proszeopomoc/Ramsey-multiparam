@@ -116,4 +116,22 @@ theorem pokrycie24 (h45 : Ramsey 4 5 25) {red : Nat → Nat → Bool} (hs : Symm
     X.length ≤ H.length := by
   have := pokrycie_swiadkow h45 hs hV hr hb hv hX hXV hHit; omega
 
+/-- **prawo zastępowania (matka praw pokrycia)**: w dobrym kolorowaniu każdy zbiór wierzchołków bez czerwonej K4 ma
+    najwyżej 24 elementy (R(4,5) = 25; niebieskiej K5 nie ma nigdzie). `pokrycie_swiadkow` to przypadek U = (A ∖ H) ∪ X;
+    każdy inny sposób złożenia U z kawałków A, B i innych sąsiedztw daje kolejne prawo tego typu. -/
+theorem zastepowanie (h45 : Ramsey 4 5 25) {red : Nat → Nat → Bool} (hs : Symm red) {V U : List Nat}
+    (hb : ¬ HasBlue red V 5) (hU : U.Nodup) (hUV : ∀ y ∈ U, y ∈ V) (hr4 : ¬ HasRed red U 4) : U.length ≤ 24 := by
+  apply Classical.byContradiction; intro h
+  rcases h45 red hs U hU (by omega) with h1 | ⟨S, hS, hSl, hSc⟩
+  · exact hr4 h1
+  · exact hb ⟨S, fun y hy => hUV y (hS y hy), hSl, hSc⟩
+
+/-- to samo w drugim kolorze z R(4,4) = 18: zbiór bez czerwonej K4 i bez niebieskiej K4 ma najwyżej 17 elementów -/
+theorem zastepowanie44 {red : Nat → Nat → Bool} (hs : Symm red) {U : List Nat} (hU : U.Nodup)
+    (hr4 : ¬ HasRed red U 4) (hb4 : ¬ HasBlue red U 4) : U.length ≤ 17 := by
+  apply Classical.byContradiction; intro h
+  rcases R44_le_18 red hs U hU (by omega) with h1 | h1
+  · exact hr4 h1
+  · exact hb4 h1
+
 end RamseyCore

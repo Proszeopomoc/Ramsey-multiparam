@@ -131,3 +131,5 @@ import RamseyCore.Pokrycie
 #print axioms RamseyCore.warstwy_z_II
 #print axioms RamseyCore.pokrycie_swiadkow
 #print axioms RamseyCore.pokrycie24
+#print axioms RamseyCore.zastepowanie
+#print axioms RamseyCore.zastepowanie44

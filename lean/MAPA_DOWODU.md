@@ -44,6 +44,7 @@ Równoważne / pomocnicze postaci tej samej redukcji (nie mieszać — każda je
 | każdy x ∈ B: ≤ 13 niebieskich w B, więc ≥ 3 czerwonych (R(3,5) = 14) | Czworka (`niebiescy_w_B`) | PrzypadekII |
 | ogólnie, każde piętro: < R(s, r) niebieskich w B (`pietro55`: < 14, `pietro45`: < 9) | Czworka (`niebiescy_w_B_ogolnie`) | wszystkie |
 | pokrycie świadków: niebieska klika X ⊆ B, H trafia wszystkich jej świadków ⇒ |A| + |X| ≤ 24 + |H| (z R(4,5) = 25) | Pokrycie (`pokrycie_swiadkow`, `pokrycie24`) | 24 (i ogólnie) — piętro niżej ciasne, samo nie wyklucza |
+| prawo zastępowania: zbiór bez czerwonej K4 ma ≤ 24 wierzch.; bez czerwonej i niebieskiej K4 ≤ 17 | Pokrycie (`zastepowanie`, `zastepowanie44`) | matka praw pokrycia; kandydaci (a)–(d) w preprincie |
 | deficyty a+b = 7 (K42), a+b = 6 (K43) | Deficyt | wszystkie |
 | lemat o uściskach dłoni | Stopien21 | wszystkie |
 
@@ -52,7 +53,7 @@ Równoważne / pomocnicze postaci tej samej redukcji (nie mieszać — każda je
 | wątek | gałąź / miejsce | stan |
 |---|---|---|
 | **A. Lean + preprint** | `claude/lean-pieciokaty`: `lean/RamseyCore/*.lean`, `preprint/*.tex` | moduły wyżej, CI „lean” zielone |
-| **B. SAT dla 17** (sklejanie) | `claude/krzywa-przezycia`: `research/claude/zbiory/sklejanie24.py`, `sklejanie_k4.py`, workflowy `sklejanie24`, `sklejanie_k4` | v1: limit (kontrola SAT 13 min); v2 (łamanie symetrii): wszystko limit; v3 (świadkowie): kontrola SAT 146 s, stopień 24 limit; v4 (czerwona K4 w B + świadkowie): kontrola SAT 174 s, stopień 24 limit — sam SAT w 90 min nie rozstrzyga |
+| **B. SAT dla 17** (sklejanie) | `claude/krzywa-przezycia`: `research/claude/zbiory/sklejanie24.py`, `sklejanie_k4.py`, workflowy `sklejanie24`, `sklejanie_k4` | v1: limit (kontrola SAT 13 min); v2 (łamanie symetrii): wszystko limit; v3 (świadkowie): kontrola SAT 146 s, stopień 24 limit; v4 (czerwona K4 w B + świadkowie): kontrola SAT 174 s, stopień 24 limit; **v5 (+ klauzule pokrycia, prawo GPT): w toku** (workflow `sklejanie_v5`) |
 | **C. Laboratorium praw** | `claude/krzywa-przezycia`: `research/claude/swiadkowie/`, workflow `profile_lab` | 📏 odpowiednik stopnia 24 istnieje w (4,5,24) — prawo musi odróżniać piętra; 📏 gęstość zgodnych par profili NIE jest prawem (kontrola: stopień 22 istnieje przy 4,6% i ≥ 5 wymaganych czerwonych); otwarte: łączna zgodność 17 profili |
 | **D. Katalog 656 / lód–woda** | `claude/krzywa-przezycia`: `research/claude/luz/`, `zbiory/` | zakończone pomiary, w preprincie |
 
