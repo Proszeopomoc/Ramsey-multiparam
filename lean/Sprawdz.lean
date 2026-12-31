@@ -34,6 +34,8 @@ import RamseyCore.Kaskada43
 import RamseyCore.Pokrycie
 import RamseyCore.Beta656
 import RamseyCore.DwaSwiadki
+import RamseyCore.R44
+import RamseyCore.Pokrycie2
 #print axioms RamseyCore.ramsey_step
 #print axioms RamseyCore.ramsey_step_parity
 #print axioms RamseyCore.R34_eq_9
@@ -141,3 +143,7 @@ import RamseyCore.DwaSwiadki
 #print axioms RamseyCore.istnieje_maks_C1
 #print axioms RamseyCore.dwa_swiadki
 #print axioms RamseyCore.niebieskie_skojarzenie
+#print axioms RamseyCore.nierozsz_ok
+#print axioms RamseyCore.r44_15_nierozsz
+#print axioms RamseyCore.pokrycie_kliki
+#print axioms RamseyCore.pokrycie_wewnatrz_B
