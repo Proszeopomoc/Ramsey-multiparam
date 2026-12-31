@@ -146,3 +146,6 @@ rozstrzygnięty w 90 min (CaDiCaL 2.1.3). Samo przeszukiwanie jest więc za drog
 
 ### Pilot v2 sklejania stopnia 24 (łamanie symetrii, przebieg 52955777417)
 Wszystkie 9 zadań, łącznie z kontrolą, przekroczyło limit 5400 s (kod 124). W v1 kontrola dawała SAT w ok. 13 min, więc łamanie symetrii w tej postaci spowolniło solver i nic nie rozstrzygnęło. Szczegóły: `wyniki_sklejanie24.txt`.
+
+### Pilot v3 (klauzule świadków, przebieg 52971460014)
+Kontrola: SAT w 146 s (v1: ok. 13 min). Wszystkie 8 instancji stopnia 24: limit 5400 s. Świadkowie przyspieszają SAT około 5 razy, ale nie dają UNSAT w 90 minut. Pilot v4 (czerwona K4 w B, workflow `sklejanie_k4`) w toku.

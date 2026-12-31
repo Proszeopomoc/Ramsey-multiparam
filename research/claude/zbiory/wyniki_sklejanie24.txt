@@ -19,3 +19,7 @@ Sprawdzenie bez solvera: znane rozwiązanie spełnia wszystkie 493164 klauzule C
 Lean: Czworka.PrzypadekII, brak43_24_z_czworki (R(4,4) = 18 ⇒ B w K43 zawiera czerwoną K4). Wierzchołki B wymienne ⇒ WLOG Q = 4 pierwsze.
 Rozmiar dla d = 24: 3054 zmienne, 360182 klauzule (v3: bez Q).
 Sprawdzenie bez solvera: znane rozwiązanie (graf 1, v = 39, stopień 22, Q = wierzchołki 23–26) spełnia wszystkie 461188 klauzul (0 niespełnionych).
+Wynik v3 (przebieg Actions 52971460014):
+kontrola (graf 1, v = 39, stopień 22): s SATISFIABLE, 146 s (v1 bez świadków: ok. 13 min) — kodowanie -w poprawne, solver ok. 5× szybszy na SAT
+graf 1, 2, 3, 1000, 100000, 200000, 300000, 352366 (stopień 24): timeout 5400 s (kod 124)
+Wniosek (pomiar): świadkowie przyspieszają znalezienie rozwiązania, ale nie rozstrzygają żadnej instancji stopnia 24 w 90 min.
