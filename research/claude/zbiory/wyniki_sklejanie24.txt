@@ -1,0 +1,3 @@
+# pilot sklejanie24 (run 52941778853), CaDiCaL 2.1.3, limit 5400 s na instancję
+kontrola (sąsiedztwo stopnia 22 znanego (5,5,42)): SAT (kod 10), zadanie 15 min łącznie z budową solvera
+grafy (4,5,24) nr 1,2,3,4,5,1000,50000,100000,150000,200000,250000,300000,350000,352366: wszystkie 14 — przekroczony czas (kod 124), bez wyniku

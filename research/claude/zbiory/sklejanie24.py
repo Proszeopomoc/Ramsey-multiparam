@@ -34,5 +34,22 @@ for S in itertools.combinations(range(N), 5):
         zm = [var[e] for e in E if e in var]
         if not zm: raise SystemExit("jednobarwna K5 w części ustalonej — błąd danych")
         kl.append([-x if kol else x for x in zm])
+# łamanie symetrii (opcja -s): 17 wierzchołków B jest wymiennych (te same ustalone krawędzie do v i do siebie nawzajem
+# są zmiennymi), więc wolno żądać, by ich wiersze krawędzi do G były leksykograficznie niemalejące: r(u_i) ≤lex r(u_{i+1}).
+# Kodowanie: zmienne e_k „pierwsze k bitów równe”; dla każdego k: e_k ∧ ¬(bit_k równy) → bit_k(u_i) ≤ bit_k(u_{i+1}).
+if len(sys.argv) > 2 and sys.argv[2] == "-s":
+    B = list(range(v + 1, N))
+    for i in range(len(B) - 1):
+        u, w = B[i], B[i + 1]
+        x = [var[(g, u)] for g in range(d)]; y = [var[(g, w)] for g in range(d)]
+        e_prev = None
+        for k in range(d):
+            # x_k ≤ y_k, jeśli prefiks równy: (¬e_prev ∨ ¬x_k ∨ y_k)
+            kl.append(([-e_prev] if e_prev else []) + [-x[k], y[k]])
+            if k < d - 1:
+                nv += 1; e = nv   # e ⇒ e_prev ∧ (x_k ↔ y_k); wystarczy kierunek e_prev ∧ (x_k ↔ y_k) ⇒ e
+                kl.append(([-e_prev] if e_prev else []) + [-x[k], -y[k], e])
+                kl.append(([-e_prev] if e_prev else []) + [x[k], y[k], e])
+                e_prev = e
 print(f"p cnf {nv} {len(kl)}")
 for c in kl: print(" ".join(map(str, c)) + " 0")

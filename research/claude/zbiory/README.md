@@ -136,3 +136,10 @@ wymaga definicja rdzenia). Wysoka krotność tłumaczy część odporności lodu
 (czerwone sąsiedztwo maksymalne) — ale tylko w rodzinach (3,t): (3,4,8), (3,6,17), (3,7,22), (3,8,27) i kryształach; w (4,5,24) ma ją 0,27%
 grafów, w (5,5,42) żaden. Dla (3,t) to znaczy: każdy graf (3,t,R−1) ma wierzchołek czerwonego stopnia t − 1. Nie wiem, czy to jest znane
 twierdzenie — do sprawdzenia w literaturze; do (5,5) się nie przenosi. Cechy wspólnej dla rodzin z (4,5) i (5,5) nie znaleźliśmy.
+
+## Pilot BrakStopnia42 24 (31.12.2026, `sklejanie24.py`, wyniki `wyniki_sklejanie24.txt`)
+
+Kodowanie: czerwone sąsiedztwo v = ustalony graf (4,5,24), 17 niebieskich sąsiadów, 544 zmienne, ~382 tys. klauzul (brak K5).
+Kontrola: sąsiedztwo stopnia 22 znanego (5,5,42) → SAT (generator poprawny). 14 grafów (4,5,24) z całego katalogu: żaden nie
+rozstrzygnięty w 90 min (CaDiCaL 2.1.3). Samo przeszukiwanie jest więc za drogie dla 352 366 grafów. Wersja 2: łamanie symetrii
+(17 wierzchołków B wymiennych → wiersze krawędzi do G leksykograficznie niemalejące; poprawne dla UNSAT).

@@ -5,6 +5,7 @@ on:
   push:
     branches: [claude/krzywa-przezycia]
     paths: ['.github/workflows/sklejanie24.yml', 'research/claude/zbiory/sklejanie24.py']
+  # wersja 2: łamanie symetrii wierzchołków B (-s)
   workflow_dispatch:
 permissions:
   contents: read
@@ -15,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        z: ['kontrola', '1', '2', '3', '4', '5', '1000', '50000', '100000', '150000', '200000', '250000', '300000', '350000', '352366']
+        z: ['kontrola', '1', '2', '3', '1000', '100000', '200000', '300000', '352366']
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -27,7 +28,7 @@ jobs:
       - run: |
           if [ "${{ matrix.z }}" = kontrola ]; then python research/claude/zbiory/kontrola_sasiedztwa.py data/r55_42some.g6 22 > G.g6
           else zcat data/r45_24.g6.gz | sed -n "${{ matrix.z }}p" > G.g6; fi
-          python research/claude/zbiory/sklejanie24.py G.g6 > f.cnf
+          python research/claude/zbiory/sklejanie24.py G.g6 -s > f.cnf
           head -1 f.cnf
-          start=$(date +%s); timeout 5400 /tmp/cadical/build/cadical -q f.cnf > wynik.txt; echo "kod $?"
+          start=$(date +%s); timeout 5400 /tmp/cadical/build/cadical -q f.cnf > wynik.txt || echo "kod $?"
           echo "graf ${{ matrix.z }}: $(grep '^s ' wynik.txt) czas $(( $(date +%s) - start )) s"
