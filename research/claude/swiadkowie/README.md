@@ -52,3 +52,11 @@ i ten przypadek istnieje. Sam stosunek „rzadziej dozwolone, więcej potrzebne�
 | (5,5,42), stopień 22 (graf 1, v = 39) | 19 | 6 | 14 (|H| = 6, |Z| = 1) | 17 (R(4,4) − 1) | 3 |
 Pomiar: piętro niżej prawo jest zawsze osiągane z równością; w znanym (5,5,42) przy stopniu 22 zostaje luz 3 (czerwonych K4 w B jest dużo, τ = 6).
 Przy stopniu 24 (|B| = 17) prawo wymaga |Z| ≤ |H|. Następny pomiar: wszystkie wierzchołki stopnia 22 w 328 grafach (5,5,42).
+
+## Pomiar 6 — pokrycie po stronie B na całym katalogu (workflow `pokrycie_B`, przebieg 53011367663, `wyniki_pokrycie_B.txt`)
+Wszystkie 3780 wierzchołków stopnia 22 w 328 grafach (5,5,42) w obu kolorach (= wszystkie 656 grafów). |B| = 19, granica R(4,4) − 1 = 17.
+* τ (czerwone K4 w B): 6 dla 3644, 5 dla 136;
+* max |B| − |H| + |Z| (przy |H| ∈ {τ, τ+1}): 14 dla 3524, 13 dla 250, 15 dla 6; **żaden wierzchołek nie dochodzi do 17**;
+* luz: 3 (3524), 4 (250), 2 (6).
+Piętro niżej (stopień 13 w (4,5,24)): luz 0 we wszystkich 1034. Pomiar: w (5,5,42) prawo z R(4,4) ma zawsze luz co najmniej 2,
+piętro niżej prawo z R(3,4) jest zawsze ciasne. Zastrzeżenie: maksimum liczone tylko dla |H| ∈ {τ, τ+1}.
