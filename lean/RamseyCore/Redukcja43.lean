@@ -76,4 +76,55 @@ theorem redukcja43 (h45 : Ramsey 4 5 25)
     · exact h23 _ (compl_symm hs) W hWn hWl hrc hbc v hv (hc.trans h)
     · exact h24 _ (compl_symm hs) W hWn hWl hrc hbc v hv (hc.trans h)
 
+/-! ## Z 42 do 43: usunięcie niebieskiego sąsiada nie zmienia czerwonego stopnia -/
+
+/-- żadne dobre kolorowanie K42 nie ma wierzchołka czerwonego stopnia k -/
+def BrakStopnia42 (k : Nat) : Prop :=
+  ∀ red, Symm red → ∀ V : List Nat, V.Nodup → V.length = 42 → ¬ HasRed red V 5 → ¬ HasBlue red V 5 →
+    ∀ v ∈ V, (redNbhd red V v).length ≠ k
+
+theorem filter_erase_len (p : Nat → Bool) (V : List Nat) (w : Nat) (hw : p w = false) :
+    ((V.erase w).filter p).length = (V.filter p).length := by
+  induction V with
+  | nil => simp
+  | cons a W ih =>
+    by_cases h : a = w
+    · subst h; simp [List.erase_cons_head, hw]
+    · have hb : (a == w) = false := by simpa using h
+      rw [List.erase_cons_tail (by simpa using hb)]
+      simp only [List.filter_cons]
+      split <;> simp [ih]
+
+/-- **z 42 do 43:** jeśli żadne dobre K42 nie ma wierzchołka czerwonego stopnia k, to żadne dobre K43 też nie ma
+    (usuwamy niebieskiego sąsiada; czerwony stopień się nie zmienia) -/
+theorem brak42_do_43 (h45 : Ramsey 4 5 25) (k : Nat) (h : BrakStopnia42 k) : BrakStopnia43 k := by
+  intro red hs V hV hl hr hb v hv hdeg
+  obtain ⟨d1, d2, d3⟩ := stopnie43 h45 red hs V hV hl hr hb v hv
+  have e1 : (redNbhd red V v).length = (V.filter (fun x => x != v && red v x)).length := rfl
+  -- niebieski sąsiad w
+  have hbl : 0 < (V.filter (fun x => x != v && !red v x)).length := by omega
+  obtain ⟨w, hw⟩ := List.exists_mem_of_length_pos hbl
+  have hwV : w ∈ V := (List.mem_filter.mp hw).1
+  have hwc : (w != v && !red v w) = true := (List.mem_filter.mp hw).2
+  simp only [Bool.and_eq_true, bne_iff_ne, ne_eq, Bool.not_eq_true'] at hwc
+  obtain ⟨hwv, hrw⟩ := hwc
+  let V' := V.erase w
+  have hV'n : V'.Nodup := List.Nodup.erase w hV
+  have hV'l : V'.length = 42 := by simp [V', List.length_erase_of_mem hwV, hl]
+  have hsub : ∀ x ∈ V', x ∈ V := fun x hx => List.mem_of_mem_erase hx
+  have hr' : ¬ HasRed red V' 5 := fun h' => hr (twarda_rosnie_red red V' V hsub 5 h')
+  have hb' : ¬ HasBlue red V' 5 := fun h' => hb (twarda_rosnie_blue red V' V hsub 5 h')
+  have hv' : v ∈ V' := (List.mem_erase_of_ne (fun h => hwv h.symm)).mpr hv
+  have hlen : (redNbhd red V' v).length = (redNbhd red V v).length := by
+    unfold redNbhd
+    apply filter_erase_len
+    simp [hrw]
+  exact h red hs V' hV'n hV'l hr' hb' v hv' (hlen.trans hdeg)
+
+/-- **Redukcja do 42 i 43:** R(5,5) ≤ 43 wynika z wykluczenia stopni 21 i 22 w K43 oraz stopni 23 i 24 w K42. -/
+theorem redukcja42_43 (h45 : Ramsey 4 5 25)
+    (h21 : BrakStopnia43 21) (h22 : BrakStopnia43 22) (h23 : BrakStopnia42 23) (h24 : BrakStopnia42 24) :
+    Ramsey 5 5 43 :=
+  redukcja43 h45 h21 h22 (brak42_do_43 h45 23 h23) (brak42_do_43 h45 24 h24)
+
 end RamseyCore

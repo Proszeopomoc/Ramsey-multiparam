@@ -37,7 +37,8 @@ Cel: udowodnić R(5,5) = 43 (hipoteza McKaya–Radziszowskiego), czyli `Ramsey 5
 6. **Zrobione 31.12.2026:** ✅ `Deficyt` — w każdym wierzchołku a + b = ładunek (dla (5,5): 7 przy 42, 6 przy 43); twarde krawędzie
    na brzegu okna; krawędź miękka ma dodatni deficyt. ✅ `Redukcja43` — R(5,5) ≤ 43 wynika z czterech zdań `BrakStopnia43 k`
    dla k = 21, 22, 23, 24 (żadne dobre K43 nie ma wierzchołka czerwonego stopnia k). **Brakujące ogniwo jest teraz dokładnie tymi
-   czterema zdaniami.** Dla k = 24 czerwone sąsiedztwo jest grafem z pełnego katalogu (4,5,24) (352 366 grafów).
+   czterema zdaniami**, a po `brak42_do_43` / `redukcja42_43`: `BrakStopnia43 21`, `BrakStopnia43 22`, `BrakStopnia42 23`, `BrakStopnia42 24`
+   (dwa ostatnie dotyczą już K42: żadne dobre K42 nie ma wierzchołka czerwonego stopnia 23 ani 24; w znanym katalogu stopnie są 19–22). Dla k = 24 czerwone sąsiedztwo jest grafem z pełnego katalogu (4,5,24) (352 366 grafów).
 
 ## Udowodnione ślepe uliczki (nie da się nimi dojść do 43)
 

@@ -90,3 +90,5 @@ import RamseyCore.Redukcja43
 #print axioms RamseyCore.deficyt55_42
 #print axioms RamseyCore.deficyt55_43
 #print axioms RamseyCore.redukcja43
+#print axioms RamseyCore.brak42_do_43
+#print axioms RamseyCore.redukcja42_43
