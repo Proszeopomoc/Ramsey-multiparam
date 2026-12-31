@@ -860,7 +860,11 @@ Jego mechanizm, czyli zastosowanie $\R(4,5)=25$ do dowolnego zbioru wierzchołk�
 każde z innego wyboru zbioru bez czerwonej $K_4$ (kandydaci, najpierw do sprawdzenia piętro niżej): (a) dowolne $Y\subseteq B$, gdy $H$ trafia każdą
 czerwoną klikę $A$ dopełniającą czerwoną klikę $Y$ do czerwonej $K_4$: $|A|-|H|+|Y|\le24$; (b) to samo prawo dla stopni $23$ i $22$
 ($|H|\ge|X|-1$, $|H|\ge|X|-2$); (c) prawo z zamienionymi kolorami po stronie $B$, przydatne tam, gdzie $B$ jest duże (stopień $22$ w $K_{43}$, $|B|=20$);
-(d) zbiory dwukolorowe ograniczone przez $\R(4,4)=18$ (\lean{zastepowanie44}).
+(d) zbiory dwukolorowe ograniczone przez $\R(4,4)=18$ (\lean{zastepowanie44}). \emph{Pokrycie po stronie $B$ (dowód, \lean{pokrycie\_B}; kandydat (d) powyżej).} Przy stopniu $24$ zbiór $B$ ($17$ wierzchołków, bez niebieskiej $K_4$)
+leży dokładnie na granicy $\R(4,4)-1=17$; ze zbiorem $H$ trafiającym jego czerwone $K_4$ i zbiorem $Z\subseteq A$ czystym względem $B\setminus H$ ta sama
+granica daje $|Z|\le|H|$. Pomiar (przebieg 53005771198): piętro niżej (stopień $13$, granica $\R(3,4)-1=8$) maksimum $|B|-|H|+|Z|$ wynosi $8$ we wszystkich
+$1034$ konfiguracjach, więc prawo jest wszędzie osiągane; w znanym grafie $(5,5,42)$ przy stopniu $22$ czerwone $K_4$ w $B$ wymagają $\tau=6$ wierzchołków,
+a maksimum to $14$, o trzy poniżej granicy $17$.
 
 \emph{Stan drogi (31.12.2026).} Po połączeniu powyższych modułów \lean{redukcja\_czworka} sprowadza $\R(5,5)\le43$ (z $\R(4,5)=25$ jako parametrem
 i $\R(4,4)=18$ udowodnionym w Lean) do trzech otwartych zdań, każde prawdziwe albo fałszywe: (i) przypadek II: żadne dobre $K_{42}$ nie ma wierzchołka
@@ -1072,6 +1076,7 @@ ogólne prawo czerwonych sąsiadów w $B$ (każde piętro): bez czerwonej $K_s$ 
 kaskada w $K_{43}$ (poprawka wskazana przez GPT: przypadek II wyklucza stopień $24$ tylko w $K_{43}$): przy przypadku II wierzchołek stopnia $23$ w dobrym $K_{43}$ ma wszystkie niebieskie krawędzie twarde; $\R(5,5)\le43$ wynika z przypadku II, stopnia $23$ w $K_{43}$ ze wszystkimi niebieskimi przy $v$ twardymi i stopnia $22$ w $K_{43}$, które może zakładać warstwy $20,21,22$ & \lean{twarde\_23\_z\_II}, \lean{brak23\_z\_twardego}, \lean{redukcja\_czworka\_43}, \lean{warstwy\_z\_II} & \lean{Kaskada43}\\
 prawo pokrycia świadków (propozycja GPT na podstawie notatek M.~Machury): jeśli $X\subseteq B$ jest niebieską kliką, a $H\subseteq A$ trafia każdego świadka każdego $x\in X$, to $(A\setminus H)\cup X$ nie ma czerwonej $K_4$ ani niebieskiej $K_5$, więc z $\R(4,5)=25$: $|A|+|X|\le24+|H|$; przy stopniu $24$ każdy zbiór trafiający wszystkich świadków $X$ ma co najmniej $|X|$ wierzchołków & \lean{pokrycie\_swiadkow}, \lean{pokrycie24} & \lean{Pokrycie}\\
 prawo zastępowania (matka praw pokrycia): w dobrym kolorowaniu każdy zbiór wierzchołków bez czerwonej $K_4$ ma najwyżej $24$ elementy ($\R(4,5)=25$), a każdy zbiór bez czerwonej i bez niebieskiej $K_4$ najwyżej $17$ ($\R(4,4)=18$) & \lean{zastepowanie}, \lean{zastepowanie44} & \lean{Pokrycie}\\
+pokrycie po stronie $B$ (z $\R(4,4)=18$): jeśli $H$ trafia każdą czerwoną $K_4$ w $B$, a $Z\subseteq A$ nie tworzy z $B\setminus H$ czerwonej ani niebieskiej $K_4$, to $|B|+|Z|\le17+|H|$; przy stopniu $24$: $|Z|\le|H|$ & \lean{pokrycie\_B} & \lean{Pokrycie}\\
 świadkowie twardości (kroki 2--4 z notatek M.~Machury): przy czerwonym stopniu $24$ w $K_{42}$ każdy niebieski sąsiad $x$ wierzchołka $v$ jest czerwono połączony z pewnym czerwonym trójkątem czerwonego sąsiedztwa; dwa wierzchołki czerwono połączone z tym samym czerwonym trójkątem łączy krawędź niebieska, dwa niebiesko połączone z tym samym niebieskim trójkątem — czerwona, więc żadna para nie ma obu; żaden czerwony trójkąt nie jest świadkiem dla czterech niebieskich sąsiadów ($P(T)\le3$) & \lean{swiadek\_istnieje}, \lean{wspolny\_czerwony}, \lean{wspolny\_niebieski}, \lean{sprzecznosc\_pary}, \lean{pojemnosc\_trojkata} & \lean{Swiadek}\\
 \bottomrule
 \end{tabular}

@@ -134,4 +134,76 @@ theorem zastepowanie44 {red : Nat → Nat → Bool} (hs : Symm red) {U : List Na
   · exact hr4 h1
   · exact hb4 h1
 
+/-- **prawo pokrycia po stronie B (z R(4,4) = 18)**: B = niebieskie sąsiedztwo v (bez niebieskiej K4, bo z v dałaby niebieską K5).
+    Niech H trafia każdą czerwoną K4 w B, a Z ⊆ A (czerwone sąsiedztwo v) będzie takie, że (B ∖ H) ∪ Z nie ma czerwonej ani
+    niebieskiej K4 przechodzącej przez Z. Wtedy |B| + |Z| ≤ 17 + |H|. Przy |B| = 17: |Z| ≤ |H|. -/
+theorem pokrycie_B {red : Nat → Nat → Bool} (hs : Symm red) {V : List Nat} (hV : V.Nodup)
+    (hb : ¬ HasBlue red V 5) {v : Nat} (hv : v ∈ V) {H Z : List Nat}
+    (hH : ∀ S : List Nat, (∀ y ∈ S, y ∈ V.filter (fun y => y != v && !red v y)) → S.length = 4 → RedClique red S →
+      ∃ h ∈ S, h ∈ H)
+    (hZn : Z.Nodup) (hZA : ∀ z ∈ Z, z ∈ V ∧ z ≠ v ∧ red v z = true)
+    (hZr : ∀ S : List Nat, (∀ y ∈ S, y ∈ (V.filter (fun y => y != v && !red v y)).filter (fun y => !decide (y ∈ H)) ++ Z) →
+      S.length = 4 → RedClique red S → (∃ z ∈ S, z ∈ Z) → False)
+    (hZb : ∀ S : List Nat, (∀ y ∈ S, y ∈ (V.filter (fun y => y != v && !red v y)).filter (fun y => !decide (y ∈ H)) ++ Z) →
+      S.length = 4 → BlueClique red S → (∃ z ∈ S, z ∈ Z) → False) :
+    (V.filter (fun y => y != v && !red v y)).length + Z.length ≤ 17 + H.length := by
+  let B := V.filter (fun y => y != v && !red v y)
+  have memB : ∀ y ∈ B, y ∈ V ∧ y ≠ v ∧ red v y = false := by
+    intro y hy
+    have h := List.mem_filter.mp hy
+    have c := h.2
+    simp only [Bool.and_eq_true, bne_iff_ne, ne_eq, Bool.not_eq_true'] at c
+    exact ⟨h.1, c.1, c.2⟩
+  have hBn : B.Nodup := hV.sublist List.filter_sublist
+  let B' := B.filter (fun y => !decide (y ∈ H))
+  have memB' : ∀ y ∈ B', y ∈ B ∧ y ∉ H := by
+    intro y hy
+    have h := List.mem_filter.mp hy
+    exact ⟨h.1, by simpa using h.2⟩
+  have hB'n : B'.Nodup := hBn.sublist List.filter_sublist
+  have hdisj : ∀ y ∈ B', y ∉ Z := by
+    intro y hy hyZ
+    have h1 := (memB y (memB' y hy).1).2.2
+    rw [(hZA y hyZ).2.2] at h1; exact Bool.false_ne_true h1.symm
+  let U := B' ++ Z
+  have hUn : U.Nodup := List.nodup_append.mpr ⟨hB'n, hZn, fun a ha b hb' e => hdisj a ha (e ▸ hb')⟩
+  have hsplit : (B.filter (fun y => decide (y ∈ H))).length + B'.length = B.length := dl_podzial _ B
+  have hle : (B.filter (fun y => decide (y ∈ H))).length ≤ H.length :=
+    dl_podzbioru _ _ (hBn.sublist List.filter_sublist) (fun y hy => by simpa using (List.mem_filter.mp hy).2)
+  apply Classical.byContradiction; intro hlt
+  have hU : 18 ≤ U.length := by
+    have e : U.length = B'.length + Z.length := List.length_append
+    have eB : B.length = (V.filter (fun y => y != v && !red v y)).length := rfl
+    omega
+  rcases R44_le_18 red hs U hUn hU with ⟨S, hSU, hSl, hSc⟩ | ⟨S, hSU, hSl, hSn, hSc⟩
+  · by_cases hz : ∃ z ∈ S, z ∈ Z
+    · exact hZr S hSU hSl hSc hz
+    · have hSB : ∀ y ∈ S, y ∈ B' := by
+        intro y hy
+        rcases List.mem_append.mp (hSU y hy) with h | h
+        · exact h
+        · exact absurd ⟨y, hy, h⟩ hz
+      obtain ⟨h, hhS, hhH⟩ := hH S (fun y hy => (memB' y (hSB y hy)).1) hSl hSc
+      exact (memB' h (hSB h hhS)).2 hhH
+  · by_cases hz : ∃ z ∈ S, z ∈ Z
+    · exact hZb S hSU hSl ⟨hSn, hSc⟩ hz
+    · have hSB : ∀ y ∈ S, y ∈ B := by
+        intro y hy
+        rcases List.mem_append.mp (hSU y hy) with h | h
+        · exact (memB' y h).1
+        · exact absurd ⟨y, hy, h⟩ hz
+      apply hb
+      refine ⟨v :: S, ?_, by simp [hSl], ?_, ?_⟩
+      · intro z hz'; simp only [List.mem_cons] at hz'; rcases hz' with rfl | hz'
+        · exact hv
+        · exact (memB z (hSB z hz')).1
+      · exact List.nodup_cons.mpr ⟨fun h => (memB v (hSB v h)).2.1 rfl, hSn⟩
+      · intro a ha b hb' hab
+        simp only [List.mem_cons] at ha hb'
+        rcases ha with rfl | ha <;> rcases hb' with rfl | hb'
+        · exact absurd rfl hab
+        · exact (memB b (hSB b hb')).2.2
+        · rw [hs]; exact (memB a (hSB a ha)).2.2
+        · exact hSc a ha b hb' hab
+
 end RamseyCore

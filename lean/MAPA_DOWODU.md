@@ -45,6 +45,7 @@ Równoważne / pomocnicze postaci tej samej redukcji (nie mieszać — każda je
 | ogólnie, każde piętro: < R(s, r) niebieskich w B (`pietro55`: < 14, `pietro45`: < 9) | Czworka (`niebiescy_w_B_ogolnie`) | wszystkie |
 | pokrycie świadków: niebieska klika X ⊆ B, H trafia wszystkich jej świadków ⇒ |A| + |X| ≤ 24 + |H| (z R(4,5) = 25) | Pokrycie (`pokrycie_swiadkow`, `pokrycie24`) | 24 (i ogólnie) — piętro niżej ciasne, samo nie wyklucza |
 | prawo zastępowania: zbiór bez czerwonej K4 ma ≤ 24 wierzch.; bez czerwonej i niebieskiej K4 ≤ 17 | Pokrycie (`zastepowanie`, `zastepowanie44`) | matka praw pokrycia; kandydaci (a)–(d) w preprincie |
+| pokrycie po stronie B: H trafia czerwone K4 w B, Z ⊆ A czyste ⇒ |B| + |Z| ≤ 17 + |H| (R(4,4) = 18) | Pokrycie (`pokrycie_B`) | 24 (|Z| ≤ |H|); 📏 piętro niżej zawsze z równością, (5,5,42) st. 22: luz 3 |
 | deficyty a+b = 7 (K42), a+b = 6 (K43) | Deficyt | wszystkie |
 | lemat o uściskach dłoni | Stopien21 | wszystkie |
 

@@ -850,7 +850,11 @@ this form. Its mechanism, applying $\R(4,5)=25$ to an arbitrary vertex set (\lea
 obtained by choosing a different set without a red $K_4$ (candidates, to be checked at the lower floor first): (a) any $Y\subseteq B$, with $H$ hitting
 every red clique of $A$ that completes a red $K_4$ with a red clique of $Y$, gives $|A|-|H|+|Y|\le24$; (b) the same law for degrees $23$ and $22$
 ($|H|\ge|X|-1$, $|H|\ge|X|-2$); (c) the colour-swapped law on the $B$ side, useful where $B$ is large (degree $22$ in $K_{43}$, $|B|=20$);
-(d) two-colour sets bounded by $\R(4,4)=18$ (\lean{zastepowanie44}).
+(d) two-colour sets bounded by $\R(4,4)=18$ (\lean{zastepowanie44}). \emph{Covering on the $B$ side (proved, \lean{pokrycie\_B}; candidate (d) above).} At degree $24$ the set $B$ ($17$ vertices, no blue $K_4$)
+sits exactly at the bound $\R(4,4)-1=17$; with a hitting set $H$ of its red $K_4$'s and a set $Z\subseteq A$ that is clean towards $B\setminus H$ the
+same bound gives $|Z|\le|H|$. Measurement (run 53005771198): at the lower floor (degree $13$, bound $\R(3,4)-1=8$) the maximum of $|B|-|H|+|Z|$ equals
+$8$ in all $1034$ configurations, so the law is attained everywhere; in the known $(5,5,42)$ graph at degree $22$ the red $K_4$'s of $B$ need $\tau=6$
+vertices and the maximum is $14$, three below the bound $17$.
 
 \emph{State of the route (31.12.2026).} Combining the modules above, \lean{redukcja\_czworka} reduces $\R(5,5)\le43$ (with $\R(4,5)=25$ as a
 parameter and $\R(4,4)=18$ proved in Lean) to three open statements, each true or false: (i) case II: no good $K_{42}$ has a vertex of red degree
@@ -1060,6 +1064,7 @@ general law of red neighbours in $B$ (every floor): with no red $K_s$ and no blu
 cascade run in $K_{43}$ (correction pointed out by GPT: case II excludes degree $24$ only in $K_{43}$): with case II a vertex of degree $23$ in a good $K_{43}$ has all blue edges hard; $\R(5,5)\le43$ follows from case II, degree $23$ in $K_{43}$ with all blue edges at $v$ hard, and degree $22$ in $K_{43}$, which may assume the layers $20,21,22$ & \lean{twarde\_23\_z\_II}, \lean{brak23\_z\_twardego}, \lean{redukcja\_czworka\_43}, \lean{warstwy\_z\_II} & \lean{Kaskada43}\\
 witness covering law (proposal by GPT on M.~Machura's notes): if $X\subseteq B$ is a blue clique and $H\subseteq A$ meets every witness of every $x\in X$, then $(A\setminus H)\cup X$ has no red $K_4$ and no blue $K_5$, so by $\R(4,5)=25$: $|A|+|X|\le24+|H|$; at degree $24$ every set hitting all witnesses of $X$ has at least $|X|$ vertices & \lean{pokrycie\_swiadkow}, \lean{pokrycie24} & \lean{Pokrycie}\\
 replacement law (mother of the covering laws): in a good colouring every vertex set without a red $K_4$ has at most $24$ vertices ($\R(4,5)=25$), and every set without a red and without a blue $K_4$ at most $17$ ($\R(4,4)=18$) & \lean{zastepowanie}, \lean{zastepowanie44} & \lean{Pokrycie}\\
+covering on the $B$ side (with $\R(4,4)=18$): if $H$ meets every red $K_4$ of $B$ and $Z\subseteq A$ creates no red and no blue $K_4$ with $B\setminus H$, then $|B|+|Z|\le17+|H|$; at degree $24$: $|Z|\le|H|$ & \lean{pokrycie\_B} & \lean{Pokrycie}\\
 hardness witnesses (steps 2--4 of M.~Machura's notes): at red degree $24$ in $K_{42}$ every blue neighbour $x$ of $v$ is red to some red triangle of the red neighbourhood; two vertices red to the same red triangle are joined in blue, two blue to the same blue triangle in red, so no pair shares both; no red triangle is a witness for four blue neighbours ($P(T)\le3$) & \lean{swiadek\_istnieje}, \lean{wspolny\_czerwony}, \lean{wspolny\_niebieski}, \lean{sprzecznosc\_pary}, \lean{pojemnosc\_trojkata} & \lean{Swiadek}\\
 \bottomrule
 \end{tabular}
