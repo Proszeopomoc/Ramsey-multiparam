@@ -1,0 +1,19 @@
+# Claude, 31.12.2026: pobranie katalogu McKaya R(4,4,15/16/17) (users.cecs.anu.edu.au/~bdm/data) do logu, do sprawdzenia i użycia w Lean.
+name: pobierz_r44
+on:
+  push:
+    branches: [claude/krzywa-przezycia]
+    paths: ['.github/workflows/pobierz_r44.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for n in 15 16 17; do
+            curl -fsSL "https://users.cecs.anu.edu.au/~bdm/data/r44_$n.g6" -o r44_$n.g6
+            echo "PLIK $n $(wc -l < r44_$n.g6) $(sha256sum r44_$n.g6 | cut -d' ' -f1)"
+            sed "s/^/G$n /" r44_$n.g6
+          done
