@@ -28,6 +28,7 @@ import RamseyCore.Zbiory
 import RamseyCore.Swiadek
 import RamseyCore.Stopien21
 import RamseyCore.Maksymalne
+import RamseyCore.Kaskada
 #print axioms RamseyCore.ramsey_step
 #print axioms RamseyCore.ramsey_step_parity
 #print axioms RamseyCore.R34_eq_9
@@ -111,3 +112,7 @@ import RamseyCore.Maksymalne
 #print axioms RamseyCore.istnieje_maksymalne
 #print axioms RamseyCore.swiadek_z_twardosci
 #print axioms RamseyCore.redukcja_maksymalna
+#print axioms RamseyCore.stopien_po_flipie
+#print axioms RamseyCore.kaskada42_23
+#print axioms RamseyCore.warstwy_20_22
+#print axioms RamseyCore.most_20_22

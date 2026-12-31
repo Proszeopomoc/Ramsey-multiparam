@@ -56,6 +56,9 @@ Cel: udowodnić R(5,5) = 43 (hipoteza McKaya–Radziszowskiego), czyli `Ramsey 5
    ✅ `Maksymalne` (argument ekstremalny z opracowania GPT): każde dobre kolorowanie rozszerza się do maksymalnego (wszystkie niebieskie
    twarde, `istnieje_maksymalne`); świadek z samej twardości (`swiadek_z_twardosci`); `redukcja_maksymalna`: wystarczą trzy zdania
    `BrakTwardego43 22/23/24` — o kolorowaniach K43 ze wszystkimi niebieskimi krawędziami twardymi (wynikają ze zwykłych: `brak_do_twardego`).
+   ✅ `Kaskada`: przełożenie zmienia stopień o ±1 (`stopien_po_flipie`); wykluczony stopień k+1 ⇒ niebieskie przy stopniu k twarde,
+   wykluczony k−1 ⇒ czerwone twarde; `kaskada42_23` (stopień 23 dostaje świadków po wykluczeniu 24); `warstwy_20_22` (po 23, 24 — trzy warstwy);
+   `most_20_22` (krawędź między warstwami 20 i 22 twarda w obu kolorach). Baza kaskady: stopień 24, czyli |B| = 17 — otwarte.
 
    Sklejanie = przeszukiwanie z certyfikatami (UNSAT → LRAT → Lean), obudowane twardymi definicjami i twierdzeniami (`Deficyt`,
    `Rdzen`, `Redukcja43`). Równolegle budujemy algebrę zbiorów kolorowań (`Zbiory`): każdy warunek = zbiór, każde twierdzenie = zawieranie; cel: Dobre 43 = ∅

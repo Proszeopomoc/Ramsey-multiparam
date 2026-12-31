@@ -812,6 +812,15 @@ degree $24$, and the three statements may assume it. The laws of \lean{Swiadek} 
 analogous floor, a vertex of degree $13$ in $\mathcal R(4,5,24)$ (1034 such vertices in 961 graphs) carries the same structure, so the law that excludes
 $|B|=17$ must contain something that tells the two floors apart.
 
+\emph{Cascade and layers (proved, \lean{Kaskada}).} Flipping $vx$ changes the red degree of $v$ by exactly one (\lean{stopien\_po\_flipie}). Hence an
+excluded degree forces hardness one level down: once degree $24$ is excluded in $K_{42}$, every blue edge at a vertex of degree $23$ is hard
+(\lean{kaskada42\_23}), so the witness laws apply to the degree-$23$ statement without any catalogue of $\mathcal R(4,5,23)$. Once $23$ and $24$ are
+excluded in $K_{43}$ (and so $19$ and $18$ by the complement, \lean{brak\_dopelnienie}), the vertices split into three layers $V_{20},V_{21},V_{22}$
+(\lean{warstwy\_20\_22}); blue edges at $V_{22}$ and red edges at $V_{20}$ are hard, and every edge between $V_{20}$ and $V_{22}$ is hard in either colour
+(\lean{most\_20\_22}). The proof is therefore built as a cascade: $24$ is the base case (the open question $|B|=17$), and each exclusion supplies
+hardness, and with it witnesses, to the next level. The remaining degree-$22$ statement asks for a law showing that no admissible distribution of the
+three layers exists, including the cases in which $V_{20}$ or $V_{22}$ is empty.
+
 
 \emph{Algebra of sets (M.~Machura's idea; proved, \lean{Zbiory}).} Each condition is a set of colourings and each theorem an inclusion:
 the good colourings of $K_{43}$ lie in the union of the sets ``has a vertex of red degree $k$'' for $k=21,\dots,24$ and their complements
@@ -1003,6 +1012,7 @@ reduction of $\R(5,5)\le43$ to vertex degrees: it follows from the absence, in g
 algebra of sets of colourings: $\mathrm{Good}_{43}\subseteq\bigcup_{k=21}^{24}\mathrm{Deg}_k\cup\bigcup_{k=22}^{24}\mathrm{Deg}_k\circ\mathrm{compl}$; $\mathrm{Good}_{43}\cap\mathrm{Deg}_k$ maps into $\mathrm{Good}_{42}\cap\mathrm{Deg}_k$; $\mathrm{Good}_{42}\cap\mathrm{Deg}_{24}\subseteq$ (some vertex with all blue edges hard); $\R(5,5)\le43\iff\mathrm{Good}_{43}=\emptyset$ & \lean{dobre43\_w\_typach}, \lean{typ\_43\_do\_42}, \lean{typ24\_twarde}, \lean{pusty\_iff} & \lean{Zbiory}\\
 handshake lemma (sum of red degrees is even); parity closes degree $21$: no red degree $22,23,24$ in a good $K_{43}$ implies none of degree $21$, since $43\cdot21$ is odd; so $\R(5,5)\le43$ follows from three statements: no red degree $24$ or $23$ in a good $K_{42}$, none of degree $22$ in a good $K_{43}$ & \lean{suma\_stopni\_parzysta}, \lean{brak21}, \lean{redukcja\_parzystosc} & \lean{Stopien21}\\
 maximal colourings (extremal argument from GPT's work on M.~Machura's notes): every good colouring extends, changing only blue edges to red, to a good one in which every blue edge is hard; a hard blue edge $vx$ has a witness (a red triangle in the red neighbourhood of $v$, red to $x$) whatever the degree; hence $\R(5,5)\le43$ follows from three statements about maximal colourings: no good $K_{43}$ with all blue edges hard has a vertex of red degree $22$, $23$ or $24$; each is implied by the corresponding statement for all good colourings & \lean{istnieje\_maksymalne}, \lean{swiadek\_z\_twardosci}, \lean{redukcja\_maksymalna}, \lean{brak\_do\_twardego} & \lean{Maksymalne}\\
+cascade of hardness (direction from GPT's work on M.~Machura's notes): flipping $vx$ changes the red degree of $v$ by exactly $\pm1$; if degree $k+1$ is excluded, every blue edge at a vertex of degree $k$ is hard, and if $k-1$ is excluded, every red edge; with degree $24$ excluded in $K_{42}$, a vertex of degree $23$ has all blue edges hard; with $23,24$ excluded in $K_{43}$ every vertex has degree $20$, $21$ or $22$ and every edge between layers $20$ and $22$ is hard in either colour & \lean{stopien\_po\_flipie}, \lean{kaskada\_niebieska}, \lean{kaskada\_czerwona}, \lean{kaskada42\_23}, \lean{brak\_dopelnienie}, \lean{warstwy\_20\_22}, \lean{most\_20\_22} & \lean{Kaskada}\\
 hardness witnesses (steps 2--4 of M.~Machura's notes): at red degree $24$ in $K_{42}$ every blue neighbour $x$ of $v$ is red to some red triangle of the red neighbourhood; two vertices red to the same red triangle are joined in blue, two blue to the same blue triangle in red, so no pair shares both; no red triangle is a witness for four blue neighbours ($P(T)\le3$) & \lean{swiadek\_istnieje}, \lean{wspolny\_czerwony}, \lean{wspolny\_niebieski}, \lean{sprzecznosc\_pary}, \lean{pojemnosc\_trojkata} & \lean{Swiadek}\\
 \bottomrule
 \end{tabular}
