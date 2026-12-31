@@ -22,6 +22,7 @@ import RamseyCore.Izolacja4
 import RamseyCore.Energia2
 import RamseyCore.Rdzen
 import RamseyCore.Lokalna656
+import RamseyCore.Deficyt
 #print axioms RamseyCore.ramsey_step
 #print axioms RamseyCore.ramsey_step_parity
 #print axioms RamseyCore.R34_eq_9
@@ -81,3 +82,9 @@ import RamseyCore.Lokalna656
 #print axioms Rdzen.krytyczny_iff
 #print axioms Rdzen.lod_43_z_lodu_42
 #print axioms RamseyCore.Lokalna656.lokalna
+#print axioms RamseyCore.deficyt_suma
+#print axioms RamseyCore.twarda_niebieska_przy_pelnym_czerwonym
+#print axioms RamseyCore.twarda_czerwona_przy_pelnym_niebieskim
+#print axioms RamseyCore.miekka_ma_deficyt
+#print axioms RamseyCore.deficyt55_42
+#print axioms RamseyCore.deficyt55_43
