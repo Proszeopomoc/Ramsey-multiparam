@@ -1,0 +1,5 @@
+|B|  stopien  wierzch.  beta(B) = najwiekszy podzbior B bez czerwonej K4 -> ile   (granica R(4,4)-1 = 17)   srednio K4 w B
+ 19      22      3780  {13: 3644, 14: 136}   max beta = 14, zapas 17-max = 3   47.7
+ 20      21      9996  {13: 8368, 14: 1628}   max beta = 14, zapas 17-max = 3   67.9
+ 21      20      9996  {13: 6660, 14: 3336}   max beta = 14, zapas 17-max = 3   106.7
+ 22      19      3780  {13: 2000, 14: 1780}   max beta = 14, zapas 17-max = 3   142.1

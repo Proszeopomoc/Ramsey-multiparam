@@ -60,3 +60,18 @@ Wszystkie 3780 wierzchołków stopnia 22 w 328 grafach (5,5,42) w obu kolorach (
 * luz: 3 (3524), 4 (250), 2 (6).
 Piętro niżej (stopień 13 w (4,5,24)): luz 0 we wszystkich 1034. Pomiar: w (5,5,42) prawo z R(4,4) ma zawsze luz co najmniej 2,
 piętro niżej prawo z R(3,4) jest zawsze ciasne. Zastrzeżenie: maksimum liczone tylko dla |H| ∈ {τ, τ+1}.
+
+## Pomiar 7 — skąd zapas: β(B), największy podzbiór niebieskiego sąsiedztwa bez czerwonej K4 (workflow `beta_B`, przebieg 53024956243)
+Wszystkie 27 552 wierzchołki 656 grafów (5,5,42) (328 × 2 kolory × 42). B nie ma niebieskiej K4, więc podzbiór bez czerwonej K4 jest grafem (4,4):
+granica R(4,4) − 1 = 17.
+| |B| | stopień | wierzchołków | β(B) | średnio czerwonych K4 w B |
+|---|---|---|---|---|
+| 19 | 22 | 3780 | 13: 3644, 14: 136 | 47,7 |
+| 20 | 21 | 9996 | 13: 8368, 14: 1628 | 67,9 |
+| 21 | 20 | 9996 | 13: 6660, 14: 3336 | 106,7 |
+| 22 | 19 | 3780 | 13: 2000, 14: 1780 | 142,1 |
+**β(B) ∈ {13, 14} dla każdego wierzchołka każdego znanego grafu, niezależnie od |B| (19–22); nigdy 15, 16 ani 17.**
+Piętro niżej (stopień 13 w (4,5,24), granica R(3,4) − 1 = 8): β = 8 w 425 z 1034 (granica osiągana), 7 w pozostałych.
+Zapas prawa pokrycia po stronie B (pomiar 6) pochodzi więc prawie w całości z B: 17 − 14 = 3.
+Hipoteza C1 (do sprawdzenia, nie prawo): w dobrym K42 niebieskie sąsiedztwo żadnego wierzchołka nie zawiera grafu (4,4) na 15 lub więcej
+wierzchołkach (takich grafów jest mało: R(4,4,17) — 1, R(4,4,16) — 2, R(4,4,15) — kilka; katalog McKaya).
