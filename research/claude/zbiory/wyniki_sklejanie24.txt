@@ -23,3 +23,9 @@ Wynik v3 (przebieg Actions 52971460014):
 kontrola (graf 1, v = 39, stopień 22): s SATISFIABLE, 146 s (v1 bez świadków: ok. 13 min) — kodowanie -w poprawne, solver ok. 5× szybszy na SAT
 graf 1, 2, 3, 1000, 100000, 200000, 300000, 352366 (stopień 24): timeout 5400 s (kod 124)
 Wniosek (pomiar): świadkowie przyspieszają znalezienie rozwiązania, ale nie rozstrzygają żadnej instancji stopnia 24 w 90 min.
+Wynik v4 (przebieg Actions 52978622959):
+kontrola (graf 1, v = 39, stopień 22, czerwona K4 ustalona w B): s SATISFIABLE, 174 s — kodowanie poprawne
+graf 1, 2, 3, 1000, 100000, 200000, 300000, 352366 (PrzypadekII, stopień 24): timeout 5400 s (kod 124)
+Porównanie: v1 kontrola SAT ~13 min, reszta limit; v2 wszystko limit; v3 kontrola SAT 146 s, reszta limit; v4 kontrola SAT 174 s, reszta limit.
+Wniosek (pomiar): ani łamanie symetrii, ani świadkowie, ani ustalona czerwona K4 nie dają UNSAT stopnia 24 w 90 min.
+Prosty SAT na pojedynczej instancji nie wystarcza; potrzebne jest prawo strukturalne albo inny podział przypadków (np. wybór Q względem A).
