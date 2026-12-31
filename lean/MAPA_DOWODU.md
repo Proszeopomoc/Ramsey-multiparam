@@ -54,7 +54,7 @@ Równoważne / pomocnicze postaci tej samej redukcji (nie mieszać — każda je
 | wątek | gałąź / miejsce | stan |
 |---|---|---|
 | **A. Lean + preprint** | `claude/lean-pieciokaty`: `lean/RamseyCore/*.lean`, `preprint/*.tex` | moduły wyżej, CI „lean” zielone |
-| **B. SAT dla 17** (sklejanie) | `claude/krzywa-przezycia`: `research/claude/zbiory/sklejanie24.py`, `sklejanie_k4.py`, workflowy `sklejanie24`, `sklejanie_k4` | v1: limit (kontrola SAT 13 min); v2 (łamanie symetrii): wszystko limit; v3 (świadkowie): kontrola SAT 146 s, stopień 24 limit; v4 (czerwona K4 w B + świadkowie): kontrola SAT 174 s, stopień 24 limit; **v5 (+ klauzule pokrycia, prawo GPT): w toku** (workflow `sklejanie_v5`) |
+| **B. SAT dla 17** (sklejanie) | `claude/krzywa-przezycia`: `research/claude/zbiory/sklejanie24.py`, `sklejanie_k4.py`, workflowy `sklejanie24`, `sklejanie_k4` | v1: limit (kontrola SAT 13 min); v2 (łamanie symetrii): wszystko limit; v3 (świadkowie): kontrola SAT 146 s, stopień 24 limit; v4 (czerwona K4 w B + świadkowie): kontrola SAT 174 s, stopień 24 limit; v5 (+ klauzule pokrycia, prawo GPT): kontrola SAT 378 s, stopień 24 limit — żadna wersja v1–v5 nie daje UNSAT w 90 min |
 | **C. Laboratorium praw** | `claude/krzywa-przezycia`: `research/claude/swiadkowie/`, workflow `profile_lab` | 📏 odpowiednik stopnia 24 istnieje w (4,5,24) — prawo musi odróżniać piętra; 📏 gęstość zgodnych par profili NIE jest prawem (kontrola: stopień 22 istnieje przy 4,6% i ≥ 5 wymaganych czerwonych); otwarte: łączna zgodność 17 profili |
 | **D. Katalog 656 / lód–woda** | `claude/krzywa-przezycia`: `research/claude/luz/`, `zbiory/` | zakończone pomiary, w preprincie |
 
