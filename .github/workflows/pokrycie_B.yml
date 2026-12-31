@@ -1,0 +1,20 @@
+# Claude, 31.12.2026: prawo pokrycia po stronie B na wszystkich wierzchołkach stopnia 22 w (5,5,42) (656 grafów).
+name: pokrycie_B
+on:
+  push:
+    branches: [claude/krzywa-przezycia]
+    paths: ['.github/workflows/pokrycie_B.yml', 'research/claude/swiadkowie/pokrycie_B_wszystkie.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        i: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 research/claude/swiadkowie/pokrycie_B_wszystkie.py ${{ matrix.i }} 20
