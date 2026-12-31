@@ -43,6 +43,7 @@ Równoważne / pomocnicze postaci tej samej redukcji (nie mieszać — każda je
 | czerwona K4 Q w B, tabela przecięć, S₁∩S₂∩S₃∩S₄ = ∅ | Czworka | PrzypadekII |
 | każdy x ∈ B: ≤ 13 niebieskich w B, więc ≥ 3 czerwonych (R(3,5) = 14) | Czworka (`niebiescy_w_B`) | PrzypadekII |
 | ogólnie, każde piętro: < R(s, r) niebieskich w B (`pietro55`: < 14, `pietro45`: < 9) | Czworka (`niebiescy_w_B_ogolnie`) | wszystkie |
+| pokrycie świadków: niebieska klika X ⊆ B, H trafia wszystkich jej świadków ⇒ |A| + |X| ≤ 24 + |H| (z R(4,5) = 25) | Pokrycie (`pokrycie_swiadkow`, `pokrycie24`) | 24 (i ogólnie) — piętro niżej ciasne, samo nie wyklucza |
 | deficyty a+b = 7 (K42), a+b = 6 (K43) | Deficyt | wszystkie |
 | lemat o uściskach dłoni | Stopien21 | wszystkie |
 
