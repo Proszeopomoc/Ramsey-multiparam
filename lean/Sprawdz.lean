@@ -29,6 +29,7 @@ import RamseyCore.Swiadek
 import RamseyCore.Stopien21
 import RamseyCore.Maksymalne
 import RamseyCore.Kaskada
+import RamseyCore.Czworka
 #print axioms RamseyCore.ramsey_step
 #print axioms RamseyCore.ramsey_step_parity
 #print axioms RamseyCore.R34_eq_9
@@ -116,3 +117,6 @@ import RamseyCore.Kaskada
 #print axioms RamseyCore.kaskada42_23
 #print axioms RamseyCore.warstwy_20_22
 #print axioms RamseyCore.most_20_22
+#print axioms RamseyCore.brak43_24_z_czworki
+#print axioms RamseyCore.czworka_bez_wspolnego
+#print axioms RamseyCore.redukcja_czworka
