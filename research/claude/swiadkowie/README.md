@@ -43,3 +43,12 @@ Wniosek (poprawka do pomiaru 3): **gęstość zgodności w losowych parach nie j
 nielosowo: przy stopniu 22 losowo dozwolone jest 4,6% czerwonych par, a w prawdziwym B czerwonych jest 49,7% par, przy wymaganych ≥ 5 czerwonych —
 i ten przypadek istnieje. Sam stosunek „rzadziej dozwolone, więcej potrzebne” niczego nie wyklucza. Udowodnione zostaje prawo
 `niebiescy_w_B_ogolnie` (wymagana liczba czerwonych przy x); pytanie otwarte to łączna zgodność 17 profili, nie gęstość par.
+
+## Pomiar 5 — prawo pokrycia po stronie B (Lean: `Pokrycie.pokrycie_B`; `pokrycie_B_lab.py`, przebieg 53005771198)
+(B ∖ H) ∪ Z, H trafia wszystkie czerwone K_{s−1} w B, Z ⊆ A czyste ⇒ |B| − |H| + |Z| ≤ R(s−1, t−1) − 1. Maksimum liczone przy H rozmiaru τ i τ+1.
+| przypadek | |B| | τ (czerwone K_{s−1} w B) | max |B| − |H| + |Z| | granica | luz |
+|---|---|---|---|---|---|
+| (4,5), stopień 13 (1034 wierzch.) | 10 | 2 (425), 3 (609) | 8 we wszystkich 1034 | 8 (R(3,4) − 1) | 0 |
+| (5,5,42), stopień 22 (graf 1, v = 39) | 19 | 6 | 14 (|H| = 6, |Z| = 1) | 17 (R(4,4) − 1) | 3 |
+Pomiar: piętro niżej prawo jest zawsze osiągane z równością; w znanym (5,5,42) przy stopniu 22 zostaje luz 3 (czerwonych K4 w B jest dużo, τ = 6).
+Przy stopniu 24 (|B| = 17) prawo wymaga |Z| ≤ |H|. Następny pomiar: wszystkie wierzchołki stopnia 22 w 328 grafach (5,5,42).
