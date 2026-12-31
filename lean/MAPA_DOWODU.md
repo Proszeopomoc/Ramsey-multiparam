@@ -50,6 +50,7 @@ Równoważne / pomocnicze postaci tej samej redukcji (nie mieszać — każda je
 | atak na C1: maksymalny kontrprzykład, dwóch rozłącznych świadków T₁ ⊆ A, T₂ ⊆ S, niebieskie skojarzenie T₁–T₂ (prawo GPT) | DwaSwiadki (`istnieje_maks_C1`, `dwa_swiadki`, `niebieskie_skojarzenie`, `skojarzenie_3x3`) | C1 (⬜ dalej: liczenie zgodnych par świadków z pojemnością ≤ 3) |
 | katalog (4,4,15/16/17) w Lean; 634 z 640 grafów (4,4,15) nierozszerzalnych (sprawdzenie z dowodem poprawności) | R44 (`nierozsz_ok`, `r44_15_nierozsz`) | C1: drugi świadek wymuszony dla 634 klas |
 | wymuszone pokrycie: niebieska klika X (k), wierzchołki A niebieskie do X < R(4, 5−k) ⇒ pokrycie ≥ 21/16/7; pokrycie wewnątrz B (prawa GPT) | Pokrycie2 (`pokrycie_kliki`, `pokrycie_wewnatrz_B`) | C1, wyklucza przekrojowe niebieskie K5 |
+| algebra A × S: |A| = 24, |S| = 15 bez czerwonej K4 ⇒ ≥ 126 z 360 krawędzi A–S czerwonych (wyprowadzenie GPT; formalizacja od grafu) | C1Algebra (`c1_126`, `kolumna_7`, `para_16`, `stopien_S`, `wiersz_3`, `suma_par`) | C1 (⬜ 127 z analizy równości; ⬜ niezależna górna granica P) |
 | deficyty a+b = 7 (K42), a+b = 6 (K43) | Deficyt | wszystkie |
 | lemat o uściskach dłoni | Stopien21 | wszystkie |
 
