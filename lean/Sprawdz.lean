@@ -30,6 +30,7 @@ import RamseyCore.Stopien21
 import RamseyCore.Maksymalne
 import RamseyCore.Kaskada
 import RamseyCore.Czworka
+import RamseyCore.Kaskada43
 #print axioms RamseyCore.ramsey_step
 #print axioms RamseyCore.ramsey_step_parity
 #print axioms RamseyCore.R34_eq_9
@@ -124,3 +125,6 @@ import RamseyCore.Czworka
 #print axioms RamseyCore.niebiescy_w_B_ogolnie
 #print axioms RamseyCore.pietro55
 #print axioms RamseyCore.pietro45
+#print axioms RamseyCore.twarde_23_z_II
+#print axioms RamseyCore.redukcja_czworka_43
+#print axioms RamseyCore.warstwy_z_II
