@@ -841,6 +841,13 @@ a $S_1\cap S_2\cap S_3\cap S_4=\emptyset$ (\lean{sklej\_czerwone}, \lean{trzy\_b
 dla wierzchołka stopnia $13$ w $\mathcal R(4,5,24)$ jego $10$ niebieskich sąsiadów nie ma niebieskiej $K_4$, więc z $\R(3,4)=9$ zawsze zawiera czerwony
 trójkąt; odpowiednik przypadku II tam istnieje (wszystkie $1034$ takie wierzchołki), więc prawo wykluczające go dla $(5,5)$ znów musi odróżniać piętra.
 
+\emph{Przestrzeń profili (pomiar, przebieg 52979011464).} Czerwone sąsiedztwo $S\subseteq A$ wierzchołka $x\in B$ nazywamy jego profilem; jest dopuszczalny,
+gdy zawiera świadka, a $A\setminus S$ nie ma niebieskiej $K_{t-1}$. Dwa profile mogą mieć krawędź czerwoną tylko, gdy $S\cap T$ nie zawiera czerwonej $K_{s-2}$.
+Piętro niżej ($A=(3,5,13)$, stopień $13$) dopuszczalnych jest $3459$ z $8192$ podzbiorów, a krawędź czerwona jest dozwolona w $5{,}9\%$ par, przy czym każdy $x$
+potrzebuje co najmniej jednego czerwonego sąsiada w $B$ (z $\R(3,4)=9$). Na piętrze $(5,5)$ (osiem grafów $A\in\mathcal R(4,5,24)$) dopuszczalnych jest
+$1{,}38$--$1{,}58$ mln z $16{,}8$ mln podzbiorów, krawędź czerwona jest dozwolona tylko w $1{,}3$--$1{,}5\%$ par, a każdy $x$ potrzebuje co najmniej trzech
+czerwonych sąsiadów w $B$ (\lean{niebiescy\_w\_B}), wśród nich czerwonej $K_4$ (\lean{Czworka}). To kandydat na składnik odróżniający piętra; pomiar, nie prawo.
+
 \emph{Stan drogi (31.12.2026).} Po połączeniu powyższych modułów \lean{redukcja\_czworka} sprowadza $\R(5,5)\le43$ (z $\R(4,5)=25$ jako parametrem
 i $\R(4,4)=18$ udowodnionym w Lean) do trzech otwartych zdań, każde prawdziwe albo fałszywe: (i) przypadek II: żadne dobre $K_{42}$ nie ma wierzchołka
 czerwonego stopnia $24$, którego $17$ niebieskich sąsiadów zawiera czerwoną $K_4$; (ii) żadne dobre $K_{42}$ nie ma wierzchołka czerwonego stopnia $23$;

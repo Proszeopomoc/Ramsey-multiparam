@@ -830,6 +830,13 @@ every $S_i$ contains a red triangle (witness), two of them share no red triangle
 $\mathcal R(4,5,24)$ the $10$ blue neighbours contain no blue $K_4$, so by $\R(3,4)=9$ they always contain a red triangle; the analogous case II
 therefore exists there (all $1034$ such vertices), and the law excluding it at $(5,5)$ must again tell the floors apart.
 
+\emph{Profile space (measurement, run 52979011464).} Call the red neighbourhood $S\subseteq A$ of $x\in B$ its profile; it is admissible if it contains
+a witness and $A\setminus S$ has no blue $K_{t-1}$. Two profiles may carry a red edge only if $S\cap T$ contains no red $K_{s-2}$. At the lower floor
+($A=(3,5,13)$, degree $13$) $3459$ of $8192$ subsets are admissible and a red edge is allowed in $5.9\%$ of pairs, while every $x$ needs at least one
+red neighbour in $B$ (by $\R(3,4)=9$). At $(5,5)$ (eight graphs $A\in\mathcal R(4,5,24)$) $1.38$--$1.58$ million of $16.8$ million subsets are admissible,
+a red edge is allowed in only $1.3$--$1.5\%$ of pairs, and every $x$ needs at least three red neighbours in $B$ (\lean{niebiescy\_w\_B}), with a red $K_4$
+among them (\lean{Czworka}). This is a candidate for the component that tells the floors apart; it is a measurement, not a law.
+
 \emph{State of the route (31.12.2026).} Combining the modules above, \lean{redukcja\_czworka} reduces $\R(5,5)\le43$ (with $\R(4,5)=25$ as a
 parameter and $\R(4,4)=18$ proved in Lean) to three open statements, each true or false: (i) case II: no good $K_{42}$ has a vertex of red degree
 $24$ whose $17$ blue neighbours contain a red $K_4$; (ii) no good $K_{42}$ has a vertex of red degree $23$; (iii) no good $K_{43}$ has a vertex of red
