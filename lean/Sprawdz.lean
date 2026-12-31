@@ -37,6 +37,7 @@ import RamseyCore.DwaSwiadki
 import RamseyCore.R44
 import RamseyCore.Pokrycie2
 import RamseyCore.C1Algebra
+import RamseyCore.C1Kaskada
 #print axioms RamseyCore.ramsey_step
 #print axioms RamseyCore.ramsey_step_parity
 #print axioms RamseyCore.R34_eq_9
@@ -149,3 +150,6 @@ import RamseyCore.C1Algebra
 #print axioms RamseyCore.pokrycie_kliki
 #print axioms RamseyCore.pokrycie_wewnatrz_B
 #print axioms RamseyCore.c1_126
+#print axioms RamseyCore.c1_43
+#print axioms RamseyCore.c1_pokrycie
+#print axioms RamseyCore.c1_dwie_rozlaczne
