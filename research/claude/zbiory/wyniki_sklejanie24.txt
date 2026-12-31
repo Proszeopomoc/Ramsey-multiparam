@@ -29,3 +29,9 @@ graf 1, 2, 3, 1000, 100000, 200000, 300000, 352366 (PrzypadekII, stopień 24): t
 Porównanie: v1 kontrola SAT ~13 min, reszta limit; v2 wszystko limit; v3 kontrola SAT 146 s, reszta limit; v4 kontrola SAT 174 s, reszta limit.
 Wniosek (pomiar): ani łamanie symetrii, ani świadkowie, ani ustalona czerwona K4 nie dają UNSAT stopnia 24 w 90 min.
 Prosty SAT na pojedynczej instancji nie wystarcza; potrzebne jest prawo strukturalne albo inny podział przypadków (np. wybór Q względem A).
+
+== Pilot v5 (31.12.2026, workflow sklejanie_v5): v4 + klauzule pokrycia świadków ==
+Lean: Pokrycie.pokrycie_swiadkow (|A| + |X| ≤ 24 + |H|; prawo zaproponowane przez GPT po analizie preprintu, dowód Claude).
+Dla d = 24: niebieska para w B — żaden 1 wierzchołek A nie trafia wszystkich jej świadków; niebieski trójkąt — żadne 2.
+Rozmiar (graf 1): 8154 zmienne, 533450 klauzul, w tym 168168 pokrycia.
+Sprawdzenie bez solvera: znane rozwiązanie (d = 22; tam prawo wymaga tylko |H| ≥ |X| − 2) spełnia wszystkie 462082 klauzule (0 niespełnionych).
