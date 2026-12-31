@@ -35,3 +35,7 @@ Lean: Pokrycie.pokrycie_swiadkow (|A| + |X| ≤ 24 + |H|; prawo zaproponowane pr
 Dla d = 24: niebieska para w B — żaden 1 wierzchołek A nie trafia wszystkich jej świadków; niebieski trójkąt — żadne 2.
 Rozmiar (graf 1): 8154 zmienne, 533450 klauzul, w tym 168168 pokrycia.
 Sprawdzenie bez solvera: znane rozwiązanie (d = 22; tam prawo wymaga tylko |H| ≥ |X| − 2) spełnia wszystkie 462082 klauzule (0 niespełnionych).
+Wynik v5 (przebieg Actions 53004030814):
+kontrola (stopień 22): s SATISFIABLE, 378 s — kodowanie poprawne
+graf 1, 2, 3, 1000, 100000, 200000, 300000, 352366 (PrzypadekII + pokrycie świadków): timeout 5400 s (kod 124)
+Porównanie kontroli: v1 ~13 min, v3 146 s, v4 174 s, v5 378 s (więcej klauzul spowalnia SAT); stopień 24: limit we wszystkich wersjach v1–v5.
