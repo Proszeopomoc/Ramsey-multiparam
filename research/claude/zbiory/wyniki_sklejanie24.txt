@@ -1,3 +1,10 @@
 # pilot sklejanie24 (run 52941778853), CaDiCaL 2.1.3, limit 5400 s na instancję
 kontrola (sąsiedztwo stopnia 22 znanego (5,5,42)): SAT (kod 10), zadanie 15 min łącznie z budową solvera
 grafy (4,5,24) nr 1,2,3,4,5,1000,50000,100000,150000,200000,250000,300000,350000,352366: wszystkie 14 — przekroczony czas (kod 124), bez wyniku
+
+== Pilot v2 (31.12.2026, przebieg Actions 52955777417): łamanie symetrii lex na wierszach B (-s) ==
+graf 1, 2, 3, 1000, 100000, 200000, 300000, 352366: timeout 5400 s (kod 124)
+kontrola (sąsiedztwo stopnia 22 znanego grafu 42): timeout 5400 s (kod 124) — w v1 bez -s: SAT w ok. 13 min
+Wniosek (pomiar): łamanie symetrii w tej postaci spowolniło nawet znalezienie znanego rozwiązania; pilot v2 nie rozstrzyga
+żadnej instancji i nie sprawdza poprawności kodowania -s (kontrola nie dała SAT ani UNSAT). Dalej: prawa strukturalne
+(Swiadek, Maksymalne: wszystkie niebieskie twarde, świadkowie, pojemność ≤ 3) jako klauzule zamiast samego łamania symetrii.
