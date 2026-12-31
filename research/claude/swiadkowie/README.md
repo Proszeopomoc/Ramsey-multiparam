@@ -74,4 +74,4 @@ granica R(4,4) − 1 = 17.
 Piętro niżej (stopień 13 w (4,5,24), granica R(3,4) − 1 = 8): β = 8 w 425 z 1034 (granica osiągana), 7 w pozostałych.
 Zapas prawa pokrycia po stronie B (pomiar 6) pochodzi więc prawie w całości z B: 17 − 14 = 3.
 Hipoteza C1 (do sprawdzenia, nie prawo): w dobrym K42 niebieskie sąsiedztwo żadnego wierzchołka nie zawiera grafu (4,4) na 15 lub więcej
-wierzchołkach (takich grafów jest mało: R(4,4,17) — 1, R(4,4,16) — 2, R(4,4,15) — kilka; katalog McKaya).
+wierzchołkach (katalog McKaya: R(4,4,15) — 640 grafów, R(4,4,16) — 2, R(4,4,17) — 1; poprawka: wcześniej błędnie „kilka” na 15).
