@@ -1,0 +1,4 @@
+grafow ze stopniem 13: 961  wierzcholkow v: 1034  |B|: {10: 1034}
+najmniej swiadkow na x (rozklad): {4: 291, 5: 556, 6: 187}
+pojemnosc uzyta P(e) (rozklad po czerwonych krawedziach A): {0: 1, 1: 966, 2: 6929, 3: 18988}
+pary w B: (maja wspolnego swiadka, krawedz czerwona) -> {(True, False): 27927, (False, True): 17175, (False, False): 1428}
