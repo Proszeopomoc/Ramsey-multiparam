@@ -3,7 +3,7 @@ name: profile_lab
 on:
   push:
     branches: [claude/krzywa-przezycia]
-    paths: ['.github/workflows/profile_lab.yml', 'research/claude/swiadkowie/profile.c', 'research/claude/swiadkowie/a13.py', 'research/claude/swiadkowie/kontrola_profili.py', 'research/claude/swiadkowie/pokrycie_lab.py']
+    paths: ['.github/workflows/profile_lab.yml', 'research/claude/swiadkowie/profile.c', 'research/claude/swiadkowie/a13.py', 'research/claude/swiadkowie/kontrola_profili.py', 'research/claude/swiadkowie/pokrycie_lab.py', 'research/claude/swiadkowie/pokrycie_B_lab.py']
   workflow_dispatch:
 permissions:
   contents: read
@@ -30,3 +30,7 @@ jobs:
       - run: |
           echo "== prawo pokrycia swiadkow na pietrze (4,5) =="
           python3 research/claude/swiadkowie/pokrycie_lab.py
+      - run: |
+          echo "== prawo pokrycia po stronie B (R(4,4) / R(3,4)) =="
+          python3 research/claude/swiadkowie/pokrycie_B_lab.py r55
+          python3 research/claude/swiadkowie/pokrycie_B_lab.py pietro45
