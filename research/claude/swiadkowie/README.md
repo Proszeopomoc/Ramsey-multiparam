@@ -17,3 +17,16 @@ B = 10 wierzchołków. Świadek = czerwona krawędź A, z którą x jest czerwon
 Wniosek (dowód, nie hipoteza): układ „pełne sąsiedztwo + twardość + świadkowie + pojemność ≤ 3 + sprzeczność par” **istnieje** piętro niżej.
 Prawo, które wyklucza |B| = 17 w (5,5,42), musi więc zawierać coś, co odróżnia oba piętra; każde kandydujące prawo
 sprawdzamy najpierw tutaj — jeśli „wyklucza” ten istniejący układ, jest fałszywe.
+
+## Pomiar 3 — przestrzeń profili S ⊆ A (`profile.c`, workflow `profile_lab`, przebieg 52979011464, `wyniki_profile.txt`)
+Profil x ∈ B = czerwoni sąsiedzi x w A. Dopuszczalny: S zawiera świadka, A∖S bez niebieskiej K_{t−1} (twierdzenia z Lean).
+Para profili może mieć krawędź czerwoną tylko, gdy S∩T nie zawiera czerwonej K_{s−2}; niebieską tylko, gdy A∖(S∪T) nie zawiera niebieskiej K_{t−2}.
+
+| piętro | A | dopuszczalnych profili | |S| | pary z dozwoloną krawędzią CZERWONĄ | potrzebne czerwone krawędzie przy każdym x (Lean) |
+|---|---|---|---|---|---|
+| (4,5), stopień 13 | (3,5,13), 13 wierzch. | 3459 / 8192 | 5–13 | 5,9% | ≥ 1 (R(3,4) = 9) |
+| (5,5), stopień 24 | 8 grafów R(4,5,24) | 1,38–1,58 mln / 16,8 mln | 7–24 | 1,3–1,5% | ≥ 3 (`niebiescy_w_B`, R(3,5) = 14) |
+
+Pomiar (nie dowód): na piętrze (5,5) czerwona krawędź w B jest dozwolona w ok. 4 razy mniejszej części par profili,
+a każdy x potrzebuje co najmniej 3 czerwonych sąsiadów w B (piętro niżej: 1), a do tego B musi zawierać czerwoną K4 (`Czworka`).
+To kandydat na składnik odróżniający piętra; następny krok — czy 17 profili z takimi czerwonymi zgodnościami w ogóle się mieści.

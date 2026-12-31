@@ -1,0 +1,45 @@
+== pietro (4,5): A = (3,5,13), wierzcholek stopnia 13 ==
+n=13 s=4 t=5 czerwonych K2 w A: 26, niebieskich K4: 39
+dopuszczalnych profili: 3459 z 8192
+|S|: 5:65 6:416 7:910 8:1014 9:676 10:286 11:78 12:13 13:1
+pary (losowa proba 3459 profili): 5984070; tylko czerwona: 0, tylko niebieska: 5210544, obie: 352898, zadna: 420628
+== pietro (5,5): A = graf 1 z R(4,5,24) ==
+n=24 s=5 t=5 czerwonych K3 w A: 148, niebieskich K4: 179
+dopuszczalnych profili: 1542131 z 16777216
+|S|: 9:3 10:263 11:4775 12:34114 13:125213 14:269438 15:370447 16:345998 17:229097 18:110548 19:39463 20:10447 21:2024 22:276 23:24 24:1
+pary (losowa proba 4000 profili): 8002000; tylko czerwona: 2587, tylko niebieska: 6848553, obie: 112532, zadna: 1038328
+== pietro (5,5): A = graf 2 z R(4,5,24) ==
+n=24 s=5 t=5 czerwonych K3 w A: 152, niebieskich K4: 178
+dopuszczalnych profili: 1557756 z 16777216
+|S|: 9:3 10:272 11:4951 12:35183 13:128247 14:273950 15:374337 16:348069 17:229795 18:110695 19:39481 20:10448 21:2024 22:276 23:24 24:1
+pary (losowa proba 4000 profili): 8002000; tylko czerwona: 2280, tylko niebieska: 6861551, obie: 105665, zadna: 1032504
+== pietro (5,5): A = graf 3 z R(4,5,24) ==
+n=24 s=5 t=5 czerwonych K3 w A: 153, niebieskich K4: 175
+dopuszczalnych profili: 1584618 z 16777216
+|S|: 9:4 10:276 11:5190 12:37020 13:133448 14:281493 15:380902 16:351774 17:231179 18:111028 19:39528 20:10451 21:2024 22:276 23:24 24:1
+pary (losowa proba 4000 profili): 8002000; tylko czerwona: 2632, tylko niebieska: 6845063, obie: 107202, zadna: 1047103
+== pietro (5,5): A = graf 1000 z R(4,5,24) ==
+n=24 s=5 t=5 czerwonych K3 w A: 137, niebieskich K4: 197
+dopuszczalnych profili: 1431537 z 16777216
+|S|: 8:2 9:55 10:663 11:5206 12:29742 13:107570 14:238727 15:339966 16:327228 17:221717 18:108713 19:39194 20:10429 21:2024 22:276 23:24 24:1
+pary (losowa proba 4000 profili): 8002000; tylko czerwona: 2926, tylko niebieska: 6867227, obie: 112553, zadna: 1019294
+== pietro (5,5): A = graf 100000 z R(4,5,24) ==
+n=24 s=5 t=5 czerwonych K3 w A: 138, niebieskich K4: 197
+dopuszczalnych profili: 1425207 z 16777216
+|S|: 7:1 8:18 9:158 10:947 11:5391 12:28953 13:105531 14:236575 15:338680 16:326734 17:221584 18:108689 19:39192 20:10429 21:2024 22:276 23:24 24:1
+pary (losowa proba 4000 profili): 8002000; tylko czerwona: 2502, tylko niebieska: 6852149, obie: 115666, zadna: 1031683
+== pietro (5,5): A = graf 200000 z R(4,5,24) ==
+n=24 s=5 t=5 czerwonych K3 w A: 137, niebieskich K4: 196
+dopuszczalnych profili: 1428557 z 16777216
+|S|: 7:1 8:18 9:157 10:959 11:5571 12:29612 13:106593 14:237347 15:338969 16:326896 17:221722 18:108752 19:39205 20:10430 21:2024 22:276 23:24 24:1
+pary (losowa proba 4000 profili): 8002000; tylko czerwona: 2250, tylko niebieska: 6876174, obie: 109795, zadna: 1013781
+== pietro (5,5): A = graf 300000 z R(4,5,24) ==
+n=24 s=5 t=5 czerwonych K3 w A: 133, niebieskich K4: 202
+dopuszczalnych profili: 1376207 z 16777216
+|S|: 9:16 10:300 11:3357 12:23866 13:95928 14:224203 15:328201 16:320877 17:219422 18:108171 19:39117 20:10424 21:2024 22:276 23:24 24:1
+pary (losowa proba 4000 profili): 8002000; tylko czerwona: 1943, tylko niebieska: 6877774, obie: 110915, zadna: 1011368
+== pietro (5,5): A = graf 352366 z R(4,5,24) ==
+n=24 s=5 t=5 czerwonych K3 w A: 141, niebieskich K4: 186
+dopuszczalnych profili: 1463845 z 16777216
+|S|: 7:1 8:18 9:157 10:938 11:5470 12:30164 13:110446 14:246153 15:349462 16:334305 17:224978 18:109642 19:39346 20:10440 21:2024 22:276 23:24 24:1
+pary (losowa proba 4000 profili): 8002000; tylko czerwona: 2427, tylko niebieska: 6860808, obie: 108902, zadna: 1029863
