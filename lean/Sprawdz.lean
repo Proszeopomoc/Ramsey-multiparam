@@ -120,3 +120,4 @@ import RamseyCore.Czworka
 #print axioms RamseyCore.brak43_24_z_czworki
 #print axioms RamseyCore.czworka_bez_wspolnego
 #print axioms RamseyCore.redukcja_czworka
+#print axioms RamseyCore.niebiescy_w_B

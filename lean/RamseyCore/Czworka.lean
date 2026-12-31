@@ -135,6 +135,46 @@ theorem trzy_bez_krawedzi {red : Nat → Nat → Bool} (hs : Symm red) {V P : Li
     · exact hb
     · exact hPV x hx
 
+/-- **niebiescy sąsiedzi x w B**: dla x w niebieskim sąsiedztwie B wierzchołka v co najwyżej 13 wierzchołków B jest z x niebiesko
+    połączonych (niebieski trójkąt wśród nich z x i v dałby niebieską K5; z R(3,5) = 14). Przy |B| = 17 każdy x ma ≥ 3 czerwonych
+    sąsiadów w B, a ich profile w A muszą być czerwono zgodne (wspólne czerwone sąsiedztwo bez czerwonego trójkąta) -/
+theorem niebiescy_w_B {red : Nat → Nat → Bool} (hs : Symm red) {V : List Nat} (hV : V.Nodup)
+    (hr : ¬ HasRed red V 5) (hb : ¬ HasBlue red V 5) {v x : Nat} (hv : v ∈ V) (hx : x ∈ V) (hxv : x ≠ v)
+    (hxb : red v x = false) :
+    ((V.filter (fun y => y != v && !red v y)).filter (fun y => y != x && !red x y)).length ≤ 13 := by
+  let C := (V.filter (fun y => y != v && !red v y)).filter (fun y => y != x && !red x y)
+  have hCn : C.Nodup := (hV.sublist List.filter_sublist).sublist List.filter_sublist
+  have memC : ∀ y ∈ C, y ∈ V ∧ y ≠ v ∧ red v y = false ∧ y ≠ x ∧ red x y = false := by
+    intro y hy
+    have h2 := List.mem_filter.mp hy
+    have h1 := List.mem_filter.mp h2.1
+    have a := h1.2; have b := h2.2
+    simp only [Bool.and_eq_true, bne_iff_ne, ne_eq, Bool.not_eq_true'] at a b
+    exact ⟨h1.1, a.1, a.2, b.1, b.2⟩
+  apply Classical.byContradiction; intro hlen
+  rcases ramsey_symm 3 5 14 R35_eq_14.1 red hs C hCn (Nat.lt_of_not_le hlen) with ⟨S, hSC, hSl, hSc⟩ | ⟨S, hSC, hSl, hSn, hSc⟩
+  · exact hr ⟨S, fun y hy => (memC y (hSC y hy)).1, hSl, hSc⟩
+  · apply hb
+    refine ⟨x :: v :: S, ?_, by simp [hSl], ?_, ?_⟩
+    · intro z hz; simp only [List.mem_cons] at hz; rcases hz with rfl | rfl | hz
+      · exact hx
+      · exact hv
+      · exact (memC z (hSC z hz)).1
+    · simp only [List.nodup_cons, List.mem_cons, not_or]
+      exact ⟨⟨hxv, fun h => (memC x (hSC x h)).2.2.2.1 rfl⟩, fun h => (memC v (hSC v h)).2.1 rfl, hSn⟩
+    · intro a ha b hb' hab
+      simp only [List.mem_cons] at ha hb'
+      rcases ha with rfl | rfl | ha <;> rcases hb' with rfl | rfl | hb'
+      · exact absurd rfl hab
+      · rw [hs]; exact hxb
+      · exact (memC b (hSC b hb')).2.2.2.2
+      · exact hxb
+      · exact absurd rfl hab
+      · exact (memC b (hSC b hb')).2.2.1
+      · rw [hs]; exact (memC a (hSC a ha)).2.2.2.2
+      · rw [hs]; exact (memC a (hSC a ha)).2.2.1
+      · exact hSc a ha b hb' hab
+
 /-- wykluczenie stopnia 24 w K42 daje przypadek II (zbiór przypadku II ⊆ zbiór stopnia 24) -/
 theorem brak24_do_II (h : BrakStopnia42 24) : PrzypadekII :=
   fun red hs V hV hl hr hb v hv hdeg _ _ _ _ => h red hs V hV hl hr hb v hv hdeg
