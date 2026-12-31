@@ -143,3 +143,6 @@ Kodowanie: czerwone sąsiedztwo v = ustalony graf (4,5,24), 17 niebieskich sąsi
 Kontrola: sąsiedztwo stopnia 22 znanego (5,5,42) → SAT (generator poprawny). 14 grafów (4,5,24) z całego katalogu: żaden nie
 rozstrzygnięty w 90 min (CaDiCaL 2.1.3). Samo przeszukiwanie jest więc za drogie dla 352 366 grafów. Wersja 2: łamanie symetrii
 (17 wierzchołków B wymiennych → wiersze krawędzi do G leksykograficznie niemalejące; poprawne dla UNSAT).
+
+### Pilot v2 sklejania stopnia 24 (łamanie symetrii, przebieg 52955777417)
+Wszystkie 9 zadań, łącznie z kontrolą, przekroczyło limit 5400 s (kod 124). W v1 kontrola dawała SAT w ok. 13 min, więc łamanie symetrii w tej postaci spowolniło solver i nic nie rozstrzygnęło. Szczegóły: `wyniki_sklejanie24.txt`.
