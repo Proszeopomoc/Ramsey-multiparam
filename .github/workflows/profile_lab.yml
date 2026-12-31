@@ -1,0 +1,23 @@
+# Claude, 31.12.2026: laboratorium praw — przestrzeń profili S ⊆ A (warunki z Lean: Swiadek, Maksymalne, Czworka) na dwóch piętrach.
+name: profile_lab
+on:
+  push:
+    branches: [claude/krzywa-przezycia]
+    paths: ['.github/workflows/profile_lab.yml', 'research/claude/swiadkowie/profile.c', 'research/claude/swiadkowie/a13.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: gcc -O2 -o profile research/claude/swiadkowie/profile.c
+      - run: |
+          echo "== pietro (4,5): A = (3,5,13), wierzcholek stopnia 13 =="
+          python3 research/claude/swiadkowie/a13.py > A13.g6 && ./profile 4 5 < A13.g6
+          for z in 1 2 3 1000 100000 200000 300000 352366; do
+            echo "== pietro (5,5): A = graf $z z R(4,5,24) =="
+            zcat data/r45_24.g6.gz | sed -n "${z}p" > A.g6 && ./profile 5 5 < A.g6
+          done
