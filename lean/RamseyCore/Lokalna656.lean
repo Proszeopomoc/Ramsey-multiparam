@@ -11,8 +11,8 @@ import RamseyCore.Ext656
   jednobarwnej K5 (172 razy), albo permutacja-izomorfizm z grafem katalogu (360 razy). Każdy wiersz sprawdza Lean
   (`native_decide`, więc zależność od `Lean.ofReduceBool`). Sześć kostek obejmuje wszystkie 328 klas.
 
-  To jest słabe w porównaniu z wynikiem Lieby'ego–McKaya (brak wspólnych podgrafów na 37 wierzchołkach): wyklucza tylko
-  grafy zgadzające się z zarodkiem na wszystkich jego krawędziach zamrożonych.
+  Zakres: kolorowania zgodne z zarodkiem na wszystkich jego krawędziach zamrożonych; o kolorowaniach z innym rdzeniem
+  twierdzenie nic nie mówi.
 -/
 
 namespace RamseyCore.Lokalna656

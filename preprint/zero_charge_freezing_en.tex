@@ -776,8 +776,16 @@ one $5$-set whose other eight edges are frozen in the forbidden colour; no confl
 \emph{Local completeness (proved, \lean{Lokalna656}).} For each of the six seeds we take its free edges (at most $8$) and check all
 $2^k$ ways of flipping them ($532$ cases in total): $172$ give a monochromatic $K_5$, given explicitly, and the other $360$ are isomorphic to a
 catalogue graph, with the permutation given explicitly. Lean checks every case (\lean{native\_decide}). Hence (\lean{lokalna}): every good
-colouring of $K_{42}$ that agrees with a seed on all of its frozen edges is in the catalogue. This is a true piece of completeness, but a small
-one, much weaker than the Lieby--McKay result on $37$-vertex subgraphs; it does not touch colourings with a different core.
+colouring of $K_{42}$ that agrees with a seed on all of its frozen edges is in the catalogue. Its scope is exact: it covers the colourings that agree with a seed on all its frozen edges, and says nothing about colourings with
+a different core; the Lieby--McKay result covers the colourings that share an induced $37$-vertex subgraph with the catalogue.
+
+\emph{Charge as gluing deficit (proved, \lean{Deficyt}).} At a vertex of red degree $d$ and blue degree $e$ the deficits
+$a=\R(s,t+1)-1-d\ge0$ and $b=\R(s+1,t)-1-e\ge0$ add up to $\R(s,t+1)+\R(s+1,t)-1-n$ at every vertex (\lean{deficyt\_suma}); at $n=\R-1$ this
+is the charge. For $(5,5)$ with $\R(4,5)=25$: $a+b=7$ at every vertex of a good colouring of $K_{42}$ (\lean{deficyt55\_42}) and $a+b=6$ at every
+vertex of a hypothetical good colouring of $K_{43}$ (\lean{deficyt55\_43}). A blue edge at a vertex with $a=0$ is hard, and so is a red edge at a
+vertex with $b=0$ (\lean{twarda\_niebieska\_przy\_pelnym\_czerwonym}, \lean{twarda\_czerwona\_przy\_pelnym\_niebieskim}); hence a soft edge has a
+positive deficit at both of its ends on the side it moves to (\lean{miekka\_ma\_deficyt}). For charge $0$ both deficits vanish everywhere and
+this is the earlier freezing theorem; here it holds vertex by vertex for every charge.
 
 \emph{The same algebra in families with known $\R$ (computed).} In general a frozen cluster is the solution set of clauses
 ``not (flip all of $P$ and none of $N$)'', one for each dangerous forbidden set, where $P$ are its free edges of the non-forbidden colour
@@ -958,6 +966,7 @@ frozen core: a soft flip preserves the frozen edges and their colours; fewer con
 cluster = independence complex: after flipping a set $X$ of free edges a constraint is violated iff $X$ is exactly its edges of the non-forbidden colour; for a seed, good $\iff$ $X$ contains no conflict edge; good sets are closed downwards and joined to the seed by single flips & \lean{lamany\_przelacz}, \lean{dobre\_przelacz\_iff}, \lean{dol\_zamkniete}, \lean{sciezka\_do\_zarodka} & \lean{Rdzen}\\
 robustness of ice: deleting a vertex keeps only the constraints avoiding it; ice survives if a self-supporting set avoids the vertex; a vertex is critical iff every support passes through it; a colouring with a frozen vertex-deleted part is frozen & \lean{lod\_po\_usunieciu}, \lean{krytyczny\_iff}, \lean{lod\_43\_z\_lodu\_42} & \lean{Rdzen}\\
 local completeness: every good colouring of $K_{42}$ that agrees with one of the $6$ seeds off its free edges is isomorphic to a catalogue graph ($532$ cases: $172$ monochromatic $K_5$ witnesses, $360$ isomorphisms) & \lean{lokalna} & \lean{Lokalna656}\\
+charge as gluing deficit: at every vertex the red and blue deficits $a=\R(s,t{+}1)-1-d$, $b=\R(s{+}1,t)-1-e$ satisfy $a+b=\R(s,t{+}1)+\R(s{+}1,t)-1-n$ ($=c$ at $n=\R-1$; $7$ at $42$ and $6$ at $43$ for $(5,5)$); a blue edge at a vertex with $a=0$ and a red edge at a vertex with $b=0$ are hard; a soft edge has positive deficit at both ends on the side it moves to & \lean{deficyt\_suma}, \lean{deficyt\_to\_ladunek}, \lean{twarda\_niebieska\_przy\_pelnym\_czerwonym}, \lean{twarda\_czerwona\_przy\_pelnym\_niebieskim}, \lean{miekka\_ma\_deficyt}, \lean{deficyt55\_42}, \lean{deficyt55\_43} & \lean{Deficyt}\\
 \bottomrule
 \end{tabular}
 \end{center}

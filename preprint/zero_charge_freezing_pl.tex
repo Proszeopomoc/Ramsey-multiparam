@@ -785,8 +785,17 @@ w jednej piątce, której pozostałe osiem krawędzi jest zamrożonych w kolorze
 \emph{Pełność lokalna (dowód, \lean{Lokalna656}).} Dla każdego z sześciu zarodków bierzemy jego krawędzie wolne (najwyżej $8$) i sprawdzamy
 wszystkie $2^k$ sposobów ich zmiany (razem $532$ przypadki): $172$ dają jednobarwną $K_5$, podaną wprost, a pozostałe $360$ są izomorficzne
 z grafem katalogu, z permutacją podaną wprost. Lean sprawdza każdy przypadek (\lean{native\_decide}). Stąd (\lean{lokalna}): każde dobre
-kolorowanie $K_{42}$, które zgadza się z zarodkiem na wszystkich jego krawędziach zamrożonych, jest w katalogu. To prawdziwy kawałek pełności,
-ale mały, dużo słabszy niż wynik Lieby'ego--McKaya o podgrafach na $37$ wierzchołkach; nie dotyczy kolorowań o innym rdzeniu.
+kolorowanie $K_{42}$, które zgadza się z zarodkiem na wszystkich jego krawędziach zamrożonych, jest w katalogu. Zakres jest dokładny: obejmuje kolorowania zgodne z zarodkiem na wszystkich
+jego krawędziach zamrożonych i nic nie mówi o kolorowaniach o innym rdzeniu; wynik Lieby'ego--McKaya obejmuje kolorowania mające z katalogiem
+wspólny indukowany podgraf na $37$ wierzchołkach.
+
+\emph{Ładunek jako deficyt sklejania (dowód, \lean{Deficyt}).} W wierzchołku o czerwonym stopniu $d$ i niebieskim $e$ deficyty
+$a=\R(s,t+1)-1-d\ge0$ i $b=\R(s+1,t)-1-e\ge0$ sumują się w każdym wierzchołku do $\R(s,t+1)+\R(s+1,t)-1-n$ (\lean{deficyt\_suma}); przy $n=\R-1$ to
+ładunek. Dla $(5,5)$ przy $\R(4,5)=25$: $a+b=7$ w każdym wierzchołku dobrego kolorowania $K_{42}$ (\lean{deficyt55\_42}) i $a+b=6$ w każdym
+wierzchołku hipotetycznego dobrego kolorowania $K_{43}$ (\lean{deficyt55\_43}). Niebieska krawędź przy wierzchołku z $a=0$ jest twarda, tak samo
+czerwona przy wierzchołku z $b=0$ (\lean{twarda\_niebieska\_przy\_pelnym\_czerwonym}, \lean{twarda\_czerwona\_przy\_pelnym\_niebieskim}); stąd
+krawędź miękka ma dodatni deficyt przy obu końcach po stronie, na którą przechodzi (\lean{miekka\_ma\_deficyt}). Przy ładunku $0$ oba deficyty
+znikają wszędzie i to jest wcześniejsze twierdzenie o zamrożeniu; tu działa to wierzchołek po wierzchołku, dla każdego ładunku.
 
 \emph{Ta sama algebra w rodzinach o znanym $\R$ (obliczenie).} Ogólnie klaster zamrożony to zbiór rozwiązań klauzul „nie (zmień
 wszystkie z $P$ i żadnej z $N$)'', po jednej dla każdego groźnego zbioru zakazanego, gdzie $P$ to jego wolne krawędzie w kolorze
@@ -969,6 +978,7 @@ rdzeń zamrożony: zmiana miękkiej krawędzi zachowuje krawędzie zamrożone i 
 klaster = kompleks niezależności: po zmianie zbioru $X$ wolnych krawędzi więz jest złamany $\iff$ $X$ to dokładnie jego krawędzie w kolorze niezakazanym; dla zarodka: dobre $\iff$ $X$ nie zawiera krawędzi konfliktu; dobre zbiory są zamknięte w dół i połączone z zarodkiem zmianami pojedynczych krawędzi & \lean{lamany\_przelacz}, \lean{dobre\_przelacz\_iff}, \lean{dol\_zamkniete}, \lean{sciezka\_do\_zarodka} & \lean{Rdzen}\\
 odporność lodu: usunięcie wierzchołka zostawia tylko więzy go omijające; lód przetrwa, gdy zbiór samopodtrzymujący omija wierzchołek; wierzchołek jest krytyczny $\iff$ każde podtrzymanie przez niego przechodzi; kolorowanie z zamrożoną częścią po usunięciu wierzchołka jest zamrożone & \lean{lod\_po\_usunieciu}, \lean{krytyczny\_iff}, \lean{lod\_43\_z\_lodu\_42} & \lean{Rdzen}\\
 pełność lokalna: każde dobre kolorowanie $K_{42}$ zgodne z jednym z $6$ zarodków poza jego krawędziami wolnymi jest izomorficzne z grafem katalogu ($532$ przypadki: $172$ świadków jednobarwnej $K_5$, $360$ izomorfizmów) & \lean{lokalna} & \lean{Lokalna656}\\
+ładunek jako deficyt sklejania: w każdym wierzchołku deficyty $a=\R(s,t{+}1)-1-d$, $b=\R(s{+}1,t)-1-e$ spełniają $a+b=\R(s,t{+}1)+\R(s{+}1,t)-1-n$ ($=c$ przy $n=\R-1$; dla $(5,5)$: $7$ przy $42$ i $6$ przy $43$); niebieska krawędź przy wierzchołku z $a=0$ i czerwona przy wierzchołku z $b=0$ są twarde; krawędź miękka ma dodatni deficyt przy obu końcach po stronie, na którą przechodzi & \lean{deficyt\_suma}, \lean{deficyt\_to\_ladunek}, \lean{twarda\_niebieska\_przy\_pelnym\_czerwonym}, \lean{twarda\_czerwona\_przy\_pelnym\_niebieskim}, \lean{miekka\_ma\_deficyt}, \lean{deficyt55\_42}, \lean{deficyt55\_43} & \lean{Deficyt}\\
 \bottomrule
 \end{tabular}
 \end{center}
