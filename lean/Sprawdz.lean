@@ -25,6 +25,7 @@ import RamseyCore.Lokalna656
 import RamseyCore.Deficyt
 import RamseyCore.Redukcja43
 import RamseyCore.Zbiory
+import RamseyCore.Swiadek
 #print axioms RamseyCore.ramsey_step
 #print axioms RamseyCore.ramsey_step_parity
 #print axioms RamseyCore.R34_eq_9
@@ -97,3 +98,8 @@ import RamseyCore.Zbiory
 #print axioms RamseyCore.Zbiory.typ_43_do_42
 #print axioms RamseyCore.Zbiory.typ24_twarde
 #print axioms RamseyCore.Zbiory.pusty_iff
+#print axioms RamseyCore.swiadek_istnieje
+#print axioms RamseyCore.wspolny_czerwony
+#print axioms RamseyCore.wspolny_niebieski
+#print axioms RamseyCore.sprzecznosc_pary
+#print axioms RamseyCore.pojemnosc_trojkata
