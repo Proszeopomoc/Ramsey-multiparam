@@ -11,7 +11,8 @@ def g6(line):
 def do_g6(n, M):
     bits = [M[i][j] for j in range(1, n) for i in range(j)]; bits += [0] * (-len(bits) % 6)
     return chr(63 + n) + "".join(chr(63 + int("".join(map(str, bits[k:k + 6])), 2)) for k in range(0, len(bits), 6))
-n, M = g6(open(sys.argv[1]).readline()); d = int(sys.argv[2])
-v = next(u for u in range(n) if sum(M[u]) == d)
-R = [u for u in range(n) if M[v][u]]
-print(do_g6(d, [[M[a][b] for b in R] for a in R]))
+if __name__ == "__main__":
+  n, M = g6(open(sys.argv[1]).readline()); d = int(sys.argv[2])
+  v = next(u for u in range(n) if sum(M[u]) == d)
+  R = [u for u in range(n) if M[v][u]]
+  print(do_g6(d, [[M[a][b] for b in R] for a in R]))

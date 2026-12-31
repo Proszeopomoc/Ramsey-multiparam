@@ -8,3 +8,9 @@ kontrola (sąsiedztwo stopnia 22 znanego grafu 42): timeout 5400 s (kod 124) —
 Wniosek (pomiar): łamanie symetrii w tej postaci spowolniło nawet znalezienie znanego rozwiązania; pilot v2 nie rozstrzyga
 żadnej instancji i nie sprawdza poprawności kodowania -s (kontrola nie dała SAT ani UNSAT). Dalej: prawa strukturalne
 (Swiadek, Maksymalne: wszystkie niebieskie twarde, świadkowie, pojemność ≤ 3) jako klauzule zamiast samego łamania symetrii.
+
+== Pilot v3 (31.12.2026): klauzule świadków twardości (-w), bez łamania symetrii ==
+Kodowanie: dla każdego x ∈ B i każdego czerwonego trójkąta T w G zmienna y[x,T] → x czerwony do T; dla x: ∨_T y[x,T]
+(Lean: Swiadek.swiadek_istnieje przy d = 24; Maksymalne.swiadek_z_twardosci).
+Kontrola: graf 1 znanego (5,5,42), wierzchołek 39 stopnia 22 ze wszystkimi niebieskimi krawędziami twardymi (kontrola_twarda.py).
+Sprawdzenie bez solvera: znane rozwiązanie spełnia wszystkie 493164 klauzule CNF z -w (0 niespełnionych).

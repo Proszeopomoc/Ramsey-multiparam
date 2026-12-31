@@ -37,7 +37,21 @@ for S in itertools.combinations(range(N), 5):
 # łamanie symetrii (opcja -s): 17 wierzchołków B jest wymiennych (te same ustalone krawędzie do v i do siebie nawzajem
 # są zmiennymi), więc wolno żądać, by ich wiersze krawędzi do G były leksykograficznie niemalejące: r(u_i) ≤lex r(u_{i+1}).
 # Kodowanie: zmienne e_k „pierwsze k bitów równe”; dla każdego k: e_k ∧ ¬(bit_k równy) → bit_k(u_i) ≤ bit_k(u_{i+1}).
-if len(sys.argv) > 2 and sys.argv[2] == "-s":
+flagi = sys.argv[2:]
+# świadkowie twardości (opcja -w; Lean: `Swiadek.swiadek_istnieje`, `Maksymalne.swiadek_z_twardosci`): każda niebieska krawędź vx
+# jest twarda, więc x jest czerwono połączony z pewnym czerwonym trójkątem T w G. Zmienne y[x,T]: y → x czerwony do T; dla x: ∨_T y[x,T].
+# Przy d = 24 klauzule wynikają z twierdzenia (redundantne, mają pomóc solverowi); przy kontroli wymagają wierzchołka ze wszystkimi
+# niebieskimi twardymi (kontrola_twarda.py).
+swiadkowie = {}
+if "-w" in flagi:
+    T3 = [T for T in itertools.combinations(range(d), 3) if MG[T[0]][T[1]] and MG[T[0]][T[2]] and MG[T[1]][T[2]]]
+    for x in range(v + 1, N):
+        ys = []
+        for T in T3:
+            nv += 1; ys.append(nv); swiadkowie[(x, T)] = nv
+            for t in T: kl.append([-nv, var[(t, x)]])
+        kl.append(ys)
+if "-s" in flagi:
     B = list(range(v + 1, N))
     for i in range(len(B) - 1):
         u, w = B[i], B[i + 1]
