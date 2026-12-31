@@ -32,6 +32,7 @@ import RamseyCore.Kaskada
 import RamseyCore.Czworka
 import RamseyCore.Kaskada43
 import RamseyCore.Pokrycie
+import RamseyCore.Beta656
 #print axioms RamseyCore.ramsey_step
 #print axioms RamseyCore.ramsey_step_parity
 #print axioms RamseyCore.R34_eq_9
@@ -134,3 +135,5 @@ import RamseyCore.Pokrycie
 #print axioms RamseyCore.zastepowanie
 #print axioms RamseyCore.zastepowanie44
 #print axioms RamseyCore.pokrycie_B
+#print axioms RamseyCore.beta656
+#print axioms RamseyCore.brak_ok

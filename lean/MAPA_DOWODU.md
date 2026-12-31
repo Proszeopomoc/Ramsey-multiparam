@@ -46,6 +46,7 @@ Równoważne / pomocnicze postaci tej samej redukcji (nie mieszać — każda je
 | pokrycie świadków: niebieska klika X ⊆ B, H trafia wszystkich jej świadków ⇒ |A| + |X| ≤ 24 + |H| (z R(4,5) = 25) | Pokrycie (`pokrycie_swiadkow`, `pokrycie24`) | 24 (i ogólnie) — piętro niżej ciasne, samo nie wyklucza |
 | prawo zastępowania: zbiór bez czerwonej K4 ma ≤ 24 wierzch.; bez czerwonej i niebieskiej K4 ≤ 17 | Pokrycie (`zastepowanie`, `zastepowanie44`) | matka praw pokrycia; kandydaci (a)–(d) w preprincie |
 | pokrycie po stronie B: H trafia czerwone K4 w B, Z ⊆ A czyste ⇒ |B| + |Z| ≤ 17 + |H| (R(4,4) = 18) | Pokrycie (`pokrycie_B`) | 24 (|Z| ≤ |H|); 📏 piętro niżej zawsze z równością (1034/1034); (5,5,42) st. 22, cały katalog 3780 wierzch.: luz ≥ 2 (3: 3524, 4: 250, 2: 6), nigdy 17; źródło zapasu: β(B) ∈ {13,14} na wszystkich 27 552 wierzchołkach (hipoteza C1: brak grafu (4,4) na ≥ 15 wierzch. w niebieskim sąsiedztwie) |
+| β(B) ≤ 14 w znanym katalogu: każde 15 wierzch. niebieskiego sąsiedztwa zawiera czerwoną K4 | Beta656 (`beta656`, `brak_ok`; native_decide) | ✅ dla 656 kolorowań; ⬜ `HipotezaC1` — to samo dla każdego dobrego K42 |
 | deficyty a+b = 7 (K42), a+b = 6 (K43) | Deficyt | wszystkie |
 | lemat o uściskach dłoni | Stopien21 | wszystkie |
 
