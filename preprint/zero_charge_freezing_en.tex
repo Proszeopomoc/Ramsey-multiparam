@@ -796,6 +796,12 @@ $K_{43}$, and none of red degree $23$ or $24$ in a good $K_{42}$. In the known c
 the red neighbourhood is a graph of the complete catalogue $\mathcal R(4,5,24)$ ($352\,366$ graphs) and the blue one a $(5,4)$-graph on $17$
 vertices, with every blue edge at the vertex hard.
 
+\emph{Road map after the reduction (31.12.2026).} By \lean{redukcja42\_43} four statements remain, each true or false, all four needed:
+no vertex of red degree $24$ in a good $K_{42}$ (red neighbourhood in the complete catalogue $\mathcal R(4,5,24)$; a finite gluing problem whose
+UNSAT certificates can be checked in Lean, pilot running), none of degree $23$ in a good $K_{42}$ (needs $\mathcal R(4,5,23)$, not publicly
+available, or a structural law excluding $a=1$), and none of degree $22$ or $21$ in a good $K_{43}$ (deficits $(2,4)$ and $(3,3)$; the balanced
+cases, where structural laws must cut the cases down before any gluing).
+
 \emph{The same algebra in families with known $\R$ (computed).} In general a frozen cluster is the solution set of clauses
 ``not (flip all of $P$ and none of $N$)'', one for each dangerous forbidden set, where $P$ are its free edges of the non-forbidden colour
 and $N$ its free edges already of the forbidden colour; a seed is the case $N=\emptyset$ for all of them (theorem A2), and a clause with

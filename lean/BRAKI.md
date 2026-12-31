@@ -40,6 +40,19 @@ Cel: udowodnić R(5,5) = 43 (hipoteza McKaya–Radziszowskiego), czyli `Ramsey 5
    czterema zdaniami**, a po `brak42_do_43` / `redukcja42_43`: `BrakStopnia43 21`, `BrakStopnia43 22`, `BrakStopnia42 23`, `BrakStopnia42 24`
    (dwa ostatnie dotyczą już K42: żadne dobre K42 nie ma wierzchołka czerwonego stopnia 23 ani 24; w znanym katalogu stopnie są 19–22). Dla k = 24 czerwone sąsiedztwo jest grafem z pełnego katalogu (4,5,24) (352 366 grafów).
 
+7. **Mapa drogi do R(5,5) = 43 (31.12.2026).** Z `redukcja42_43` zostają cztery zdania; każde jest prawdziwe albo fałszywe,
+   potrzebne są wszystkie cztery (fałsz któregokolwiek = istnieje dobre K43):
+
+   | zdanie | czerwone sąsiedztwo | niebieskie | (a, b) | co trzeba |
+   |---|---|---|---|---|
+   | `BrakStopnia42 24` | (4,5,24) — pełny, pewny katalog | (5,4) na 17 | (0,7) | sklejanie z certyfikatami UNSAT (pilot w toku) |
+   | `BrakStopnia42 23` | (4,5,23) — brak publicznego katalogu | (5,4) na 18 | (1,6) | wygenerować katalog albo prawo wykluczające a = 1 |
+   | `BrakStopnia43 22` | (4,5,22) | (5,4) na 20 | (2,4) | nowe prawa strukturalne przed sklejaniem |
+   | `BrakStopnia43 21` | (4,5,21) | (5,4) na 21 | (3,3) | jw. — sedno problemu |
+
+   Sklejanie = przeszukiwanie z certyfikatami (UNSAT → LRAT → Lean), obudowane twardymi definicjami i twierdzeniami (`Deficyt`,
+   `Rdzen`, `Redukcja43`). Czysto algebraicznej drogi bez obliczeń nie znamy (zob. preprint, „What is still missing”).
+
 ## Udowodnione ślepe uliczki (nie da się nimi dojść do 43)
 
 - tożsamość zliczająca (Goodman + krawędzie sąsiedztw): zapas ≥ 14,5 na wierzchołek przy 43, nie wyklucza n ≤ 48;
