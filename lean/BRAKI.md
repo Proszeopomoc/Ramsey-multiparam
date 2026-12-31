@@ -51,7 +51,8 @@ Cel: udowodnić R(5,5) = 43 (hipoteza McKaya–Radziszowskiego), czyli `Ramsey 5
    | `BrakStopnia43 21` | (4,5,21) | (5,4) na 21 | (3,3) | jw. — sedno problemu |
 
    Sklejanie = przeszukiwanie z certyfikatami (UNSAT → LRAT → Lean), obudowane twardymi definicjami i twierdzeniami (`Deficyt`,
-   `Rdzen`, `Redukcja43`). Czysto algebraicznej drogi bez obliczeń nie znamy (zob. preprint, „What is still missing”).
+   `Rdzen`, `Redukcja43`). Równolegle budujemy algebrę zbiorów kolorowań (`Zbiory`): każdy warunek = zbiór, każde twierdzenie = zawieranie; cel: Dobre 43 = ∅
+   (`pusty_iff`). Nie zakładamy z góry, czy da się dojść bez obliczeń — rozstrzyga Lean.
 
 ## Udowodnione ślepe uliczki (nie da się nimi dojść do 43)
 

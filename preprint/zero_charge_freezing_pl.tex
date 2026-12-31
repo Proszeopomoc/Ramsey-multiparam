@@ -812,6 +812,13 @@ zadanie sklejania, którego certyfikaty UNSAT da się sprawdzić w Lean, pilot w
 $\mathcal R(4,5,23)$, niedostępny publicznie, albo prawo strukturalne wykluczające $a=1$) oraz brak stopnia $22$ i $21$ w dobrym $K_{43}$ (deficyty
 $(2,4)$ i $(3,3)$; przypadki wyważone, w których prawa strukturalne muszą zawęzić przypadki przed jakimkolwiek sklejaniem).
 
+\emph{Algebra zbiorów (pomysł M.~Machury; dowód, \lean{Zbiory}).} Każdy warunek to zbiór kolorowań, a każde twierdzenie to zawieranie:
+dobre kolorowania $K_{43}$ leżą w sumie zbiorów „ma wierzchołek czerwonego stopnia $k$'' dla $k=21,\dots,24$ i ich dopełnień
+(\lean{dobre43\_w\_typach}); każdy taki zbiór przechodzi w ten sam zbiór dla $K_{42}$ przez usunięcie niebieskiego sąsiada
+(\lean{typ\_43\_do\_42}); zbiór stopnia $24$ dla $K_{42}$ leży w „pewien wierzchołek ma same twarde krawędzie niebieskie'' (\lean{typ24\_twarde});
+a $\R(5,5)\le43$ jest równoważne pustości zbioru dobrych kolorowań $K_{43}$ (\lean{pusty\_iff}). Nowe twierdzenia dopisujemy jako kolejne
+zawierania, a rozstrzyga Lean.
+
 \emph{Ta sama algebra w rodzinach o znanym $\R$ (obliczenie).} Ogólnie klaster zamrożony to zbiór rozwiązań klauzul „nie (zmień
 wszystkie z $P$ i żadnej z $N$)'', po jednej dla każdego groźnego zbioru zakazanego, gdzie $P$ to jego wolne krawędzie w kolorze
 niezakazanym, a $N$ wolne krawędzie już w kolorze zakazanym; zarodek to przypadek $N=\emptyset$ dla wszystkich (twierdzenie A2), a klauzula
@@ -995,6 +1002,7 @@ odporność lodu: usunięcie wierzchołka zostawia tylko więzy go omijające; l
 pełność lokalna: każde dobre kolorowanie $K_{42}$ zgodne z jednym z $6$ zarodków poza jego krawędziami wolnymi jest izomorficzne z grafem katalogu ($532$ przypadki: $172$ świadków jednobarwnej $K_5$, $360$ izomorfizmów) & \lean{lokalna} & \lean{Lokalna656}\\
 ładunek jako deficyt sklejania: w każdym wierzchołku deficyty $a=\R(s,t{+}1)-1-d$, $b=\R(s{+}1,t)-1-e$ spełniają $a+b=\R(s,t{+}1)+\R(s{+}1,t)-1-n$ ($=c$ przy $n=\R-1$; dla $(5,5)$: $7$ przy $42$ i $6$ przy $43$); niebieska krawędź przy wierzchołku z $a=0$ i czerwona przy wierzchołku z $b=0$ są twarde; krawędź miękka ma dodatni deficyt przy obu końcach po stronie, na którą przechodzi & \lean{deficyt\_suma}, \lean{deficyt\_to\_ladunek}, \lean{twarda\_niebieska\_przy\_pelnym\_czerwonym}, \lean{twarda\_czerwona\_przy\_pelnym\_niebieskim}, \lean{miekka\_ma\_deficyt}, \lean{deficyt55\_42}, \lean{deficyt55\_43} & \lean{Deficyt}\\
 redukcja $\R(5,5)\le43$ do stopni wierzchołków: wynika z braku, w dobrych kolorowaniach $K_{43}$, wierzchołków czerwonego stopnia $21,22,23,24$; stopnie $23$ i $24$ przenoszą się do $K_{42}$ (usunięcie niebieskiego sąsiada) & \lean{redukcja43}, \lean{brak42\_do\_43}, \lean{redukcja42\_43} & \lean{Redukcja43}\\
+algebra zbiorów kolorowań: $\mathrm{Dobre}_{43}\subseteq\bigcup_{k=21}^{24}\mathrm{St}_k\cup\bigcup_{k=22}^{24}\mathrm{St}_k\circ\mathrm{dop}$; $\mathrm{Dobre}_{43}\cap\mathrm{St}_k$ przechodzi w $\mathrm{Dobre}_{42}\cap\mathrm{St}_k$; $\mathrm{Dobre}_{42}\cap\mathrm{St}_{24}\subseteq$ (wierzchołek o samych twardych krawędziach niebieskich); $\R(5,5)\le43\iff\mathrm{Dobre}_{43}=\emptyset$ & \lean{dobre43\_w\_typach}, \lean{typ\_43\_do\_42}, \lean{typ24\_twarde}, \lean{pusty\_iff} & \lean{Zbiory}\\
 \bottomrule
 \end{tabular}
 \end{center}
