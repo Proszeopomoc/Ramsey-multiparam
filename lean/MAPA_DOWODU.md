@@ -51,7 +51,7 @@ Równoważne / pomocnicze postaci tej samej redukcji (nie mieszać — każda je
 | wątek | gałąź / miejsce | stan |
 |---|---|---|
 | **A. Lean + preprint** | `claude/lean-pieciokaty`: `lean/RamseyCore/*.lean`, `preprint/*.tex` | moduły wyżej, CI „lean” zielone |
-| **B. SAT dla 17** (sklejanie) | `claude/krzywa-przezycia`: `research/claude/zbiory/sklejanie24.py`, `sklejanie_k4.py`, workflowy `sklejanie24`, `sklejanie_k4` | v1: limit (kontrola SAT 13 min); v2 (łamanie symetrii): wszystko limit; **v3 (świadkowie -w): w toku**; **v4 (czerwona K4 w B + świadkowie): w toku** |
+| **B. SAT dla 17** (sklejanie) | `claude/krzywa-przezycia`: `research/claude/zbiory/sklejanie24.py`, `sklejanie_k4.py`, workflowy `sklejanie24`, `sklejanie_k4` | v1: limit (kontrola SAT 13 min); v2 (łamanie symetrii): wszystko limit; v3 (świadkowie): kontrola SAT 146 s, stopień 24 limit; v4 (czerwona K4 w B + świadkowie): kontrola SAT 174 s, stopień 24 limit — sam SAT w 90 min nie rozstrzyga |
 | **C. Laboratorium praw** | `claude/krzywa-przezycia`: `research/claude/swiadkowie/`, workflow `profile_lab` | 📏 odpowiednik stopnia 24 istnieje w (4,5,24) — prawo musi odróżniać piętra; 📏 gęstość zgodnych par profili NIE jest prawem (kontrola: stopień 22 istnieje przy 4,6% i ≥ 5 wymaganych czerwonych); otwarte: łączna zgodność 17 profili |
 | **D. Katalog 656 / lód–woda** | `claude/krzywa-przezycia`: `research/claude/luz/`, `zbiory/` | zakończone pomiary, w preprincie |
 
@@ -59,6 +59,6 @@ Zasady (bez zmian): `main` zmienia tylko M. Machura; plików GPT (`gpt-*`, „GP
 pełne uruchomienie 352 366 instancji tylko za zgodą.
 
 ## 4. Następne kroki
-1. Zebrać v3 (świadkowie); uruchomić v4 (czerwona K4 Q ustalona w B, kontrola ze znanego grafu z czerwoną K4 w B).
+1. ✅ v3 i v4 zebrane: kodowania poprawne (kontrole SAT), stopień 24 nierozstrzygnięty w 90 min. Dalej: podział przypadków przez prawa (np. położenie Q względem A), nie dłuższe liczenie.
 2. Laboratorium: szukać składnika odróżniającego piętra (przecięcia trójkątów-świadków w A vs krawędzi-świadków w (4,5,24)).
 3. Każde nowe prawo: najpierw test w laboratorium (nie może „wykluczać” istniejącego piętra niżej), potem Lean.
