@@ -48,7 +48,11 @@ Cel: udowodnić R(5,5) = 43 (hipoteza McKaya–Radziszowskiego), czyli `Ramsey 5
    | `BrakStopnia42 24` | (4,5,24) — pełny, pewny katalog | (5,4) na 17 | (0,7) | sklejanie z certyfikatami UNSAT (pilot w toku) |
    | `BrakStopnia42 23` | (4,5,23) — brak publicznego katalogu | (5,4) na 18 | (1,6) | wygenerować katalog albo prawo wykluczające a = 1 |
    | `BrakStopnia43 22` | (4,5,22) | (5,4) na 20 | (2,4) | nowe prawa strukturalne przed sklejaniem |
-   | `BrakStopnia43 21` | (4,5,21) | (5,4) na 21 | (3,3) | jw. — sedno problemu |
+   | ~~`BrakStopnia43 21`~~ | (4,5,21) | (5,4) na 21 | (3,3) | ✅ **zamknięte parzystością** (`Stopien21.brak21`): bez stopni 22–24 (i 18–20 z dopełnienia) każdy wierzchołek K43 ma stopień 21, a 43·21 = 903 jest nieparzyste |
+
+   ✅ `Stopien21.redukcja_parzystosc`: R(5,5) ≤ 43 wynika z **trzech** zdań — `BrakStopnia42 24`, `BrakStopnia42 23`, `BrakStopnia43 22`
+   (lemat o uściskach dłoni `suma_stopni_parzysta`; obserwacja z notatek M. Machury w opracowaniu GPT, dowód Claude).
+   ✅ `Swiadek`: świadkowie twardości przy stopniu 24, pojemność czerwonego trójkąta ≤ 3, sprzeczność pary.
 
    Sklejanie = przeszukiwanie z certyfikatami (UNSAT → LRAT → Lean), obudowane twardymi definicjami i twierdzeniami (`Deficyt`,
    `Rdzen`, `Redukcja43`). Równolegle budujemy algebrę zbiorów kolorowań (`Zbiory`): każdy warunek = zbiór, każde twierdzenie = zawieranie; cel: Dobre 43 = ∅

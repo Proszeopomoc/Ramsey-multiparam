@@ -26,6 +26,7 @@ import RamseyCore.Deficyt
 import RamseyCore.Redukcja43
 import RamseyCore.Zbiory
 import RamseyCore.Swiadek
+import RamseyCore.Stopien21
 #print axioms RamseyCore.ramsey_step
 #print axioms RamseyCore.ramsey_step_parity
 #print axioms RamseyCore.R34_eq_9
@@ -103,3 +104,6 @@ import RamseyCore.Swiadek
 #print axioms RamseyCore.wspolny_niebieski
 #print axioms RamseyCore.sprzecznosc_pary
 #print axioms RamseyCore.pojemnosc_trojkata
+#print axioms RamseyCore.suma_stopni_parzysta
+#print axioms RamseyCore.brak21
+#print axioms RamseyCore.redukcja_parzystosc
