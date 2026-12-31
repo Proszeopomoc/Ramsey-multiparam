@@ -1,0 +1,6 @@
+Pilot SAT dla hipotezy C1 (31.12.2026, workflow c1_sat)
+Kodowanie: c1_sat.py — dobre K42, v, S ustalony (graf (4,4) z katalogu McKaya, numeracja od 0), A (stopień d), C; brak jednobarwnej K5
++ redundantne klauzule pokrycia z Lean (Pokrycie2.pokrycie_trojkat).
+Kontrola: S = 14 wierzchołków bez czerwonej K4 z niebieskiego sąsiedztwa wierzchołka 38 grafu 24 znanego (5,5,42), stopień 22.
+Sprawdzenie bez solvera: znany graf spełnia wszystkie 1 267 007 klauzul kontroli (0 niespełnionych).
+Instancje: S = grafy (4,4,15) nr 379, 434, 471, 473, 491, 535 (rozszerzalne) oraz 0, 320, 639 (nierozszerzalne), stopień 24.
