@@ -34,6 +34,11 @@ Cel: udowodnić R(5,5) = 43 (hipoteza McKaya–Radziszowskiego), czyli `Ramsey 5
    w katalogu (532 przypadki, `native_decide`). Brakujące ogniwo 1 bez zmian: twierdzenie, że **każde** dobre K42 ma rdzeń jednego
    z tych zarodków (lub inną wymuszoną cechę) — tego nie umiemy.
 
+6. **Zrobione 31.12.2026:** ✅ `Deficyt` — w każdym wierzchołku a + b = ładunek (dla (5,5): 7 przy 42, 6 przy 43); twarde krawędzie
+   na brzegu okna; krawędź miękka ma dodatni deficyt. ✅ `Redukcja43` — R(5,5) ≤ 43 wynika z czterech zdań `BrakStopnia43 k`
+   dla k = 21, 22, 23, 24 (żadne dobre K43 nie ma wierzchołka czerwonego stopnia k). **Brakujące ogniwo jest teraz dokładnie tymi
+   czterema zdaniami.** Dla k = 24 czerwone sąsiedztwo jest grafem z pełnego katalogu (4,5,24) (352 366 grafów).
+
 ## Udowodnione ślepe uliczki (nie da się nimi dojść do 43)
 
 - tożsamość zliczająca (Goodman + krawędzie sąsiedztw): zapas ≥ 14,5 na wierzchołek przy 43, nie wyklucza n ≤ 48;

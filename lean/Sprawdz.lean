@@ -23,6 +23,7 @@ import RamseyCore.Energia2
 import RamseyCore.Rdzen
 import RamseyCore.Lokalna656
 import RamseyCore.Deficyt
+import RamseyCore.Redukcja43
 #print axioms RamseyCore.ramsey_step
 #print axioms RamseyCore.ramsey_step_parity
 #print axioms RamseyCore.R34_eq_9
@@ -88,3 +89,4 @@ import RamseyCore.Deficyt
 #print axioms RamseyCore.miekka_ma_deficyt
 #print axioms RamseyCore.deficyt55_42
 #print axioms RamseyCore.deficyt55_43
+#print axioms RamseyCore.redukcja43
