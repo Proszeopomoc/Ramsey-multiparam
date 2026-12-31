@@ -830,6 +830,13 @@ every $S_i$ contains a red triangle (witness), two of them share no red triangle
 $\mathcal R(4,5,24)$ the $10$ blue neighbours contain no blue $K_4$, so by $\R(3,4)=9$ they always contain a red triangle; the analogous case II
 therefore exists there (all $1034$ such vertices), and the law excluding it at $(5,5)$ must again tell the floors apart.
 
+\emph{State of the route (31.12.2026).} Combining the modules above, \lean{redukcja\_czworka} reduces $\R(5,5)\le43$ (with $\R(4,5)=25$ as a
+parameter and $\R(4,4)=18$ proved in Lean) to three open statements, each true or false: (i) case II: no good $K_{42}$ has a vertex of red degree
+$24$ whose $17$ blue neighbours contain a red $K_4$; (ii) no good $K_{42}$ has a vertex of red degree $23$; (iii) no good $K_{43}$ has a vertex of red
+degree $22$. Degree $21$ is closed by parity, degree $24$ in $K_{43}$ by $\R(4,4)=18$. All three may assume a maximal colouring (every blue edge hard),
+witnesses, capacity $\le3$ and pair conflicts; (ii) and (iii) also get hardness from the cascade once the previous statement is proved. A map of all
+threads is kept in \texttt{lean/MAPA\_DOWODU.md}.
+
 
 \emph{Algebra of sets (M.~Machura's idea; proved, \lean{Zbiory}).} Each condition is a set of colourings and each theorem an inclusion:
 the good colourings of $K_{43}$ lie in the union of the sets ``has a vertex of red degree $k$'' for $k=21,\dots,24$ and their complements

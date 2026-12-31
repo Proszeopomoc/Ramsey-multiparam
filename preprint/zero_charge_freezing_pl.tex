@@ -841,6 +841,13 @@ a $S_1\cap S_2\cap S_3\cap S_4=\emptyset$ (\lean{sklej\_czerwone}, \lean{trzy\_b
 dla wierzchołka stopnia $13$ w $\mathcal R(4,5,24)$ jego $10$ niebieskich sąsiadów nie ma niebieskiej $K_4$, więc z $\R(3,4)=9$ zawsze zawiera czerwony
 trójkąt; odpowiednik przypadku II tam istnieje (wszystkie $1034$ takie wierzchołki), więc prawo wykluczające go dla $(5,5)$ znów musi odróżniać piętra.
 
+\emph{Stan drogi (31.12.2026).} Po połączeniu powyższych modułów \lean{redukcja\_czworka} sprowadza $\R(5,5)\le43$ (z $\R(4,5)=25$ jako parametrem
+i $\R(4,4)=18$ udowodnionym w Lean) do trzech otwartych zdań, każde prawdziwe albo fałszywe: (i) przypadek II: żadne dobre $K_{42}$ nie ma wierzchołka
+czerwonego stopnia $24$, którego $17$ niebieskich sąsiadów zawiera czerwoną $K_4$; (ii) żadne dobre $K_{42}$ nie ma wierzchołka czerwonego stopnia $23$;
+(iii) żadne dobre $K_{43}$ nie ma wierzchołka czerwonego stopnia $22$. Stopień $21$ zamyka parzystość, stopień $24$ w $K_{43}$ — $\R(4,4)=18$. Wszystkie
+trzy mogą zakładać kolorowanie maksymalne (każda niebieska krawędź twarda), świadków, pojemność $\le3$ i sprzeczność par; (ii) i (iii) dostają też
+twardość z kaskady po udowodnieniu poprzedniego zdania. Mapa wszystkich wątków: \texttt{lean/MAPA\_DOWODU.md}.
+
 
 \emph{Algebra zbiorów (pomysł M.~Machury; dowód, \lean{Zbiory}).} Każdy warunek to zbiór kolorowań, a każde twierdzenie to zawieranie:
 dobre kolorowania $K_{43}$ leżą w sumie zbiorów „ma wierzchołek czerwonego stopnia $k$'' dla $k=21,\dots,24$ i ich dopełnień

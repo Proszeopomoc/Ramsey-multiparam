@@ -1,0 +1,59 @@
+# Mapa dowodu R(5,5) ≤ 43 — stan 31.12.2026
+
+Jeden dokument, żeby równoległe wątki się nie pomieszały. Każde zdanie jest **udowodnione w Lean** (✅),
+**otwarte** (⬜) albo **pomiarem** (📏). Pomiar nie jest dowodem.
+
+## 1. Drzewo logiczne (wszystko poniżej ✅, chyba że oznaczone ⬜)
+
+```
+R(5,5) ≤ 43
+ └─ redukcja_czworka (Czworka)            ← obecna postać, najmniej do udowodnienia
+     ├─ R(4,5) = 25        — parametr (twierdzenie z literatury: McKay–Radziszowski 1995)
+     ├─ R(4,4) = 18        — ✅ udowodnione w Lean (Exact.R44_eq_18), bez native_decide
+     ├─ stopień 21         — ✅ zamknięty parzystością (Stopien21.brak21: 43·21 = 903 nieparzyste)
+     ├─ stopień 24 w K43   — ✅ sprowadzony do PrzypadekII (Czworka.brak43_24_z_czworki)
+     ├─ ⬜ PrzypadekII      — K42, v stopnia 24, |B| = 17, B zawiera czerwoną K4  → niemożliwe?   [„temat 17”]
+     ├─ ⬜ BrakStopnia42 23 — K42, v stopnia 23                                    → niemożliwe?
+     └─ ⬜ BrakStopnia43 22 — K43, v stopnia 22                                    → niemożliwe?
+```
+
+Równoważne / pomocnicze postaci tej samej redukcji (nie mieszać — każda jest osobnym twierdzeniem):
+| twierdzenie | moduł | założenia |
+|---|---|---|
+| `redukcja43` | Redukcja43 | Brak43 21, 22, 23, 24 |
+| `redukcja42_43` | Redukcja43 | Brak43 21, 22; Brak42 23, 24 |
+| `redukcja_parzystosc` | Stopien21 | Brak43 22; Brak42 23, 24 |
+| `redukcja_maksymalna` | Maksymalne | BrakTwardego43 22, 23, 24 (tylko kolorowania ze wszystkimi niebieskimi twardymi) |
+| `redukcja_czworka` | Czworka | PrzypadekII; Brak42 23; Brak43 22 |
+| `pusty_iff` | Zbiory | R(5,5) ≤ 43 ⇔ Dobre 43 = ∅ (algebra zbiorów) |
+
+## 2. Narzędzia udowodnione dla trzech otwartych zdań
+
+| narzędzie | moduł | działa dla |
+|---|---|---|
+| twardość niebieskich przy v | Deficyt (`twarda_niebieska_przy_pelnym_czerwonym`) | stopień 24 |
+| kolorowanie maksymalne: wszystkie niebieskie twarde | Maksymalne (`istnieje_maksymalne`) | wszystkie trzy (WLOG) |
+| kaskada: wykluczony k+1 ⇒ niebieskie przy k twarde | Kaskada (`kaskada42_23`, `kaskada43_niebieska`) | 23 (po 24), 22 (po 23) |
+| warstwy 20/21/22, most 20–22 twardy | Kaskada (`warstwy_20_22`, `most_20_22`) | 22 |
+| świadek twardości (czerwony trójkąt w A) | Swiadek, Maksymalne (`swiadek_z_twardosci`) | wszystkie |
+| pojemność trójkąta ≤ 3, sprzeczność pary | Swiadek | wszystkie |
+| czerwona K4 Q w B, tabela przecięć, S₁∩S₂∩S₃∩S₄ = ∅ | Czworka | PrzypadekII |
+| deficyty a+b = 7 (K42), a+b = 6 (K43) | Deficyt | wszystkie |
+| lemat o uściskach dłoni | Stopien21 | wszystkie |
+
+## 3. Wątki równoległe — gdzie co leży
+
+| wątek | gałąź / miejsce | stan |
+|---|---|---|
+| **A. Lean + preprint** | `claude/lean-pieciokaty`: `lean/RamseyCore/*.lean`, `preprint/*.tex` | moduły wyżej, CI „lean” zielone |
+| **B. SAT dla 17** (sklejanie) | `claude/krzywa-przezycia`: `research/claude/zbiory/sklejanie24.py`, workflow `sklejanie24` | v1: limit (kontrola SAT 13 min); v2 (łamanie symetrii): wszystko limit; **v3 (świadkowie -w): w toku**; v4 (czerwona K4 w B): po v3 |
+| **C. Laboratorium praw** | `claude/krzywa-przezycia`: `research/claude/swiadkowie/` | 📏 odpowiednik stopnia 24 istnieje w (4,5,24) — prawo musi odróżniać piętra |
+| **D. Katalog 656 / lód–woda** | `claude/krzywa-przezycia`: `research/claude/luz/`, `zbiory/` | zakończone pomiary, w preprincie |
+
+Zasady (bez zmian): `main` zmienia tylko M. Machura; plików GPT (`gpt-*`, „GPT Astra”) nie ruszamy; każdy wynik od razu do Lean / preprintu / repo;
+pełne uruchomienie 352 366 instancji tylko za zgodą.
+
+## 4. Następne kroki
+1. Zebrać v3 (świadkowie); uruchomić v4 (czerwona K4 Q ustalona w B, kontrola ze znanego grafu z czerwoną K4 w B).
+2. Laboratorium: szukać składnika odróżniającego piętra (przecięcia trójkątów-świadków w A vs krawędzi-świadków w (4,5,24)).
+3. Każde nowe prawo: najpierw test w laboratorium (nie może „wykluczać” istniejącego piętra niżej), potem Lean.

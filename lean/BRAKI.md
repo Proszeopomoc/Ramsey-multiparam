@@ -40,7 +40,7 @@ Cel: udowodnić R(5,5) = 43 (hipoteza McKaya–Radziszowskiego), czyli `Ramsey 5
    czterema zdaniami**, a po `brak42_do_43` / `redukcja42_43`: `BrakStopnia43 21`, `BrakStopnia43 22`, `BrakStopnia42 23`, `BrakStopnia42 24`
    (dwa ostatnie dotyczą już K42: żadne dobre K42 nie ma wierzchołka czerwonego stopnia 23 ani 24; w znanym katalogu stopnie są 19–22). Dla k = 24 czerwone sąsiedztwo jest grafem z pełnego katalogu (4,5,24) (352 366 grafów).
 
-7. **Mapa drogi do R(5,5) = 43 (31.12.2026).** Z `redukcja42_43` zostają cztery zdania; każde jest prawdziwe albo fałszywe,
+7. **Mapa drogi do R(5,5) = 43 (31.12.2026).** Aktualny stan i wszystkie wątki: `MAPA_DOWODU.md`. Z `redukcja42_43` zostają cztery zdania; każde jest prawdziwe albo fałszywe,
    potrzebne są wszystkie cztery (fałsz któregokolwiek = istnieje dobre K43):
 
    | zdanie | czerwone sąsiedztwo | niebieskie | (a, b) | co trzeba |
