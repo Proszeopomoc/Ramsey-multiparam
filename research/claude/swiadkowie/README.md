@@ -30,3 +30,16 @@ Para profili może mieć krawędź czerwoną tylko, gdy S∩T nie zawiera czerwo
 Pomiar (nie dowód): na piętrze (5,5) czerwona krawędź w B jest dozwolona w ok. 4 razy mniejszej części par profili,
 a każdy x potrzebuje co najmniej 3 czerwonych sąsiadów w B (piętro niżej: 1), a do tego B musi zawierać czerwoną K4 (`Czworka`).
 To kandydat na składnik odróżniający piętra; następny krok — czy 17 profili z takimi czerwonymi zgodnościami w ogóle się mieści.
+
+## Pomiar 4 — kontrola pomiaru 3 na prawdziwych grafach (przebieg 52990757278)
+| przypadek | istnieje? | czerwone dozwolone w losowych parach profili | wymagane czerwone przy x (Lean) | rzeczywiście: min / średnio | udział czerwonych par w prawdziwym B |
+|---|---|---|---|---|---|
+| (4,5), stopień 13 (1034 wierzch.) | tak | 5,9% | ≥ 1 (`pietro45`) | min 2 | 36,9% |
+| (5,5,42), stopień 22 (graf 1, v = 39) | tak | 4,6% | ≥ 5 (`pietro55`, |B| = 19) | min 6, średnio 8,95 | 49,7% |
+| (5,5), stopień 24 (8 grafów A) | ? | 1,3–1,5% | ≥ 3 (`pietro55`, |B| = 17) | — | — |
+
+Sprawdzenie zgodności: wszystkie prawdziwe profile są dopuszczalne i wszystkie prawdziwe pary spełniają warunki zgodności (100%).
+Wniosek (poprawka do pomiaru 3): **gęstość zgodności w losowych parach nie jest prawem.** Prawdziwe kolorowania wybierają profile bardzo
+nielosowo: przy stopniu 22 losowo dozwolone jest 4,6% czerwonych par, a w prawdziwym B czerwonych jest 49,7% par, przy wymaganych ≥ 5 czerwonych —
+i ten przypadek istnieje. Sam stosunek „rzadziej dozwolone, więcej potrzebne” niczego nie wyklucza. Udowodnione zostaje prawo
+`niebiescy_w_B_ogolnie` (wymagana liczba czerwonych przy x); pytanie otwarte to łączna zgodność 17 profili, nie gęstość par.

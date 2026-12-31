@@ -43,3 +43,11 @@ n=24 s=5 t=5 czerwonych K3 w A: 141, niebieskich K4: 186
 dopuszczalnych profili: 1463845 z 16777216
 |S|: 7:1 8:18 9:157 10:938 11:5470 12:30164 13:110446 14:246153 15:349462 16:334305 17:224978 18:109642 19:39346 20:10440 21:2024 22:276 23:24 24:1
 pary (losowa proba 4000 profili): 8002000; tylko czerwona: 2427, tylko niebieska: 6860808, obie: 108902, zadna: 1029863
+== kontrola na prawdziwych grafach ==
+pietro (4,5) stopien 13: 1034 wierzcholkow; |B| = 10; min czerwonych w B: 2 (prawo: >= 1); sredni udzial czerwonych par w B: 0.369; prawdziwe profile dopuszczalne i pary zgodne: True
+(5,5,42) graf 1, v = 39, stopien 22: |B| = 19; min czerwonych w B: 6 (prawo: >= 5); srednio 8.95; udzial czerwonych par w B: 0.497; prawdziwe profile dopuszczalne: True; czerwone pary zgodne: True; niebieskie zgodne: True
+== pietro (5,5): A = sasiedztwo stopnia 22 (graf 1, v = 39) ==
+n=22 s=5 t=5 czerwonych K3 w A: 134, niebieskich K4: 128
+dopuszczalnych profili: 639209 z 4194304
+|S|: 8:2 9:732 10:8134 11:36932 12:91953 13:143364 14:151036 15:112616 16:61063 17:24396 18:7187 19:1540 20:231 21:22 22:1
+pary (losowa proba 4000 profili): 8002000; tylko czerwona: 18385, tylko niebieska: 6661208, obie: 347977, zadna: 974430
