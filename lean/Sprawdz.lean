@@ -47,6 +47,7 @@ import RamseyCore.Gram
 import RamseyCore.Wzorzec
 import RamseyCore.Przeplyw
 import RamseyCore.ParzystyStopien
+import RamseyCore.Sklejanie17
 #print axioms RamseyCore.ramsey_step
 #print axioms RamseyCore.ramsey_step_parity
 #print axioms RamseyCore.R34_eq_9
@@ -192,3 +193,4 @@ import RamseyCore.ParzystyStopien
 #print axioms RamseyCore.redukcja_czworka_parzysta
 #print axioms RamseyCore.kara_przedzial
 #print axioms RamseyCore.kary_wyprowadzone
+#print axioms RamseyCore.sklejanie_17
