@@ -1,0 +1,8 @@
+E(d) co najmniej: {18: 78, 19: 90, 20: 96, 21: 102, 22: 111, 23: 121, 24: 132}
+n=49: (24,24) potrzeba E+E < 264, jest >= 264 | wykluczone liczbami mozliwe: False
+n=48: (24,23) potrzeba E+E < 253, jest >= 253 | wykluczone liczbami mozliwe: False
+n=47: (23,23) potrzeba E+E < 241.5, jest >= 242, (24,22) potrzeba E+E < 243, jest >= 243 | wykluczone liczbami mozliwe: False
+n=46: (23,22) potrzeba E+E < 231, jest >= 232, (24,21) potrzeba E+E < 234, jest >= 234 | wykluczone liczbami mozliwe: False
+n=45: (22,22) potrzeba E+E < 220, jest >= 222, (23,21) potrzeba E+E < 221.5, jest >= 223, (24,20) potrzeba E+E < 226, jest >= 228 | wykluczone liczbami mozliwe: False
+n=44: (22,21) potrzeba E+E < 210, jest >= 213, (23,20) potrzeba E+E < 213, jest >= 217, (24,19) potrzeba E+E < 219, jest >= 222 | wykluczone liczbami mozliwe: False
+n=43: (21,21) potrzeba E+E < 199.5, jest >= 204, (22,20) potrzeba E+E < 201, jest >= 207, (23,19) potrzeba E+E < 205.5, jest >= 211, (24,18) potrzeba E+E < 213, jest >= 210 | wykluczone liczbami mozliwe: False
