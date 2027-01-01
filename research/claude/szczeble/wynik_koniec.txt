@@ -1,0 +1,10 @@
+(3,8) na 27: grafow 477142 krawedzi od-do [85, 94] (z literatury wpisane 85)
+(3, 3) kara 0 | zapas od gory do R-1: [(5, 0.0)] | wzgledny przy R-1: 0.0
+(3, 4) kara 1 | zapas od gory do R-1: [(9, -0.5), (8, 1.0)] | wzgledny przy R-1: 0.048
+(3, 5) kara 0 | zapas od gory do R-1: [(13, 0.0)] | wzgledny przy R-1: 0.0
+(3, 6) kara 2 | zapas od gory do R-1: [(19, -3.5), (18, 0.0), (17, 2.5)] | wzgledny przy R-1: 0.021
+(3, 7) kara 2 | zapas od gory do R-1: [(24, -4.0), (23, 1.0), (22, 5.0)] | wzgledny przy R-1: 0.024
+(3, 8) kara 3 | zapas od gory do R-1: [(30, -4.0), (29, 1.5), (28, 5.0), (27, None)] | wzgledny przy R-1: None
+(3, 9) kara 1 | zapas od gory do R-1: [(36, -5.0), (35, None)] | wzgledny przy R-1: None
+(4, 4) kara 0 | zapas od gory do R-1: [(17, 0.0)] | wzgledny przy R-1: 0.0
+(4, 5) kara 7 | zapas od gory do R-1: [(31, -9.5), (30, -8.0), (29, -4.5), (28, -2.0), (27, 1.0), (26, 3.0), (25, 5.5), (24, 7.0)] | wzgledny przy R-1: 0.028

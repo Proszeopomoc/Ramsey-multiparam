@@ -1,0 +1,43 @@
+
+(3,3) = 3+3-0
+
+(3,4) = 4+6-1
+   szczebel 1: n=9, luz 0, stopnie 3-3: PARZYSTOSC
+
+(3,5) = 5+9-0
+
+(3,6) = 6+14-2
+   szczebel 1: n=19, luz 0, stopnie 5-5: PARZYSTOSC
+   szczebel 2: n=18, luz 1, stopnie 4-5: SKLEJANIE (zapas 0 na wierzcholek)
+
+(3,7) = 7+18-2
+   szczebel 1: n=24, luz 0, stopnie 6-6: LICZENIE (brakuje 4)
+   szczebel 2: n=23, luz 1, stopnie 5-6: SKLEJANIE (zapas 1 na wierzcholek)
+
+(3,8) = 8+23-3
+   szczebel 1: n=30, luz 0, stopnie 7-7: LICZENIE (brakuje 4)
+   szczebel 2: n=29, luz 1, stopnie 6-7: SKLEJANIE (zapas 1.5 na wierzcholek)
+   szczebel 3: n=28, luz 2, stopnie 5-7: SKLEJANIE (zapas 5 na wierzcholek)
+
+(3,9) = 9+28-1
+   szczebel 1: n=36, luz 0, stopnie 8-8: LICZENIE (brakuje 5)
+
+(4,4) = 9+9-0
+
+(4,5) = 14+18-7
+   szczebel 1: n=31, luz 0, stopnie 13-13: PARZYSTOSC
+   szczebel 2: n=30, luz 1, stopnie 12-13: LICZENIE (brakuje 8)
+   szczebel 3: n=29, luz 2, stopnie 11-13: LICZENIE (brakuje 4.5)
+   szczebel 4: n=28, luz 3, stopnie 10-13: LICZENIE (brakuje 2)
+   szczebel 5: n=27, luz 4, stopnie 9-13: SKLEJANIE (zapas 1 na wierzcholek)
+   szczebel 6: n=26, luz 5, stopnie 8-13: SKLEJANIE (zapas 3 na wierzcholek)
+   szczebel 7: n=25, luz 6, stopnie 7-13: SKLEJANIE (zapas 5.5 na wierzcholek)
+
+(5,5) = 25+25-7 (43 zalozone)
+   szczebel 1: n=49, luz 0, stopnie 24-24: SKLEJANIE (zapas 0 na wierzcholek)
+   szczebel 2: n=48, luz 1, stopnie 23-24: ? brak danych
+   szczebel 3: n=47, luz 2, stopnie 22-24: ? brak danych
+   szczebel 4: n=46, luz 3, stopnie 21-24: ? brak danych
+   szczebel 5: n=45, luz 4, stopnie 20-24: ? brak danych
+   szczebel 6: n=44, luz 5, stopnie 19-24: ? brak danych
+   szczebel 7: n=43, luz 6, stopnie 18-24: ? brak danych
