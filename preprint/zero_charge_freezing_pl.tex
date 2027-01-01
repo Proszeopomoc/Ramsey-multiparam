@@ -199,6 +199,18 @@ wynikają z monotoniczności względem $n$.
 Żaden wzór na samych ładunkach nie rozstrzygnie $c(5,5)$: na mocy Stwierdzenia~\ref{prop:55} rozstrzygnąć je
 \emph{to} rozstrzygnąć $\R(5,5)$.
 
+\paragraph{Most arytmetyczny: które liczby wynikają z mniejszych bez przeszukiwania.}
+Niech $[e,E](s,t,n)$ będzie przedziałem liczby czerwonych krawędzi $(s,t)$-dobrych kolorowań $K_n$. Okno stopni, parzystość,
+usuwanie wierzchołka i tożsamość \lean{tozsamosc2} (McKay--Radziszowski) dają rekurencję na tych przedziałach: czysty rachunek,
+bez SAT i katalogów, zaczynający się od $\R(2,t)=t$ (składniki są znane; przebieg 53144947200, optymalizacja niecertyfikowana w Lean).
+Daje ona \emph{dokładnie} $\R(3,3)=6$, $\R(3,4)=9$, $\R(3,5)=14$, $\R(4,4)=18$, a dalej tylko górne granice: $\R(3,6)\le19$, $\R(3,7)\le24$,
+$\R(3,8)\le30$, $\R(3,9)\le37$, $\R(4,5)\le30$ (prawda: $18,23,28,36,25$) oraz $\R(5,5)\le58$, albo $\le50$, gdy podstawić prawdziwe
+mniejsze wartości. Dodanie prawa Radziszowskiego--Krehera $e(3,k+1,n)\ge6n-13k$ nie poprawia żadnej z nich. Dla $(3,6)$ przy $n=18$ i dla
+$(5,5)$ przy $n=49$ warunki zachodzą z luzem dokładnie $0$: wszystkie sąsiedztwa musiałyby być jednocześnie skrajne
+($45-25=20=e(3,5,12)$ oraz $264=2\cdot132=2E(4,5,24)$). Rachunek na liczbach krawędzi nie widzi, że takie układy się nie sklejają;
+dla $(5,5)$ rozstrzygnął to dopiero rząd $K_4$ tożsamości McKaya i Radziszowskiego. Poniżej $n=49$ luz jest dodatni, więc w tej postaci
+most nie dojdzie do $43$ nawet przy dokładnych tabelach krawędzi.
+
 \section{Funkcja podziału}
 
 Niech $E(\chi)$ będzie liczbą jednokolorowych zakazanych klik (czerwonych $K_s$ lub niebieskich $K_t$) i

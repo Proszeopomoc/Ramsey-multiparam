@@ -196,6 +196,18 @@ equivalences follow from monotonicity in $n$.
 
 No formula in the charges alone can decide $c(5,5)$: by Proposition~\ref{prop:55} deciding it \emph{is} deciding $\R(5,5)$.
 
+\paragraph{An arithmetic bridge: which numbers follow from smaller ones without search.}
+Let $[e,E](s,t,n)$ be the range of the number of red edges of $(s,t)$-good colourings of $K_n$. The degree window, parity, vertex
+deletion and the identity \lean{tozsamosc2} (McKay--Radziszowski) give a recursion on these ranges: pure arithmetic, no SAT and no
+catalogues, starting from $\R(2,t)=t$ (the ingredients are known; run 53144947200, the optimisation is not certified in Lean).
+It gives \emph{exactly} $\R(3,3)=6$, $\R(3,4)=9$, $\R(3,5)=14$, $\R(4,4)=18$, and beyond that only upper bounds: $\R(3,6)\le19$,
+$\R(3,7)\le24$, $\R(3,8)\le30$, $\R(3,9)\le37$, $\R(4,5)\le30$ (true values $18,23,28,36,25$) and $\R(5,5)\le58$, or $\le50$ when the
+true smaller values are supplied. Adding the Radziszowski--Kreher law $e(3,k+1,n)\ge6n-13k$ improves none of them. For $(3,6)$ at $n=18$ and
+for $(5,5)$ at $n=49$ the conditions hold with slack exactly $0$: every neighbourhood would have to be extremal at once
+($45-25=20=e(3,5,12)$ and $264=2\cdot132=2E(4,5,24)$). Arithmetic on edge numbers does not see that such configurations fail to glue;
+for $(5,5)$ it took the $K_4$ order of the McKay--Radziszowski identities. Below $n=49$ the slack is positive, so in this form the
+bridge cannot reach $43$ even with exact edge tables.
+
 \section{Partition function}
 
 Let $E(\chi)$ be the number of monochromatic forbidden cliques (red $K_s$ or blue $K_t$) and
