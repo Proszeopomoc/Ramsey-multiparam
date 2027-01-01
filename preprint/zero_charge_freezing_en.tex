@@ -199,7 +199,7 @@ No formula in the charges alone can decide $c(5,5)$: by Proposition~\ref{prop:55
 \paragraph{An arithmetic bridge: which numbers follow from smaller ones without search.}
 Let $[e,E](s,t,n)$ be the range of the number of red edges of $(s,t)$-good colourings of $K_n$. The degree window, parity, vertex
 deletion and the identity \lean{tozsamosc2} (McKay--Radziszowski) give a recursion on these ranges: pure arithmetic, no SAT and no
-catalogues, starting from $\R(2,t)=t$ (the ingredients are known; run 53144947200, the optimisation is not certified in Lean).
+catalogues, starting from $\R(2,t)=t$ (the ingredients are known, and the bounds $\R(3,7)\le24$, $\R(3,8)\le30$, $\R(3,9)\le37$ from edge counting alone were proved in Lean earlier by Kejriwal \cite{kejriwal}, together with the fact that counting alone cannot give $\R(3,7)\le23$; run 53144947200, the optimisation is not certified in Lean).
 It gives \emph{exactly} $\R(3,3)=6$, $\R(3,4)=9$, $\R(3,5)=14$, $\R(4,4)=18$, and beyond that only upper bounds: $\R(3,6)\le19$,
 $\R(3,7)\le24$, $\R(3,8)\le30$, $\R(3,9)\le37$, $\R(4,5)\le30$ (true values $18,23,28,36,25$) and $\R(5,5)\le58$, or $\le50$ when the
 true smaller values are supplied. Adding the Radziszowski--Kreher law $e(3,k+1,n)\ge6n-13k$ improves none of them. For $(3,6)$ at $n=18$ and
@@ -1051,6 +1051,12 @@ $(3,7)$, $(3,8)$, $(4,5)$, and $4$, $9$ for the crystals $(3,5)$, $(4,4)$: glass
 
 \section{Formalization}
 
+\paragraph{Earlier formalisations.} The exact values $\R(3,3)$, $\R(3,4)$, $\R(3,5)$, $\R(4,4)$, $\R(3,3,3)$ and $\R(5,5)\ge43$ in Lean are \emph{not} new here.
+According to the survey in \cite{kejriwal}, earlier work is due to Mehta (Lean~3, 2023) and Narv\'aez, Song and Zhang (Lean~4, CICM 2024), and \cite{kejriwal} itself
+(5 December 2026; code: commit \texttt{8b95565} of 1 December 2026) checks the same values and $\R(5,5)\ge43$ in the kernel and also proves $\R(3,6)=18$,
+which we do not have. Our repository was created on 19 December 2026. Our proofs of these values do not use Mathlib, but have no priority.
+Outside the scope of \cite{kejriwal} are the charge and freezing, the reductions for $K_{43}$, completeness of $656\Rightarrow\R(5,5)=43$, and the covering laws and the $A\times S$ algebra.
+
 All statements marked below are proved in Lean~4 (core, no Mathlib) in the module \lean{RamseyCore}, and checked on
 every push by GitHub Actions; \lean{\#print axioms} reports only \lean{propext}, \lean{Classical.choice},
 \lean{Quot.sound} and no \lean{sorry}.
@@ -1214,5 +1220,6 @@ Repository \repo: Lean sources and checks on branch \texttt{claude/lean-piecioka
 \bibitem{mmw} E.~Maneva, E.~Mossel, M.~J.~Wainwright, A new look at survey propagation and its generalizations, \emph{J. ACM} 54 (2007) 17.
 \bibitem{zdeb-thesis} L.~Zdeborov\'a, Statistical physics of hard optimization problems, PhD thesis, arXiv:0806.4112 (2008).
 \bibitem{mz-subcube} T.~Mora, L.~Zdeborov\'a, Random subcubes as a toy model for constraint satisfaction problems, \emph{J. Stat. Phys.} 131 (2008) 1121--1138, arXiv:0710.3804.
+\bibitem{kejriwal} M.~Kejriwal, Small Ramsey numbers in Lean, arXiv:2612.04412 (2026), code: \texttt{github.com/mayankkejriwal/small-ramsey-lean}.
 \end{thebibliography}
 \end{document}

@@ -202,7 +202,7 @@ wynikają z monotoniczności względem $n$.
 \paragraph{Most arytmetyczny: które liczby wynikają z mniejszych bez przeszukiwania.}
 Niech $[e,E](s,t,n)$ będzie przedziałem liczby czerwonych krawędzi $(s,t)$-dobrych kolorowań $K_n$. Okno stopni, parzystość,
 usuwanie wierzchołka i tożsamość \lean{tozsamosc2} (McKay--Radziszowski) dają rekurencję na tych przedziałach: czysty rachunek,
-bez SAT i katalogów, zaczynający się od $\R(2,t)=t$ (składniki są znane; przebieg 53144947200, optymalizacja niecertyfikowana w Lean).
+bez SAT i katalogów, zaczynający się od $\R(2,t)=t$ (składniki są znane, a granice $\R(3,7)\le24$, $\R(3,8)\le30$, $\R(3,9)\le37$ z samego liczenia krawędzi udowodnił w Lean wcześniej Kejriwal \cite{kejriwal}, razem z tym, że samo liczenie nie da $\R(3,7)\le23$; przebieg 53144947200, optymalizacja niecertyfikowana w Lean).
 Daje ona \emph{dokładnie} $\R(3,3)=6$, $\R(3,4)=9$, $\R(3,5)=14$, $\R(4,4)=18$, a dalej tylko górne granice: $\R(3,6)\le19$, $\R(3,7)\le24$,
 $\R(3,8)\le30$, $\R(3,9)\le37$, $\R(4,5)\le30$ (prawda: $18,23,28,36,25$) oraz $\R(5,5)\le58$, albo $\le50$, gdy podstawić prawdziwe
 mniejsze wartości. Dodanie prawa Radziszowskiego--Krehera $e(3,k+1,n)\ge6n-13k$ nie poprawia żadnej z nich. Dla $(3,6)$ przy $n=18$ i dla
@@ -1062,6 +1062,12 @@ $(3,7)$, $(3,8)$, $(4,5)$ oraz $4$ i $9$ dla kryształów $(3,5)$, $(4,4)$: szk�
 
 \section{Formalizacja}
 
+\paragraph{Wcześniejsze formalizacje.} Dokładne wartości $\R(3,3)$, $\R(3,4)$, $\R(3,5)$, $\R(4,4)$, $\R(3,3,3)$ oraz $\R(5,5)\ge43$ w Lean \emph{nie są} tu nowe.
+Według zestawienia w \cite{kejriwal} wcześniejsze są prace Mehty (Lean~3, 2023) oraz Narváeza, Songa i Zhanga (Lean~4, CICM 2024), a sama praca \cite{kejriwal}
+(5 grudnia 2026; kod: commit \texttt{8b95565} z 1 grudnia 2026) sprawdza te same wartości i $\R(5,5)\ge43$ w jądrze, a ponadto dowodzi $\R(3,6)=18$,
+czego my nie mamy. Nasze repozytorium powstało 19 grudnia 2026. Nasze dowody tych wartości nie używają Mathlib, ale pierwszeństwa nie mają.
+Poza zakresem \cite{kejriwal} są: ładunek i zamrażanie, redukcje dla $K_{43}$, pełność $656\Rightarrow\R(5,5)=43$ oraz prawa pokrycia i algebra $A\times S$.
+
 Wszystkie wymienione niżej stwierdzenia są udowodnione w Lean~4 (rdzeń, bez Mathlib) w module \lean{RamseyCore}
 i sprawdzane przy każdym wypchnięciu przez GitHub Actions; \lean{\#print axioms} zgłasza tylko \lean{propext},
 \lean{Classical.choice}, \lean{Quot.sound} i żadnego \lean{sorry}.
@@ -1226,5 +1232,6 @@ Repozytorium \repo: źródła i sprawdzanie Lean na gałęzi \texttt{claude/lean
 \bibitem{mmw} E.~Maneva, E.~Mossel, M.~J.~Wainwright, A new look at survey propagation and its generalizations, \emph{J. ACM} 54 (2007) 17.
 \bibitem{zdeb-thesis} L.~Zdeborov\'a, Statistical physics of hard optimization problems, praca doktorska, arXiv:0806.4112 (2008).
 \bibitem{mz-subcube} T.~Mora, L.~Zdeborov\'a, Random subcubes as a toy model for constraint satisfaction problems, \emph{J. Stat. Phys.} 131 (2008) 1121--1138, arXiv:0710.3804.
+\bibitem{kejriwal} M.~Kejriwal, Small Ramsey numbers in Lean, arXiv:2612.04412 (2026), kod: \texttt{github.com/mayankkejriwal/small-ramsey-lean}.
 \end{thebibliography}
 \end{document}
