@@ -259,6 +259,9 @@ theorem eW_dopelnienie (red : Nat → Nat → Bool) (U : List Nat) (hU : U.Nodup
   intro x hx
   have h3 := red_blue_split red U x
   have h4 := len_others U hU x hx
+  have h5 : (redNbhd (fun x y => !red x y) U x).length = (U.filter (fun y => y != x && !red x y)).length := rfl
+  show (redNbhd red U x).length + (redNbhd (fun x y => !red x y) U x).length = U.length - 1
+  rw [h5]
   unfold redNbhd
   omega
 
