@@ -1,0 +1,40 @@
+# Claude, 1.01.2027: domkniętość znanych (5,5,42) na przebudowy jednego wierzchołka (izomorfizm: nauty labelg).
+name: domkniecie656
+on:
+  push:
+    branches: [claude/krzywa-przezycia]
+    paths: ['.github/workflows/domkniecie656.yml', 'research/claude/tabele/domkniecie656.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install python-sat && sudo apt-get install -y nauty > /dev/null
+      - run: python research/claude/tabele/domkniecie656.py data/r55_42some.g6 > przebudowy.g6 2> przebudowy.log; tail -1 przebudowy.log
+      - name: niezależne sprawdzenie dobroci
+        run: python research/claude/tabele/sprawdz_k5.py < przebudowy.g6
+      - name: izomorfizm z katalogiem (656 = 328 + dopełnienia)
+        run: |
+          N=$(command -v labelg || command -v nauty-labelg); C=$(command -v complg || command -v nauty-complg)
+          $N -q data/r55_42some.g6 > kat1.g6; $C -q data/r55_42some.g6 | $N -q > kat2.g6
+          sort -u kat1.g6 kat2.g6 > katalog.g6; echo "klas w katalogu: $(wc -l < katalog.g6)"
+          $N -q przebudowy.g6 | sort -u > przeb.g6; echo "różnych klas wśród przebudów: $(wc -l < przeb.g6)"
+          comm -23 przeb.g6 katalog.g6 > poza.g6; echo "klas POZA katalogiem: $(wc -l < poza.g6)"; head -3 poza.g6
+          sha256sum przebudowy.g6 katalog.g6
+      - name: statystyka przebudów (odległość, przyrost trójkątów)
+        run: |
+          grep -v '^#' przebudowy.log | awk '{print $3}' | sort -n | uniq -c | awk '{printf "odl %s: %s\n",$2,$1}'
+          grep -v '^#' przebudowy.log | awk '{print $4}' | sort -n | uniq -c | awk '{printf "dtroj %s: %s\n",$2,$1}'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: domkniecie656
+          path: |
+            przebudowy.g6
+            przebudowy.log
