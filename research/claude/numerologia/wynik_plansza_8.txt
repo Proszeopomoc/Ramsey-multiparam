@@ -1,0 +1,41 @@
+liści 2: nowych 136, razem 144
+liści 3: nowych 2939, razem 3083
+liści 4: nowych 73481, razem 76564
+liści 1: najwięcej trafionych z 9: 0   p
+liści 2: najwięcej trafionych z 9: 3   (p+q)
+liści 3: najwięcej trafionych z 9: 3   (p*[b/2])
+liści 4: najwięcej trafionych z 9: 6   (p+[(p*b)/a])
+
+PRAWDZIWE: 6 9 14 18 23 28 36 18 25
+  różnych reguł trafiających wszystkie 9: 0; najkrótsza ma 99 liści
+  przewidywane R(5,5) (wartość:ile reguł), najczęstsze:
+  w przedziale 43..46: 0
+  po dołożeniu wszystkich znanych granic (i R(2,t)=t): 0 reguł
+
+ZMYŚLONE: 6 5 14 17 23 28 36 18 26
+  różnych reguł trafiających wszystkie 9: 0; najkrótsza ma 99 liści
+
+ZMYŚLONE: 6 9 14 18 23 30 35 18 24
+  różnych reguł trafiających wszystkie 9: 0; najkrótsza ma 99 liści
+
+ZMYŚLONE: 7 9 14 17 23 28 36 18 27
+  różnych reguł trafiających wszystkie 9: 1; najkrótsza ma 8 liści: ([(q+(a*a))/2]+[(b*[d/2])/2])
+
+ZMYŚLONE: 4 9 14 18 25 28 36 16 25
+  różnych reguł trafiających wszystkie 9: 0; najkrótsza ma 99 liści
+
+ZMYŚLONE: 6 9 13 18 23 30 36 17 26
+  różnych reguł trafiających wszystkie 9: 1; najkrótsza ma 8 liści: ((q-[d/(a+1)])-[q/[(1-q)/p]])
+
+ZMYŚLONE: 6 9 14 19 23 28 36 17 27
+  różnych reguł trafiających wszystkie 9: 0; najkrótsza ma 99 liści
+
+ZMYŚLONE: 6 11 14 18 23 28 36 18 27
+  różnych reguł trafiających wszystkie 9: 0; najkrótsza ma 99 liści
+
+ZMYŚLONE: 5 11 14 18 21 28 36 18 27
+  różnych reguł trafiających wszystkie 9: 0; najkrótsza ma 99 liści
+
+real	0m0.256s
+user	0m0.240s
+sys	0m0.016s
