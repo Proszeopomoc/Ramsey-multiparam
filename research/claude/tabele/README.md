@@ -41,3 +41,10 @@ Przebieg 53130523436 (`lstar656.py`, dokładne L*(v) przez SAT, 41 zmiennych na 
   niebieskie ma niebieskie trójkąty — graf 41: 8 wierzchołków / 2 trójkąty po obu stronach; 255: 9/9 i 10/2; 256: 9/9 i 10/4.
 Wniosek: poprawna postać to nie „L* ≤ 21”, tylko „w dobrym K41 dwa dobre profile o odległości ≥ 22 są zawsze niezgodne”
 (równoważne R(5,5) = 43 na mocy para_D22; zgodne = można dodać oba wierzchołki naraz z krawędzią między nimi).
+
+## Rozkład D(u, v) na znanych (5,5,42) (przebieg 53136676413, `dmax656.py`)
+pary czerwone: D od 12 do 26 (D ≥ 22: 45 241 z 140 118 = 32%); pary niebieskie: D od 13 do 26 (D ≥ 22: 71 988 z 142 290 = 51%).
+Najbardziej rozdzielone pary (D = 25, 26) mają wspólne sąsiedztwa 6–8 wierzchołków w każdym kolorze.
+Wniosek: warunek D ≥ 22 z para_D22 jest w znanych grafach powszechny (przy 42 wierzchołkach ok. 40% par), więc sam
+prawie nie zawęża hipotetycznego K43; siłę dawała dopiero hipoteza L* ≤ 21, która jest fałszywa.
+„Niezgodność dalekich profili” jest więc praktycznie równie trudna jak R(5,5) = 43.
