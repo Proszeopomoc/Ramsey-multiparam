@@ -1,0 +1,12 @@
+24 wierzcholkow: 36
+23 wierzcholkow: 21
+22 wierzcholkow: 10
+21 wierzcholkow: 0
+20 wierzcholkow: 0
+19 wierzcholkow: 0
+18 wierzcholkow: 0
+17 wierzcholkow: 0
+16 wierzcholkow: 0
+15 wierzcholkow: 0
+14 wierzcholkow: 0
+13 wierzcholkow: 0

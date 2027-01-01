@@ -1,0 +1,14 @@
+24 jedno pietro, zapas po stopniach: {6: -23.0, 7: -15.0, 8: -6.0, 9: -1.0, 10: 2.0, 11: 1.0}
+(4,5) n=24: rodzajow par 200, nierownosci 12204: PRZEPUSZCZA (0s)
+23 jedno pietro, zapas po stopniach: {5: -29.5, 6: -18.0, 7: -8.5, 8: -1.0, 9: 2.5, 10: 4.0, 11: 2.5}
+(4,5) n=23: rodzajow par 289, nierownosci 17596: PRZEPUSZCZA (0s)
+22 jedno pietro, zapas po stopniach: {4: -36.0, 5: -24.0, 6: -11.0, 7: -3.0, 8: 3.0, 9: 5.0, 10: 6.0, 11: 2.0}
+(4,5) n=22: rodzajow par 397, nierownosci 23976: PRZEPUSZCZA (1s)
+21 jedno pietro, zapas po stopniach: {3: -43.5, 4: -30.0, 5: -16.5, 6: -5.0, 7: 1.5, 8: 6.0, 9: 7.5, 10: 6.0, 11: 1.5}
+(4,5) n=21: rodzajow par 508, nierownosci 30302: PRZEPUSZCZA (1s)
+20 jedno pietro, zapas po stopniach: {2: -51.0, 3: -37.0, 4: -22.0, 5: -10.0, 6: 0.0, 7: 5.0, 8: 9.0, 9: 8.0, 10: 6.0, 11: -2.0}
+(4,5) n=20: rodzajow par 599, nierownosci 35328: PRZEPUSZCZA (1s)
+19 jedno pietro, zapas po stopniach: {1: -59.5, 2: -44.0, 3: -28.5, 4: -15.0, 5: -4.5, 6: 4.0, 7: 8.5, 8: 10.0, 9: 8.5, 10: 3.0, 11: -5.5}
+(4,5) n=19: rodzajow par 664, nierownosci 38672: PRZEPUSZCZA (1s)
+18 jedno pietro, zapas po stopniach: {0: -68.0, 1: -52.0, 2: -35.0, 3: -21.0, 4: -9.0, 5: 0.0, 6: 8.0, 7: 10.0, 8: 11.0, 9: 6.0, 10: 0.0, 11: -9.0}
+(4,5) n=18: rodzajow par 696, nierownosci 40280: PRZEPUSZCZA (1s)

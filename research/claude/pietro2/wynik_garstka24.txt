@@ -1,0 +1,7 @@
+m=24 d=6: A 28, B 0, par 0 (z 28*wszystkie)
+m=24 d=7: A 51, B 0, par 0 (z 51*wszystkie)
+m=24 d=8: A 96, B 0, par 0 (z 96*wszystkie)
+m=24 d=9: A 90, B 0, par 0 (z 90*wszystkie)
+m=24 d=10: A 45, B 13788, par 71332 (z 45*wszystkie)
+m=24 d=11: A 1, B 370, par 370 (z 1*wszystkie)
+   500 z 71702 skleja sie 0 302s

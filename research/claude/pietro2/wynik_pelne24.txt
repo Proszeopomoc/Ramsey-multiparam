@@ -1,0 +1,5 @@
+grafow 352366, najmniej krawedzi z 4 wspolnymi sasiadami: 36  (W^?CADI`SYHpDgIScfOpjor}igaiglNg`Zw_ZDpKxUEFwWo)
+najmniejsze wartosci: 36:3 37:2 38:2 39:17 40:29 41:62 42:91 43:194
+najwiecej: 132
+wierzcholkow na takich krawedziach: 20:2 21:254 22:1565 23:16309 24:334236
+najwiekszy stopien: 10:243 11:276787 12:74375 13:961

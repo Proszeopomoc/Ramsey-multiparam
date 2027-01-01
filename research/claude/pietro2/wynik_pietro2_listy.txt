@@ -1,0 +1,8 @@
+kontrola n=24: rownania 0, nierownosci 0, wiersze list 0, histogramow spoza listy 0
+kontrola n=24: rownania 0, nierownosci 0, wiersze list 0, histogramow spoza listy 0
+kontrola n=24: rownania 0, nierownosci 0, wiersze list 0, histogramow spoza listy 0
+kontrola n=24: rownania 0, nierownosci 0, wiersze list 0, histogramow spoza listy 0
+(4,5) n=24: PRZEPUSZCZA (kolumn 607, krokow 1, 2s)
+(4,5) n=27: PRZEPUSZCZA (kolumn 326, krokow 1, 0s)
+(4,5) n=26: PRZEPUSZCZA (kolumn 429, krokow 1, 1s)
+(4,5) n=25: PRZEPUSZCZA (kolumn 525, krokow 1, 1s)
