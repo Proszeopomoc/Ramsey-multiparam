@@ -233,6 +233,13 @@ dla $10$--$19$ znamy $c(4,5)=7$, $c(3,10)\in\{5,6\}$ i $c(4,6)\in[3,7]$. W wiers
 $9/7\approx1{,}3$, a dla $t=10,\dots,19$, z $106\le\R(3,19)\le132$, leży między $4{,}9$ a $7{,}5$. Jest to reguła o średniej, nie o każdym polu: $c(3,5)=0$
 mimo $c(3,4)=1$, $c(3,9)=1$ mimo $c(3,8)=3$, a oba znane ładunki przekątnej, $c(3,3)$ i $c(4,4)$, są równe $0$. O $c(5,5)$ niczego więc nie dowodzi.
 
+\paragraph{Cała tablica jedną metodą: kary tworzą szachownicę (dowód, \lean{Szachownica}).}
+Policzmy tablicę od $M(2,t)=t$, $M(s,2)=s$ regułą Greenwooda--Gleasona: $M(s,t)=M(s-1,t)+M(s,t-1)$, minus $1$, gdy oba składniki są parzyste. Wtedy
+$\R(s,t)\le M(s,t)$ dla wszystkich $s,t\ge2$ (\lean{ramsey\_tab}), $M(s,t)\equiv s+t\pmod2$ (\lean{tab\_parzystosc}), a kara $1$ pojawia się
+\emph{dokładnie} na polach o nieparzystym $s+t$, czyli na jednym kolorze szachownicy (\lean{kara\_szachownica}; policzenie całej tablicy zaproponował
+M.~Machura). Na przekątnej te kary zabierają asymptotycznie $1/9$ dwumianu (rachunek na drogach, bez Lean). Metoda jest dokładna dla $(3,3),(3,4),(3,5),(4,4)$,
+a potem trzeba odjąć coraz większą część: $5\%$ dla $(3,6)$, $19\%$ dla $(4,5)$, od $26\%$ do $31\%$ dla $(5,5)$ ($M=62$) i co najmniej $63\%$ dla $(10,10)$.
+
 \section{Funkcja podziału}
 
 Niech $E(\chi)$ będzie liczbą jednokolorowych zakazanych klik (czerwonych $K_s$ lub niebieskich $K_t$) i

@@ -231,6 +231,13 @@ charge is $9/7\approx1.3$, and for $t=10,\dots,19$, given $106\le\R(3,19)\le132$
 each cell: $c(3,5)=0$ although $c(3,4)=1$, $c(3,9)=1$ although $c(3,8)=3$, and both known diagonal charges, $c(3,3)$ and $c(4,4)$, are $0$. So it
 proves nothing about $c(5,5)$.
 
+\paragraph{The whole table by one method: the penalties form a chessboard (proved, \lean{Szachownica}).}
+Fill a table from $M(2,t)=t$, $M(s,2)=s$ by the Greenwood--Gleason rule: $M(s,t)=M(s-1,t)+M(s,t-1)$, minus $1$ when both terms are even. Then
+$\R(s,t)\le M(s,t)$ for all $s,t\ge2$ (\lean{ramsey\_tab}), $M(s,t)\equiv s+t\pmod2$ (\lean{tab\_parzystosc}), and the penalty $1$ occurs \emph{exactly} on the
+cells with $s+t$ odd, one colour of a chessboard (\lean{kara\_szachownica}; computing the whole table was suggested by M.~Machura). On the diagonal these
+penalties asymptotically remove $1/9$ of the binomial (a path count, not in Lean). The method is exact for $(3,3),(3,4),(3,5),(4,4)$; after that a growing
+share must still be removed: $5\%$ for $(3,6)$, $19\%$ for $(4,5)$, between $26\%$ and $31\%$ for $(5,5)$ ($M=62$), and at least $63\%$ for $(10,10)$.
+
 \section{Partition function}
 
 Let $E(\chi)$ be the number of monochromatic forbidden cliques (red $K_s$ or blue $K_t$) and
