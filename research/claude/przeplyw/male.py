@@ -30,11 +30,12 @@ def badaj(plik,s,t,maxg=300):
             with Solver('cadical153',bootstrap_with=[[-(v+1) for v in c] for c in r]+[[v+1 for v in c] for c in b]) as q: return not q.solve()
         w[0]+=1; w[1]+=un([c for c,_ in kr],[c for c,_ in kb]); w[2]+=un(pr,pb); w[3]+=len(pr)+len(pb)
     return n,w
+if __name__!="__main__": glob.glob=lambda *a,**k:[]
 pl=[(3,4,'mckay/r34_8.g6'),(3,4,'mckay/r34_7.g6'),(3,5,'mckay/r35_13.g6'),(3,5,'mckay/r35_12.g6'),(3,6,'r36_17.g6'),(3,7,'r37_22.g6'),(3,9,'r39_35.g6'),(3,8,'r38_27.g6.gz'),(4,4,'r44_17.g6'),(4,4,'r44_16.g6')]
 for f in sorted(glob.glob('../../../data/**/*r45_24*',recursive=True)): pl.append((4,5,os.path.relpath(f,'../../../data')))
 pl.append((5,5,'r55_42some.g6'))
 print('rodzina | n | R-1 | grafow | nierozszerzalnych | zablokowanych samymi pelnymi komorkami (2,t),(s,2) | pelnych komorek na graf')
-for s,t,f in pl:
+for s,t,f in (pl if __name__=="__main__" else []):
     p='../../../data/'+f
     if not os.path.exists(p): print(s,t,f,'brak pliku'); continue
     r=badaj(p,s,t)

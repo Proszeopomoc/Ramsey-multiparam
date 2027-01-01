@@ -1,0 +1,10 @@
+(3,3): {1: 1, 2: 2, 3: 2, 4: 3, 5: 1, 6: 0}
+(3,4): {1: 1, 2: 2, 3: 3, 4: 6, 5: 9, 6: 15, 7: 9, 8: 3, 9: 0}
+(3,5): {9: 290, 10: 313, 11: 105, 12: 12, 13: 1, 14: 0}
+(3,6) na 16: klas 2576 2 s
+(3,6) na 17: klas 7 2 s
+(3,6) na 18: klas 0 2 s
+k=7 n=22 stopien 4: grafow H 7, daje sie skleic 1, sklejen 6 2 s
+k=7 n=22 stopien 5: grafow H 2576, daje sie skleic 70, sklejen 1081 21 s
+k=7 n=23 stopien 5: grafow H 7, daje sie skleic 0, sklejen 0 21 s
+k=7 n=23 stopien 6: grafow H 2576, daje sie skleic 0, sklejen 0 37 s
