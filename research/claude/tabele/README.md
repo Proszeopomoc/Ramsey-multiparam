@@ -15,3 +15,18 @@ Kontrole: (4,4,17) Paley: e = 68, t = 68/68; (4,4,16): 2 grafy, e = 60; (4,4,15)
 Tożsamość m = 2 (`tozsamosc2`, Lean) nie może sama wykluczyć żadnego stopnia w K43: zamiana kolorów przeprowadza wierzchołek
 stopnia d w wierzchołek stopnia 42 − d i zmienia znak jego wkładu, więc relaksacja liniowa zawsze ma rozwiązanie.
 Potrzebne są identyczności wyższych rzędów (m = 3, 4: trójkąty, K4) i dane dla (4,5,n) przy n = 18..24.
+
+## Skan luzów praw z Lean na znanych (5,5,42) (przebiegi 53117724246, 53117918726; 328 grafów = 656 z dopełnieniami, oba kolory)
+| prawo (Lean) | granica | maksimum | luz | przypadków z luzem 0 |
+|---|---:|---:|---:|---:|
+| okno stopni (R(4,5) = 25) | 24 | 22 | 2 | 0 |
+| kolumna: A niebieskie do i ∈ B (pokrycie_wierzcholek) | 17 | 13 | 4 | 0 |
+| niebieska para w B: wspólni niebiescy w A (pokrycie_para) | 8 | 8 | **0** | 173 348 z 2 628 780 |
+| niebieski trójkąt w B: wspólni niebiescy w A (pokrycie_trojkat) | 3 | 3 | **0** | 2 001 784 z 3 032 176 (66%) |
+| czerwona para w B: wspólni czerwoni w A (pokrycie_czerwona_para) | 13 | 10 | 3 | 0 |
+| czerwony trójkąt w B: wspólni czerwoni w A (pokrycie_czerwony_trojkat) | 4 | 4 | **0** | 9 958 z 4 853 354 |
+| niebiescy sąsiedzi i w B (R(5,3) = 14) | 13 | 13 | **0** | 12 144 z 564 816 |
+| globalnie: jednobarwna K4 Q, zewnętrzni z dokładnie 1 krawędzią przeciwnego koloru do Q (≤ 4·3) | 12 | 12 | **0** | 132 336 z 758 044 K4 |
+Prawa z luzem (okno, kolumna, czerwona para) nie mogą rozdzielić 42 od 43; kandydatami są prawa napięte.
+Przejście 42 → 43 dla prawa K4: Σ_{x∈Q} d_R(x) = Σ_a r_a, r_a ≥ 1, więc 2(N − 4) − e1(Q) ≤ Σ d_R(x) ≤ 96:
+przy N = 42: 64 ≤ ... ≤ 96, przy N = 43: 66 ≤ ... ≤ 96 — samo nie daje sprzeczności (rozkład r_a w znanych: 1: 27%, 2: 39%, 3: 25%, 4: 9%).
