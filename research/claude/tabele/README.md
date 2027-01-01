@@ -48,3 +48,16 @@ Najbardziej rozdzielone pary (D = 25, 26) mają wspólne sąsiedztwa 6–8 wierz
 Wniosek: warunek D ≥ 22 z para_D22 jest w znanych grafach powszechny (przy 42 wierzchołkach ok. 40% par), więc sam
 prawie nie zawęża hipotetycznego K43; siłę dawała dopiero hipoteza L* ≤ 21, która jest fałszywa.
 „Niezgodność dalekich profili” jest więc praktycznie równie trudna jak R(5,5) = 43.
+
+## Domkniętość 656 na przebudowy jednego wierzchołka (przebieg 53138064610, `domkniecie656.py`, nauty `labelg`)
+Dla każdego z 328 grafów (= 656 z dopełnieniami; przebudowy dopełnienia to dopełnienia przebudów) i każdego wierzchołka
+wyliczono przez SAT WSZYSTKIE dobre profile X ≠ A_v (bez limitu).
+- przebudów razem: 4724; niezależny sprawdzacz (`sprawdz_k5.py`): wszystkie bez jednobarwnej K5
+- klas izomorfizmu wśród przebudów: 344; **poza katalogiem 656: 0**  → zbiór 656 jest domknięty na przebudowę wierzchołka
+- odległość |X Δ A_v|: 1: 4080, 2: 560, 3: 16, 12: 24, 13: 21, 14: 9, 15: 3, 20: 2, 21: 2, 22: 3, 23: 2, 25: 2
+- przyrost jednobarwnych trójkątów przy v, t(v) = e_R(X) + e_B(V − v − X): od −4 do +4
+  (−4: 2, −3: 35, −2: 982, −1: 829, 0: 1015, 1: 846, 2: 976, 3: 35, 4: 4)
+- sha256: przebudowy.g6 e7ec2af1…c2be, katalog.g6 (kanoniczne postacie 656) c1d51bc2…281f
+Zgodność z literaturą: tabela niezmienników (4,5,24) (niebieskie trójkąty 264–368, niebieskie K4 138–262, trójkąty 120–176)
+pokrywa się z Tabelą 1 Angeltveita–McKaya (2017).
+Status: to wynik obliczeniowy (SAT + nauty), jeszcze nie w Lean; pełność wyliczenia profili opiera się na SAT.
