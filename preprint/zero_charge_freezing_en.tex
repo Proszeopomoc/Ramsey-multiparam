@@ -238,6 +238,13 @@ cells with $s+t$ odd, one colour of a chessboard (\lean{kara\_szachownica}; comp
 penalties asymptotically remove $1/9$ of the binomial (a path count, not in Lean). The method is exact for $(3,3),(3,4),(3,5),(4,4)$; after that a growing
 share must still be removed: $5\%$ for $(3,6)$, $19\%$ for $(4,5)$, between $26\%$ and $31\%$ for $(5,5)$ ($M=62$), and at least $63\%$ for $(10,10)$.
 
+\paragraph{A hypothetical board (a hypothesis, not a result).}
+We searched for a rule giving the charge $c$ of a cell from its neighbours: $p\le q$ (left and upper cells), $d$ (diagonal) and the indices $a\le b$, with
+$+,-,\times,\div$ (rounded down) and the constants $1,2,3$. A constant charge $7$ on every unknown cell contradicts known bounds: $(3,10)$ gives $39<40$ and
+$(8,8)$ gives $1799>1518$. Among rules with at most $5$ terms, $384$ give, with the known $\R(s,t)$ filled in, a board up to $(20,20)$ consistent with all
+bounds compared. They give $\R(5,5)=43,44,45,46$ in $164,157,54,9$ cases respectively, so the bounds alone do not select $43$. Closest to the known charges is
+$c=\lfloor p/2\rfloor-\lfloor a/\lfloor q/d\rfloor\rfloor$, with $c(5,5)=7$, but it hits only five of the nine known cells, so it is not a law.
+
 \section{Partition function}
 
 Let $E(\chi)$ be the number of monochromatic forbidden cliques (red $K_s$ or blue $K_t$) and

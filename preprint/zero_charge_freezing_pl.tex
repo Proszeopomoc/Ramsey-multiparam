@@ -240,6 +240,13 @@ $\R(s,t)\le M(s,t)$ dla wszystkich $s,t\ge2$ (\lean{ramsey\_tab}), $M(s,t)\equiv
 M.~Machura). Na przekątnej te kary zabierają asymptotycznie $1/9$ dwumianu (rachunek na drogach, bez Lean). Metoda jest dokładna dla $(3,3),(3,4),(3,5),(4,4)$,
 a potem trzeba odjąć coraz większą część: $5\%$ dla $(3,6)$, $19\%$ dla $(4,5)$, od $26\%$ do $31\%$ dla $(5,5)$ ($M=62$) i co najmniej $63\%$ dla $(10,10)$.
 
+\paragraph{Hipotetyczna plansza (hipoteza, nie wynik).}
+Szukaliśmy reguły na ładunek $c$ pola z jego sąsiadów: $p\le q$ (pola lewe i górne), $d$ (po skosie) i numerów $a\le b$, z działaniami $+,-,\times,\div$ (w dół)
+i stałymi $1,2,3$. Stały ładunek $7$ na każdym nieznanym polu jest sprzeczny ze znanymi granicami: $(3,10)$ daje $39<40$, $(8,8)$ daje $1799>1518$.
+Wśród reguł o co najwyżej $5$ składnikach $384$ dają, po wpisaniu znanych $\R(s,t)$, planszę do $(20,20)$ zgodną ze wszystkimi porównanymi granicami.
+Dają one $\R(5,5)=43,44,45,46$ odpowiednio w $164,157,54,9$ przypadkach, więc granice same nie wybierają $43$. Najbliższa znanym ładunkom jest
+$c=\lfloor p/2\rfloor-\lfloor a/\lfloor q/d\rfloor\rfloor$, z $c(5,5)=7$, ale na znanych polach trafia ona pięć z dziewięciu, więc nie jest prawem.
+
 \section{Funkcja podziału}
 
 Niech $E(\chi)$ będzie liczbą jednokolorowych zakazanych klik (czerwonych $K_s$ lub niebieskich $K_t$) i
