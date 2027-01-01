@@ -1,0 +1,4 @@
+=== DALEKO ===
+A przyrost w dol za maly: [] [] | wiersz 3: dzielenie przez 0 None lamie Shearera od (104, 2862, 2855) przyrost<3 od None | R(3,t) dla 50,100,200: [702, 2651, 10302]
+B przyrost w dol za maly: [] [] | wiersz 3: dzielenie przez 0 None lamie Shearera od (109, 3107, 3102) przyrost<3 od None | R(3,t) dla 50,100,200: [688, 2626, 10251]
+C przyrost w dol za maly: [] [] | wiersz 3: dzielenie przez 0 None lamie Shearera od (104, 2862, 2855) przyrost<3 od None | R(3,t) dla 50,100,200: [702, 2651, 10302]

@@ -1,0 +1,30 @@
+
+REGULA A | dzielenie przez 0: None
+  znane 9 z 9: True | granice do 20 naruszone: []
+  przekatna [6, 18, 43, 110, 270, 682, 1709, 4339, 10947, 27969]
+  kary wiersz 3: [0, 1, 0, 2, 2, 3, 1, 5, 4, 5, 6, 4, 8, 6, 7, 8, 9, 7]
+  kary wiersz 4: [0, 7, 5, 9, 11, 16, 16, 21, 24, 27, 34, 36, 39, 49, 47, 61, 55]
+  kary wiersz 5: [7, 14, 23, 27, 39, 49, 64, 76, 92, 112, 130, 153]
+  za maly przyrost (sprzeczne z tw. BEFS): [] ile 0
+  dziel. przez 0 w wierszu 3 do 60: None
+  wiersz 3 pierwsze t lamiace gorna granice Shearera: None
+
+REGULA B | dzielenie przez 0: None
+  znane 9 z 9: True | granice do 20 naruszone: []
+  przekatna [6, 18, 43, 110, 283, 749, 2016, 5545, 15480, 43902]
+  kary wiersz 3: [0, 1, 0, 2, 2, 3, 1, 5, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9]
+  kary wiersz 4: [0, 7, 5, 10, 10, 15, 17, 20, 23, 26, 30, 33, 37, 41, 46, 49, 56]
+  kary wiersz 5: [7, 14, 19, 26, 35, 44, 56, 67, 83, 97, 117, 134]
+  za maly przyrost (sprzeczne z tw. BEFS): [] ile 0
+  dziel. przez 0 w wierszu 3 do 60: None
+  wiersz 3 pierwsze t lamiace gorna granice Shearera: None
+
+REGULA C | dzielenie przez 0: None
+  znane 9 z 9: True | granice do 20 naruszone: []
+  przekatna [6, 18, 44, 117, 285, 725, 1815, 4598, 11636, 29674]
+  kary wiersz 3: [0, 1, 0, 2, 2, 3, 1, 5, 4, 5, 6, 4, 8, 6, 7, 8, 9, 7]
+  kary wiersz 4: [0, 7, 3, 10, 10, 15, 17, 22, 23, 30, 28, 41, 36, 49, 47, 60, 55]
+  kary wiersz 5: [6, 13, 22, 27, 39, 48, 63, 74, 97, 105, 140, 145]
+  za maly przyrost (sprzeczne z tw. BEFS): [] ile 0
+  dziel. przez 0 w wierszu 3 do 60: None
+  wiersz 3 pierwsze t lamiace gorna granice Shearera: None
