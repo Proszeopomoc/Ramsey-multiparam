@@ -75,3 +75,26 @@ for k, g in granice.items():
     print(f"{k:16s} granica {g:3d}  maksimum {m:3d}  luz {g - m:3d}  przypadków: {sum(h.values())}, "
           f"z luzem 0: {h[g]}, z luzem 1: {h[g - 1]}  rozkład (wartość:liczba, 6 najwyższych): "
           + ', '.join(f"{x}:{h[x]}" for x in sorted(h)[-6:]))
+
+# --- Prawo trójkąta w postaci globalnej: dla każdej jednobarwnej K4 Q (w obu kolorach) liczymy zewnętrzne wierzchołki,
+# które mają do Q dokładnie jedną krawędź przeciwnego koloru (e1). Z pokrycie_trojkat: e1(Q) ≤ 4·3 = 12.
+e1h = Counter(); rh = Counter(); nq = 0
+for line in open(pliki[0]):
+    if not line.strip(): continue
+    n, adj = g6(line); full = (1 << n) - 1
+    for kolor in (0, 1):
+        R = adj if kolor == 0 else [(~adj[i]) & full & ~(1 << i) for i in range(n)]
+        Bb = [full & ~R[i] & ~(1 << i) for i in range(n)]   # niebiescy sąsiedzi
+        for q in itertools.combinations(range(n), 4):
+            if all(Bb[x] >> y & 1 for x, y in itertools.combinations(q, 2)):
+                nq += 1; e1 = 0
+                for a in range(n):
+                    if a in q: continue
+                    r = sum(R[a] >> x & 1 for x in q); rh[r] += 1
+                    if r == 1: e1 += 1
+                e1h[e1] += 1
+print(f"jednobarwne K4 (oba kolory, każda policzona w swoim kolorze): {nq}")
+print(f"e1(Q) — zewnętrzni z dokładnie jedną krawędzią przeciwnego koloru do Q: granica 12, maksimum {max(e1h)}, "
+      f"luz {12 - max(e1h)}; rozkład: " + ', '.join(f"{x}:{e1h[x]}" for x in sorted(e1h)))
+print("liczba krawędzi przeciwnego koloru od zewnętrznego wierzchołka do Q (0 niemożliwe): " +
+      ', '.join(f"{x}:{rh[x]}" for x in sorted(rh)))
