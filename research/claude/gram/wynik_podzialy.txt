@@ -1,0 +1,2 @@
+czerwona: maks 22; rozmiar 21: 2605 kandydatow, min przeciwnych 88; rozmiar 22: 20 kandydatow, min przeciwnych 96;
+niebieska: maks 22; rozmiar 21: 75897 kandydatow, min przeciwnych 64; rozmiar 22: 3500 kandydatow, min przeciwnych 64;

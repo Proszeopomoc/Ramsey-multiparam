@@ -1,0 +1,14 @@
+wzor na det M6 i minor {1,2,3,4,6}: True
+najmniejszy |minor| dla R46 36..41, R66 102..160: 1
+test kwadratow, (R66,R77)=(102,205):
+  R88 = 282 -> (R46,R47,R48) dopuszczalne: []
+  R88 = 283 -> (R46,R47,R48) dopuszczalne: [(36, 51, 64), (40, 51, 64), (41, 57, 64)]
+WARIANT A symetria True Gram True rzedy [1, 2, 3, 4, 4, 5, 5, 6, 6, 6] 
+   wady wobec granic/parzystosci/przyrostow: []
+WARIANT B symetria True Gram True rzedy [1, 2, 3, 4, 4, 5, 5, 5, 5, 5] 
+   wady wobec granic/parzystosci/przyrostow: []
+podmiana v5 A R55= 45 rzad 6 wady []
+podmiana v5 B R55= 45 rzad 5 wady []
+(3,3): wierzch. 5, klas 1, kolumn 11, rzad 11, jadro 0, R = 6
+(3,4): wierzch. 8, klas 3, kolumn 108, rzad 108, jadro 0, R = 9
+(3,5): wierzch. 13, klas 1, kolumn 183, rzad 183, jadro 0, R = 14

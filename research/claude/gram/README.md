@@ -12,3 +12,4 @@
 - Przekątna a rząd (hipoteza M. Machury, `przekatna.py`): do 5×5 prawda przy ustalonej reszcie planszy; przy R(5,5)=43 i 6×6 decyduje pole (5,6), przy ≥ 44 nadal przekątna.
 - Zgodność z preprintem (`zgodnosc.py`): nadwyżka przy (5,5) = 7 − c(5,5); przy (4,4) = 1 + 4·1 − 1 = 4 (kara parzystości w (3,4)).
 - **Poprawka:** przykładowe tabele 10×10 w `wynik_szosty_wymiar.txt` mieszczą się w granicach, ale łamią regułę parzystości Greenwooda–Gleasona. Poprawne są w `wynik_zgodnosc.txt`; wniosek (istnieją dla 43–46) bez zmian. Przy 43: R(6,6) ≤ 122.
+- Raporty GPT „rząd 5 do 10” i „macierz i graf”: sprawdzone (`gpt_5_do_10.py`, `graf42.py`, `podzialy.cpp`, `certyfikaty.py`), wszystkie sprawdzone liczby zgodne. `core.txt` GPT nie był dostępny; własny wzorzec 553 krawędzi: `certyfikat_42.txt` (w dalszych próbach minimum 545).

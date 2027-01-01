@@ -1,0 +1,11 @@
+grafow z dopelnieniami 656
+425 czerwonych, 1141/1172 czworek: grafow pasujacych 1 [0]
+piatki czerw/nieb 0 0
+brak rozszerzenia (UNSAT): True 0.0 s
+certyfikat: ustalonych krawedzi 584 dowolnych 277 czworek 176 199 2 s
+certyfikat: ustalonych krawedzi 581 dowolnych 280 czworek 212 171 4 s
+certyfikat: ustalonych krawedzi 553 dowolnych 308 czworek 213 149 6 s
+certyfikat: ustalonych krawedzi 563 dowolnych 298 czworek 203 169 8 s
+certyfikat: ustalonych krawedzi 572 dowolnych 289 czworek 173 191 10 s
+certyfikat: ustalonych krawedzi 578 dowolnych 283 czworek 165 227 13 s
+najmniejszy 553 zapisany, sprawdzony

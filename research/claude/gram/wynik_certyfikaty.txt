@@ -1,0 +1,4 @@
+grafow z dopelnieniami 656
+graf 1: 85 prob, krawedzi min/srednio/max 545 577 608
+probka 60 grafow z 656: min/srednio/max 546 576 600 | inne grafy katalogu zawierajace certyfikat w tej samej numeracji: 0
+wszystkie 656 nierozszerzalne: True
