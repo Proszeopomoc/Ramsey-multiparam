@@ -1,0 +1,36 @@
+liści 1: najwięcej trafionych z 9: 0   a
+liści 2: najwięcej trafionych z 9: 1   (a+a)
+liści 3: najwięcej trafionych z 9: 2   (a*(b-1))
+liści 4: najwięcej trafionych z 9: 5   (b+[(b*b)/a])
+liści 5: najwięcej trafionych z 9: 5   (b+[(1+(b*b))/a])
+liści 6: najwięcej trafionych z 9: 6   ((a-2)*(b+[(b*b)/3]))
+
+PRAWDZIWE: 6 9 14 18 23 28 36 18 25
+  różnych reguł trafiających wszystkie 9: 9; najkrótsza ma 12 liści: ((a*(a+[(b*b)/(2*3)]))-(b-[b/[(2-b)/[b/a]]]))
+  przewidywane R(5,5) (wartość:ile reguł), najczęstsze: 39:4 38:2 40:2 35:1
+  w przedziale 43..46: 0
+  po dołożeniu wszystkich znanych granic (i R(2,t)=t): 0 reguł
+
+ZMYŚLONE: 6 5 14 17 23 28 36 18 26
+  różnych reguł trafiających wszystkie 9: 0; najkrótsza ma 99 liści
+
+ZMYŚLONE: 6 9 14 18 23 30 35 18 24
+  różnych reguł trafiających wszystkie 9: 0; najkrótsza ma 99 liści
+
+ZMYŚLONE: 7 9 14 17 23 28 36 18 27
+  różnych reguł trafiających wszystkie 9: 35; najkrótsza ma 12 liści: ((a-[(b*b)/[3/(1-a)]])+[(b*[b/2])/(1-(a+a))])
+
+ZMYŚLONE: 4 9 14 18 25 28 36 16 25
+  różnych reguł trafiających wszystkie 9: 0; najkrótsza ma 99 liści
+
+ZMYŚLONE: 6 9 13 18 23 30 36 17 26
+  różnych reguł trafiających wszystkie 9: 236; najkrótsza ma 11 liści: ([(a*b)/(a+(a+2))]-[(b*((b+2)*(2-a)))/3])
+
+ZMYŚLONE: 6 9 14 19 23 28 36 17 27
+  różnych reguł trafiających wszystkie 9: 0; najkrótsza ma 99 liści
+
+ZMYŚLONE: 6 11 14 18 23 28 36 18 27
+  różnych reguł trafiających wszystkie 9: 0; najkrótsza ma 99 liści
+
+ZMYŚLONE: 5 11 14 18 21 28 36 18 27
+  różnych reguł trafiających wszystkie 9: 0; najkrótsza ma 99 liści
