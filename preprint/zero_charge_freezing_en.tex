@@ -245,6 +245,9 @@ $(8,8)$ gives $1799>1518$. Among rules with at most $5$ terms, $384$ give, with 
 bounds compared. They give $\R(5,5)=43,44,45,46$ in $164,157,54,9$ cases respectively, so the bounds alone do not select $43$. Closest to the known charges is
 $c=\lfloor p/2\rfloor-\lfloor a/\lfloor q/d\rfloor\rfloor$, with $c(5,5)=7$, but it hits only five of the nine known cells, so it is not a law.
 
+\paragraph{Is there a rule for the charges? (hypothesis and two ideas of M.~Machura)}
+We searched for a rule that produces all nine known charges $0,1,0,2,2,3,1,0,7$ from the board alone and keeps the whole board up to $(20,20)$ within the known bounds. The idea ``sum of charges minus the last two cells'' matches at most $4$ of $9$. Among formulas with up to ten terms (operations $+,-,\times,\div$ with floor, combinations of two parts of at most five terms each) $24\,350$ match all nine, and three also respect the bounds; they give $R(5,5)=43,43,44$. All three are nevertheless false as general laws: in row $s=3$ they exceed Shearer's upper bound (1983) from $t=104$, $109$ and $104$ on. Control: after replacing one known number by a false one, rules meeting both conditions exist in $6$ of $7$ cases, so a fit alone proves nothing. The second idea, treating every board separately with one total charge $0,1,1,3,5,8,9,2,10$, gives in the same range $5\,730$ formulas matching the nine numbers and none consistent with the bounds. This is a computational result for the stated set of terms; it does not exclude other rules.
+
 \section{Partition function}
 
 Let $E(\chi)$ be the number of monochromatic forbidden cliques (red $K_s$ or blue $K_t$) and
