@@ -217,6 +217,13 @@ $\R(3,t)$ (up to $3$, $7$, $12$ for $t=4,5,6$) and vanishes from $n=17$, $23$, $
 cliques are asymptotically best for $(3,4)$ is known (Das et al.); equality from a specific $n$ on is our measurement, not a theorem.
 So a simple formula governs the region far beyond the boundary, and $\R$ lies where that formula fails most.
 
+\paragraph{Short arithmetic rules (negative result).}
+We tested the hypothesis that $\R(s,t)$ follows from a few operations $+,-,\times,\div$ (division rounded down) on $s$, $t$ and the constants
+$1,2,3$: all expressions with at most $6$ terms, and sums, differences and products of two such. Nine rules hit all nine known values, but
+each gives $\R(5,5)\in[35,40]$, contradicting $\R(5,5)\ge43$. Two of eight sets of \emph{made-up} values also admit such rules ($35$ and $236$),
+so a fit by itself proves nothing. The simplest good approximate rule, $(s-2)(t+\lfloor t^2/3\rfloor)$ for $s\le t$, hits six of nine and gives
+$39$ for $(5,5)$.
+
 \section{Partition function}
 
 Let $E(\chi)$ be the number of monochromatic forbidden cliques (red $K_s$ or blue $K_t$) and
