@@ -41,6 +41,7 @@ import RamseyCore.C1Kaskada
 import RamseyCore.C1Algebra127
 import RamseyCore.C1Moment
 import RamseyCore.Tozsamosc
+import RamseyCore.ProfilD
 #print axioms RamseyCore.ramsey_step
 #print axioms RamseyCore.ramsey_step_parity
 #print axioms RamseyCore.R34_eq_9
@@ -160,3 +161,5 @@ import RamseyCore.Tozsamosc
 #print axioms RamseyCore.pokrycie_czerwone
 #print axioms RamseyCore.drugi_moment
 #print axioms RamseyCore.tozsamosc2
+#print axioms RamseyCore.para_D22
+#print axioms RamseyCore.wymuszona_przebudowa
