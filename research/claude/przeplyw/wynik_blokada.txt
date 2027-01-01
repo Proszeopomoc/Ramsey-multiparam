@@ -1,0 +1,18 @@
+80 28 s {'(3,5)+(5,3) krawedzie': 0, '(3,4)+(4,3)': 0, '(2,5)+(5,2) trojkaty': 80, '(3,3)': 0, '(2,4)+(4,2)': 0, '(2,3)+(3,2)': 0, 'krawedzie+(3,4)': 79, 'krawedzie+(3,4)+(3,3)': 79, 'trojkaty+(3,4)': 80, 'trojkaty+krawedzie': 80, 'tylko (2,5)': 0, 'tylko (5,2)': 0}
+160 55 s {'(3,5)+(5,3) krawedzie': 0, '(3,4)+(4,3)': 0, '(2,5)+(5,2) trojkaty': 160, '(3,3)': 0, '(2,4)+(4,2)': 0, '(2,3)+(3,2)': 0, 'krawedzie+(3,4)': 159, 'krawedzie+(3,4)+(3,3)': 159, 'trojkaty+(3,4)': 160, 'trojkaty+krawedzie': 160, 'tylko (2,5)': 0, 'tylko (5,2)': 0}
+240 83 s {'(3,5)+(5,3) krawedzie': 0, '(3,4)+(4,3)': 0, '(2,5)+(5,2) trojkaty': 240, '(3,3)': 0, '(2,4)+(4,2)': 0, '(2,3)+(3,2)': 0, 'krawedzie+(3,4)': 239, 'krawedzie+(3,4)+(3,3)': 239, 'trojkaty+(3,4)': 240, 'trojkaty+krawedzie': 240, 'tylko (2,5)': 0, 'tylko (5,2)': 0}
+320 111 s {'(3,5)+(5,3) krawedzie': 0, '(3,4)+(4,3)': 0, '(2,5)+(5,2) trojkaty': 320, '(3,3)': 0, '(2,4)+(4,2)': 0, '(2,3)+(3,2)': 0, 'krawedzie+(3,4)': 317, 'krawedzie+(3,4)+(3,3)': 318, 'trojkaty+(3,4)': 320, 'trojkaty+krawedzie': 320, 'tylko (2,5)': 0, 'tylko (5,2)': 0}
+328 114 s {'(3,5)+(5,3) krawedzie': 0, '(3,4)+(4,3)': 0, '(2,5)+(5,2) trojkaty': 328, '(3,3)': 0, '(2,4)+(4,2)': 0, '(2,3)+(3,2)': 0, 'krawedzie+(3,4)': 325, 'krawedzie+(3,4)+(3,3)': 326, 'trojkaty+(3,4)': 328, 'trojkaty+krawedzie': 328, 'tylko (2,5)': 0, 'tylko (5,2)': 0}
+grafow 328
+  (3,5)+(5,3) krawedzie: blokuje w 0 z 328
+  (3,4)+(4,3): blokuje w 0 z 328
+  (2,5)+(5,2) trojkaty: blokuje w 328 z 328
+  (3,3): blokuje w 0 z 328
+  (2,4)+(4,2): blokuje w 0 z 328
+  (2,3)+(3,2): blokuje w 0 z 328
+  krawedzie+(3,4): blokuje w 325 z 328
+  krawedzie+(3,4)+(3,3): blokuje w 326 z 328
+  trojkaty+(3,4): blokuje w 328 z 328
+  trojkaty+krawedzie: blokuje w 328 z 328
+  tylko (2,5): blokuje w 0 z 328
+  tylko (5,2): blokuje w 0 z 328
