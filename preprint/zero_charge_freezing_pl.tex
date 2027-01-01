@@ -996,6 +996,11 @@ przy $x\le10$ ($82\%$ z $524$ krawędzi z $x=6$). To pomiar na katalogu; że zac
 
 \textbf{Twierdzenie (Lean, \texttt{wzorzec\_obejmuje}).} Każdy wzorzec ma przy każdym wierzchołku co najmniej jedną czerwoną i jedną niebieską czwórkę. W przeciwnym razie nowy wierzchołek może być bliźniakiem pominiętego wierzchołka. Wzorce na mniej niż $42$ wierzchołkach nie istnieją.
 
+\paragraph{Od tabeli do grafu na $42$ wierzchołkach: przepływ luzu (pytanie M.~Machury).}
+Niech $W$ będzie zbiorem wierzchołków czerwonych do czerwonej kliki rozmiaru $5-s$ i niebieskich do niebieskiej kliki rozmiaru $5-t$, a $f=\R(s,t)-1-|W|\ge0$ jego \emph{luzem}. Dla każdego $u\in W$ luzy jego czerwonej i niebieskiej strony w $W$ sumują się do $f+c(s,t)$ (Lean, \texttt{przeplyw\_luzu}). Luz przechodzi więc z pola do pola, a jego jedynymi źródłami są ładunki. Dla $n=42$ i $c(5,5)=7$ każdy wierzchołek rozdziela $7$ jednostek; w hipotetycznym $K_{43}$ miałby ich $6$. Na $328$ klasach katalogu sprawdziliśmy to $263\,722\,436$ razy bez wyjątku.
+
+Jednokolorowy trójkąt jest \emph{pełny}, gdy ma $4$ wspólnych sąsiadów w swoim kolorze (pole $(2,5)$ lub $(5,2)$, luz $0$). Nowy wierzchołek nie może być połączony z całym pełnym trójkątem w jego kolorze (Lean, \texttt{pelny\_trojkat}). \emph{Pomiar:} we wszystkich $328$ klasach same pełne trójkąty (średnio około $1526$ na graf) wykluczają już $43.$ wierzchołek; trójkąty jednego koloru nie wystarczają nigdy, a żadne inne pojedyncze pole ani razu. Wystarczyłoby zatem dowieść, że w każdym dobrym grafie na $42$ wierzchołkach nie da się podzielić wierzchołków na dwie części tak, by pierwsza nie zawierała pełnego czerwonego trójkąta, a druga pełnego niebieskiego. Nie jest to prawo ogólne dla $n=\R(s,t)-1$: w rodzinie $(3,7)$ odpowiednie pełne komórki blokują $190$ ze $191$ grafów.
+
 \section{Które sondy mierzą to samo}
 
 Sondy z poprzednich rozdziałów nie są niezależne. \emph{Tożsamości dokładne:} rozrzut ładunków lokalnych równa się rozrzutowi

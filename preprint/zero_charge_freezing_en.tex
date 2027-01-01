@@ -988,6 +988,11 @@ A \emph{pattern} is a partial colouring of $K_{42}$ whose monochromatic $K_4$'s 
 
 \textbf{Theorem (Lean, \texttt{wzorzec\_obejmuje}).} Every pattern has at least one red and one blue $K_4$ at every vertex. Otherwise the new vertex can be a twin of the omitted vertex. Patterns on fewer than $42$ vertices do not exist.
 
+\paragraph{From the table to a graph on $42$ vertices: the flow of slack (question of M.~Machura).}
+Let $W$ be the set of vertices joined in red to a red clique of size $5-s$ and in blue to a blue clique of size $5-t$, and let $f=\R(s,t)-1-|W|\ge0$ be its \emph{slack}. For every $u\in W$ the slacks of its red and blue sides in $W$ add up to $f+c(s,t)$ (Lean, \texttt{przeplyw\_luzu}). Slack thus passes from cell to cell, and the charges are its only sources. For $n=42$ and $c(5,5)=7$ every vertex distributes $7$ units; in a hypothetical $K_{43}$ it would have $6$. We checked this $263\,722\,436$ times on the $328$ classes of the catalogue without exception.
+
+A monochromatic triangle is \emph{full} if it has $4$ common neighbours in its own colour (cell $(2,5)$ or $(5,2)$, slack $0$). A new vertex cannot be joined to a whole full triangle in the triangle's colour (Lean, \texttt{pelny\_trojkat}). \emph{Measurement:} in all $328$ classes the full triangles alone (about $1526$ per graph on average) already exclude a $43$rd vertex; triangles of one colour never suffice, and no other single cell does even once. It would therefore be enough to prove that in every good graph on $42$ vertices the vertices cannot be split into two parts so that the first contains no full red triangle and the second no full blue one. This is not a general law for $n=\R(s,t)-1$: in the family $(3,7)$ the corresponding full cells block $190$ of the $191$ graphs.
+
 \section{Which probes measure the same thing}
 
 The probes of the previous sections are not independent. \emph{Exact identities:} the spread of local charges equals the spread of

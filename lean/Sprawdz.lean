@@ -45,6 +45,7 @@ import RamseyCore.ProfilD
 import RamseyCore.Szachownica
 import RamseyCore.Gram
 import RamseyCore.Wzorzec
+import RamseyCore.Przeplyw
 #print axioms RamseyCore.ramsey_step
 #print axioms RamseyCore.ramsey_step_parity
 #print axioms RamseyCore.R34_eq_9
@@ -183,3 +184,5 @@ import RamseyCore.Wzorzec
 #print axioms RamseyCore.rzad_6_co_najmniej_5
 #print axioms RamseyCore.blizniak
 #print axioms RamseyCore.wzorzec_obejmuje
+#print axioms RamseyCore.przeplyw_luzu
+#print axioms RamseyCore.pelny_trojkat
