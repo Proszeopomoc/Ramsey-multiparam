@@ -38,6 +38,8 @@ import RamseyCore.R44
 import RamseyCore.Pokrycie2
 import RamseyCore.C1Algebra
 import RamseyCore.C1Kaskada
+import RamseyCore.C1Algebra127
+import RamseyCore.C1Moment
 #print axioms RamseyCore.ramsey_step
 #print axioms RamseyCore.ramsey_step_parity
 #print axioms RamseyCore.R34_eq_9
@@ -153,3 +155,6 @@ import RamseyCore.C1Kaskada
 #print axioms RamseyCore.c1_43
 #print axioms RamseyCore.c1_pokrycie
 #print axioms RamseyCore.c1_dwie_rozlaczne
+#print axioms RamseyCore.c1_127
+#print axioms RamseyCore.pokrycie_czerwone
+#print axioms RamseyCore.drugi_moment
