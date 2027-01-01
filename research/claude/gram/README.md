@@ -7,3 +7,4 @@
 - Udowodnione: Gram i R(5,5)=43 ⇒ 2R(5,t) = 4 − 11t + 8R(3,t) + R(4,t).
 - Wniosek z literaturą: cała tabela Grama ⇒ R(5,5) ≥ 44. Czy tabela jest macierzą Grama – nie wiadomo.
 - Kontrola: zero wyznacznika = 42 + ((R(4,5) − 23)/2)²; trafienie w 43 to słabe świadectwo.
+- Nowy wymiar przy 6 (pomysł M. Machury, `szosty_wymiar.py`): (6,6) się zgadza, rząd bloku 5; tabele Grama 10×10 w granicach istnieją dla R(5,5) = 43, 44, 45 i 46.
