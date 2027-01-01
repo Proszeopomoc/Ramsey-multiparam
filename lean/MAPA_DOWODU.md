@@ -52,6 +52,7 @@ Równoważne / pomocnicze postaci tej samej redukcji (nie mieszać — każda je
 | wymuszone pokrycie: niebieska klika X (k), wierzchołki A niebieskie do X < R(4, 5−k) ⇒ pokrycie ≥ 21/16/7; pokrycie wewnątrz B (prawa GPT) | Pokrycie2 (`pokrycie_kliki`, `pokrycie_wewnatrz_B`) | C1, wyklucza przekrojowe niebieskie K5 |
 | algebra A × S: |A| = 24, |S| = 15 bez czerwonej K4 ⇒ ≥ 126 z 360 krawędzi A–S czerwonych (wyprowadzenie GPT; formalizacja od grafu) | C1Algebra (`c1_126`, `kolumna_7`, `para_16`, `stopien_S`, `wiersz_3`, `suma_par`) | C1 (⬜ 127 z analizy równości; ⬜ niezależna górna granica P) |
 | C1 na K43 i pokrycia (warunkowo, spostrzeżenie GPT): C1(K42) ⇒ C1(K43); τ(B) ≥ |B| − 14 (st. 24/23/22/21: ≥ 4/5/6/7); |B| ≥ 19 ⇒ dwie rozłączne czerwone K4 w B | C1Kaskada (`c1_43`, `c1_pokrycie`, `c1_dwie_rozlaczne`) | Kaskada43 (⬜ od C1 do wykluczenia stopni potrzebne dalsze twierdzenia) |
+| 📏 SAT dla C1: pilot 53048275419 — wszystkie 10 zadań timeout 90 min, także kontrola (nierozstrzygnięte); sklejanie ustalonych A (4,5,24) × S (4,4,15): 360 zmiennych, > 100–200 s (nierozstrzygnięte). Lokalne prawa obu kolorów spełnione średnio przez macierz 1/2 ⇒ potrzebne sprzężenie przez kolorowanie A | research/claude/zbiory (`c1_sat.py`, `c1_sklej.py`, `wyniki_c1_sat.txt`) | C1 (⬜) |
 | deficyty a+b = 7 (K42), a+b = 6 (K43) | Deficyt | wszystkie |
 | lemat o uściskach dłoni | Stopien21 | wszystkie |
 
