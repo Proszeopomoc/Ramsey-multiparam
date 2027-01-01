@@ -9,3 +9,4 @@
 - Kontrola: zero wyznacznika = 42 + ((R(4,5) − 23)/2)²; trafienie w 43 to słabe świadectwo.
 - Nowy wymiar przy 6 (pomysł M. Machury, `szosty_wymiar.py`): (6,6) się zgadza, rząd bloku 5; tabele Grama 10×10 w granicach istnieją dla R(5,5) = 43, 44, 45 i 46.
 - Rząd a wielkość planszy (hipoteza M. Machury, `rzad_plansz.py`): krótsza krawędź ≤ 4 ⇒ rząd = krótsza krawędź; przy 5×5 rząd 5 dla każdego x ≠ 43, rząd 4 tylko dla 43.
+- Przekątna a rząd (hipoteza M. Machury, `przekatna.py`): do 5×5 prawda przy ustalonej reszcie planszy; przy R(5,5)=43 i 6×6 decyduje pole (5,6), przy ≥ 44 nadal przekątna.
