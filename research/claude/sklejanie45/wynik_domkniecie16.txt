@@ -1,0 +1,2 @@
+bez wzorca: graf 312 krawedzi 20 skleja sie? False 4 s
+  najmniejszy blokujacy kawalek k= 7 (0, 1, 2, 3, 4, 5, 6) 7 s

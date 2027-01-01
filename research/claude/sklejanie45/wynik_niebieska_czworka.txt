@@ -1,0 +1,6 @@
+B (4,4,17): 1 grafow, sprawdzono 1: niebieska czworka {'NIE przykleja sie': 1}, 3s
+B (4,4,16): 2 grafow, sprawdzono 2: niebieska czworka {'przykleja sie': 2}, 0s
+B (4,4,15): 640 grafow, sprawdzono 640: niebieska czworka {'przykleja sie': 640}, 1s
+B (4,4,14): 130816 grafow, sprawdzono 79179: niebieska czworka {'przykleja sie': 79179}, 75s
+B (4,4,13): 1184231 grafow, sprawdzono 120929: niebieska czworka {'przykleja sie': 120929}, 75s
+B (4,4,12): 1449166 grafow, sprawdzono 152217: niebieska czworka {'przykleja sie': 152217}, 75s
