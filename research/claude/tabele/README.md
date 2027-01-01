@@ -60,4 +60,4 @@ wyliczono przez SAT WSZYSTKIE dobre profile X ≠ A_v (bez limitu).
 - sha256: przebudowy.g6 e7ec2af1…c2be, katalog.g6 (kanoniczne postacie 656) c1d51bc2…281f
 Zgodność z literaturą: tabela niezmienników (4,5,24) (niebieskie trójkąty 264–368, niebieskie K4 138–262, trójkąty 120–176)
 pokrywa się z Tabelą 1 Angeltveita–McKaya (2017).
-Status: to wynik obliczeniowy (SAT + nauty), jeszcze nie w Lean; pełność wyliczenia profili opiera się na SAT.
+Status: wynik obliczeniowy (SAT + nauty), jeszcze nie w Lean. NIE jest nowy co do treści: Lieby i McKay (2014, niepubl., wg Angeltveit–McKay 2017) wykazali mocniej, że żaden graf spoza 656 nie ma z nimi wspólnego podgrafu na 37 wierzchołkach; to jawne powtórzenie przypadku 41 wierzchołków.
