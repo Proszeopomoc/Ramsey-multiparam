@@ -1,0 +1,18 @@
+# Claude, 1.01.2027: rozkład odległości profili D(u, v) na znanych (5,5,42).
+name: dmax656
+on:
+  push:
+    branches: [claude/krzywa-przezycia]
+    paths: ['.github/workflows/dmax656.yml', 'research/claude/tabele/dmax656.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python research/claude/tabele/dmax656.py data/r55_42some.g6
