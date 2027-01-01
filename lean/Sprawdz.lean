@@ -176,3 +176,6 @@ import RamseyCore.Gram
 #print axioms RamseyCore.rzad_5
 #print axioms RamseyCore.rzad_5_kolumna
 #print axioms RamseyCore.rzad_6_bez_przekatnej
+#print axioms RamseyCore.nadwyzka_4
+#print axioms RamseyCore.nadwyzka_5
+#print axioms RamseyCore.gram_43_R66

@@ -137,4 +137,30 @@ theorem rzad_6_bez_przekatnej (y c r p q s u v z : Int) (hd : 2*c ≠ 82 + y)
     · exact h
   omega
 
+/-- Nadwyżka przy (4,4) w karach: a = c(3,4), b = c(4,4). Kombinacja wierszy zeruje kolumny 1..3,
+    a w kolumnie 4 zostaje 1 + 4a - a² - b. Dla a = 1, b = 0 (prawdziwe kary) jest to 4. -/
+theorem nadwyzka_4 (a b k : Int) (hk : k = 3 - a) :
+    (2-k) + (2*k-3) + (-k) + 1 = 0 ∧ (2-k) + (2*k-3)*2 + (-k)*3 + 4 = 0 ∧
+    (2-k) + (2*k-3)*3 + (-k)*6 + (10-a) = 0 ∧
+    (2-k) + (2*k-3)*4 + (-k)*(10-a) + (2*(10-a)-b) = 1 + 4*a - a*a - b := by
+  subst hk
+  refine ⟨by omega, by omega, by omega, by grind⟩
+
+/-- Nadwyżka przy (5,5) w karach: a = c(4,5), b = c(5,5), R(4,5) = 32-a, R(5,5) = 2(32-a)-b.
+    Poczwórna nadwyżka to 32 - (a-5)² - 4b; dla a = 7 jest to 4(7-b). -/
+theorem nadwyzka_5 (a b k : Int) (hk : k = 9 - a) :
+    (-8) + (24-k) + (2*k-20) + (-k) + 4 = 0 ∧
+    (-8) + (24-k)*2 + (2*k-20)*3 + (-k)*4 + 4*5 = 0 ∧
+    (-8) + (24-k)*3 + (2*k-20)*6 + (-k)*9 + 4*14 = 0 ∧
+    (-8) + (24-k)*4 + (2*k-20)*9 + (-k)*18 + 4*(32-a) = 0 ∧
+    (-8) + (24-k)*5 + (2*k-20)*14 + (-k)*(32-a) + 4*(2*(32-a)-b) = 32 - (a-5)*(a-5) - 4*b := by
+  subst hk
+  refine ⟨by omega, by omega, by omega, by omega, by grind⟩
+
+/-- Wymuszony wiersz 5 (x = 43, Gram) i Erdős–Szekeres z parzystością: R(6,6) ≤ 122; y = R(4,6) ≤ 40. -/
+theorem gram_43_R66 (y c r : Int) (hy : y ≤ 40) (hc : 2*c = 82 + y) (es : r ≤ 2*c)
+    (par : c % 2 = 0 → r ≤ 2*c - 1) : r ≤ 122 ∧ (y = 38 → r ≤ 119) ∧ (y = 36 → r ≤ 118) := by
+  refine ⟨by omega, fun h => ?_, by omega⟩
+  have := par (by omega); omega
+
 end RamseyCore
