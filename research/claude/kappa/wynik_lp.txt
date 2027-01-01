@@ -1,0 +1,15 @@
+(4,5) n=28 K=2 stopnie [10, 11, 12, 13]: tozsamosci 1, krokow 2, wartosc -0.0294: WYKLUCZONE LICZENIEM
+(4,5) n=27 K=2 stopnie [9, 10, 11, 12, 13]: tozsamosci 1, krokow 2, wartosc 0: liczenie przepuszcza
+(4,5) n=26 K=2 stopnie [8, 9, 10, 11, 12, 13]: tozsamosci 1, krokow 1, wartosc 0.0441: liczenie przepuszcza
+(4,5) n=25 K=2 stopnie [7, 8, 9, 10, 11, 12, 13]: tozsamosci 1, krokow 1, wartosc 0: liczenie przepuszcza
+(4,5) n=24 K=2 stopnie [6, 7, 8, 9, 10, 11, 12, 13]: tozsamosci 1, krokow 1, wartosc 0: liczenie przepuszcza
+(4,5) n=28 K=3 stopnie [10, 11, 12, 13]: tozsamosci 2, krokow 2, wartosc -0.0649: WYKLUCZONE LICZENIEM
+(4,5) n=27 K=3 stopnie [9, 10, 11, 12, 13]: tozsamosci 2, krokow 2, wartosc 0: liczenie przepuszcza
+(4,5) n=26 K=3 stopnie [8, 9, 10, 11, 12, 13]: tozsamosci 2, krokow 2, wartosc 0: liczenie przepuszcza
+(4,5) n=25 K=3 stopnie [7, 8, 9, 10, 11, 12, 13]: tozsamosci 2, krokow 2, wartosc 0: liczenie przepuszcza
+(4,5) n=24 K=3 stopnie [6, 7, 8, 9, 10, 11, 12, 13]: tozsamosci 2, krokow 2, wartosc 0: liczenie przepuszcza
+(4,5) n=28 K=4 stopnie [10, 11, 12, 13]: tozsamosci 12, krokow 3, wartosc -0.599: WYKLUCZONE LICZENIEM
+(4,5) n=27 K=4 stopnie [9, 10, 11, 12, 13]: tozsamosci 12, krokow 2, wartosc 1.22e-14: liczenie przepuszcza
+(4,5) n=26 K=4 stopnie [8, 9, 10, 11, 12, 13]: tozsamosci 12, krokow 2, wartosc 5.98e-14: liczenie przepuszcza
+(4,5) n=25 K=4 stopnie [7, 8, 9, 10, 11, 12, 13]: tozsamosci 12, krokow 2, wartosc 5.46e-14: liczenie przepuszcza
+(4,5) n=24 K=4 stopnie [6, 7, 8, 9, 10, 11, 12, 13]: tozsamosci 12, krokow 2, wartosc 3.02e-14: liczenie przepuszcza

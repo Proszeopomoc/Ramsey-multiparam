@@ -1,0 +1,8 @@
+// cechy grafu: m, liczby indukowanych podgrafow: 2 wierzch. (e), 3 (1,2,3 kraw.), 4 (klasy wg (krawedzie, maks. stopien, trojkaty)). Wyjscie: int32, rekord 1+1+3+11; duplikaty usuniete.
+#include <bits/stdc++.h>
+using namespace std; int main(int c,char**v){int s=atoi(v[1]);int kl[64];{map<array<int,3>,int> id;auto inv=[&](int x){int a[4]={};int p[6][2]={{0,1},{0,2},{1,2},{0,3},{1,3},{2,3}};int e=0;int ad[4][4]={};for(int i=0;i<6;i++)if(x>>i&1){e++;a[p[i][0]]++;a[p[i][1]]++;ad[p[i][0]][p[i][1]]=ad[p[i][1]][p[i][0]]=1;}int t=0;for(int i=0;i<4;i++)for(int j=i+1;j<4;j++)for(int k=j+1;k<4;k++)t+=ad[i][j]&&ad[i][k]&&ad[j][k];return array<int,3>{e,*max_element(a,a+4),t};};set<array<int,3>> S;for(int x=0;x<64;x++)S.insert(inv(x));int q=0;for(auto&z:S)id[z]=q++;assert(q==11);for(int x=0;x<64;x++)kl[x]=id[inv(x)];}
+ map<int,set<array<int,15>>> W;string l;while(getline(cin,l)){if(l.empty())continue;int n=l[0]-63;static bool a[64][64];int k=0;for(int j=1;j<n;j++)for(int i=0;i<j;i++,k++)a[i][j]=a[j][i]=(l[1+k/6]-63)>>(5-k%6)&1;
+  if(s==3){bool t=false;for(int i=0;i<n;i++)for(int j=0;j<i;j++)for(int q=0;q<j;q++)t|=a[i][j]&&a[i][q]&&a[j][q];if(t)for(int i=0;i<n;i++)for(int j=0;j<n;j++)a[i][j]=i!=j&&!a[i][j];}
+  array<int,15> f{};for(int y=1;y<n;y++)for(int x=0;x<y;x++){int b0=a[x][y];f[0]+=b0;for(int z=y+1;z<n;z++){int b1=a[x][z],b2=a[y][z];int e=b0+b1+b2;if(e)f[e]++;for(int w=z+1;w<n;w++)f[4+kl[b0|b1<<1|b2<<2|a[x][w]<<3|a[y][w]<<4|a[z][w]<<5]]++;}}
+  W[n].insert(f);}
+ for(auto&p:W){ofstream o(string(v[2])+"_"+to_string(p.first)+".bin",ios::binary);for(auto&x:p.second)o.write((char*)x.data(),60);fprintf(stderr,"%d:%zu ",p.first,p.second.size());}}
