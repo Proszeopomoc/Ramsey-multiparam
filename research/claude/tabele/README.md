@@ -30,3 +30,14 @@ Potrzebne są identyczności wyższych rzędów (m = 3, 4: trójkąty, K4) i dan
 Prawa z luzem (okno, kolumna, czerwona para) nie mogą rozdzielić 42 od 43; kandydatami są prawa napięte.
 Przejście 42 → 43 dla prawa K4: Σ_{x∈Q} d_R(x) = Σ_a r_a, r_a ≥ 1, więc 2(N − 4) − e1(Q) ≤ Σ d_R(x) ≤ 96:
 przy N = 42: 64 ≤ ... ≤ 96, przy N = 43: 66 ≤ ... ≤ 96 — samo nie daje sprzeczności (rozkład r_a w znanych: 1: 27%, 2: 39%, 3: 25%, 4: 9%).
+
+## L* — największa jednoczesna przebudowa przy wierzchołku (hipoteza GPT „L* ≤ 21 w każdym dobrym K42 ⇒ R(5,5) = 43”)
+Przebieg 53130523436 (`lstar656.py`, dokładne L*(v) przez SAT, 41 zmiennych na wierzchołek), 328 grafów (= 656 z dopełnieniami).
+- rozkład L*(v): 0: 10 169, 1: 3028, 2: 517, 3: 14, 12: 16, 13: 12, 14: 7, 15: 3, 20: 2, 21: 2, 22: 2, 23: 2, 25: 2
+- rozkład L*(G): 1: 54, 2: 238, 3: 11, 12: 10, 13: 8, 14: 3, 15: 1, 22: 1, 25: 2
+- **hipoteza L* ≤ 21 OBALONA** przez znane grafy nr 41 (v = 13, przebudowa 25 krawędzi, stopień 20 → 21), 255 (v = 10, 22),
+  256 (v = 23, 22) w r55_42some.g6 (z dopełnieniami 6 z 656). Sprawdzone niezależnie: przebudowany graf nie ma jednobarwnej K5.
+- Te dalekie profile są niezgodne z oryginałem (nie dają K43): wspólne czerwone sąsiedztwo ma czerwone trójkąty i wspólne
+  niebieskie ma niebieskie trójkąty — graf 41: 8 wierzchołków / 2 trójkąty po obu stronach; 255: 9/9 i 10/2; 256: 9/9 i 10/4.
+Wniosek: poprawna postać to nie „L* ≤ 21”, tylko „w dobrym K41 dwa dobre profile o odległości ≥ 22 są zawsze niezgodne”
+(równoważne R(5,5) = 43 na mocy para_D22; zgodne = można dodać oba wierzchołki naraz z krawędzią między nimi).
