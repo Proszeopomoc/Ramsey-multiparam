@@ -1,0 +1,13 @@
+w katalogu: stopien 19 - 22 (dowod: 17-24) | wspolni sasiedzi krawedzi w jej kolorze 6 - 13 (dowod: 0-13) | czerwoni do v i niebiescy do w 6 - 13 (dowod: 0-17)
+udowodnione przedzialy:  29856604192
+zwezony stopien: 29856604192  (0.0% mniej)
+zwezeni wspolni w kolorze: 29845217057  (0.0% mniej)
+zwezone komorki (4,4): 29842806815  (0.0% mniej)
+wszystkie trzy: 29842806815  (0.0% mniej)
++ najwiekszy zbior bez czworki 16: 28683398100  (3.9% mniej)
++ 15: 25094060261  (16.0% mniej)
++ 14: 19188953905  (35.7% mniej)
++ 13: 12570047545  (57.9% mniej)
+tylko najwiekszy zbior 14, reszta udowodniona: 19202751282  (35.7% mniej)
+najwiekszy zbior bez czworki = 14: grafow 1
+najwiekszy zbior bez czworki = 15: grafow 8
