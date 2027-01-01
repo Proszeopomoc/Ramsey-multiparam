@@ -7,15 +7,14 @@ Jeden dokument, żeby równoległe wątki się nie pomieszały. Każde zdanie je
 
 ```
 R(5,5) ≤ 43
- └─ redukcja_czworka_43 (Kaskada43)        ← obecna postać (po poprawce kaskady)
+ └─ redukcja_czworka_parzysta (ParzystyStopien)  ← obecna postać od 1.01.2027: DWA otwarte zdania
      ├─ R(4,5) = 25        — parametr (twierdzenie z literatury: McKay–Radziszowski 1995)
      ├─ R(4,4) = 18, R(3,5) = 14, R(3,4) = 9 — ✅ udowodnione w Lean (Exact), bez native_decide
      ├─ stopień 21         — ✅ zamknięty parzystością (Stopien21.brak21: 43·21 = 903 nieparzyste)
      ├─ stopień 24 w K43   — ✅ sprowadzony do PrzypadekII (Czworka.brak43_24_z_czworki)
      ├─ ⬜ PrzypadekII      — K42, v stopnia 24, |B| = 17, B zawiera czerwoną K4        → niemożliwe?   [„temat 17”]
-     ├─ ⬜ Brak23Twardy     — K43, v stopnia 23, WSZYSTKIE niebieskie przy v twarde     → niemożliwe?
-     │                       (twardość wynika z PrzypadekII: Kaskada43.twarde_23_z_II)
-     └─ ⬜ BrakStopnia43 22 — K43, v stopnia 22 (może zakładać warstwy 20/21/22: warstwy_z_II, most_20_22) → niemożliwe?
+     ├─ stopień 23         — ✅ niepotrzebny: 43 jest nieparzyste, więc istnieje wierzchołek PARZYSTEGO stopnia (ParzystyStopien.istnieje_parzysty)
+     └─ ⬜ BrakStopnia43 22 — K43, v stopnia 22 (warstwy 20/21/22 wolno zakładać tylko razem z Brak23Twardy) → niemożliwe?
 ```
 Poprawka (GPT, 31.12): `kaskada42_23` wymaga `BrakStopnia42 24`, a PrzypadekII daje tylko `BrakStopnia43 24` — dlatego kaskada idzie w K43.
 `redukcja_czworka` (z `BrakStopnia42 23` bez twardości) pozostaje prawdziwa, ale jej zdanie o stopniu 23 nie dostaje twardości.
@@ -28,6 +27,8 @@ Równoważne / pomocnicze postaci tej samej redukcji (nie mieszać — każda je
 | `redukcja_maksymalna` | Maksymalne | BrakTwardego43 22, 23, 24 (tylko kolorowania ze wszystkimi niebieskimi twardymi) |
 | `redukcja_czworka` | Czworka | PrzypadekII; Brak42 23; Brak43 22 |
 | `redukcja_czworka_43` | Kaskada43 | PrzypadekII; Brak23Twardy (K43); Brak43 22 |
+| **`redukcja_czworka_parzysta`** | ParzystyStopien | **PrzypadekII; Brak43 22** |
+| `redukcja_parzysty` | ParzystyStopien | Brak43 22, 24 |
 | `pusty_iff` | Zbiory | R(5,5) ≤ 43 ⇔ Dobre 43 = ∅ (algebra zbiorów) |
 
 ## 2. Narzędzia udowodnione dla trzech otwartych zdań

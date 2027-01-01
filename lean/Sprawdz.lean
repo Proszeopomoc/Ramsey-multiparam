@@ -46,6 +46,7 @@ import RamseyCore.Szachownica
 import RamseyCore.Gram
 import RamseyCore.Wzorzec
 import RamseyCore.Przeplyw
+import RamseyCore.ParzystyStopien
 #print axioms RamseyCore.ramsey_step
 #print axioms RamseyCore.ramsey_step_parity
 #print axioms RamseyCore.R34_eq_9
@@ -187,3 +188,5 @@ import RamseyCore.Przeplyw
 #print axioms RamseyCore.przeplyw_luzu
 #print axioms RamseyCore.pelny_trojkat
 #print axioms RamseyCore.pelne_z_czworek
+#print axioms RamseyCore.redukcja_parzysty
+#print axioms RamseyCore.redukcja_czworka_parzysta
