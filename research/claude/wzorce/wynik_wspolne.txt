@@ -1,0 +1,9 @@
+grafow z dopelnieniami 656
+rodziny [128, 96, 48, 40, 12, 4]
+rodzina 128: zarodek 25, miekkich 7, czworek bez nich 1128+1099, WSPOLNY WZORZEC TAK najmniejszy 552 krawedzi
+rodzina 96: zarodek 23, miekkich 8, czworek bez nich 1104+1120, WSPOLNY WZORZEC TAK najmniejszy 554 krawedzi
+rodzina 48: zarodek 0, miekkich 6, czworek bez nich 1115+1120, WSPOLNY WZORZEC TAK najmniejszy 546 krawedzi
+rodzina 40: zarodek 173, miekkich 6, czworek bez nich 1125+1119, WSPOLNY WZORZEC TAK najmniejszy 562 krawedzi
+rodzina 12: zarodek 39, miekkich 4, czworek bez nich 1136+1121, WSPOLNY WZORZEC TAK najmniejszy 543 krawedzi
+rodzina 4: zarodek 190, miekkich 2, czworek bez nich 1153+1130, WSPOLNY WZORZEC TAK najmniejszy 565 krawedzi
+objete klasy 328 z 328, czyli z zamiana kolorow 656 z 656

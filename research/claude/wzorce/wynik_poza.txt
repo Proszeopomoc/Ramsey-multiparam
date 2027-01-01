@@ -1,0 +1,12 @@
+wzorzec 0 rodzina 128 ustalonych 552 wolnych 309 klauzul 31866
+KONIEC (wyczerpane): modeli 128 klas 128 nowych 0 czas 0
+wzorzec 1 rodzina 96 ustalonych 554 wolnych 307 klauzul 30059
+KONIEC (wyczerpane): modeli 112 klas 96 nowych 0 czas 0
+wzorzec 3 rodzina 40 ustalonych 562 wolnych 299 klauzul 23790
+KONIEC (wyczerpane): modeli 40 klas 40 nowych 0 czas 0
+wzorzec 5 rodzina 4 ustalonych 565 wolnych 296 klauzul 26243
+KONIEC (wyczerpane): modeli 4 klas 4 nowych 0 czas 0
+wzorzec 2 rodzina 48 ustalonych 546 wolnych 315 klauzul 35127
+KONIEC (wyczerpane): modeli 64 klas 48 nowych 0 czas 0
+wzorzec 4 rodzina 12 ustalonych 543 wolnych 318 klauzul 33838
+KONIEC (wyczerpane): modeli 12 klas 12 nowych 0 czas 0

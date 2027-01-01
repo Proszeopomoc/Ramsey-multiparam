@@ -1,0 +1,25 @@
+# Claude, 1.01.2027: ile krawedzi zarodka trzeba ustalic, zeby dobre uzupelnienia byly tylko w katalogu 656 (pomysl z certyfikatu GPT / M. Machury).
+name: schodzenie
+on:
+  push:
+    branches: [claude/krzywa-przezycia]
+    paths: ['.github/workflows/schodzenie.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      max-parallel: 18
+      matrix:
+        z: [0, 1, 2, 3, 4, 5]
+        f: [400, 380, 360, 340]
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q python-sat pynauty
+      - working-directory: research/claude/wzorce
+        run: |
+          for g in 1 2 3; do python3 schodzenie.py ${{ matrix.z }} ${{ matrix.f }} $g 4200; done

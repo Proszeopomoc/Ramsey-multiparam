@@ -1,0 +1,15 @@
+grafow z dopelnieniami 656
+rodziny [128, 96, 48, 40, 12, 4]
+wspolne K41: wpisow 27552 klas 19478 4 s
+powiazania rodzin (numer zarodka w kolejnosci 128,96,48,40,12,4): {(0, 3): 10, (0, 4): 6, (1, 3): 4, (3, 4): 4, (3, 5): 10}
+rodziny 128+40: najlepsze dopasowanie 22 krawedzi wolnych, wspolny wzorzec: TAK
+rodziny 128+12: najlepsze dopasowanie 22 krawedzi wolnych, wspolny wzorzec: TAK
+rodziny 96+40: najlepsze dopasowanie 27 krawedzi wolnych, wspolny wzorzec: TAK
+rodziny 40+12: najlepsze dopasowanie 31 krawedzi wolnych, wspolny wzorzec: TAK
+rodziny 40+4: najlepsze dopasowanie 20 krawedzi wolnych, wspolny wzorzec: TAK
+od rodziny 128 jeden wzorzec obejmuje rodziny [128, 40, 12] razem klas 180 wolnych krawedzi 37
+od rodziny 96 jeden wzorzec obejmuje rodziny [96, 40] razem klas 136 wolnych krawedzi 27
+od rodziny 48 jeden wzorzec obejmuje rodziny [48] razem klas 48 wolnych krawedzi 6
+od rodziny 40 jeden wzorzec obejmuje rodziny [40, 12, 4] razem klas 56 wolnych krawedzi 45
+od rodziny 12 jeden wzorzec obejmuje rodziny [12] razem klas 12 wolnych krawedzi 4
+od rodziny 4 jeden wzorzec obejmuje rodziny [4] razem klas 4 wolnych krawedzi 2
