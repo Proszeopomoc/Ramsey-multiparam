@@ -1,5 +1,5 @@
 /-!
-  Tabela liczb Ramseya jako macierz Grama. Pomysł (wyznacznik 4(x-43), wektory, rząd 4): GPT, 1.01.2027.
+  Tabela liczb Ramseya jako macierz Grama. Pomysł (wyznacznik 4(x-43), wektory, rząd 4): GPT, na podstawie przemyśleń M. Machury i wyników tej pracy, 1.01.2027.
   Formalizacja i twierdzenia `gram_43_wiersz5`, `gram_43_granica`: Claude. Lean 4 core.
   a = R(3,t), b = R(4,t), c = R(5,t), r = R(t,t), x = R(5,5). `Forma` to w^T M w dla wierszy 1,2,3,4,5,t.
   Założenie „forma ≥ 0” (tabela jest macierzą Grama) to HIPOTEZA, nie twierdzenie o liczbach Ramseya.

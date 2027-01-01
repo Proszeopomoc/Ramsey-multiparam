@@ -44,6 +44,7 @@ import RamseyCore.Tozsamosc
 import RamseyCore.ProfilD
 import RamseyCore.Szachownica
 import RamseyCore.Gram
+import RamseyCore.Wzorzec
 #print axioms RamseyCore.ramsey_step
 #print axioms RamseyCore.ramsey_step_parity
 #print axioms RamseyCore.R34_eq_9
@@ -180,3 +181,5 @@ import RamseyCore.Gram
 #print axioms RamseyCore.nadwyzka_5
 #print axioms RamseyCore.gram_43_R66
 #print axioms RamseyCore.rzad_6_co_najmniej_5
+#print axioms RamseyCore.blizniak
+#print axioms RamseyCore.wzorzec_obejmuje
