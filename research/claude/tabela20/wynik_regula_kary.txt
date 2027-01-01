@@ -1,0 +1,36 @@
+do 2 skladnikow: 138 regul, przechodzi 0
+do 3 skladnikow: 3136 regul, przechodzi 1
+do 4 skladnikow: 89088 regul, przechodzi 11
+do 5 skladnikow: 2732964 regul, przechodzi 384
+regul bez czerwonych pol: 384; R(5,5): 43:164 44:157 45:54 46:9
+blad = suma |kara z reguly - prawdziwa kara| na 9 znanych polach
+  blad 7, 5 skladn., R55=43: ([p/2]-[a/[q/d]])
+  blad 8, 5 skladn., R55=45: [p/(2+[3/[q/d]])]
+  blad 8, 5 skladn., R55=44: [(q-b)/(b-[b/2])]
+  blad 9, 5 skladn., R55=45: [p/(2+[p/[q/3]])]
+  blad 9, 5 skladn., R55=45: [p/(2+[(a*3)/b])]
+  blad 9, 5 skladn., R55=44: (1-(a-[(q+q)/b]))
+  blad 9, 5 skladn., R55=43: ([p/2]-[p/[q/a]])
+  blad 9, 5 skladn., R55=43: ([p/2]-[(a*a)/b])
+  blad 9, 5 skladn., R55=44: ([q/(b-[b/2])]-2)
+  blad 9, 5 skladn., R55=45: ([q/[(b+3)/2]]-1)
+  blad 9, 5 skladn., R55=43: ((2*[q/(b+1)])-1)
+  blad 9, 5 skladn., R55=43: ((2*[(q-2)/b])-1)
+najkrotsze:
+  3 skladn., blad 16, R55=44: [p/(a-1)]
+  4 skladn., blad 12, R55=44: [q/(2+[b/2])]
+  4 skladn., blad 14, R55=45: [(q+q)/(a+b)]
+  4 skladn., blad 14, R55=44: [(q+q)/(b+3)]
+  4 skladn., blad 15, R55=44: [q/(b-[b/a])]
+  4 skladn., blad 15, R55=44: [q/(b-[b/3])]
+  4 skladn., blad 15, R55=43: [(p*3)/(a+a)]
+  4 skladn., blad 15, R55=43: [(q*3)/(b+b)]
+najlepsze z R55=43:
+  blad 7, 5 skladn.: ([p/2]-[a/[q/d]])
+  blad 9, 5 skladn.: ([p/2]-[p/[q/a]])
+  blad 9, 5 skladn.: ([p/2]-[(a*a)/b])
+  blad 9, 5 skladn.: ((2*[q/(b+1)])-1)
+  blad 9, 5 skladn.: ((2*[(q-2)/b])-1)
+  blad 9, 5 skladn.: ([(q+q)/(b-1)]-a)
+  blad 10, 5 skladn.: ([p/2]-[(p*a)/q])
+  blad 10, 5 skladn.: ([p/3]-(2-[q/d]))
