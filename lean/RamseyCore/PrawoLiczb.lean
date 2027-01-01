@@ -284,4 +284,14 @@ theorem prawo_55 (n : Nat) (E2 : Nat → Nat) (hn : 0 < n) (h45 : Ramsey 4 5 25)
     show n * d + E2 d < m * (m - 1) - E2 m + 2 * (d * d)
     omega
 
+/-- **Filtr** (bez żadnych założeń o grafie): w każdym kolorowaniu n ≥ 1 wierzchołków istnieje wierzchołek, przy którym
+    2·(czerwone krawędzie w czerwonym sąsiedztwie) + 2·(niebieskie w niebieskim) ≥ m(m-1) + 2d² - n·d.
+    Wystarczy więc wykluczyć sklejenia par (A, C) spełniających tę jedną nierówność. -/
+theorem filtr {red : Nat → Nat → Bool} (hs : Symm red) (V : List Nat) (hV : V.Nodup) (hne : V ≠ []) :
+    ∃ v ∈ V, (blueNbhd red V v).length * ((blueNbhd red V v).length - 1) + 2 * ((redNbhd red V v).length * (redNbhd red V v).length)
+      ≤ V.length * (redNbhd red V v).length + eW red (redNbhd red V v) + eW (fun x y => !red x y) (blueNbhd red V v) := by
+  obtain ⟨v, hv, h⟩ := bilans hs V hne
+  have e := eW_dopelnienie red (blueNbhd red V v) (nodup_filter _ V hV)
+  exact ⟨v, hv, by omega⟩
+
 end RamseyCore

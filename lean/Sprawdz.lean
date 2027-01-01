@@ -201,3 +201,4 @@ import RamseyCore.PrawoLiczb
 #print axioms RamseyCore.R45_le_28
 #print axioms RamseyCore.R45_27_jeden_przypadek
 #print axioms RamseyCore.prawo_55
+#print axioms RamseyCore.filtr
