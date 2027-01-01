@@ -224,6 +224,13 @@ each gives $\R(5,5)\in[35,40]$, contradicting $\R(5,5)\ge43$. Two of eight sets 
 so a fit by itself proves nothing. The simplest good approximate rule, $(s-2)(t+\lfloor t^2/3\rfloor)$ for $s\le t$, hits six of nine and gives
 $39$ for $(5,5)$.
 
+\paragraph{The charge grows with scale (observation by M. Machura).}
+Assign to the cell $(s,t)$ the smaller of $\R(s-1,t)$ and $\R(s,t-1)$. For every known cell where this number is $\le9$ the charge is at most $3$;
+for $10$--$19$ we know $c(4,5)=7$, $c(3,10)\in\{5,6\}$ and $c(4,6)\in[3,7]$. In the row $s=3$ this is rigorous on average: for $t=3,\dots,9$ the mean
+charge is $9/7\approx1.3$, and for $t=10,\dots,19$, given $106\le\R(3,19)\le132$, it lies between $4.9$ and $7.5$. This is a rule about averages, not about
+each cell: $c(3,5)=0$ although $c(3,4)=1$, $c(3,9)=1$ although $c(3,8)=3$, and both known diagonal charges, $c(3,3)$ and $c(4,4)$, are $0$. So it
+proves nothing about $c(5,5)$.
+
 \section{Partition function}
 
 Let $E(\chi)$ be the number of monochromatic forbidden cliques (red $K_s$ or blue $K_t$) and
