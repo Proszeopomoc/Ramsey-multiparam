@@ -1,0 +1,7 @@
+obciazenie, 1 liczba: w granicach 52 z 65, w waskich (gora/dol<1,35) 3 z 15; (5,5) = 40.3, po ukryciu po jednym polu od 39.8 do 40.9
+obciazenie rosnace, 2 liczby: w granicach 64 z 65, w waskich (gora/dol<1,35) 14 z 15; (5,5) = 44.1, po ukryciu po jednym polu od 43.5 do 44.7
+dwumian x stala: w granicach 10 z 65, w waskich (gora/dol<1,35) 0 z 15; (5,5) = 59.6, po ukryciu po jednym polu od 58.5 do 61.0
+dwumian do potegi, 2 liczby: w granicach 61 z 65, w waskich (gora/dol<1,35) 11 z 15; (5,5) = 50.3, po ukryciu po jednym polu od 49.1 do 52.3
+Erdos x stala: w granicach 0 z 65, w waskich (gora/dol<1,35) 0 z 15; (5,5) = 26.2, po ukryciu po jednym polu od 25.3 do 27.7
+z zalozonym R(5,5)=43: w granicach 64 z 65 [((3, 10), 42.2, (40, 41))] sam schemat w (5,5): 43.7
+czesc czerwona ze schematu vs prawdziwe grafy krytyczne: {(3, 5): (0.386, 0.333), (3, 6): (0.354, 0.301), (3, 7): (0.329, 0.275), (3, 8): (0.309, 0.257), (3, 9): (0.292, 0.235), (4, 4): (0.5, 0.5), (4, 5): (0.455, 0.445), (5, 5): (0.5, 0.5)}
