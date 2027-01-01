@@ -76,4 +76,8 @@ theorem pelny_trojkat (V : Type) (col : V → V → Bool) (k : Bool)
     · exact rozne 1 3 (by decide) h
     · exact rozne 2 3 (by decide) h
 
+/-- Ile pełnych trójkątów jest wymuszonych: T trójkątów jednego koloru, P pełnych (4 wspólnych sąsiadów), reszta ma ≤ 3,
+    a suma wspólnych sąsiadów to 4·M (każda czwórka liczona 4 razy). Wtedy P ≥ 4M - 3T. -/
+theorem pelne_z_czworek (T P M : Int) (h : 4*M ≤ 4*P + 3*(T - P)) : 4*M - 3*T ≤ P := by omega
+
 end RamseyCore

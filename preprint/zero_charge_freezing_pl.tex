@@ -1003,6 +1003,10 @@ Jednokolorowy trójkąt jest \emph{pełny}, gdy ma $4$ wspólnych sąsiadów w s
 
 \textbf{Granica dla wszystkich grafów (M.~Machura i GPT, gałąź \texttt{gpt/rzad-macierzy-z-obserwacji-plansz}; przeliczona przez nas osobnym programem).} Bez założenia pełności katalogu każdy dobry graf na $42$ wierzchołkach ma najwyżej $29\,856\,604\,192$ z $2^{42}$ możliwych rozszerzeń, czyli co najmniej $99{,}32\%$ przypisań jest wykluczonych. Dowód używa nierówności Pajora i wartości $\R(s,t)$ dla mniejszych par. Do $\R(5,5)=43$ potrzeba zera.
 
+\textbf{Droga do zera (obliczenia nasze).} Dołożenie do poprzedniej metody tożsamości Goodmana i minimalnej liczby krawędzi grafów $(3,5,m)$ obniża granicę dla dowolnego dobrego grafu na $42$ wierzchołkach do $24\,939\,399\,781$ (o $16{,}5\%$; programowanie liniowe w arytmetyce zmiennoprzecinkowej, bez certyfikatu dokładnego). Ta metoda sama nie może dać zera: zbiór pusty jest liczony zawsze, gdy istnieje choć jedno rozszerzenie. Na trzech zbadanych grafach z katalogu daje około $2{,}4\cdot10^8$, a po zakazaniu pełnych trójkątów około $10^6$ (szacunek losowy), choć prawdziwa liczba to $0$.
+
+Na wszystkich $328$ klasach brak $43.$ wierzchołka ma za to bardzo krótki dowód: drzewo decyzji z propagacją o $6$ liściach z samych pełnych trójkątów i o $3$--$4$ liściach ze wszystkich zamkniętych pól, wobec $34$--$76$ z samych czwórek. Brakuje więc wymuszenia pełnych trójkątów w dowolnym grafie. Jeśli $T$ i $M_4$ liczą jednokolorowe trójkąty i czwórki, pełnych trójkątów jest co najmniej $4M_4-3T$ (Lean, \texttt{pelne\_z\_czworek}). W dobrym grafie na $42$ wierzchołkach $T\ge2660$; przy $T=2660$ wymuszenie zaczyna się od $M_4=1996$. Umiemy udowodnić $M_4\ge1120$, a w katalogu $M_4$ wynosi od $2297$ do $2331$. Samo wymuszenie pełnych trójkątów byłoby krokiem, a nie całym dowodem.
+
 \textbf{Kontrola $\R(3,7)$.} Wyjątek w rodzinie $(3,7)$ nie wynika z błędu w tej liczbie. Wartości $\R(3,4)=9$, $\R(3,5)=14$, $\R(3,6)=18$ i granicę $\R(3,7)\le23$ odtworzyliśmy komputerowo od zera, bez cudzych katalogów, a $191$ znanych grafów na $22$ wierzchołkach daje $\R(3,7)\ge23$.
 
 \section{Które sondy mierzą to samo}

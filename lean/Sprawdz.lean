@@ -186,3 +186,4 @@ import RamseyCore.Przeplyw
 #print axioms RamseyCore.wzorzec_obejmuje
 #print axioms RamseyCore.przeplyw_luzu
 #print axioms RamseyCore.pelny_trojkat
+#print axioms RamseyCore.pelne_z_czworek
