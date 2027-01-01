@@ -43,6 +43,7 @@ import RamseyCore.C1Moment
 import RamseyCore.Tozsamosc
 import RamseyCore.ProfilD
 import RamseyCore.Szachownica
+import RamseyCore.Gram
 #print axioms RamseyCore.ramsey_step
 #print axioms RamseyCore.ramsey_step_parity
 #print axioms RamseyCore.R34_eq_9
@@ -166,3 +167,7 @@ import RamseyCore.Szachownica
 #print axioms RamseyCore.wymuszona_przebudowa
 #print axioms RamseyCore.ramsey_tab
 #print axioms RamseyCore.kara_szachownica
+#print axioms RamseyCore.gram_dolna
+#print axioms RamseyCore.gram_43_wiersz5
+#print axioms RamseyCore.gram_43_granica
+#print axioms RamseyCore.rzad4_sprzeczny_66

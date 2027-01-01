@@ -1,0 +1,64 @@
+/-!
+  Tabela liczb Ramseya jako macierz Grama. Pomysł (wyznacznik 4(x-43), wektory, rząd 4): GPT, 1.01.2027.
+  Formalizacja i twierdzenia `gram_43_wiersz5`, `gram_43_granica`: Claude. Lean 4 core.
+  a = R(3,t), b = R(4,t), c = R(5,t), r = R(t,t), x = R(5,5). `Forma` to w^T M w dla wierszy 1,2,3,4,5,t.
+  Założenie „forma ≥ 0” (tabela jest macierzą Grama) to HIPOTEZA, nie twierdzenie o liczbach Ramseya.
+-/
+namespace RamseyCore
+
+/-- Forma kwadratowa bloku 5×5 tabeli z niewiadomą x. -/
+def Forma5 (x p q s u v : Int) : Int :=
+  p*(p + q + s + u + v) + q*(p + 2*q + 3*s + 4*u + 5*v) + s*(p + 3*q + 6*s + 9*u + 14*v)
+  + u*(p + 4*q + 9*s + 18*u + 25*v) + v*(p + 5*q + 14*s + 25*u + x*v)
+
+/-- Forma kwadratowa wierszy 1..5 i t. -/
+def Forma (x t a b c r p q s u v z : Int) : Int :=
+  Forma5 x p q s u v + 2*z*(p + t*q + a*s + b*u + c*v) + r*z*z
+
+/-- Wektor (-4,11,-8,-1,2) daje dokładnie 4(x-43). -/
+theorem forma_wektor (x : Int) : Forma5 x (-4) 11 (-8) (-1) 2 = 4*(x - 43) := by
+  simp only [Forma5]; omega
+
+/-- Jeśli blok 5×5 jest macierzą Grama, to x ≥ 43. -/
+theorem gram_dolna (x : Int) (h : ∀ p q s u v, 0 ≤ Forma5 x p q s u v) : 43 ≤ x := by
+  have := h (-4) 11 (-8) (-1) 2
+  rw [forma_wektor] at this; omega
+
+/-- Jeśli x = 43 i wiersze 1..5,t tworzą macierz Grama (w DOWOLNYM wymiarze), to R(5,t) jest wymuszone. -/
+theorem gram_43_wiersz5 (t a b c r : Int)
+    (h : ∀ p q s u v z, 0 ≤ Forma 43 t a b c r p q s u v z) :
+    2*c = 4 - 11*t + 8*a + b := by
+  have key : ∀ k : Int, 0 ≤ k*(2*(-4 + 11*t - 8*a - b + 2*c)) + r := by
+    intro k
+    have h1 := h (-4*k) (11*k) (-8*k) (-k) (2*k) 1
+    have e : Forma 43 t a b c r (-4*k) (11*k) (-8*k) (-k) (2*k) 1
+        = k*(2*(-4 + 11*t - 8*a - b + 2*c)) + r := by
+      simp only [Forma, Forma5]; grind
+    omega
+  generalize hL : -4 + 11*t - 8*a - b + 2*c = L at key
+  have r0 : 0 ≤ r := by have := key 0; omega
+  have : L = 0 := by
+    rcases Int.lt_trichotomy L 0 with n | n | n
+    · have k1 := key (r+1)
+      have m : (r+1)*(2*L) ≤ (r+1)*(-2) := Int.mul_le_mul_of_nonneg_left (by omega) (by omega)
+      omega
+    · exact n
+    · have k1 := key (-(r+1))
+      have m : (r+1)*2 ≤ (r+1)*(2*L) := Int.mul_le_mul_of_nonneg_left (by omega) (by omega)
+      have e : -(r+1)*(2*L) = -((r+1)*(2*L)) := Int.neg_mul _ _
+      omega
+  omega
+
+/-- Wniosek z monotoniczności R(4,t) ≤ R(5,t): przy x = 43 wiersz 4 rośnie najwyżej jak 8·R(3,t). -/
+theorem gram_43_granica (t a b c r : Int) (mono : b ≤ c)
+    (h : ∀ p q s u v z, 0 ≤ Forma 43 t a b c r p q s u v z) :
+    b ≤ 8*a + 4 - 11*t := by
+  have := gram_43_wiersz5 t a b c r h; omega
+
+/-- Model rzędu 4 (GPT): 4·R(6,6) = 300 + (y-30)², y = R(4,6) z 36..40, jest sprzeczny z R(6,6) ≥ 102. -/
+theorem rzad4_sprzeczny_66 (y z : Int) (h1 : 36 ≤ y) (h2 : y ≤ 40) (hz : 102 ≤ z) :
+    4*z ≠ 300 + (y-30)*(y-30) := by
+  have m : (y-30)*(y-30) ≤ 10*10 := Int.mul_le_mul (by omega) (by omega) (by omega) (by omega)
+  omega
+
+end RamseyCore
