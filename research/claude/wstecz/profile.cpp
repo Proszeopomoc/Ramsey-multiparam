@@ -1,0 +1,11 @@
+// Claude, 1.01.2027: niezalezne przeliczenie granicy GPT: profile zbiorow ROZBITYCH przez prawdziwa rodzine rozszerzen grafu typu (s,t); wypisuje front Pareto.
+#include <bits/stdc++.h>
+using namespace std; typedef unsigned U; typedef array<int,6> P; int n,s,t; U A[2][18]; vector<U> zl[2][18]; vector<U> E;
+void kl(U*M,U cand,int k,U w,int q){if(!k){int h=31-__builtin_clz(w);zl[q][h].push_back(w&~(1u<<h));return;}while(cand){int x=31-__builtin_clz(cand);cand^=1u<<x;kl(M,cand&M[x],k-1,w|1u<<x,q);}}
+void gen(int i,U S,U Z){if(i==n){E.push_back(S);return;}bool a=true,b=true;for(U p:zl[1][i])if((p&~S)==0){a=false;break;}for(U p:zl[0][i])if((p&~Z)==0){b=false;break;}if(a)gen(i+1,S|1u<<i,Z);if(b)gen(i+1,S,Z|1u<<i);}
+int W; vector<unsigned long long> m[18]; P pr;
+void roz(int i,int k,const vector<vector<unsigned long long>>&kls){pr[k]++;if(k==5)return;for(int v=i;v<n;v++){vector<vector<unsigned long long>> x;bool ok=true;for(auto&c:kls){vector<unsigned long long> a(W),b(W);unsigned long long pa=0,pb=0;for(int w=0;w<W;w++){a[w]=c[w]&m[v][w];b[w]=c[w]&~m[v][w];pa|=a[w];pb|=b[w];}if(!pa||!pb){ok=false;break;}x.push_back(a);x.push_back(b);}if(ok)roz(v+1,k+1,x);}}
+int main(int c,char**v){s=atoi(v[1]);t=atoi(v[2]);string l;map<int,vector<P>> fr;map<int,long long> il;while(getline(cin,l)){if(l.empty())continue;n=l[0]-63;for(int i=0;i<n;i++)A[0][i]=A[1][i]=0;int k=0;for(int j=1;j<n;j++)for(int i=0;i<j;i++,k++){int b=(l[1+k/6]-63)>>(5-k%6)&1;A[b][i]|=1u<<j;A[b][j]|=1u<<i;}
+  for(int q=0;q<2;q++)for(int i=0;i<n;i++)zl[q][i].clear();E.clear();kl(A[1],(1u<<n)-1,s-1,0,1);kl(A[0],(1u<<n)-1,t-1,0,0);gen(0,0,0);il[n]++;if(E.empty())continue;W=(E.size()+63)/64;for(int i=0;i<n;i++){m[i].assign(W,0);for(size_t e=0;e<E.size();e++)if(E[e]>>i&1)m[i][e/64]|=1ULL<<(e%64);}
+  vector<unsigned long long> f(W,~0ULL);if(E.size()%64)f[W-1]=(1ULL<<(E.size()%64))-1;pr.fill(0);roz(0,0,{f});auto&F=fr[n];bool dom=false;for(auto&x:F){bool d=true;for(int i=0;i<6;i++)d&=x[i]>=pr[i];if(d){dom=true;break;}}if(dom)continue;F.erase(remove_if(F.begin(),F.end(),[&](P&x){for(int i=0;i<6;i++)if(x[i]>pr[i])return false;return true;}),F.end());F.push_back(pr);}
+ for(auto&p:il)fprintf(stderr,"%d:%lld ",p.first,p.second);for(auto&p:fr)for(auto&x:p.second){printf("%d",p.first);for(int y:x)printf(" %d",y);puts("");}}

@@ -1,0 +1,36 @@
+(3,4) na 8: grafow 3 | jeden wierzcholek blokuje oba kolory: 2 | wymuszona klika: 3 | jedno lub drugie: 3 | najmniej wierzcholkow z wymuszonym kolorem: 8
+  strona czerwona, rozmiar sasiedztwa: odsetek nierozszerzalnych: 2:0.000(6) 3:1.000(18)
+  strona niebieska, rozmiar sasiedztwa: odsetek nierozszerzalnych: 4:0.333(18) 5:1.000(6)
+  wyjatki:
+(3,5) na 13: grafow 1 | jeden wierzcholek blokuje oba kolory: 1 | wymuszona klika: 1 | jedno lub drugie: 1 | najmniej wierzcholkow z wymuszonym kolorem: 13
+  strona czerwona, rozmiar sasiedztwa: odsetek nierozszerzalnych: 4:1.000(13)
+  strona niebieska, rozmiar sasiedztwa: odsetek nierozszerzalnych: 8:1.000(13)
+  wyjatki:
+(3,6) na 17: grafow 7 | jeden wierzcholek blokuje oba kolory: 7 | wymuszona klika: 7 | jedno lub drugie: 7 | najmniej wierzcholkow z wymuszonym kolorem: 17
+  strona czerwona, rozmiar sasiedztwa: odsetek nierozszerzalnych: 4:0.000(21) 5:1.000(98)
+  strona niebieska, rozmiar sasiedztwa: odsetek nierozszerzalnych: 11:0.714(98) 12:1.000(21)
+  wyjatki:
+(3,7) na 22: grafow 191 | jeden wierzcholek blokuje oba kolory: 191 | wymuszona klika: 191 | jedno lub drugie: 191 | najmniej wierzcholkow z wymuszonym kolorem: 20
+  strona czerwona, rozmiar sasiedztwa: odsetek nierozszerzalnych: 4:0.000(5) 5:0.000(948) 6:1.000(3249)
+  strona niebieska, rozmiar sasiedztwa: odsetek nierozszerzalnych: 15:0.581(3249) 16:0.993(948) 17:1.000(5)
+  wyjatki:
+(3,9) na 35: grafow 1 | jeden wierzcholek blokuje oba kolory: 1 | wymuszona klika: 1 | jedno lub drugie: 1 | najmniej wierzcholkow z wymuszonym kolorem: 35
+  strona czerwona, rozmiar sasiedztwa: odsetek nierozszerzalnych: 8:1.000(35)
+  strona niebieska, rozmiar sasiedztwa: odsetek nierozszerzalnych: 26:1.000(35)
+  wyjatki:
+(4,4) na 17: grafow 1 | jeden wierzcholek blokuje oba kolory: 1 | wymuszona klika: 1 | jedno lub drugie: 1 | najmniej wierzcholkow z wymuszonym kolorem: 17
+  strona czerwona, rozmiar sasiedztwa: odsetek nierozszerzalnych: 8:1.000(17)
+  strona niebieska, rozmiar sasiedztwa: odsetek nierozszerzalnych: 8:1.000(17)
+  wyjatki:
+(5,5) na 42: grafow 328 | jeden wierzcholek blokuje oba kolory: 327 | wymuszona klika: 328 | jedno lub drugie: 328 | najmniej wierzcholkow z wymuszonym kolorem: 32
+  strona czerwona, rozmiar sasiedztwa: odsetek nierozszerzalnych: 19:0.086(2255) 20:0.232(6075) 21:0.411(3921) 22:1.000(1525)
+  strona niebieska, rozmiar sasiedztwa: odsetek nierozszerzalnych: 19:0.028(1525) 20:0.581(3921) 21:0.722(6075) 22:1.000(2255)
+  wyjatki:
+(4,5) na 24: grafow 352366 | jeden wierzcholek blokuje oba kolory: 185049 | wymuszona klika: 315249 | jedno lub drugie: 324159 | najmniej wierzcholkow z wymuszonym kolorem: 0
+  strona czerwona, rozmiar sasiedztwa: odsetek nierozszerzalnych: 6:0.000(1979) 7:0.000(7497) 8:0.000(64395) 9:0.044(832288) 10:0.127(4651124) 11:0.763(2800499) 12:0.952(97968) 13:1.000(1034)
+  strona niebieska, rozmiar sasiedztwa: odsetek nierozszerzalnych: 10:0.000(1034) 11:0.019(97968) 12:0.045(2800499) 13:0.444(4651124) 14:0.763(832288) 15:0.752(64395) 16:0.016(7497) 17:1.000(1979)
+  wyjatki: 1 7 12 15 26
+(3,8) na 27: grafow 20000 | jeden wierzcholek blokuje oba kolory: 20000 | wymuszona klika: 20000 | jedno lub drugie: 20000 | najmniej wierzcholkow z wymuszonym kolorem: 21
+  strona czerwona, rozmiar sasiedztwa: odsetek nierozszerzalnych: 4:0.000(6) 5:0.000(9583) 6:0.000(149932) 7:1.000(380479)
+  strona niebieska, rozmiar sasiedztwa: odsetek nierozszerzalnych: 19:0.617(380479) 20:0.877(149932) 21:0.998(9583) 22:1.000(6)
+  wyjatki:

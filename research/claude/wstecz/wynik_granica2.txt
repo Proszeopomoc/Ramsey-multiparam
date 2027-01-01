@@ -1,0 +1,13 @@
+rozmiary z niezerowym profilem (3,5): [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] (4,4): [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+n 18 wielomianow 27
+n 19 wielomianow 39
+n 20 wielomianow 43
+n 21 wielomianow 62
+n 22 wielomianow 30
+n 23 wielomianow 16
+n 24 wielomianow 1
+17 24 1 1
+18 23 1633627803 397134919057509/243100
+19 22 1862845026 1296819565136623/696150
+20 21 2077509117 4456257057322/2145
+GRANICA 2077509117 zgodna z GPT: True
