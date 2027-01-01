@@ -172,3 +172,6 @@ import RamseyCore.Gram
 #print axioms RamseyCore.gram_43_granica
 #print axioms RamseyCore.rzad4_sprzeczny_66
 #print axioms RamseyCore.gram_szosty_wymiar
+#print axioms RamseyCore.rzad_4
+#print axioms RamseyCore.rzad_5
+#print axioms RamseyCore.rzad_5_kolumna

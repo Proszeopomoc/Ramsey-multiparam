@@ -82,4 +82,35 @@ theorem gram_szosty_wymiar (y c r : Int) (hc : 2*c = 82 + y) (hr : 300 + (y-30)*
     simp only [Forma, Forma5]; grind
   omega
 
+/-- Hipoteza rzędu (M. Machura), część prawdziwa: pierwsze 4 wiersze są niezależne już na 4 kolumnach,
+    więc plansza 4×t ma rząd 4 dla każdego t ≥ 4, niezależnie od dalszych liczb. -/
+theorem rzad_4 (p q s u : Int) (h1 : p+q+s+u = 0) (h2 : p+2*q+3*s+4*u = 0)
+    (h3 : p+3*q+6*s+9*u = 0) (h4 : p+4*q+9*s+18*u = 0) : p = 0 ∧ q = 0 ∧ s = 0 ∧ u = 0 := by
+  omega
+
+/-- Plansza 5×5: wiersze są zależne (rząd 4) tylko dla x = 43; dla każdego innego x rząd wynosi 5. -/
+theorem rzad_5 (x p q s u v : Int) (hx : x ≠ 43) (h1 : p+q+s+u+v = 0) (h2 : p+2*q+3*s+4*u+5*v = 0)
+    (h3 : p+3*q+6*s+9*u+14*v = 0) (h4 : p+4*q+9*s+18*u+25*v = 0)
+    (h5 : p+5*q+14*s+25*u+x*v = 0) : p = 0 ∧ q = 0 ∧ s = 0 ∧ u = 0 ∧ v = 0 := by
+  have e : (x-43)*v = 0 := by
+    have : (x-43)*v = x*v - 43*v := Int.sub_mul _ _ _
+    omega
+  have hv : v = 0 := by
+    rcases Int.mul_eq_zero.mp e with h | h
+    · omega
+    · exact h
+  omega
+
+/-- Bez założenia Grama: przy x = 43 kolumna t nie podnosi rzędu planszy 5×t dokładnie wtedy,
+    gdy 2R(5,t) = 4 - 11t + 8R(3,t) + R(4,t). Tu: jedyna (z dokładnością do skali) zależność wierszy. -/
+theorem rzad_5_kolumna (t a b c p q s u v : Int) (h1 : p+q+s+u+v = 0) (h2 : p+2*q+3*s+4*u+5*v = 0)
+    (h3 : p+3*q+6*s+9*u+14*v = 0) (h4 : p+4*q+9*s+18*u+25*v = 0) :
+    2*(p + q*t + s*a + u*b + v*c) = v*(2*c - (4 - 11*t + 8*a + b)) := by
+  have hv : v = 2*(-u) := by omega
+  have hs : s = 8*u := by omega
+  have hq : q = -11*u := by omega
+  have hp : p = 4*u := by omega
+  subst hv hs hq hp
+  grind
+
 end RamseyCore
