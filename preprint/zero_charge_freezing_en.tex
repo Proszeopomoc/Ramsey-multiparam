@@ -993,6 +993,10 @@ Let $W$ be the set of vertices joined in red to a red clique of size $5-s$ and i
 
 A monochromatic triangle is \emph{full} if it has $4$ common neighbours in its own colour (cell $(2,5)$ or $(5,2)$, slack $0$). A new vertex cannot be joined to a whole full triangle in the triangle's colour (Lean, \texttt{pelny\_trojkat}). \emph{Measurement:} in all $328$ classes the full triangles alone (about $1526$ per graph on average) already exclude a $43$rd vertex; triangles of one colour never suffice, and no other single cell does even once. It would therefore be enough to prove that in every good graph on $42$ vertices the vertices cannot be split into two parts so that the first contains no full red triangle and the second no full blue one. This is not a general law for $n=\R(s,t)-1$: in the family $(3,7)$ the corresponding full cells block $190$ of the $191$ graphs.
 
+\textbf{A bound for all graphs (M.~Machura and GPT, branch \texttt{gpt/rzad-macierzy-z-obserwacji-plansz}; recomputed by us with a separate program).} Without assuming completeness of the catalogue, every good graph on $42$ vertices has at most $29\,856\,604\,192$ of the $2^{42}$ possible extensions, so at least $99.32\%$ of the assignments are excluded. The proof uses Pajor's inequality and the values $\R(s,t)$ for smaller pairs. For $\R(5,5)=43$ one needs zero.
+
+\textbf{Check of $\R(3,7)$.} The exception in the family $(3,7)$ is not caused by an error in this number. We reproduced $\R(3,4)=9$, $\R(3,5)=14$, $\R(3,6)=18$ and the bound $\R(3,7)\le23$ by computer from scratch, without external catalogues, and the $191$ known graphs on $22$ vertices give $\R(3,7)\ge23$.
+
 \section{Which probes measure the same thing}
 
 The probes of the previous sections are not independent. \emph{Exact identities:} the spread of local charges equals the spread of

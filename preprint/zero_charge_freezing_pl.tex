@@ -1001,6 +1001,10 @@ Niech $W$ będzie zbiorem wierzchołków czerwonych do czerwonej kliki rozmiaru 
 
 Jednokolorowy trójkąt jest \emph{pełny}, gdy ma $4$ wspólnych sąsiadów w swoim kolorze (pole $(2,5)$ lub $(5,2)$, luz $0$). Nowy wierzchołek nie może być połączony z całym pełnym trójkątem w jego kolorze (Lean, \texttt{pelny\_trojkat}). \emph{Pomiar:} we wszystkich $328$ klasach same pełne trójkąty (średnio około $1526$ na graf) wykluczają już $43.$ wierzchołek; trójkąty jednego koloru nie wystarczają nigdy, a żadne inne pojedyncze pole ani razu. Wystarczyłoby zatem dowieść, że w każdym dobrym grafie na $42$ wierzchołkach nie da się podzielić wierzchołków na dwie części tak, by pierwsza nie zawierała pełnego czerwonego trójkąta, a druga pełnego niebieskiego. Nie jest to prawo ogólne dla $n=\R(s,t)-1$: w rodzinie $(3,7)$ odpowiednie pełne komórki blokują $190$ ze $191$ grafów.
 
+\textbf{Granica dla wszystkich grafów (M.~Machura i GPT, gałąź \texttt{gpt/rzad-macierzy-z-obserwacji-plansz}; przeliczona przez nas osobnym programem).} Bez założenia pełności katalogu każdy dobry graf na $42$ wierzchołkach ma najwyżej $29\,856\,604\,192$ z $2^{42}$ możliwych rozszerzeń, czyli co najmniej $99{,}32\%$ przypisań jest wykluczonych. Dowód używa nierówności Pajora i wartości $\R(s,t)$ dla mniejszych par. Do $\R(5,5)=43$ potrzeba zera.
+
+\textbf{Kontrola $\R(3,7)$.} Wyjątek w rodzinie $(3,7)$ nie wynika z błędu w tej liczbie. Wartości $\R(3,4)=9$, $\R(3,5)=14$, $\R(3,6)=18$ i granicę $\R(3,7)\le23$ odtworzyliśmy komputerowo od zera, bez cudzych katalogów, a $191$ znanych grafów na $22$ wierzchołkach daje $\R(3,7)\ge23$.
+
 \section{Które sondy mierzą to samo}
 
 Sondy z poprzednich rozdziałów nie są niezależne. \emph{Tożsamości dokładne:} rozrzut ładunków lokalnych równa się rozrzutowi
