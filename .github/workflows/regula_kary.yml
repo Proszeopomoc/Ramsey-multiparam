@@ -1,0 +1,17 @@
+# Claude, 1.01.2027: szukanie reguły na karę z samych pól planszy (9 znanych kar + wszystkie granice, bez wpisywania wyników).
+name: regula_kary
+on:
+  push:
+    branches: [claude/krzywa-przezycia]
+    paths: ['.github/workflows/regula_kary.yml', 'research/claude/regula/szukaj.cpp']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - working-directory: research/claude/regula
+        run: g++ -O2 -o sz szukaj.cpp && /usr/bin/time -v ./sz 5 2> err.txt; grep -E "skladn|Maximum|Elapsed" err.txt
