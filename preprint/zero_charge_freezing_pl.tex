@@ -211,6 +211,15 @@ $(5,5)$ przy $n=49$ warunki zachodzą z luzem dokładnie $0$: wszystkie sąsiedz
 dla $(5,5)$ rozstrzygnął to dopiero rząd $K_4$ tożsamości McKaya i Radziszowskiego. Poniżej $n=49$ luz jest dodatni, więc w tej postaci
 most nie dojdzie do $43$ nawet przy dokładnych tabelach krawędzi.
 
+\paragraph{Ile zakazanych klik musi być: wzór daleko za brzegiem.}
+Niech $f(s,t,n)$ będzie najmniejszą liczbą czerwonych $K_s$ i niebieskich $K_t$ w kolorowaniu $K_n$; $\R(s,t)$ to pierwsze $n$ z $f>0$.
+Pełnym wyliczeniem klas izomorfizmu (przebieg 53146712755, nie w Lean) dostajemy $f(3,4,n)=1,4,7,10,16,21,30$ dla $n=9,\dots,15$,
+$f(3,5,n)=4,8,12$ dla $n=14,15,16$, $f(3,6,18)=2$; dla $(3,3)$ wychodzi wzór Goodmana. Konstrukcja z $t-1$ równych rozłącznych czerwonych
+klik daje zawsze $f(3,t,n)\le G_t(n)=\sum_i\binom{n_i}{3}$. W szukaniu (górne oszacowania $f$) różnica $G_t-f$ jest największa w pobliżu
+$\R(3,t)$ (do $3$, $7$, $12$ dla $t=4,5,6$) i znika od $n=17$, $23$, $29$ aż do końca sprawdzonego zakresu ($n\le30$). Że rozłączne kliki są
+asymptotycznie najlepsze dla $(3,4)$, wiadomo z literatury (Das i in.); równość od konkretnego $n$ to u nas pomiar, nie twierdzenie.
+Daleko za brzegiem rządzi więc prosty wzór, a $\R$ leży tam, gdzie wzór najbardziej zawodzi.
+
 \section{Funkcja podziału}
 
 Niech $E(\chi)$ będzie liczbą jednokolorowych zakazanych klik (czerwonych $K_s$ lub niebieskich $K_t$) i

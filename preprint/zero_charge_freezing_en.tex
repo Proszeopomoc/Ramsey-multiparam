@@ -208,6 +208,15 @@ for $(5,5)$ at $n=49$ the conditions hold with slack exactly $0$: every neighbou
 for $(5,5)$ it took the $K_4$ order of the McKay--Radziszowski identities. Below $n=49$ the slack is positive, so in this form the
 bridge cannot reach $43$ even with exact edge tables.
 
+\paragraph{How many forbidden cliques there must be: a formula far beyond the boundary.}
+Let $f(s,t,n)$ be the least number of red $K_s$ plus blue $K_t$ in a colouring of $K_n$; $\R(s,t)$ is the first $n$ with $f>0$.
+Complete enumeration of isomorphism classes (run 53146712755, not in Lean) gives $f(3,4,n)=1,4,7,10,16,21,30$ for $n=9,\dots,15$,
+$f(3,5,n)=4,8,12$ for $n=14,15,16$, and $f(3,6,18)=2$; for $(3,3)$ we recover Goodman's formula. The construction from $t-1$ equal disjoint
+red cliques always gives $f(3,t,n)\le G_t(n)=\sum_i\binom{n_i}{3}$. In a search (upper bounds on $f$) the difference $G_t-f$ is largest near
+$\R(3,t)$ (up to $3$, $7$, $12$ for $t=4,5,6$) and vanishes from $n=17$, $23$, $29$ to the end of the tested range ($n\le30$). That disjoint
+cliques are asymptotically best for $(3,4)$ is known (Das et al.); equality from a specific $n$ on is our measurement, not a theorem.
+So a simple formula governs the region far beyond the boundary, and $\R$ lies where that formula fails most.
+
 \section{Partition function}
 
 Let $E(\chi)$ be the number of monochromatic forbidden cliques (red $K_s$ or blue $K_t$) and
