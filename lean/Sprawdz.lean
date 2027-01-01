@@ -48,6 +48,7 @@ import RamseyCore.Wzorzec
 import RamseyCore.Przeplyw
 import RamseyCore.ParzystyStopien
 import RamseyCore.Sklejanie17
+import RamseyCore.PrawoLiczb
 #print axioms RamseyCore.ramsey_step
 #print axioms RamseyCore.ramsey_step_parity
 #print axioms RamseyCore.R34_eq_9
@@ -194,3 +195,9 @@ import RamseyCore.Sklejanie17
 #print axioms RamseyCore.kara_przedzial
 #print axioms RamseyCore.kary_wyprowadzone
 #print axioms RamseyCore.sklejanie_17
+#print axioms RamseyCore.prawo_liczb
+#print axioms RamseyCore.prawo_tabel
+#print axioms RamseyCore.R45_le_30
+#print axioms RamseyCore.R45_le_28
+#print axioms RamseyCore.R45_27_jeden_przypadek
+#print axioms RamseyCore.prawo_55

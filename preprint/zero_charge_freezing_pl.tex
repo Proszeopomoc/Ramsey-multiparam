@@ -262,6 +262,15 @@ Szukaliśmy reguły, która z samych pól planszy daje wszystkie dziewięć znan
 \[ L(s,t,n)=\min_p\max\Bigl\{\tfrac{(n-s+2)\,p^{s-2}}{t-1},\ \tfrac{(n-t+2)(1-p)^{t-2}}{s-1}\Bigr\},\qquad L(s,t,\R(s,t)-1)=a+b\ln\R(s,t). \]
 Dwie liczby $a,b$ dopasowujemy do dziewięciu znanych pól. Po ukrywaniu pól po jednym średni błąd wynosi $3{,}8\%$, a z $65$ pól o nieznanej wartości $64$ wypadają w znanych granicach (wyjątek: $(3,10)$, $42{,}5$ zamiast $40$--$41$). Potęga dwumianu, także z dwiema liczbami, daje $4{,}7\%$ i $61$ z $65$. Dla $(5,5)$ schemat daje $44{,}1$, a po ukrywaniu pojedynczych pól od $43{,}5$ do $44{,}7$; przy tym błędzie nie rozstrzyga między $43$ a $46$. Wersja z jednym stałym obciążeniem odtwarza ukryte $(4,5)$ jako $25{,}0$, ale dalej jest za niska ($52$ z $65$).
 
+\paragraph{Prawo liczb (pomysł M.~Machury: liczyć na liczbach z tabeli; dowód w Lean bez solvera, \lean{PrawoLiczb}).}
+Niech $p\ge\R(s-1,t)$, $q\ge\R(s,t-1)$, $a\ge\R(s-2,t)$, $b\ge\R(s,t-2)$.
+
+\textbf{Twierdzenie (\texttt{prawo\_liczb}).} Jeśli dla każdych $d<p$, $m<q$ z $d+m=n-1$ zachodzi
+\[ n\,d+d(a-1)<m\max(m-b,0)+2d^2, \]
+to $\R(s,t)\le n$. Dowód: tożsamość McKaya--Radziszowskiego ($m=2$) i granice stopni wewnątrz sąsiedztw. Liczby $14,18,5,9$ dają $\R(4,5)\le30$ bez żadnych innych założeń (\texttt{R45\_le\_30}). Składniki $d(a-1)$ i $m(m-b)$ można zastąpić dokładniejszymi granicami podwojonej liczby krawędzi (\texttt{prawo\_tabel}). Z pięcioma takimi liczbami dla grafów $(4,4)$, wziętymi z pełnych list i przyjętymi jako założenie, otrzymujemy $\R(4,5)\le28$ (\texttt{R45\_le\_28}), a przy $27$ wierzchołkach zostaje jeden przypadek: stopnie $12+14$ i najwyżej $42$ czerwone krawędzie po stronie niebieskiej (\texttt{R45\_27\_jeden\_przypadek}).
+
+\textbf{Dla $(5,5)$ (\texttt{prawo\_55}).} Niech $E(m)$ będzie największą liczbą czerwonych krawędzi grafu $(4,5)$ na $m$ wierzchołkach. Jeśli $E(d)+E(m)<\binom m2+d^2-nd/2$ dla każdych $d+m=n-1$, $d,m\le24$, to $\R(5,5)\le n$. Prawdziwe grafy już tego nie spełniają, ale o bardzo mało: dla $n=48,47,46,45$ najlepsze znalezione sumy przekraczają próg o $0$--$2$ krawędzie, dla $n=44$ o $3$--$4$, a dla $n=43$ o $4{,}5$--$6$ w trzech z czterech podziałów; podziału $24+18$ przy $n=43$ znane nam grafy nie przekraczają. Samo liczenie krawędzi nie wystarczy więc, ale dla $n=45$ zostawia tylko pary grafów o prawie największej liczbie krawędzi, o ile znalezione wartości są bliskie $E(m)$.
+
 \paragraph{Tabela jako macierz Grama (pomysł GPT na podstawie przemyśleń M.~Machury i wyników tej pracy; sprawdzenie i wnioski nasze)}
 Niech $M(x)$ będzie tabelą $5\times5$ liczb $R(s,t)$ z niewiadomą $x=R(5,5)$. GPT zauważył, że $\det M(x)=4(x-43)$, czyli $43$ jest jedyną wartością, przy której rząd pozostaje równy $4$. Rachunek i trzy tabele $20\times20$ modelu rzędu $4$ przeliczyliśmy niezależnie; zgadzają się wszystkie pola. Model rzędu $4$ dla całej tabeli jest fałszywy, bo daje $R(6,6)\le100<102$.
 

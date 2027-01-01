@@ -260,6 +260,15 @@ We searched for a rule that produces all nine known charges $0,1,0,2,2,3,1,0,7$ 
 \[ L(s,t,n)=\min_p\max\Bigl\{\tfrac{(n-s+2)\,p^{s-2}}{t-1},\ \tfrac{(n-t+2)(1-p)^{t-2}}{s-1}\Bigr\},\qquad L(s,t,\R(s,t)-1)=a+b\ln\R(s,t). \]
 The two numbers $a,b$ are fitted to the nine known cells. Hiding the cells one at a time gives a mean error of $3.8\%$, and of the $65$ cells with unknown value $64$ fall within the known bounds (exception: $(3,10)$, $42.5$ instead of $40$--$41$). A power of the binomial, also with two numbers, gives $4.7\%$ and $61$ of $65$. For $(5,5)$ the scheme gives $44.1$, and between $43.5$ and $44.7$ when single cells are hidden; with this error it does not decide between $43$ and $46$. The version with one constant load reproduces the hidden cell $(4,5)$ as $25.0$, but is too low further on ($52$ of $65$).
 
+\paragraph{The number law (idea of M.~Machura: compute with the numbers of the table; Lean proof without a solver, \lean{PrawoLiczb}).}
+Let $p\ge\R(s-1,t)$, $q\ge\R(s,t-1)$, $a\ge\R(s-2,t)$, $b\ge\R(s,t-2)$.
+
+\textbf{Theorem (\texttt{prawo\_liczb}).} If for all $d<p$, $m<q$ with $d+m=n-1$
+\[ n\,d+d(a-1)<m\max(m-b,0)+2d^2, \]
+then $\R(s,t)\le n$. Proof: the McKay--Radziszowski identity ($m=2$) and the degree bounds inside neighbourhoods. The numbers $14,18,5,9$ give $\R(4,5)\le30$ with no further assumption (\texttt{R45\_le\_30}). The terms $d(a-1)$ and $m(m-b)$ may be replaced by sharper bounds on twice the number of edges (\texttt{prawo\_tabel}). With five such numbers for $(4,4)$-graphs, taken from complete lists and assumed as a hypothesis, we get $\R(4,5)\le28$ (\texttt{R45\_le\_28}), and at $27$ vertices one case remains: degrees $12+14$ with at most $42$ red edges on the blue side (\texttt{R45\_27\_jeden\_przypadek}).
+
+\textbf{For $(5,5)$ (\texttt{prawo\_55}).} Let $E(m)$ be the largest number of red edges of a $(4,5)$-graph on $m$ vertices. If $E(d)+E(m)<\binom m2+d^2-nd/2$ for all $d+m=n-1$, $d,m\le24$, then $\R(5,5)\le n$. Real graphs already violate this, but only slightly: for $n=48,47,46,45$ the best sums found exceed the threshold by $0$--$2$ edges, for $n=44$ by $3$--$4$, and for $n=43$ by $4.5$--$6$ in three of the four splits; the split $24+18$ at $n=43$ is not exceeded by the graphs known to us. Counting edges alone is therefore not enough, but for $n=45$ it leaves only pairs of graphs with almost the largest number of edges, provided the values found are close to $E(m)$.
+
 \paragraph{The table as a Gram matrix (idea of GPT, building on ideas of M.~Machura and results of this paper; checks and consequences ours)}
 Let $M(x)$ be the $5\times5$ table of $R(s,t)$ with unknown $x=R(5,5)$. GPT observed that $\det M(x)=4(x-43)$, so $43$ is the only value for which the rank stays equal to $4$. We recomputed this and the three $20\times20$ tables of the rank-$4$ model independently; all entries agree. The rank-$4$ model of the whole table is false, since it gives $R(6,6)\le100<102$.
 
