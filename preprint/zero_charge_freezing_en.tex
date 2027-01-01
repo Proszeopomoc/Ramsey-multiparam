@@ -255,6 +255,8 @@ Let $M(x)$ be the $5\times5$ table of $R(s,t)$ with unknown $x=R(5,5)$. GPT obse
 
 \textbf{Corollary.} If the whole infinite table is a Gram matrix, then $R(5,5)\ge44$. Indeed, for $x=43$ the inequality $R(4,t)\le R(5,t)$ would give $R(4,t)\le 8R(3,t)+4-11t=O(t^2/\log t)$, contradicting $R(4,t)=\Omega(t^3/\log^4t)$ (Mattheus and Verstraëte, Ann. of Math. 199, 2024). This is conditional: we do not prove that the table is positive semidefinite. For $6\le t\le15$ the forced row is still compatible with the known bounds.
 
+\textbf{A new dimension at $6$ (idea of M.~Machura).} If the sixth vector receives a new coordinate $z$, the contradiction at $(6,6)$ disappears: with $y=R(4,6)$ we get $R(5,6)=41+y/2$ and $R(6,6)=75+(y-30)^2/4+z^2$ (Lean, \texttt{gram\_szosty\_wymiar}: such a $6\times6$ block is a Gram matrix). For $y=40$ any $z^2$ from $2$ to $60$ works. The block then has rank $5$, not $6$; rank $6$ with the Gram structure requires $R(5,5)\ge44$. We found integer $10\times10$ tables within the known bounds that are Gram matrices for each $R(5,5)\in\{43,44,45,46\}$, so this condition alone does not decide between them.
+
 \textbf{Control.} The same rule underestimates known values: $5$ instead of $6$, $14$ instead of $18$, and $23$ instead of $25$ for $(4,5)$. The zero of the determinant equals $42+\bigl((R(4,5)-23)/2\bigr)^2$, so every value of $R(4,5)$ from $21$ to $25$ gives a number between $42$ and $43$; hitting $43$ is weak evidence.
 
 \section{Partition function}

@@ -61,4 +61,25 @@ theorem rzad4_sprzeczny_66 (y z : Int) (h1 : 36 ≤ y) (h2 : y ≤ 40) (hz : 102
   have m : (y-30)*(y-30) ≤ 10*10 := Int.mul_le_mul (by omega) (by omega) (by omega) (by omega)
   omega
 
+/-- Nowy wymiar przy 6 (pomysł M. Machury): dla x = 43, 2R(5,6) = 82 + y i 4R(6,6) ≥ 300 + (y-30)²
+    wiersze 1..6 SĄ macierzą Grama; y = R(4,6), c = R(5,6), r = R(6,6). -/
+theorem gram_szosty_wymiar (y c r : Int) (hc : 2*c = 82 + y) (hr : 300 + (y-30)*(y-30) ≤ 4*r) :
+    ∀ p q s u v z, 0 ≤ Forma 43 6 18 y c r p q s u v z := by
+  intro p q s u v z
+  have sq : ∀ a : Int, 0 ≤ a*a := fun a => by
+    rcases Int.le_total 0 a with h | h
+    · exact Int.mul_nonneg h h
+    · exact Int.mul_nonneg_of_nonpos_of_nonpos h h
+  have h1 := sq (2*(p+q+s+u+v+z))
+  have h2 := sq (2*(q+2*s+3*u+4*v+5*z))
+  have h3 := sq (2*(s+2*u+5*v+7*z))
+  have h4 := sq (4*u+2*v+(y-30)*z)
+  have h5 := Int.mul_nonneg (show 0 ≤ 4*r - (300 + (y-30)*(y-30)) by omega) (sq z)
+  have e : 4 * Forma 43 6 18 y c r p q s u v z =
+      (2*(p+q+s+u+v+z))*(2*(p+q+s+u+v+z)) + (2*(q+2*s+3*u+4*v+5*z))*(2*(q+2*s+3*u+4*v+5*z))
+      + (2*(s+2*u+5*v+7*z))*(2*(s+2*u+5*v+7*z)) + (4*u+2*v+(y-30)*z)*(4*u+2*v+(y-30)*z)
+      + (4*r - (300 + (y-30)*(y-30)))*(z*z) := by
+    simp only [Forma, Forma5]; grind
+  omega
+
 end RamseyCore

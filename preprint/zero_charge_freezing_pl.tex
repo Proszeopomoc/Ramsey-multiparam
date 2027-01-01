@@ -257,6 +257,8 @@ Niech $M(x)$ będzie tabelą $5\times5$ liczb $R(s,t)$ z niewiadomą $x=R(5,5)$.
 
 \textbf{Wniosek.} Jeśli cała nieskończona tabela jest macierzą Grama, to $R(5,5)\ge44$. Dla $x=43$ z $R(4,t)\le R(5,t)$ wynikałoby bowiem $R(4,t)\le 8R(3,t)+4-11t=O(t^2/\log t)$, wbrew $R(4,t)=\Omega(t^3/\log^4t)$ (Mattheus i Verstraëte, Ann. of Math. 199, 2024). To zdanie warunkowe: półokreśloności tabeli nie dowodzimy. Dla $6\le t\le15$ wymuszony wiersz da się jeszcze pogodzić ze znanymi granicami.
 
+\textbf{Nowy wymiar przy $6$ (pomysł M.~Machury).} Jeśli szósty wektor dostaje nową współrzędną $z$, sprzeczność w $(6,6)$ znika: dla $y=R(4,6)$ mamy $R(5,6)=41+y/2$ i $R(6,6)=75+(y-30)^2/4+z^2$ (Lean, \texttt{gram\_szosty\_wymiar}: taki blok $6\times6$ jest macierzą Grama). Dla $y=40$ wystarcza $z^2$ od $2$ do $60$. Rząd bloku wynosi wtedy $5$, nie $6$; rząd $6$ przy strukturze Grama wymaga $R(5,5)\ge44$. Znaleźliśmy całkowite tabele $10\times10$ zgodne ze znanymi granicami i będące macierzami Grama dla każdego $R(5,5)\in\{43,44,45,46\}$, więc sam ten warunek nie rozstrzyga między nimi.
+
 \textbf{Kontrola.} Ta sama reguła zaniża znane wartości: $5$ zamiast $6$, $14$ zamiast $18$, a dla $(4,5)$ daje $23$ zamiast $25$. Zero wyznacznika równa się $42+\bigl((R(4,5)-23)/2\bigr)^2$, więc każda wartość $R(4,5)$ od $21$ do $25$ daje liczbę od $42$ do $43$; trafienie w $43$ jest słabym świadectwem.
 
 \section{Funkcja podziału}
