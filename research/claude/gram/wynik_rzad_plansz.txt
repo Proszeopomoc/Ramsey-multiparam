@@ -1,0 +1,27 @@
+ZNANE PLANSZE (bez zadnych zalozen)
+ wysokosc 1 | szerokosc 1..9 -> rzad 1 1 1 1 1 1 1 1 1
+ wysokosc 2 | szerokosc 1..9 -> rzad 1 2 2 2 2 2 2 2 2
+ wysokosc 3 | szerokosc 1..9 -> rzad 1 2 3 3 3 3 3 3 3
+ wysokosc 4 | szerokosc 1..9 -> rzad 1 2 3 4 4 ? ? ? ?
+ wysokosc 5 | szerokosc 1..9 -> rzad 1 2 3 4 ? ? ? ? ?
+5x5: {40: 5, 41: 5, 42: 5, 43: 4, 44: 5, 45: 5, 46: 5, 47: 5, 48: 5, 49: 5}
+
+WARTOSC ZAKAZANA przez pelny rzad (jedyna, przy ktorej rzad nie rosnie):
+  (2,2): 1; prawdziwa 2
+  (3,3): 5; prawdziwa 6
+  (4,4): 14; prawdziwa 18
+  (5,5): 43; prawdziwa 43-46
+
+PLANSZA bez kar (drogi) : rzad n x n, n=1..20: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+  wyznaczniki: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+  plansze, gdzie rzad < krotszej krawedzi: []
+
+PLANSZA z sama kara parzystosci : rzad n x n, n=1..20: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+  wyznaczniki: [1, 1, 1, 4, 16, 32, -48, -768, -4352, -18688, -69376, -234496]
+  plansze, gdzie rzad < krotszej krawedzi: []
+
+PRZYKLADOWE TABELE 10x10: rzad 5 x t dla t=5..10 oraz n x n dla n=1..10
+  R(5,5)= 43 [4, 4, 4, 4, 4, 4] [1, 2, 3, 4, 4, 5, 6, 7, 8, 9]
+  R(5,5)= 44 [5, 5, 5, 5, 5, 5] [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+  R(5,5)= 45 [5, 5, 5, 5, 5, 5] [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+  R(5,5)= 46 [5, 5, 5, 5, 5, 5] [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
