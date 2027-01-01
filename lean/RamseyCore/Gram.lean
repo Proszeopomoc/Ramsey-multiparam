@@ -113,4 +113,28 @@ theorem rzad_5_kolumna (t a b c p q s u v : Int) (h1 : p+q+s+u+v = 0) (h2 : p+2*
   subst hv hs hq hp
   grind
 
+/-- Hipoteza „przekątna decyduje o rzędzie” (M. Machura) psuje się po 43: jeśli x = 43, a 2R(5,6) ≠ 82 + R(4,6),
+    to plansza 6×6 ma pełny rząd 6 dla KAŻDEGO r = R(6,6); decyduje pole (5,6), nie przekątna. -/
+theorem rzad_6_bez_przekatnej (y c r p q s u v z : Int) (hd : 2*c ≠ 82 + y)
+    (h1 : p+q+s+u+v+z = 0) (h2 : p+2*q+3*s+4*u+5*v+6*z = 0) (h3 : p+3*q+6*s+9*u+14*v+18*z = 0)
+    (h4 : p+4*q+9*s+18*u+25*v+y*z = 0) (h5 : p+5*q+14*s+25*u+43*v+c*z = 0)
+    (h6 : p+6*q+18*s+y*u+c*v+r*z = 0) : p = 0 ∧ q = 0 ∧ s = 0 ∧ u = 0 ∧ v = 0 ∧ z = 0 := by
+  have e1 : (2*c - 82 - y)*z = 0 := by grind
+  have hz : z = 0 := by
+    rcases Int.mul_eq_zero.mp e1 with h | h
+    · omega
+    · exact h
+  subst hz
+  have hv : v = 2*(-u) := by grind
+  have hs : s = 8*u := by omega
+  have hq : q = -11*u := by omega
+  have hp : p = 4*u := by omega
+  subst hv hs hq hp
+  have e2 : (2*c - 82 - y)*u = 0 := by grind
+  have hu : u = 0 := by
+    rcases Int.mul_eq_zero.mp e2 with h | h
+    · omega
+    · exact h
+  omega
+
 end RamseyCore

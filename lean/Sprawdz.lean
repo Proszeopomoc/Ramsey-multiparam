@@ -175,3 +175,4 @@ import RamseyCore.Gram
 #print axioms RamseyCore.rzad_4
 #print axioms RamseyCore.rzad_5
 #print axioms RamseyCore.rzad_5_kolumna
+#print axioms RamseyCore.rzad_6_bez_przekatnej
