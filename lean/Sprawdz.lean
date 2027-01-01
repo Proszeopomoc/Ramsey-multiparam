@@ -49,6 +49,7 @@ import RamseyCore.Przeplyw
 import RamseyCore.ParzystyStopien
 import RamseyCore.Sklejanie17
 import RamseyCore.PrawoLiczb
+import RamseyCore.PelnaKrawedz
 #print axioms RamseyCore.ramsey_step
 #print axioms RamseyCore.ramsey_step_parity
 #print axioms RamseyCore.R34_eq_9
@@ -202,3 +203,5 @@ import RamseyCore.PrawoLiczb
 #print axioms RamseyCore.R45_27_jeden_przypadek
 #print axioms RamseyCore.prawo_55
 #print axioms RamseyCore.filtr
+#print axioms RamseyCore.pelny_z_progu
+#print axioms RamseyCore.bez_pelnego_prawie_regularne
