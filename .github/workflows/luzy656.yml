@@ -1,0 +1,18 @@
+# Claude, 1.01.2027: skan luzów udowodnionych nierówności na znanych (5,5,42)-grafach (328 z dokładnością do dopełnienia = 656).
+name: luzy656
+on:
+  push:
+    branches: [claude/krzywa-przezycia]
+    paths: ['.github/workflows/luzy656.yml', 'research/claude/tabele/luzy656.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python research/claude/tabele/luzy656.py data/r55_42some.g6 | tee luzy656.txt
