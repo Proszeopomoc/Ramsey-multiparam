@@ -80,4 +80,16 @@ theorem pelny_trojkat (V : Type) (col : V → V → Bool) (k : Bool)
     a suma wspólnych sąsiadów to 4·M (każda czwórka liczona 4 razy). Wtedy P ≥ 4M - 3T. -/
 theorem pelne_z_czworek (T P M : Int) (h : 4*M ≤ 4*P + 3*(T - P)) : 4*M - 3*T ≤ P := by omega
 
+/-- Przedział kary wyprowadzony z twierdzeń (pytanie M. Machury o ogólną regułę): p = R(s-1,t), q = R(s,t-1), n = R(s,t).
+    Założenia: Erdős–Szekeres z parzystością Greenwooda–Gleasona i przyrosty Burra–Erdősa–Faudree–Schelpa (1989). -/
+theorem kara_przedzial (s t p q n : Int) (es : n ≤ p + q) (par : p % 2 = 0 → q % 2 = 0 → n ≤ p + q - 1)
+    (b1 : q + 2*s - 3 ≤ n) (b2 : p + 2*t - 3 ≤ n) :
+    0 ≤ p + q - n ∧ (p % 2 = 0 → q % 2 = 0 → 1 ≤ p + q - n) ∧ p + q - n ≤ p - (2*s - 3) ∧ p + q - n ≤ q - (2*t - 3) := by
+  refine ⟨by omega, fun h1 h2 => ?_, by omega, by omega⟩
+  have := par h1 h2; omega
+
+/-- Dwa pola, w których te twierdzenia dają karę dokładnie: c(3,3) = 0 i c(3,4) = 1. -/
+theorem kary_wyprowadzone (n33 n34 : Int) (e1 : n33 ≤ 6) (b1 : 3 + 2*3 - 3 ≤ n33)
+    (e2 : n34 ≤ 4 + 6 - 1) (b2 : 6 + 2*3 - 3 ≤ n34) : 3 + 3 - n33 = 0 ∧ 4 + 6 - n34 = 1 := by omega
+
 end RamseyCore

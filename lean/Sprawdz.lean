@@ -190,3 +190,5 @@ import RamseyCore.ParzystyStopien
 #print axioms RamseyCore.pelne_z_czworek
 #print axioms RamseyCore.redukcja_parzysty
 #print axioms RamseyCore.redukcja_czworka_parzysta
+#print axioms RamseyCore.kara_przedzial
+#print axioms RamseyCore.kary_wyprowadzone
