@@ -1,6 +1,6 @@
 # Tabela Ramseya jako macierz Grama
 
-`GPT_*.md` – raporty GPT, bez zmian. `sprawdz_gpt.py`, `wynik_sprawdz_gpt.txt` – niezależne sprawdzenie (Claude). Lean: `RamseyCore/Gram.lean` na gałęzi `claude/lean-pieciokaty`.
+`GPT_*.md` – raporty GPT (na podstawie przemyśleń M. Machury i wyników tej pracy), bez zmian. `sprawdz_gpt.py`, `wynik_sprawdz_gpt.txt` – niezależne sprawdzenie (Claude). Lean: `RamseyCore/Gram.lean` na gałęzi `claude/lean-pieciokaty`.
 
 - det M(x) = 4(x − 43) i wszystkie 3 × 400 pól: zgodne.
 - Poza znanymi granicami (44 pola z granicą, blok od 5): A 1, B 1, C 24.

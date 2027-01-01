@@ -1,0 +1,8 @@
+rodzina 128 -> 40: dopasowan 10 wolnych krawedzi [19, 19, 19, 19, 19, 19, 19, 19, 19, 19]
+rodzina 96 -> 40: dopasowan 4 wolnych krawedzi [23, 23, 23, 23]
+rodzina 12 -> 40: dopasowan 4 wolnych krawedzi [26, 28, 28, 30]
+rodzina 4 -> 40: dopasowan 10 wolnych krawedzi [16, 16, 16, 16, 16, 16, 16, 16, 16, 16]
+cala wyspa 280: wolnych krawedzi 81 czworek wspolnych 674 774 JEDEN WZORZEC: TAK
+klas zawierajacych wzorzec: 280
+zmniejszony do 522 krawedzi
+KONIEC: wszystkie dobre uzupelnienia: 296 klas 280 spoza katalogu 0 0 s

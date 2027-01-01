@@ -8,3 +8,4 @@ Pomysł certyfikatu częściowego: GPT, na podstawie przemyśleń M. Machury i w
 - `schodzenie.py`: losowe f krawędzi zarodka ustalone; lokalnie f = 450 i 400 (rodzina 48): tylko klasy katalogu. Niżej: workflow `schodzenie`.
 
 To lokalna pełność wokół znanych grafów, nie pełność katalogu.
+- `wyspa.py`: JEDEN wzorzec (522 krawędzie) dla całej wyspy 280 klas; wszystkie jego dobre uzupełnienia to 296 kolorowań z tych 280 klas, 0 spoza katalogu (`wzorzec_wyspa280.json`). Razem z wyspą 48 dwa wzorce obejmują 656 grafów.
