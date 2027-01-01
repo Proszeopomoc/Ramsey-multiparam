@@ -179,3 +179,4 @@ import RamseyCore.Gram
 #print axioms RamseyCore.nadwyzka_4
 #print axioms RamseyCore.nadwyzka_5
 #print axioms RamseyCore.gram_43_R66
+#print axioms RamseyCore.rzad_6_co_najmniej_5

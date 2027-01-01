@@ -163,4 +163,19 @@ theorem gram_43_R66 (y c r : Int) (hy : y ≤ 40) (hc : 2*c = 82 + y) (es : r �
   refine ⟨by omega, fun h => ?_, by omega⟩
   have := par (by omega); omega
 
+/-- Wynik GPT, bez żadnego założenia o R(5,5) i bez struktury Grama: dla 36 ≤ y = R(4,6) ≤ 41 i r = R(6,6) ≥ 102
+    wiersze 1,2,3,4,6 są niezależne na kolumnach 1,2,3,4,6, więc tabela 6×6 ma rząd co najmniej 5. -/
+theorem rzad_6_co_najmniej_5 (y r p q s u z : Int) (hy1 : 36 ≤ y) (hy2 : y ≤ 41) (hr : 102 ≤ r)
+    (h1 : p+q+s+u+z = 0) (h2 : p+2*q+3*s+4*u+6*z = 0) (h3 : p+3*q+6*s+9*u+18*z = 0)
+    (h4 : p+4*q+9*s+18*u+y*z = 0) (h6 : p+6*q+18*s+y*u+r*z = 0) :
+    p = 0 ∧ q = 0 ∧ s = 0 ∧ u = 0 ∧ z = 0 := by
+  have e : (4*r - 300 - (y-30)*(y-30))*z = 0 := by grind
+  have hy : y = 36 ∨ y = 37 ∨ y = 38 ∨ y = 39 ∨ y = 40 ∨ y = 41 := by omega
+  have hz : z = 0 := by
+    rcases Int.mul_eq_zero.mp e with h | h
+    · rcases hy with h' | h' | h' | h' | h' | h' <;> subst h' <;> omega
+    · exact h
+  subst hz
+  omega
+
 end RamseyCore
