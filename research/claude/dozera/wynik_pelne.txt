@@ -1,0 +1,8 @@
+klas 328
+trojkatow T 2666 .. 2676
+czworek M4 2297 .. 2331
+pelnych 1482 .. 1576
+wzor 4M4-3T 1184 .. 1296
+pelnych niebieskich 662 .. 874
+pelnych czerwonych 654 .. 868
+dowolny dobry graf na 42: T od 2660; pelne trojkaty wymuszone, gdy M4 >= 1996 ; udowodnione M4 >= 1120

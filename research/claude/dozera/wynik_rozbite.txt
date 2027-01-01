@@ -1,0 +1,9 @@
+graf 0 | same czworki (metoda GPT, dokladnie na tym grafie) | zakazow 2313 | rozbitych <= 2.422e+08 +- 1e+07 | bitow 27.85
+graf 0 | + pelne trojkaty | zakazow 3853 | rozbitych <= 2.323e+06 +- 1e+06 | bitow 21.15
+graf 0 | + zamkniete komorki do 4 wierzch. | zakazow 26210 | rozbitych <= 3.11e+05 +- 2e+05 | bitow 18.25
+graf 25 | same czworki (metoda GPT, dokladnie na tym grafie) | zakazow 2313 | rozbitych <= 2.259e+08 +- 9e+06 | bitow 27.75
+graf 25 | + pelne trojkaty | zakazow 3840 | rozbitych <= 8.359e+05 +- 7e+04 | bitow 19.67
+graf 25 | + zamkniete komorki do 4 wierzch. | zakazow 26180 | rozbitych <= 1.757e+05 +- 5e+04 | bitow 17.42
+graf 100 | same czworki (metoda GPT, dokladnie na tym grafie) | zakazow 2314 | rozbitych <= 2.424e+08 +- 2e+07 | bitow 27.85
+graf 100 | + pelne trojkaty | zakazow 3843 | rozbitych <= 9.524e+05 +- 1e+05 | bitow 19.86
+graf 100 | + zamkniete komorki do 4 wierzch. | zakazow 26060 | rozbitych <= 1.862e+05 +- 5e+04 | bitow 17.51

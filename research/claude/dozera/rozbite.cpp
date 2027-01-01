@@ -1,0 +1,14 @@
+// Claude, 1.01.2027: na prawdziwym grafie (5,5,42): ile zbiorow U moze byc "rozbitych" (Pajor: legalnych rozszerzen <= liczba rozbitych U), przy coraz mocniejszych zakazach.
+// Estymator Knutha (losowe zejscia w drzewie podzbiorow), srednia +- blad.
+#include <bits/stdc++.h>
+using namespace std; typedef unsigned long long U; int n=42; U A[42],B[42]; const U FU=(1ULL<<42)-1; mt19937_64 rn(7);
+vector<U> Z[42]; // zakazane zbiory wg najwiekszego elementu, bez niego
+void dodaj(vector<U>&z){ sort(z.begin(),z.end(),[](U a,U b){int p=__builtin_popcountll(a),q=__builtin_popcountll(b);return p!=q?p<q:a<b;}); z.erase(unique(z.begin(),z.end()),z.end()); for(auto&v:Z)v.clear(); for(U q:z){int h=63-__builtin_clzll(q); bool pod=false; if(z.size()<20000) for(U w:z){ if(w==q)break; if((w&~q)==0){pod=true;break;}} if(!pod) Z[h].push_back(q&~(1ULL<<h));}}
+int main(int c,char**v){int g;cin>>g;int nr=atoi(v[1]);long long pr=atoll(v[2]);for(int q=0;q<=nr;q++)for(int i=0;i<n;i++){cin>>A[i];B[i]=FU&~A[i]&~(1ULL<<i);}
+ auto kl=[&](U*M,int k,bool peln){vector<U> o;function<void(U,U,U,int)> go=[&](U s,U cand,U w,int z){if(!z){if(!peln||__builtin_popcountll(w)==4)o.push_back(s);return;}while(cand){int x=63-__builtin_clzll(cand);cand^=1ULL<<x;go(s|1ULL<<x,cand&M[x],w&M[x],z-1);}};go(0,FU,FU,k);return o;};
+ vector<U> k4=kl(A,4,false),b4=kl(B,4,false);k4.insert(k4.end(),b4.begin(),b4.end()); vector<U> t=kl(A,3,true),tb=kl(B,3,true); vector<U> f=k4; f.insert(f.end(),t.begin(),t.end());f.insert(f.end(),tb.begin(),tb.end());
+ // zamkniete komorki (X,Y), |X|+|Y| <= 4, limit R-1
+ int R[6][6]={};for(int i=1;i<6;i++){R[1][i]=R[i][1]=1;}for(int i=2;i<6;i++)R[2][i]=R[i][2]=i;R[3][3]=6;R[3][4]=R[4][3]=9;R[3][5]=R[5][3]=14;R[4][4]=18;R[4][5]=R[5][4]=25;
+ vector<U> z=f; for(int a=0;a<4;a++)for(int b=0;b<4;b++)if(a+b>0&&a+b<=atoi(v[3])&&!(a==0&&b==3)&&!(a==3&&b==0)){vector<U> x=a?kl(A,a,false):vector<U>{0},y=b?kl(B,b,false):vector<U>{0};auto ws=[&](U s,U*M){U w=FU;for(;s;s&=s-1)w&=M[__builtin_ctzll(s)];return w;};vector<U> wx,wy;for(U s:x)wx.push_back(ws(s,A));for(U s:y)wy.push_back(ws(s,B));for(size_t i=0;i<x.size();i++)for(size_t j=0;j<y.size();j++)if(!(x[i]&y[j])&&__builtin_popcountll(wx[i]&wy[j])==R[5-a][5-b]-1)z.push_back(x[i]|y[j]);}
+ auto est=[&](const char*op,vector<U> q){dodaj(q);double s=0,s2=0;int mx=0;for(long long p=0;p<pr;p++){double w=1;U S=0;int k=0;for(int i=0;i<n;i++){bool ok=true;for(U e:Z[i])if((e&~S)==0){ok=false;break;}if(ok){w*=2;if(rn()&1){S|=1ULL<<i;k++;}}}s+=w;s2+=w*w;mx=max(mx,k);}double m=s/pr,bl=sqrt((s2/pr-m*m)/pr);printf("graf %d | %s | zakazow %zu | rozbitych <= %.4g +- %.1g | bitow %.2f\n",nr,op,q.size(),m,bl,log2(m));fflush(stdout);};
+ est("same czworki (metoda GPT, dokladnie na tym grafie)",k4); est("+ pelne trojkaty",f); est(("+ zamkniete komorki do "+string(v[3])+" wierzch.").c_str(),z);}

@@ -1,0 +1,3 @@
+same czworki: grafow 328, lisci drzewa min 34 mediana 46 max 76, glebokosc max 10
+same pelne trojkaty: grafow 328, lisci drzewa min 6 mediana 6 max 6, glebokosc max 3
+wszystkie zamkniete pola: grafow 328, lisci drzewa min 3 mediana 3 max 4, glebokosc max 3
