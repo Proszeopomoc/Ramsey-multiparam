@@ -1,0 +1,8 @@
+m=24 K=2: sredni stopien <= 12.8333, krawedzi <= 154 (krokow 2)
+m=24 K=4: sredni stopien <= 11.5333, krawedzi <= 138 (krokow 3)
+m=23 K=2: sredni stopien <= 12.6154, krawedzi <= 145 (krokow 2)
+m=23 K=4: sredni stopien <= 11.3403, krawedzi <= 130 (krokow 7)
+m=22 K=2: sredni stopien <= 12.3000, krawedzi <= 135 (krokow 2)
+m=22 K=4: sredni stopien <= 11.1290, krawedzi <= 122 (krokow 6)
+m=21 K=2: sredni stopien <= 11.8824, krawedzi <= 124 (krokow 2)
+m=21 K=4: sredni stopien <= 10.8308, krawedzi <= 113 (krokow 4)

@@ -1,0 +1,20 @@
+z podgrafow (4,5,24): 22:111 23:121 24:132
+m=22 nowe maksimum 112 po 0 s
+m=22 nowe maksimum 113 po 0 s
+m=22 nowe maksimum 114 po 43 s
+m=22 WYNIK: 114 (krokow 568086, ostatnia poprawa po 43 s)
+z podgrafow (4,5,24): 20:95 21:102 22:111 23:121 24:132
+m=20 nowe maksimum 96 po 0 s
+m=20 nowe maksimum 97 po 0 s
+m=20 nowe maksimum 98 po 0 s
+m=20 nowe maksimum 99 po 0 s
+m=20 nowe maksimum 100 po 49 s
+z podgrafow (4,5,24): 23:121 24:132
+m=23 WYNIK: 121 (krokow 490475, ostatnia poprawa po 0 s)
+z podgrafow (4,5,24): 21:102 22:111 23:121 24:132
+m=21 nowe maksimum 103 po 0 s
+m=21 nowe maksimum 104 po 0 s
+m=21 nowe maksimum 105 po 0 s
+m=21 nowe maksimum 106 po 0 s
+m=21 nowe maksimum 107 po 1 s
+m=21 WYNIK: 107 (krokow 688601, ostatnia poprawa po 1 s)
