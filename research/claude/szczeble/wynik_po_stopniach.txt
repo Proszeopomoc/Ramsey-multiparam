@@ -1,0 +1,21 @@
+n= 27
+   stopien 9 niebieski 17 f-g od -20.5 do -10.5 e35=(7, 17) n44=(68, 68)
+   stopien 10 niebieski 16 f-g od -15.0 do -5.0 e35=(10, 20) n44=(60, 60)
+   stopien 11 niebieski 15 f-g od -12.5 do -0.5 e35=(15, 22) n44=(50, 55)
+   stopien 12 niebieski 14 f-g od -12.0 do 1.0 e35=(20, 24) n44=(41, 50)
+   stopien 13 niebieski 13 f-g od -12.5 do -0.5 e35=(26, 26) n44=(33, 45)
+n= 26
+   stopien 8 niebieski 17 f-g od -24.0 do -12.0 e35=(4, 16) n44=(68, 68)
+   stopien 9 niebieski 16 f-g od -17.0 do -7.0 e35=(7, 17) n44=(60, 60)
+   stopien 10 niebieski 15 f-g od -15.0 do 0.0 e35=(10, 20) n44=(50, 55)
+   stopien 11 niebieski 14 f-g od -13.0 do 3.0 e35=(15, 22) n44=(41, 50)
+   stopien 12 niebieski 13 f-g od -13.0 do 3.0 e35=(20, 24) n44=(33, 45)
+   stopien 13 niebieski 12 f-g od -14.0 do 0.0 e35=(26, 26) n44=(26, 40)
+n= 25
+   stopien 7 niebieski 17 f-g od -26.5 do -17.5 e35=(3, 12) n44=(68, 68)
+   stopien 8 niebieski 16 f-g od -20.0 do -8.0 e35=(4, 16) n44=(60, 60)
+   stopien 9 niebieski 15 f-g od -16.5 do -1.5 e35=(7, 17) n44=(50, 55)
+   stopien 10 niebieski 14 f-g od -15.0 do 4.0 e35=(10, 20) n44=(41, 50)
+   stopien 11 niebieski 13 f-g od -13.5 do 5.5 e35=(15, 22) n44=(33, 45)
+   stopien 12 niebieski 12 f-g od -14.0 do 4.0 e35=(20, 24) n44=(26, 40)
+   stopien 13 niebieski 11 f-g od -16.5 do 0.5 e35=(26, 26) n44=(19, 36)

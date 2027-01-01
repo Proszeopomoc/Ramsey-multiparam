@@ -7,3 +7,4 @@ A = czerwone sąsiedztwo v, typ (3,5); B = niebieskie, typ (4,4). Szukamy najmni
 - `wzorce3.py`, `domkniecie16.py`: (4,4,16): wzorce na 5, 6 i 7 wierzchołkach; razem wykluczają wszystkie 313 grafów (3,5,10), czyli stopień 10 przy n = 27.
 - `wzorce2.py`: pierwszy przebieg z limitem konfliktów; dla (4,4,16) zastąpiony przez `wzorce3.py`. Dla m = 15 i k = 6 zostały przypadki nierozstrzygnięte.
 - Lean: `RamseyCore/Sklejanie17.lean`.
+- `domkniecie27.py`: dla n = 27 liczenie zostawia tylko stopień 12+14 z prawie największą liczbą krawędzi: 1904 pary z 1 569 792. Lokalnie 73 sprawdzone, żadna się nie skleja; całość: workflow `sklejanie`, zadania d27. Dla n = 26 zostaje 175 814 par (`wynik_domkniecie26_lokalnie.txt`).

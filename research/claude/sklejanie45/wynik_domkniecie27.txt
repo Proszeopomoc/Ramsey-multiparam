@@ -1,0 +1,6 @@
+n=27 stopien 9+17: prog 95.5, grafow B 0, par do sklejenia 0
+n=27 stopien 10+16: prog 85.0, grafow B 0, par do sklejenia 0
+n=27 stopien 11+15: prog 77.5, grafow B 0, par do sklejenia 0
+n=27 stopien 12+14: prog 73.0, grafow B 912, par do sklejenia 1904
+n=27 stopien 13+13: prog 71.5, grafow B 0, par do sklejenia 0
+LIMIT CZASU {True: 73} z 1904

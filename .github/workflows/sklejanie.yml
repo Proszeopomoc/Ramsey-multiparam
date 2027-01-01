@@ -1,0 +1,33 @@
+# Claude, 1.01.2027: (a) (4,5) na 27 wierzcholkach: 1904 pary zostajace po liczeniu; (b) (5,5): od jakiego rozmiaru kawalka nie skleja sie z pelna strona 24.
+name: sklejanie
+on:
+  push:
+    branches: [claude/krzywa-przezycia]
+    paths: ['.github/workflows/sklejanie.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  d27:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      matrix: {c: [0, 1, 2, 3, 4, 5, 6, 7]}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q python-sat
+      - working-directory: research/claude/sklejanie45
+        run: python3 domkniecie27.py 27 18000 ${{ matrix.c }} 8
+  k55:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix: {z: [11, 12, 13, 14, 15, 16]}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q python-sat
+      - working-directory: research/claude/sklejanie55
+        run: |
+          for q in 0 1 2 3; do timeout 19800 python3 klej55.py ${{ matrix.z }}$q 4500 9,10,11,12,13,14,16,18 4 > w$q.txt & done; wait; cat w*.txt

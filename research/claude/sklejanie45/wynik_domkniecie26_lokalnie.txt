@@ -1,0 +1,7 @@
+n=26 stopien 8+17: prog 96.0, grafow B 0, par do sklejenia 0
+n=26 stopien 9+16: prog 84.0, grafow B 0, par do sklejenia 0
+n=26 stopien 10+15: prog 75.0, grafow B 13, par do sklejenia 13
+n=26 stopien 11+14: prog 69.0, grafow B 28060, par do sklejenia 69752
+n=26 stopien 12+13: prog 66.0, grafow B 44719, par do sklejenia 106041
+n=26 stopien 13+12: prog 66.0, grafow B 8, par do sklejenia 8
+LIMIT CZASU {True: 15} z 175814
