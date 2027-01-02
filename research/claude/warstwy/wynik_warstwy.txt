@@ -1,0 +1,31 @@
+WARSTWY (eliminacja):
+ krok 1: skladnik ['1', '1', '1', '1', '1'], dzielnik 1
+   zostaje [['1', '2', '3', '4'], ['2', '5', '8', '13'], ['3', '8', '17', '24'], ['4', '13', '24', '42']]
+ krok 2: skladnik ['1', '2', '3', '4'], dzielnik 1
+   zostaje [['1', '2', '5'], ['2', '8', '12'], ['5', '12', '26']]
+ krok 3: skladnik ['1', '2', '5'], dzielnik 1
+   zostaje [['4', '2'], ['2', '1']]
+ krok 4: skladnik ['4', '2'], dzielnik 4
+   zostaje [['0']]
+TEST: jesli piaty wiersz nie wnosi nowego wymiaru (x=43), to 2R(5,t)=4-11t+8R(3,t)+R(4,t):
+  t=3: wychodzi 14..14, znane (14, 14) ZGODNE
+  t=4: wychodzi 25..25, znane (25, 25) ZGODNE
+  t=5: wychodzi 43..43, znane (43, 43) ZGODNE
+  t=6: wychodzi 59..61, znane (59, 85) ZGODNE
+  t=7: wychodzi 80..84.5, znane (80, 133) ZGODNE
+  t=8: wychodzi 99.5..109.5, znane (101, 193) ZGODNE
+  t=9: wychodzi 133..149, znane (133, 282) ZGODNE
+  t=10: wychodzi 153..178.5, znane (149, 381) ZGODNE
+  t=11: wychodzi 180.5..226.5, znane (183, 511) ZGODNE
+  t=12: wychodzi 212..277, znane (203, 672) ZGODNE
+  t=13: wychodzi 239.5..330.5, znane (233, 860) ZGODNE
+  t=14: wychodzi 266.5..386.5, znane (267, 1081) ZGODNE
+  t=15: wychodzi 294.5..449.5, znane (275, 1341) ZGODNE
+   to samo dla wiersza 4 (gdyby skok nie nastapil przy 4): R(4,t)=a+bt+cR(3,t) z t=1,2,3 daje R(4,4)=14, prawda 18
+NASYCENIE: najwiecej kolumn jednego koloru dla 1,2,3 wierszy / limit z tabeli; przedzial po grafach
+  (3,3) kara 0: cz1: 2-2/2, cz2: 0-0/0, nb1: 2-2/2, nb2: 0-0/0
+  (4,4) kara 0: cz1: 8-8/8, cz2: 3-3/3, cz3: 0-0/0, nb1: 8-8/8, nb2: 3-3/3, nb3: 0-0/0
+  (3,4) kara 1: cz1: 3-3/3, cz2: 0-0/0, nb1: 4-5/5, nb2: 2-2/2, nb3: 0-0/0
+  (3,5) kara 0: cz1: 4-4/4, cz2: 0-0/0, nb1: 8-8/8, nb2: 5-5/5, nb3: 2-2/2
+  (4,5) kara 7: cz1: 11-12/13, cz2: 4-4/4, cz3: 0-0/0, nb1: 13-16/17, nb2: 8-8/8, nb3: 3-3/3
+  (5,5) kara 7: cz1: 22-22/24, cz2: 13-13/13, cz3: 4-4/4, nb1: 22-22/24, nb2: 13-13/13, nb3: 4-4/4
