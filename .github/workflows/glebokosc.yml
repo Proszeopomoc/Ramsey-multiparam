@@ -1,0 +1,23 @@
+# Claude, 2.01.2027: ilu nowych wierzcholkow naraz trzeba, zeby zabic kolejny szczebel kary (pola 3,8; 4,5; 5,5). Limit 80 min na poziom.
+name: glebokosc
+on:
+  push:
+    branches: [claude/krzywa-przezycia]
+    paths: ['.github/workflows/glebokosc.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  g:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        z: ['3,8,30 3,8,29', '3,8,28 3,9,36', '4,5,30 4,5,29', '4,5,28 4,5,27', '4,5,26 4,5,25', '5,5,49 5,5,46', '5,5,43 5,5,45']
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q python-sat
+      - working-directory: research/claude/glebokosc
+        run: |
+          for q in ${{ matrix.z }}; do timeout 19800 python3 glebokosc.py 4800 $q > w_$q.txt 2>&1 & done; wait; cat w_*.txt
