@@ -1,0 +1,9 @@
+rzad 5 dokladnie gdy 2R56=82+R46: True inaczej rzad {6} pary [(36, 59), (38, 60), (40, 61)]
+graf 42 numeracja od 0 wierzcholki od 1 trojkat koloru 0 wspolnych 4
+graf 42 numeracja od 1 wierzcholki od 0 trojkat koloru 0 wspolnych 2
+graf 272 numeracja od 0 wierzcholki od 0 trojkat koloru 0 wspolnych 4
+graf 272 numeracja od 1 wierzcholki od 0 trojkat koloru 0 wspolnych 2
+--- wyjatki, graf numerowany od 1, wierzcholki od 0
+graf 42 wspolni sasiedzi trojkata: [9, 23]
+graf 272 wspolni sasiedzi trojkata: [5, 12]
+trojkaty wg liczby wspolnych sasiadow, 328 pelnych grafow na 42: [(1, 4143), (2, 88764), (3, 282907), (4, 500446)]

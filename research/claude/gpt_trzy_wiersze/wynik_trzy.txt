@@ -1,0 +1,4 @@
+czesc 0/2: baz 141204, rozszerzen do 43: 0, legalnych wierszy srednio 3.65 najwiecej 24, zgodnych par 248729, czas 36s
+ liczba wierszy: 2:53044 3:38619 4:16719 5:12496 6:9450 7:2766 8:1862 9:1384 10:2073 11:447 12:782 13:236 14:241 15:305 16:131
+czesc 1/2: baz 141204, rozszerzen do 43: 0, legalnych wierszy srednio 3.65 najwiecej 24, zgodnych par 249179, czas 36s
+ liczba wierszy: 2:53118 3:38578 4:16676 5:12436 6:9390 7:2878 8:1851 9:1324 10:2085 11:456 12:821 13:248 14:276 15:277 16:148
