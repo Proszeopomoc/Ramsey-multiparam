@@ -84,6 +84,8 @@ pełne uruchomienie 352 366 instancji tylko za zgodą.
 
 - **Pełna krawędź** (`PelnaKrawedz.lean`, 1.01.2027): `ProgKrawedzi m` ⇒ dobre K43 bez pełnego trójkąta ma każdy stopień między 43−m a m−1 (`bez_pelnego_prawie_regularne`). Próg wynosi 23 (obliczeniowo, SAT bez certyfikatów: 136 z 136 przypadków; dla 22 jest kontrprzykład), więc przy tym założeniu zostają tylko stopnie 20, 21, 22. Pełna krawędź to w literaturze książka B₄.
 
+- **Każde dobre K43 ma pełny trójkąt** (`PelnyTrojkat43.lean`, 2.01.2027): `K43_ma_pelny_trojkat` z założeń `ProgKrawedzi 23` (136/136 SAT) i `MaloKrawedzi` (bez pełnej krawędzi: ≤ 99 krawędzi przy 21, ≤ 100 przy 20 i 22 wierzchołkach; workflow `emax_bez`, 93 przypadki, W TRAKCIE). Szukanie losowe znajduje najwyżej 87, 93, 94.
+
 ## 4. Następne kroki
 1. ✅ v3 i v4 zebrane: kodowania poprawne (kontrole SAT), stopień 24 nierozstrzygnięty w 90 min. Dalej: podział przypadków przez prawa (np. położenie Q względem A), nie dłuższe liczenie.
 2. Laboratorium: szukać składnika odróżniającego piętra (przecięcia trójkątów-świadków w A vs krawędzi-świadków w (4,5,24)).

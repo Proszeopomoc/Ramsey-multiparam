@@ -50,6 +50,7 @@ import RamseyCore.ParzystyStopien
 import RamseyCore.Sklejanie17
 import RamseyCore.PrawoLiczb
 import RamseyCore.PelnaKrawedz
+import RamseyCore.PelnyTrojkat43
 #print axioms RamseyCore.ramsey_step
 #print axioms RamseyCore.ramsey_step_parity
 #print axioms RamseyCore.R34_eq_9
@@ -205,3 +206,4 @@ import RamseyCore.PelnaKrawedz
 #print axioms RamseyCore.filtr
 #print axioms RamseyCore.pelny_z_progu
 #print axioms RamseyCore.bez_pelnego_prawie_regularne
+#print axioms RamseyCore.K43_ma_pelny_trojkat
