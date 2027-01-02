@@ -86,6 +86,8 @@ pełne uruchomienie 352 366 instancji tylko za zgodą.
 
 - **Każde dobre K43 ma pełny trójkąt** (`PelnyTrojkat43.lean`, 2.01.2027): `K43_ma_pelny_trojkat` z założeń `ProgKrawedzi 23` (136/136 SAT) i `MaloKrawedzi` (bez pełnej krawędzi: ≤ 99 krawędzi przy 21, ≤ 100 przy 20 i 22 wierzchołkach; workflow `emax_bez`, 93 przypadki, W TRAKCIE). Szukanie losowe znajduje najwyżej 87, 93, 94.
 
+- **Zakazane układy 0/1** (`Zakazy43.lean`, pomysł M. Machury, 2.01.2027): `brak_cyklicznego_K43`, 231 zakazów z 11 rodzin wyklucza wszystkie ciągi grafów cyklicznych na 43 wierzchołkach (bv_decide). Tylko grafy cykliczne.
+
 ## 4. Następne kroki
 1. ✅ v3 i v4 zebrane: kodowania poprawne (kontrole SAT), stopień 24 nierozstrzygnięty w 90 min. Dalej: podział przypadków przez prawa (np. położenie Q względem A), nie dłuższe liczenie.
 2. Laboratorium: szukać składnika odróżniającego piętra (przecięcia trójkątów-świadków w A vs krawędzi-świadków w (4,5,24)).
