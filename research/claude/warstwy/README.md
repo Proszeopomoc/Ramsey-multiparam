@@ -8,3 +8,6 @@
 4. **Zależność 2R(5,t)=4-11t+8R(3,t)+R(4,t)**, ustalona z t<=5, na znanych DOLNYCH granicach: t=6..9 daje 59; 80; 99,5; 133 wobec 59; 80; 101; 133. Dalej błąd do 7%. Żadna para przedziałów dla t<=15 nie jest sprzeczna.
    Ostrożnie: 43 też jest dolną granicą, więc to własność tabeli dolnych granic, a nie dowód, że R(5,5)=43. Przyczyny nie znamy.
    Przewidywanie do obalenia: przy tych założeniach R(5,8)>=101 wymaga R(4,8)>=62 (znane >=59).
+5. **Kiedy wolno dodać wymiar** (warunek M. Machury, `kiedy_wymiar.py`). Nowe wielkości 1,1,1,4 to kwadraty. Hipoteza: wiersze całkowite, najwyżej jedna nowa współrzędna na wiersz. Wtedy R(5,5)=43+z^2, czyli 43 albo 44; 45 i 46 odpadają.
+   Do (8,8): dla 43 wymiar przy 6 jest konieczny w każdym harmonogramie, dla 44 wszystkie harmonogramy przechodzą. Bez całkowitości (wcześniejszy test do 10x10) przechodziły 43, 44, 45 i 46.
+   Przewidywanie do obalenia: R(4,t) ma parzystość t, np. R(4,6) to 36, 38 albo 40.

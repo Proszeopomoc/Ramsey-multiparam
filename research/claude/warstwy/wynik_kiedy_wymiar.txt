@@ -1,0 +1,30 @@
+R(5,5)=43 do (6,6), nowe wymiary przy 5..6: 00: INFEASIBLE 
+R(5,5)=43 do (6,6), nowe wymiary przy 5..6: 01: OPTIMAL np. R46=36 R56=59 R66=109
+R(5,5)=43 do (7,7), nowe wymiary przy 5..7: 000: INFEASIBLE 
+R(5,5)=43 do (7,7), nowe wymiary przy 5..7: 001: INFEASIBLE 
+R(5,5)=43 do (7,7), nowe wymiary przy 5..7: 010: OPTIMAL np. R46=40 R56=61 R66=104 R47=49 R57=80 R77=211
+R(5,5)=43 do (7,7), nowe wymiary przy 5..7: 011: OPTIMAL np. R46=40 R56=61 R66=104 R47=53 R57=82 R77=236
+R(5,5)=43 do (8,8), nowe wymiary przy 5..8: 0000: INFEASIBLE 
+R(5,5)=43 do (8,8), nowe wymiary przy 5..8: 0001: INFEASIBLE 
+R(5,5)=43 do (8,8), nowe wymiary przy 5..8: 0010: INFEASIBLE 
+R(5,5)=43 do (8,8), nowe wymiary przy 5..8: 0011: INFEASIBLE 
+R(5,5)=43 do (8,8), nowe wymiary przy 5..8: 0100: OPTIMAL np. R46=40 R56=61 R66=104 R47=55 R57=83 R77=237
+R(5,5)=43 do (8,8), nowe wymiary przy 5..8: 0101: OPTIMAL np. R46=40 R56=61 R66=104 R47=55 R57=83 R77=237
+R(5,5)=43 do (8,8), nowe wymiary przy 5..8: 0110: OPTIMAL np. R46=40 R56=61 R66=104 R47=49 R57=80 R77=284
+R(5,5)=43 do (8,8), nowe wymiary przy 5..8: 0111: OPTIMAL np. R46=40 R56=61 R66=104 R47=49 R57=80 R77=284
+R(5,5)=44 do (6,6), nowe wymiary przy 5..6: 10: OPTIMAL np. R46=40 R56=59 R66=104
+R(5,5)=44 do (6,6), nowe wymiary przy 5..6: 11: OPTIMAL np. R46=40 R56=59 R66=105
+R(5,5)=44 do (7,7), nowe wymiary przy 5..7: 100: OPTIMAL np. R46=40 R56=59 R66=104 R47=55 R57=85 R77=205
+R(5,5)=44 do (7,7), nowe wymiary przy 5..7: 101: OPTIMAL np. R46=40 R56=59 R66=104 R47=53 R57=80 R77=206
+R(5,5)=44 do (7,7), nowe wymiary przy 5..7: 110: OPTIMAL np. R46=36 R56=61 R66=104 R47=49 R57=80 R77=211
+R(5,5)=44 do (7,7), nowe wymiary przy 5..7: 111: OPTIMAL np. R46=36 R56=61 R66=104 R47=49 R57=80 R77=211
+R(5,5)=44 do (8,8), nowe wymiary przy 5..8: 1000: OPTIMAL np. R46=38 R56=64 R66=107 R47=55 R57=81 R77=205
+R(5,5)=44 do (8,8), nowe wymiary przy 5..8: 1001: OPTIMAL np. R46=40 R56=59 R66=104 R47=55 R57=81 R77=205
+R(5,5)=44 do (8,8), nowe wymiary przy 5..8: 1010: OPTIMAL np. R46=40 R56=59 R66=104 R47=55 R57=80 R77=211
+R(5,5)=44 do (8,8), nowe wymiary przy 5..8: 1011: OPTIMAL np. R46=40 R56=59 R66=104 R47=55 R57=80 R77=211
+R(5,5)=44 do (8,8), nowe wymiary przy 5..8: 1100: OPTIMAL np. R46=36 R56=61 R66=104 R47=55 R57=80 R77=211
+R(5,5)=44 do (8,8), nowe wymiary przy 5..8: 1101: OPTIMAL np. R46=36 R56=61 R66=104 R47=55 R57=80 R77=211
+R(5,5)=44 do (8,8), nowe wymiary przy 5..8: 1110: OPTIMAL np. R46=36 R56=61 R66=104 R47=51 R57=80 R77=223
+R(5,5)=44 do (8,8), nowe wymiary przy 5..8: 1111: OPTIMAL np. R46=36 R56=61 R66=104 R47=51 R57=80 R77=223
+R(5,5)=45: nowa wielkosc 2 nie jest kwadratem -> WYKLUCZONE przez warunek
+R(5,5)=46: nowa wielkosc 3 nie jest kwadratem -> WYKLUCZONE przez warunek
