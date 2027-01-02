@@ -8,3 +8,5 @@
 4. **Dlaczego wzór Paleya psuje się przy 5** (arytmetyka): graf typu Paleya na q wierzchołkach ma stopień (q-1)/2 i (q-5)/4 wspólnych sąsiadów na krawędzi. Oba limity naraz są osiągnięte tylko gdy R(k-1,k)=2R(k-2,k)+1:
    k=3: 3=2*1+1, k=4: 9=2*4+1, k=5: 25 wobec 29. Przy 5 tabela tego nie pozwala.
 5. Znane grafy na 42 nie są typu Paleya: największa wartość własna poza główną 6,3-6,4 (ideał 3,74), 42 różne wartości zamiast 3.
+6. **Czy „25 zamiast 29” daje wielkość kary 7? Nie** (`czy_daje_7.py`). Zapas Z idealnego grafu: ujemny w (3,4), (3,6), (4,5) i tam kara jest wymuszona liczbami (co najmniej 1, 1, 2 wobec prawdziwych 1, 2, 7).
+   W (5,5) zapas wynosi +96, czyli niedobór działa w drugą stronę: daje luz, a nie karę. Trop wyjaśnia, czemu przy 5 nie ma grafu typu Paleya, ale nie wyjaśnia kary.
