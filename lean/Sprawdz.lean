@@ -215,3 +215,5 @@ import RamseyCore.Warstwy5
 #print axioms RamseyCore.skok_przy_6
 #print axioms RamseyCore.wymiar_pasuje
 #print axioms RamseyCore.parzystosc_wiersza_4
+#print axioms RamseyCore.kara_7_jedyna
+#print axioms RamseyCore.K6_nie_10

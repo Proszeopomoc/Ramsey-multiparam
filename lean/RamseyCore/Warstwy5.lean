@@ -52,4 +52,18 @@ theorem wymiar_pasuje (x z : Nat) (h : x = 1*1 + 4*4 + 5*5 + 1*1 + z*z) (h2 : x 
 /-- przewidywanie do obalenia: przy wierszach całkowitych R(4,t) ma tę samą parzystość co t -/
 theorem parzystosc_wiersza_4 (t a w r : Int) (h : r = 1 + 3*(t-1) + 2*a + 2*w) : r % 2 = t % 2 := by omega
 
+/-- GPT (na podstawie pomysłu M. Machury „bo zmieni się kara”): przy R(5,5) = 50 - c i karze (4,5) równej 7 mamy x - 43 = 7 - c,
+    czyli nowy wymiar przy 5 znika dokładnie wtedy, gdy kara (5,5) jest równa karze (4,5). -/
+theorem kara_i_rzad (x c : Int) (h : x = 50 - c) : x = 43 ↔ c = 7 := by omega
+
+/-- Ogólnie kara zachowująca rząd to 8 - (k-5)²/4, gdzie k = c(4,5). Jedyną nieujemną karą k, dla której równa się ona k, jest 7. -/
+theorem kara_7_jedyna (k : Int) (hk : 0 ≤ k) (h : 32 - (k-5)*(k-5) = 4*k) : k = 7 := by
+  have e : (k-7)*(k+1) = 0 := by grind
+  rcases Int.mul_eq_zero.mp e with h | h <;> omega
+
+/-- wzór K(n) = 3n - 8 nie przechodzi do n = 6: przy R(5,5)=43 kara zachowująca rząd to 37 + 2w - w² z w = 3, 4, 5, czyli 34, 29, 22, a nie 10 -/
+theorem K6_nie_10 (w : Nat) (h1 : 3 ≤ w) (h2 : w ≤ 5) : 2*(56+w) - (75 + w*w) ≠ 10 := by
+  have : w = 3 ∨ w = 4 ∨ w = 5 := by omega
+  rcases this with h | h | h <;> subst h <;> decide
+
 end RamseyCore
