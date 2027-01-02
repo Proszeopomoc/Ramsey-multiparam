@@ -39,4 +39,17 @@ theorem skok_przy_6 (w r46 r66 : Nat) (h : r46 = 30 + 2*w) (h1 : r46 ≤ 40) (h2
 /-- przy 3 i 4 nowy wymiar powstaje: bez niego byłoby R(3,3)=5 i R(4,4)=14, a jest 6 i 18 -/
 theorem skok_przy_3_i_4 : 1*1 + 2*2 = 6 - 1 ∧ 1*1 + 3*3 + 2*2 = 18 - 4 := by decide
 
+/-- warunek M. Machury: wymiar ma pasować do R. Jeśli wiersz 5 jest całkowity i dodaje najwyżej jedną współrzędną z, to x = 43 + z²;
+    przy znanych granicach 43..46 zostają tylko 43 i 44 -/
+theorem wymiar_pasuje (x z : Nat) (h : x = 1*1 + 4*4 + 5*5 + 1*1 + z*z) (h2 : x ≤ 46) : x = 43 ∨ x = 44 := by
+  have hz : z < 2 := by
+    apply Nat.lt_of_not_le; intro h3
+    have := Nat.mul_le_mul h3 h3
+    omega
+  have : z = 0 ∨ z = 1 := by omega
+  rcases this with e | e <;> subst e <;> omega
+
+/-- przewidywanie do obalenia: przy wierszach całkowitych R(4,t) ma tę samą parzystość co t -/
+theorem parzystosc_wiersza_4 (t a w r : Int) (h : r = 1 + 3*(t-1) + 2*a + 2*w) : r % 2 = t % 2 := by omega
+
 end RamseyCore

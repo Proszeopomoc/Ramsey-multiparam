@@ -213,3 +213,5 @@ import RamseyCore.Warstwy5
 #print axioms RamseyCore.suma_kwadratow
 #print axioms RamseyCore.tabela_z_wektorow
 #print axioms RamseyCore.skok_przy_6
+#print axioms RamseyCore.wymiar_pasuje
+#print axioms RamseyCore.parzystosc_wiersza_4
