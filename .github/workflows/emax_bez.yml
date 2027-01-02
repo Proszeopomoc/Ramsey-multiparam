@@ -1,0 +1,25 @@
+# Claude, 2.01.2027: czy graf (4,5,m) bez pelnej krawedzi (bez ksiazki B4) moze miec >= emin krawedzi? m=21: 100, m=22: 101, m=20: 101. Trzy razy NIE => kazde dobre K43 zawiera pelny trojkat.
+name: emax_bez
+on:
+  push:
+    branches: [claude/krzywa-przezycia]
+    paths: ['.github/workflows/emax_bez.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        z: ['21 100', '22 101']
+        c: [0, 1, 2, 3, 4, 5, 6, 7]
+        il: [8]
+        include: [{z: '20 101', c: 0, il: 1}]
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q python-sat
+      - working-directory: research/claude/pietro2
+        run: timeout 20700 python3 emax_bez.py ${{ matrix.z }} ${{ matrix.c }} ${{ matrix.il }}
