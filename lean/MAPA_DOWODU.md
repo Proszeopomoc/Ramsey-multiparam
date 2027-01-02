@@ -90,6 +90,8 @@ pełne uruchomienie 352 366 instancji tylko za zgodą.
 
 - **Warstwy tabeli** (`Warstwy5.lean`, hipoteza M. Machury, 2.01.2027): `tabela_z_wektorow` (pięć wektorów całkowitych), `suma_kwadratow` (piąty kwadrat ma współczynnik x−43), `skok_przy_6`. Opis tabeli z założonym 43, nie dowód.
 
+- **Kryterium 22** (`Kryterium22.lean`, GPT na podstawie pomysłu M. Machury; 2.01.2027): `kryterium22_daje_43`: `Kryterium22` ⇒ R(5,5) ≤ 43. Samo `Kryterium22` jest OTWARTE (zachodzi w 656 znanych kolorowaniach). Ostrzeżenie: odpowiednik sumy limitów w (4,5) zawodzi na 6321 z 352 366 grafów.
+
 ## 4. Następne kroki
 1. ✅ v3 i v4 zebrane: kodowania poprawne (kontrole SAT), stopień 24 nierozstrzygnięty w 90 min. Dalej: podział przypadków przez prawa (np. położenie Q względem A), nie dłuższe liczenie.
 2. Laboratorium: szukać składnika odróżniającego piętra (przecięcia trójkątów-świadków w A vs krawędzi-świadków w (4,5,24)).

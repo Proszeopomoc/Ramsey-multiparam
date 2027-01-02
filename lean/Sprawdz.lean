@@ -53,6 +53,7 @@ import RamseyCore.PelnaKrawedz
 import RamseyCore.PelnyTrojkat43
 import RamseyCore.Zakazy43
 import RamseyCore.Warstwy5
+import RamseyCore.Kryterium22
 #print axioms RamseyCore.ramsey_step
 #print axioms RamseyCore.ramsey_step_parity
 #print axioms RamseyCore.R34_eq_9
@@ -217,3 +218,5 @@ import RamseyCore.Warstwy5
 #print axioms RamseyCore.parzystosc_wiersza_4
 #print axioms RamseyCore.kara_7_jedyna
 #print axioms RamseyCore.K6_nie_10
+#print axioms RamseyCore.pelny_blokuje
+#print axioms RamseyCore.kryterium22_daje_43
