@@ -1,0 +1,266 @@
+A nr 0 (krawedzi 122), kawalek 9: skleja sie 0.1s
+A nr 0 (krawedzi 122), kawalek 10: skleja sie 292.9s
+A nr 0 (krawedzi 122), kawalek 11: limit 4500.6s
+A nr 1 (krawedzi 126), kawalek 9: skleja sie 0.0s
+A nr 1 (krawedzi 126), kawalek 10: skleja sie 0.1s
+A nr 1 (krawedzi 126), kawalek 11: limit 4504.2s
+A nr 2 (krawedzi 120), kawalek 9: skleja sie 0.0s
+A nr 2 (krawedzi 120), kawalek 10: skleja sie 0.1s
+A nr 2 (krawedzi 120), kawalek 11: limit 4506.7s
+A nr 3 (krawedzi 123), kawalek 9: skleja sie 6.8s
+A nr 3 (krawedzi 123), kawalek 10: skleja sie 2442.6s
+A nr 0 (krawedzi 123), kawalek 9: skleja sie 0.0s
+A nr 0 (krawedzi 123), kawalek 10: skleja sie 0.1s
+A nr 0 (krawedzi 123), kawalek 11: limit 4511.8s
+A nr 1 (krawedzi 121), kawalek 9: skleja sie 0.0s
+A nr 1 (krawedzi 121), kawalek 10: skleja sie 0.1s
+A nr 1 (krawedzi 121), kawalek 11: limit 4525.0s
+A nr 2 (krawedzi 124), kawalek 9: skleja sie 0.1s
+A nr 2 (krawedzi 124), kawalek 10: skleja sie 0.1s
+A nr 2 (krawedzi 124), kawalek 11: limit 4500.4s
+A nr 3 (krawedzi 121), kawalek 9: skleja sie 31.1s
+A nr 3 (krawedzi 121), kawalek 10: skleja sie 405.0s
+A nr 3 (krawedzi 121), kawalek 11: limit 4501.0s
+A nr 0 (krawedzi 124), kawalek 9: skleja sie 26.0s
+A nr 0 (krawedzi 124), kawalek 10: limit 4522.0s
+A nr 1 (krawedzi 122), kawalek 9: skleja sie 0.1s
+A nr 1 (krawedzi 122), kawalek 10: limit 4502.3s
+A nr 2 (krawedzi 122), kawalek 9: skleja sie 0.8s
+A nr 2 (krawedzi 122), kawalek 10: limit 4506.3s
+A nr 3 (krawedzi 121), kawalek 9: skleja sie 0.0s
+A nr 3 (krawedzi 121), kawalek 10: skleja sie 1.2s
+A nr 3 (krawedzi 121), kawalek 11: skleja sie 568.0s
+A nr 3 (krawedzi 121), kawalek 12: limit 4501.4s
+A nr 0 (krawedzi 123), kawalek 9: skleja sie 0.0s
+A nr 0 (krawedzi 123), kawalek 10: skleja sie 0.1s
+A nr 0 (krawedzi 123), kawalek 11: limit 4500.7s
+A nr 1 (krawedzi 122), kawalek 9: skleja sie 0.0s
+A nr 1 (krawedzi 122), kawalek 10: skleja sie 14.9s
+A nr 1 (krawedzi 122), kawalek 11: limit 4500.5s
+A nr 2 (krawedzi 120), kawalek 9: skleja sie 0.1s
+A nr 2 (krawedzi 120), kawalek 10: skleja sie 57.3s
+A nr 2 (krawedzi 120), kawalek 11: limit 4505.4s
+A nr 3 (krawedzi 124), kawalek 9: skleja sie 0.0s
+A nr 3 (krawedzi 124), kawalek 10: skleja sie 1.1s
+A nr 3 (krawedzi 124), kawalek 11: limit 4533.5s
+A nr 0 (krawedzi 121), kawalek 9: skleja sie 0.1s
+A nr 0 (krawedzi 121), kawalek 10: skleja sie 0.2s
+A nr 0 (krawedzi 121), kawalek 11: limit 4509.0s
+A nr 1 (krawedzi 123), kawalek 9: skleja sie 0.0s
+A nr 1 (krawedzi 123), kawalek 10: skleja sie 324.2s
+A nr 1 (krawedzi 123), kawalek 11: limit 4507.1s
+A nr 2 (krawedzi 124), kawalek 9: skleja sie 0.1s
+A nr 2 (krawedzi 124), kawalek 10: skleja sie 12.8s
+A nr 2 (krawedzi 124), kawalek 11: limit 4589.4s
+A nr 3 (krawedzi 123), kawalek 9: skleja sie 0.0s
+A nr 3 (krawedzi 123), kawalek 10: skleja sie 1620.7s
+A nr 0 (krawedzi 122), kawalek 9: skleja sie 0.0s
+A nr 0 (krawedzi 122), kawalek 10: skleja sie 116.7s
+A nr 0 (krawedzi 122), kawalek 11: limit 4500.8s
+A nr 1 (krawedzi 122), kawalek 9: skleja sie 1.4s
+A nr 1 (krawedzi 122), kawalek 10: limit 4502.7s
+A nr 2 (krawedzi 123), kawalek 9: skleja sie 0.1s
+A nr 2 (krawedzi 123), kawalek 10: skleja sie 1.8s
+A nr 2 (krawedzi 123), kawalek 11: limit 4502.1s
+A nr 3 (krawedzi 124), kawalek 9: skleja sie 0.0s
+A nr 3 (krawedzi 124), kawalek 10: skleja sie 433.6s
+A nr 3 (krawedzi 124), kawalek 11: limit 4625.1s
+A nr 0 (krawedzi 123), kawalek 9: skleja sie 0.0s
+A nr 0 (krawedzi 123), kawalek 10: skleja sie 4.3s
+A nr 0 (krawedzi 123), kawalek 11: limit 4531.9s
+A nr 1 (krawedzi 121), kawalek 9: skleja sie 1.3s
+A nr 1 (krawedzi 121), kawalek 10: limit 4508.1s
+A nr 2 (krawedzi 122), kawalek 9: skleja sie 0.0s
+A nr 2 (krawedzi 122), kawalek 10: skleja sie 1.2s
+A nr 2 (krawedzi 122), kawalek 11: limit 4500.1s
+A nr 3 (krawedzi 123), kawalek 9: skleja sie 0.0s
+A nr 3 (krawedzi 123), kawalek 10: skleja sie 98.0s
+A nr 3 (krawedzi 123), kawalek 11: limit 4514.7s
+A nr 0 (krawedzi 125), kawalek 9: skleja sie 7.8s
+A nr 0 (krawedzi 125), kawalek 10: limit 4515.5s
+A nr 1 (krawedzi 122), kawalek 9: skleja sie 0.0s
+A nr 1 (krawedzi 122), kawalek 10: limit 4500.5s
+A nr 2 (krawedzi 123), kawalek 9: skleja sie 0.0s
+A nr 2 (krawedzi 123), kawalek 10: skleja sie 10.4s
+A nr 2 (krawedzi 123), kawalek 11: skleja sie 231.3s
+A nr 2 (krawedzi 123), kawalek 12: limit 4500.1s
+A nr 3 (krawedzi 119), kawalek 9: skleja sie 0.0s
+A nr 3 (krawedzi 119), kawalek 10: skleja sie 1.6s
+A nr 3 (krawedzi 119), kawalek 11: limit 4500.2s
+A nr 0 (krawedzi 123), kawalek 9: skleja sie 0.0s
+A nr 0 (krawedzi 123), kawalek 10: skleja sie 0.2s
+A nr 0 (krawedzi 123), kawalek 11: limit 4507.0s
+A nr 1 (krawedzi 120), kawalek 9: skleja sie 0.1s
+A nr 1 (krawedzi 120), kawalek 10: limit 4500.1s
+A nr 2 (krawedzi 121), kawalek 9: skleja sie 0.0s
+A nr 2 (krawedzi 121), kawalek 10: skleja sie 27.3s
+A nr 2 (krawedzi 121), kawalek 11: limit 4606.4s
+A nr 3 (krawedzi 122), kawalek 9: skleja sie 0.0s
+A nr 3 (krawedzi 122), kawalek 10: skleja sie 3.2s
+A nr 3 (krawedzi 122), kawalek 11: limit 4500.1s
+A nr 0 (krawedzi 122), kawalek 9: skleja sie 0.0s
+A nr 0 (krawedzi 122), kawalek 10: skleja sie 3.2s
+A nr 0 (krawedzi 122), kawalek 11: limit 4502.1s
+A nr 1 (krawedzi 123), kawalek 9: skleja sie 2.9s
+A nr 1 (krawedzi 123), kawalek 10: skleja sie 2777.2s
+A nr 1 (krawedzi 123), kawalek 11: limit 4550.3s
+A nr 2 (krawedzi 124), kawalek 9: skleja sie 0.0s
+A nr 2 (krawedzi 124), kawalek 10: skleja sie 0.5s
+A nr 2 (krawedzi 124), kawalek 11: skleja sie 1700.4s
+A nr 2 (krawedzi 124), kawalek 12: limit 4500.5s
+A nr 3 (krawedzi 123), kawalek 9: skleja sie 0.0s
+A nr 3 (krawedzi 123), kawalek 10: skleja sie 1.6s
+A nr 0 (krawedzi 126), kawalek 9: skleja sie 2.4s
+A nr 0 (krawedzi 126), kawalek 10: skleja sie 1110.6s
+A nr 0 (krawedzi 126), kawalek 11: limit 4507.1s
+A nr 1 (krawedzi 123), kawalek 9: skleja sie 0.1s
+A nr 1 (krawedzi 123), kawalek 10: skleja sie 0.4s
+A nr 1 (krawedzi 123), kawalek 11: limit 4525.6s
+A nr 2 (krawedzi 124), kawalek 9: skleja sie 0.1s
+A nr 2 (krawedzi 124), kawalek 10: skleja sie 0.0s
+A nr 2 (krawedzi 124), kawalek 11: limit 4500.3s
+A nr 3 (krawedzi 122), kawalek 9: skleja sie 0.0s
+A nr 3 (krawedzi 122), kawalek 10: skleja sie 4.9s
+A nr 3 (krawedzi 122), kawalek 11: limit 4500.7s
+A nr 0 (krawedzi 124), kawalek 9: skleja sie 0.0s
+A nr 0 (krawedzi 124), kawalek 10: skleja sie 1.1s
+A nr 0 (krawedzi 124), kawalek 11: limit 4505.4s
+A nr 1 (krawedzi 127), kawalek 9: skleja sie 0.0s
+A nr 1 (krawedzi 127), kawalek 10: skleja sie 0.0s
+A nr 1 (krawedzi 127), kawalek 11: skleja sie 1183.6s
+A nr 1 (krawedzi 127), kawalek 12: limit 4502.0s
+A nr 2 (krawedzi 124), kawalek 9: skleja sie 0.0s
+A nr 2 (krawedzi 124), kawalek 10: skleja sie 0.1s
+A nr 2 (krawedzi 124), kawalek 11: limit 4501.4s
+A nr 3 (krawedzi 123), kawalek 9: skleja sie 0.1s
+A nr 3 (krawedzi 123), kawalek 10: skleja sie 100.1s
+A nr 3 (krawedzi 123), kawalek 11: limit 4513.0s
+A nr 0 (krawedzi 125), kawalek 9: skleja sie 0.7s
+A nr 0 (krawedzi 125), kawalek 10: limit 4502.4s
+A nr 1 (krawedzi 122), kawalek 9: skleja sie 0.0s
+A nr 1 (krawedzi 122), kawalek 10: skleja sie 0.0s
+A nr 1 (krawedzi 122), kawalek 11: skleja sie 763.6s
+A nr 1 (krawedzi 122), kawalek 12: limit 4518.4s
+A nr 2 (krawedzi 124), kawalek 9: skleja sie 0.0s
+A nr 2 (krawedzi 124), kawalek 10: skleja sie 4.1s
+A nr 2 (krawedzi 124), kawalek 11: limit 4508.0s
+A nr 3 (krawedzi 123), kawalek 9: skleja sie 0.0s
+A nr 3 (krawedzi 123), kawalek 10: skleja sie 29.4s
+A nr 3 (krawedzi 123), kawalek 11: limit 4570.5s
+A nr 0 (krawedzi 122), kawalek 9: skleja sie 0.1s
+A nr 0 (krawedzi 122), kawalek 10: skleja sie 30.9s
+A nr 0 (krawedzi 122), kawalek 11: limit 4500.2s
+A nr 1 (krawedzi 121), kawalek 9: skleja sie 0.0s
+A nr 1 (krawedzi 121), kawalek 10: skleja sie 115.3s
+A nr 1 (krawedzi 121), kawalek 11: limit 4527.9s
+A nr 2 (krawedzi 125), kawalek 9: skleja sie 1.0s
+A nr 2 (krawedzi 125), kawalek 10: limit 4570.6s
+A nr 3 (krawedzi 120), kawalek 9: skleja sie 0.0s
+A nr 3 (krawedzi 120), kawalek 10: skleja sie 9.5s
+A nr 3 (krawedzi 120), kawalek 11: limit 4508.1s
+A nr 0 (krawedzi 125), kawalek 9: skleja sie 5.5s
+A nr 0 (krawedzi 125), kawalek 10: limit 4607.2s
+A nr 1 (krawedzi 121), kawalek 9: skleja sie 0.0s
+A nr 1 (krawedzi 121), kawalek 10: skleja sie 3.1s
+A nr 1 (krawedzi 121), kawalek 11: limit 4500.7s
+A nr 2 (krawedzi 124), kawalek 9: skleja sie 0.0s
+A nr 2 (krawedzi 124), kawalek 10: skleja sie 2.5s
+A nr 2 (krawedzi 124), kawalek 11: limit 4500.2s
+A nr 3 (krawedzi 123), kawalek 9: skleja sie 2.5s
+A nr 3 (krawedzi 123), kawalek 10: limit 4530.9s
+A nr 0 (krawedzi 123), kawalek 9: skleja sie 0.0s
+A nr 0 (krawedzi 123), kawalek 10: skleja sie 0.0s
+A nr 0 (krawedzi 123), kawalek 11: skleja sie 78.4s
+A nr 0 (krawedzi 123), kawalek 12: limit 4500.4s
+A nr 1 (krawedzi 124), kawalek 9: skleja sie 0.0s
+A nr 1 (krawedzi 124), kawalek 10: skleja sie 0.1s
+A nr 1 (krawedzi 124), kawalek 11: limit 4500.7s
+A nr 2 (krawedzi 122), kawalek 9: skleja sie 3129.4s
+A nr 2 (krawedzi 122), kawalek 10: limit 4504.2s
+A nr 3 (krawedzi 122), kawalek 9: skleja sie 0.9s
+A nr 3 (krawedzi 122), kawalek 10: skleja sie 454.5s
+A nr 0 (krawedzi 122), kawalek 9: skleja sie 0.0s
+A nr 0 (krawedzi 122), kawalek 10: skleja sie 0.1s
+A nr 0 (krawedzi 122), kawalek 11: limit 4554.7s
+A nr 1 (krawedzi 126), kawalek 9: skleja sie 0.0s
+A nr 1 (krawedzi 126), kawalek 10: skleja sie 0.1s
+A nr 1 (krawedzi 126), kawalek 11: limit 4500.3s
+A nr 2 (krawedzi 125), kawalek 9: skleja sie 0.0s
+A nr 2 (krawedzi 125), kawalek 10: skleja sie 7.3s
+A nr 2 (krawedzi 125), kawalek 11: limit 4500.0s
+A nr 3 (krawedzi 123), kawalek 9: skleja sie 0.0s
+A nr 3 (krawedzi 123), kawalek 10: skleja sie 32.8s
+A nr 3 (krawedzi 123), kawalek 11: limit 4511.9s
+A nr 0 (krawedzi 123), kawalek 9: skleja sie 0.0s
+A nr 0 (krawedzi 123), kawalek 10: skleja sie 3372.3s
+A nr 0 (krawedzi 123), kawalek 11: limit 4500.1s
+A nr 1 (krawedzi 123), kawalek 9: skleja sie 0.0s
+A nr 1 (krawedzi 123), kawalek 10: skleja sie 1.7s
+A nr 1 (krawedzi 123), kawalek 11: limit 4509.8s
+A nr 2 (krawedzi 121), kawalek 9: skleja sie 0.0s
+A nr 2 (krawedzi 121), kawalek 10: skleja sie 15.8s
+A nr 2 (krawedzi 121), kawalek 11: skleja sie 4464.5s
+A nr 0 (krawedzi 121), kawalek 9: skleja sie 3.1s
+A nr 0 (krawedzi 121), kawalek 10: skleja sie 995.1s
+A nr 0 (krawedzi 121), kawalek 11: limit 4521.6s
+A nr 1 (krawedzi 121), kawalek 9: skleja sie 0.3s
+A nr 1 (krawedzi 121), kawalek 10: limit 4546.8s
+A nr 2 (krawedzi 120), kawalek 9: skleja sie 0.0s
+A nr 2 (krawedzi 120), kawalek 10: skleja sie 56.9s
+A nr 2 (krawedzi 120), kawalek 11: limit 4500.1s
+A nr 3 (krawedzi 124), kawalek 9: skleja sie 0.0s
+A nr 3 (krawedzi 124), kawalek 10: skleja sie 0.0s
+A nr 3 (krawedzi 124), kawalek 11: limit 4512.7s
+A nr 0 (krawedzi 124), kawalek 9: skleja sie 0.0s
+A nr 0 (krawedzi 124), kawalek 10: skleja sie 2544.2s
+A nr 0 (krawedzi 124), kawalek 11: limit 4500.1s
+A nr 1 (krawedzi 123), kawalek 9: skleja sie 0.0s
+A nr 1 (krawedzi 123), kawalek 10: skleja sie 0.1s
+A nr 1 (krawedzi 123), kawalek 11: limit 4520.4s
+A nr 2 (krawedzi 123), kawalek 9: skleja sie 7.8s
+A nr 2 (krawedzi 123), kawalek 10: skleja sie 539.1s
+A nr 2 (krawedzi 123), kawalek 11: limit 4509.5s
+A nr 3 (krawedzi 125), kawalek 9: skleja sie 0.1s
+A nr 3 (krawedzi 125), kawalek 10: skleja sie 148.2s
+A nr 0 (krawedzi 125), kawalek 9: skleja sie 0.1s
+A nr 0 (krawedzi 125), kawalek 10: skleja sie 2.0s
+A nr 0 (krawedzi 125), kawalek 11: limit 4531.4s
+A nr 1 (krawedzi 124), kawalek 9: skleja sie 0.0s
+A nr 1 (krawedzi 124), kawalek 10: skleja sie 0.1s
+A nr 1 (krawedzi 124), kawalek 11: skleja sie 57.2s
+A nr 1 (krawedzi 124), kawalek 12: limit 4502.8s
+A nr 2 (krawedzi 120), kawalek 9: skleja sie 42.5s
+A nr 2 (krawedzi 120), kawalek 10: limit 4582.5s
+A nr 3 (krawedzi 123), kawalek 9: limit 4508.1s
+A nr 0 (krawedzi 123), kawalek 9: skleja sie 0.0s
+A nr 0 (krawedzi 123), kawalek 10: skleja sie 1.7s
+A nr 0 (krawedzi 123), kawalek 11: limit 4500.1s
+A nr 1 (krawedzi 122), kawalek 9: skleja sie 0.2s
+A nr 1 (krawedzi 122), kawalek 10: limit 4509.6s
+A nr 2 (krawedzi 125), kawalek 9: skleja sie 0.0s
+A nr 2 (krawedzi 125), kawalek 10: skleja sie 2.0s
+A nr 2 (krawedzi 125), kawalek 11: limit 4509.8s
+A nr 3 (krawedzi 119), kawalek 9: skleja sie 0.0s
+A nr 3 (krawedzi 119), kawalek 10: skleja sie 0.1s
+A nr 3 (krawedzi 119), kawalek 11: limit 4500.1s
+A nr 0 (krawedzi 124), kawalek 9: skleja sie 0.1s
+A nr 0 (krawedzi 124), kawalek 10: limit 4504.1s
+A nr 1 (krawedzi 121), kawalek 9: skleja sie 0.0s
+A nr 1 (krawedzi 121), kawalek 10: skleja sie 7.9s
+A nr 1 (krawedzi 121), kawalek 11: limit 4518.1s
+A nr 2 (krawedzi 122), kawalek 9: skleja sie 0.1s
+A nr 2 (krawedzi 122), kawalek 10: skleja sie 10.5s
+A nr 2 (krawedzi 122), kawalek 11: limit 4543.7s
+A nr 3 (krawedzi 122), kawalek 9: skleja sie 0.0s
+A nr 3 (krawedzi 122), kawalek 10: skleja sie 0.1s
+A nr 3 (krawedzi 122), kawalek 11: skleja sie 123.6s
+A nr 3 (krawedzi 122), kawalek 12: limit 4502.5s
+A nr 0 (krawedzi 121), kawalek 9: limit 4511.3s
+A nr 1 (krawedzi 123), kawalek 9: skleja sie 0.0s
+A nr 1 (krawedzi 123), kawalek 10: skleja sie 2794.7s
+A nr 1 (krawedzi 123), kawalek 11: limit 4501.7s
+A nr 2 (krawedzi 122), kawalek 9: skleja sie 0.0s
+A nr 2 (krawedzi 122), kawalek 10: skleja sie 66.4s
+A nr 2 (krawedzi 122), kawalek 11: limit 4501.4s
+A nr 3 (krawedzi 120), kawalek 9: skleja sie 0.1s
+A nr 3 (krawedzi 120), kawalek 10: skleja sie 324.7s
