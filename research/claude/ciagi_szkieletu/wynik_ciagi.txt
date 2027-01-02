@@ -1,0 +1,4 @@
+(3,4) szkielet 4: ciagow 16, zakazanych 9, dozwolonych 7; ile razy najwyzej: [(0, 9), (1, 3), (2, 4)]; najwiecej wierzcholkow razem 8 (OPTIMAL), prawda 8
+(4,4) szkielet 5: ciagow 32, zakazanych 11, dozwolonych 21; ile razy najwyzej: [(0, 11), (1, 6), (2, 11), (5, 4)]; najwiecej wierzcholkow razem 17 (OPTIMAL), prawda 17
+(4,5) szkielet 6: ciagow 64, zakazanych 19, dozwolonych 45; ile razy najwyzej: [(0, 19), (1, 8), (2, 16), (3, 10), (5, 6), (8, 5)]; najwiecej wierzcholkow razem 30 (OPTIMAL), prawda 24
+(5,5) szkielet 7: ciagow 128, zakazanych 23, dozwolonych 105; ile razy najwyzej: [(0, 23), (1, 12), (2, 30), (3, 19), (5, 18), (8, 21), (17, 5)]; najwiecej wierzcholkow razem 49 (OPTIMAL), prawda 42

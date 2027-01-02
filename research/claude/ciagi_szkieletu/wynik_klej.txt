@@ -1,0 +1,6 @@
+29 limit 170s
+30 limit 170s
+27 limit 170s
+28 limit 170s
+24 istnieje 61s
+26 limit 170s
