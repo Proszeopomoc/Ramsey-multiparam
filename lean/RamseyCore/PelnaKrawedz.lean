@@ -3,7 +3,7 @@ import RamseyCore.ParzystyStopien
 /-!
   Próg pełnej krawędzi (pomysł M. Machury: liczyć na tabeli, „najpierw liczby, potem garstka”; Claude, 1.01.2027).
   Pełna krawędź: czerwona, o 4 wspólnych czerwonych sąsiadach. `ProgKrawedzi m`: każdy dobry graf (4,5) na m wierzchołkach ją ma
-  (ZAŁOŻENIE obliczeniowe: fałszywe dla m = 22, prawdziwe dla m = 24, dla 23 w trakcie sprawdzania).
+  (ZAŁOŻENIE obliczeniowe: fałszywe dla m = 22, prawdziwe dla m = 23 i 24, sprawdzone solverem SAT bez certyfikatów).
   Wniosek: dobre K43 bez pełnego trójkąta ma wszystkie stopnie bliskie 21. Lean 4 core.
 -/
 namespace RamseyCore

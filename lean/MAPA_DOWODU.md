@@ -82,7 +82,7 @@ Równoważne / pomocnicze postaci tej samej redukcji (nie mieszać — każda je
 Zasady (bez zmian): `main` zmienia tylko M. Machura; plików GPT (`gpt-*`, „GPT Astra”) nie ruszamy; każdy wynik od razu do Lean / preprintu / repo;
 pełne uruchomienie 352 366 instancji tylko za zgodą.
 
-- **Pełna krawędź** (`PelnaKrawedz.lean`, 1.01.2027): `ProgKrawedzi m` ⇒ dobre K43 bez pełnego trójkąta ma każdy stopień między 43−m a m−1 (`bez_pelnego_prawie_regularne`). Próg to 23 albo 24: dla 22 jest kontrprzykład, dla 24 sprawdzone dwiema drogami (katalog; 46 przypadków SAT), 23 sprawdza workflow `prog23`.
+- **Pełna krawędź** (`PelnaKrawedz.lean`, 1.01.2027): `ProgKrawedzi m` ⇒ dobre K43 bez pełnego trójkąta ma każdy stopień między 43−m a m−1 (`bez_pelnego_prawie_regularne`). Próg wynosi 23 (obliczeniowo, SAT bez certyfikatów: 136 z 136 przypadków; dla 22 jest kontrprzykład), więc przy tym założeniu zostają tylko stopnie 20, 21, 22. Pełna krawędź to w literaturze książka B₄.
 
 ## 4. Następne kroki
 1. ✅ v3 i v4 zebrane: kodowania poprawne (kontrole SAT), stopień 24 nierozstrzygnięty w 90 min. Dalej: podział przypadków przez prawa (np. położenie Q względem A), nie dłuższe liczenie.
