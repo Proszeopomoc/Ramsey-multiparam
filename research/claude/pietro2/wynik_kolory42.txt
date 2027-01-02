@@ -1,0 +1,3 @@
+grafow 328 wzor Goodmana zgodny 328
+mniejszy kolor 1296 1337 wiekszy 1334 1376 najwieksza roznica 80 krawedzi czerw. 423 430
+najdluzszy ciag w wierszu (kolejnosc z katalogu) [(7, 23), (8, 73), (9, 58), (10, 109), (11, 55), (12, 10)]

@@ -1,0 +1,10 @@
+n=37: dobrych ciagow (do zamiany kolorow) 55 z 131072  100111110010100000
+n=38: dobrych ciagow (do zamiany kolorow) 9 z 262144  1001111110010100000
+n=39: dobrych ciagow (do zamiany kolorow) 0 z 262144  
+n=40: dobrych ciagow (do zamiany kolorow) 12 z 524288  10011111100101000000
+n=41: dobrych ciagow (do zamiany kolorow) 10 z 524288  01110110111000110000
+n=42: dobrych ciagow (do zamiany kolorow) 0 z 1048576  
+n=43: dobrych ciagow (do zamiany kolorow) 0 z 1048576  
+n=44: dobrych ciagow (do zamiany kolorow) 0 z 2097152  
+n=45: dobrych ciagow (do zamiany kolorow) 0 z 2097152  
+n=46: dobrych ciagow (do zamiany kolorow) 0 z 4194304  

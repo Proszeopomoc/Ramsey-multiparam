@@ -1,0 +1,4 @@
+ciag stopni : roznych ciagow 97 z 328
+ciag (stopien, krawedzie w A, krawedzie w B) : roznych ciagow 328 z 328
+ile par ma 0,1,2,... wspolnych sasiadow : roznych ciagow 328 z 328
+przyklad ciagu stopni: (np.int64(19), np.int64(19), np.int64(19), np.int64(19), np.int64(19), np.int64(19), np.int64(19), np.int64(19), np.int64(19), np.int64(19), np.int64(20), np.int64(20), np.int64(20), np.int64(20), np.int64(20), np.int64(20), np.int64(20), np.int64(20), np.int64(20), np.int64(20), np.int64(20), np.int64(20), np.int64(20), np.int64(20), np.int64(20), np.int64(21), np.int64(21), np.int64(21), np.int64(21), np.int64(21), np.int64(21), np.int64(21), np.int64(21), np.int64(21), np.int64(21), np.int64(21), np.int64(21), np.int64(21), np.int64(21), np.int64(22), np.int64(22), np.int64(22))
