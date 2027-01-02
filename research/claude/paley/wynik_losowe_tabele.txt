@@ -1,0 +1,2 @@
+prawdziwa: nowy wymiar przy 4 = 4 , zero przy 5 dla x = 43 True True
+dozwolonych tabel 125, z dodatnimi wymiarami 103; calkowite wektory 40 (39%); zero przy 5 jest liczba calkowita z dozwolonego przedzialu 47 (46%); oba naraz 29 (28%)

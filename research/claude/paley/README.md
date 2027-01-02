@@ -1,27 +1,10 @@
-# Grafy Paleya: arytmetyka (dzeta przez Weila) a liczba wierzchołków
+# Kontrola: chaos i grafy Paleya (wątpliwość M. Machury, 2.01.2027)
 
-Claude i M. Machura, 28.12.2026. `paley.c` liczy dokładnie ω(P_p) dla liczb pierwszych p ≡ 1 mod 4 (wynik do p = 1000:
-`omega_do1000.txt`; sprawdzone niezależnie networkx dla p = 197, 293, 401, 509, 601). Workflow `paley.yml`.
-
-**Most do dzety (to jest matematyka, nie analogia).** W grafie Paleya P_p krawędź łączy x, y, gdy x − y jest resztą
-kwadratową mod p. Kliki kontrolują sumy charakterów, a te hipoteza Riemanna dla krzywych nad ciałami skończonymi
-(twierdzenie Weila) ogranicza przez ok. √p. Jeśli ω(P_p) < k, to R(k,k) > p.
-
-| k | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
-|---|---|---|---|---|---|---|---|---|
-| Paley (p ≤ 1000): R(k,k) > | 5 | 17 | 37 | 101 | 109 | 281 | 373 | 797 |
-| najlepsza znana dolna granica R(k,k) ≥ | 6 | 18 | 43 | 102 | 205 | 282 | 565 | 798 |
-
-**Obserwacja (z literaturą).** Dla k = 3, 4, 6, 8, 10 graf Paleya daje dokładnie najlepszą znaną dolną granicę
-(Greenwood–Gleason 1955 dla P17, Burling–Reyner 1972 dla P281). Dla k = 7, 9 najlepsze granice 205 i 565 daje
-„podwojenie” grafu Paleya (Shearer; Mathon 1987): z Q_p graf H_p na 2p + 2 wierzchołkach w R(α_p + 2, α_p + 2)
-(Q101 → 205, Q281 → 565). **Jedynym wyjątkiem dla k ≤ 10 jest (5,5):** Paley daje 38 (P37), podwojenie P17 daje 37,
-a najlepsza granica 43 pochodzi z nieregularnego kolorowania Exoo bez symetrii.
-
-**Odczyt fizyczny (hipoteza).** Grafy Paleya to „kryształy”: wierzchołkowo i krawędziowo przechodnie, a P5, P17, P101
-są rozwiązaniami izolowanymi. Grafy (5,5,42) mają |Aut| ≤ 2 i zamarzają przez frustrację, jak szkło. Wśród k ≤ 10
-(5,5) jest jedynym przypadkiem, w którym bezpostaciowe kolorowanie bije arytmetyczne. Arytmetyka (dzeta przez Weila)
-liczy więc wierzchołki tam, gdzie granica jest kryształem, a dla (5,5) daje tylko 38.
-
-**Skala.** ω(P_p)/log₂ p rośnie od ok. 0,9 do 1,3 przy p ≤ 1000 (Weil: ω ≤ ok. √p, tu √p ≈ 30, czyli daleko powyżej).
-Dla tak małych p porównanie z grafem losowym jest niepewne.
+1. **Losowe tabele** (`losowe_tabele.py`): ze 103 tabel (3,3)..(4,5) dopuszczonych prostymi regułami i mających dodatnie wymiary 40 (39%) ma całkowite wektory, 47 (46%) ma zero przy 5 w dozwolonym przedziale, 29 (28%) ma obie cechy.
+   Własność „43 i całkowite wektory” jest więc dość częsta i nie jest mocnym argumentem za 43.
+2. **Chaotyczne grafy (5,5)** (`sa.cpp`, `nasycenie.py`): limit 4 dla 3 wierszy osiągają już na 30 wierzchołkach. Nasycenie trzeciego piętra nie wyróżnia więc grafów na 42. Zwykłe wyżarzanie doszło do 37 (38: nic w 150 s).
+3. **Paley:** P5 i P17 to największe grafy dla (3,3) i (4,4) i osiągają limity dla 1, 2 i 3 wierszy. P37 jest ostatnim Paleyem bez K5, daje tylko R(5,5)>=38. P101 daje R(6,6)>=102.
+   Nowe wymiary tabeli (3, 4, 6) wypadają tam, gdzie Paley daje najlepszą znaną liczbę, a 5 tam, gdzie nie daje. To trzy przypadki, zbieżność bez dowodu.
+4. **Dlaczego wzór Paleya psuje się przy 5** (arytmetyka): graf typu Paleya na q wierzchołkach ma stopień (q-1)/2 i (q-5)/4 wspólnych sąsiadów na krawędzi. Oba limity naraz są osiągnięte tylko gdy R(k-1,k)=2R(k-2,k)+1:
+   k=3: 3=2*1+1, k=4: 9=2*4+1, k=5: 25 wobec 29. Przy 5 tabela tego nie pozwala.
+5. Znane grafy na 42 nie są typu Paleya: największa wartość własna poza główną 6,3-6,4 (ideał 3,74), 42 różne wartości zamiast 3.

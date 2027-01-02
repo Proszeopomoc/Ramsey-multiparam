@@ -1,0 +1,31 @@
+Paley 5: n=5 najw. klika 2/2 limity czerw [2, 0, 0] nieb [2, 0, 0] | najw. wartosc wlasna poza glowna 1.62, idealna (1+sqrt n)/2=1.62, roznych wartosci 3
+Paley 13: n=13 najw. klika 3/3 limity czerw [6, 2, 0] nieb [6, 2, 0] | najw. wartosc wlasna poza glowna 2.30, idealna (1+sqrt n)/2=2.30, roznych wartosci 3
+Paley 17: n=17 najw. klika 3/3 limity czerw [8, 3, 0] nieb [8, 3, 0] | najw. wartosc wlasna poza glowna 2.56, idealna (1+sqrt n)/2=2.56, roznych wartosci 3
+Paley 29: n=29 najw. klika 4/4 limity czerw [14, 6, 2] nieb [14, 6, 2] | najw. wartosc wlasna poza glowna 3.19, idealna (1+sqrt n)/2=3.19, roznych wartosci 3
+Paley 37: n=37 najw. klika 4/4 limity czerw [18, 8, 4] nieb [18, 8, 4] | najw. wartosc wlasna poza glowna 3.54, idealna (1+sqrt n)/2=3.54, roznych wartosci 3
+Paley 41: n=41 najw. klika 5/5 limity czerw [20, 9, 4] nieb [20, 9, 4] | najw. wartosc wlasna poza glowna 3.70, idealna (1+sqrt n)/2=3.70, roznych wartosci 3
+Paley 53: n=53 najw. klika 5/5 limity czerw [26, 12, 6] nieb [26, 12, 6] | najw. wartosc wlasna poza glowna 4.14, idealna (1+sqrt n)/2=4.14, roznych wartosci 3
+Paley 61: n=61 najw. klika 5/5 limity czerw [30, 14, 6] nieb [30, 14, 6] | najw. wartosc wlasna poza glowna 4.41, idealna (1+sqrt n)/2=4.41, roznych wartosci 3
+Paley 73: n=73 najw. klika 5/5 limity czerw [36, 17, 8] nieb [36, 17, 8] | najw. wartosc wlasna poza glowna 4.77, idealna (1+sqrt n)/2=4.77, roznych wartosci 3
+Paley 89: n=89 najw. klika 5/5 limity czerw [44, 21, 10] nieb [44, 21, 10] | najw. wartosc wlasna poza glowna 5.22, idealna (1+sqrt n)/2=5.22, roznych wartosci 3
+Paley 97: n=97 najw. klika 6/6 limity czerw [48, 23, 12] nieb [48, 23, 12] | najw. wartosc wlasna poza glowna 5.42, idealna (1+sqrt n)/2=5.42, roznych wartosci 3
+Paley 101: n=101 najw. klika 5/5 limity czerw [50, 24, 12] nieb [50, 24, 12] | najw. wartosc wlasna poza glowna 5.52, idealna (1+sqrt n)/2=5.52, roznych wartosci 3
+Paley 109: n=109 najw. klika 6/6 limity czerw [54, 26, 14] nieb [54, 26, 14] | najw. wartosc wlasna poza glowna 5.72, idealna (1+sqrt n)/2=5.72, roznych wartosci 3
+znany 42: n=42 najw. klika 4/4 limity czerw [22, 13, 4] nieb [22, 13, 4] | najw. wartosc wlasna poza glowna 6.26, idealna (1+sqrt n)/2=3.74, roznych wartosci 42
+znany 42: n=42 najw. klika 4/4 limity czerw [22, 13, 4] nieb [22, 13, 4] | najw. wartosc wlasna poza glowna 6.41, idealna (1+sqrt n)/2=3.74, roznych wartosci 42
+znany 42: n=42 najw. klika 4/4 limity czerw [22, 13, 4] nieb [22, 13, 4] | najw. wartosc wlasna poza glowna 6.31, idealna (1+sqrt n)/2=3.74, roznych wartosci 42
+chaotyczny: n=30 najw. klika 4/4 limity czerw [17, 10, 4] nieb [17, 9, 4] | najw. wartosc wlasna poza glowna 5.02, idealna (1+sqrt n)/2=3.24, roznych wartosci 30
+chaotyczny: n=30 najw. klika 4/4 limity czerw [16, 9, 4] nieb [17, 9, 4] | najw. wartosc wlasna poza glowna 4.65, idealna (1+sqrt n)/2=3.24, roznych wartosci 30
+chaotyczny: n=34 najw. klika 4/4 limity czerw [18, 10, 4] nieb [18, 10, 4] | najw. wartosc wlasna poza glowna 4.82, idealna (1+sqrt n)/2=3.42, roznych wartosci 34
+chaotyczny: n=34 najw. klika 4/4 limity czerw [19, 11, 4] nieb [19, 10, 4] | najw. wartosc wlasna poza glowna 5.04, idealna (1+sqrt n)/2=3.42, roznych wartosci 34
+chaotyczny: n=36 najw. klika 4/4 limity czerw [20, 11, 4] nieb [20, 11, 4] | najw. wartosc wlasna poza glowna 5.43, idealna (1+sqrt n)/2=3.50, roznych wartosci 36
+chaotyczny: n=36 najw. klika 4/4 limity czerw [19, 11, 4] nieb [19, 11, 4] | najw. wartosc wlasna poza glowna 4.97, idealna (1+sqrt n)/2=3.50, roznych wartosci 36
+chaotyczny: n=37 najw. klika 4/4 limity czerw [21, 12, 4] nieb [19, 11, 4] | najw. wartosc wlasna poza glowna 5.67, idealna (1+sqrt n)/2=3.54, roznych wartosci 37
+chaotyczny: n=37 najw. klika 4/4 limity czerw [20, 12, 4] nieb [20, 13, 4] | najw. wartosc wlasna poza glowna 5.60, idealna (1+sqrt n)/2=3.54, roznych wartosci 37
+chaotyczny: n=30 najw. klika 4/4 limity czerw [16, 10, 4] nieb [16, 9, 4] | najw. wartosc wlasna poza glowna 5.29, idealna (1+sqrt n)/2=3.24, roznych wartosci 30
+chaotyczny: n=30 najw. klika 4/4 limity czerw [16, 9, 4] nieb [17, 9, 4] | najw. wartosc wlasna poza glowna 4.84, idealna (1+sqrt n)/2=3.24, roznych wartosci 30
+chaotyczny: n=34 najw. klika 4/4 limity czerw [19, 10, 4] nieb [18, 11, 4] | najw. wartosc wlasna poza glowna 5.20, idealna (1+sqrt n)/2=3.42, roznych wartosci 34
+chaotyczny: n=34 najw. klika 4/4 limity czerw [18, 10, 4] nieb [18, 10, 4] | najw. wartosc wlasna poza glowna 4.90, idealna (1+sqrt n)/2=3.42, roznych wartosci 34
+chaotyczny: n=36 najw. klika 4/4 limity czerw [19, 11, 4] nieb [20, 10, 4] | najw. wartosc wlasna poza glowna 5.05, idealna (1+sqrt n)/2=3.50, roznych wartosci 36
+chaotyczny: n=36 najw. klika 4/4 limity czerw [19, 10, 4] nieb [19, 11, 4] | najw. wartosc wlasna poza glowna 5.00, idealna (1+sqrt n)/2=3.50, roznych wartosci 36
+chaotyczny: n=37 najw. klika 4/4 limity czerw [20, 11, 4] nieb [20, 13, 4] | najw. wartosc wlasna poza glowna 5.66, idealna (1+sqrt n)/2=3.54, roznych wartosci 37

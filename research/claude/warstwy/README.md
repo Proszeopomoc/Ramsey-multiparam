@@ -11,3 +11,5 @@
 5. **Kiedy wolno dodać wymiar** (warunek M. Machury, `kiedy_wymiar.py`). Nowe wielkości 1,1,1,4 to kwadraty. Hipoteza: wiersze całkowite, najwyżej jedna nowa współrzędna na wiersz. Wtedy R(5,5)=43+z^2, czyli 43 albo 44; 45 i 46 odpadają.
    Do (8,8): dla 43 wymiar przy 6 jest konieczny w każdym harmonogramie, dla 44 wszystkie harmonogramy przechodzą. Bez całkowitości (wcześniejszy test do 10x10) przechodziły 43, 44, 45 i 46.
    Przewidywanie do obalenia: R(4,t) ma parzystość t, np. R(4,6) to 36, 38 albo 40.
+
+**Uwaga (kontrola w `../paley/`):** całkowite wektory i zero przy 5 ma 28% tabel dopuszczonych prostymi regułami, a limit dla 3 wierszy osiągają też grafy chaotyczne. Punkty 1, 3 i 5 są więc słabymi argumentami za 43.
