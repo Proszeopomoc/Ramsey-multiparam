@@ -52,6 +52,7 @@ import RamseyCore.PrawoLiczb
 import RamseyCore.PelnaKrawedz
 import RamseyCore.PelnyTrojkat43
 import RamseyCore.Zakazy43
+import RamseyCore.Warstwy5
 #print axioms RamseyCore.ramsey_step
 #print axioms RamseyCore.ramsey_step_parity
 #print axioms RamseyCore.R34_eq_9
@@ -209,3 +210,6 @@ import RamseyCore.Zakazy43
 #print axioms RamseyCore.bez_pelnego_prawie_regularne
 #print axioms RamseyCore.K43_ma_pelny_trojkat
 #print axioms RamseyCore.brak_cyklicznego_K43
+#print axioms RamseyCore.suma_kwadratow
+#print axioms RamseyCore.tabela_z_wektorow
+#print axioms RamseyCore.skok_przy_6
